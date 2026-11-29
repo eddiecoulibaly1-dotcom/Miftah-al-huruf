@@ -1,4 +1,4 @@
-const CACHE='miftah-reader-1.1.2';
+const CACHE='miftah-reader-1.1.3';
 const CORE=['./','./index.html','./app.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/technical-text.txt','./assets/technique.pdf'];
 const EXTERNAL_HOSTS=new Set(['cdn.jsdelivr.net','cdnjs.cloudflare.com','tessdata.projectnaptha.com']);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
@@ -18,6 +18,6 @@ self.addEventListener('fetch',event=>{
     }
     return response;
   })();
-  event.respondWith(responsePromise.catch(()=>caches.match('./index.html')));
+  event.respondWith(responsePromise.catch(()=>event.request.mode==='navigate'?caches.match('./index.html'):Response.error()));
   event.waitUntil(responsePromise.then(()=>undefined).catch(()=>undefined));
 });
