@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker} from '../pdf-reader-core.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -14,3 +14,16 @@ test('native PDF extraction distinguishes text, short text-layer candidates, and
 test('offline resource readiness is conservative and lists missing assets',()=>{const full={pdfjs:true,pdfWorker:true,tesseractApi:true,tesseractWorker:true,arabicData:true,frenchData:true,tesseractCore:true};assert.deepEqual(offlineResourceReport(full),{ready:true,missing:[]});assert.deepEqual(offlineResourceReport({pdfjs:true}),{ready:false,missing:['pdfWorker','tesseractApi','tesseractWorker','arabicData','frenchData','tesseractCore']});});
 
 test('PDF.js worker receives a copy and cannot detach stored PDF bytes',()=>{const source=new Uint8Array([0,1,2,255]);const workerData=clonePdfBytesForWorker(source);assert.deepEqual(workerData,source);assert.notEqual(workerData.buffer,source.buffer);workerData[0]=9;assert.equal(source[0],0);assert.deepEqual(clonePdfBytesForWorker([1,2,3]),new Uint8Array([1,2,3]));});
+
+
+test('reopened PDF summaries retain extraction errors, OCR errors, and uncertainty markers',()=>{
+  const original={page:4,status:'error',source:'none',text:'',error:'Extraction failed',ocrError:'OCR unavailable',quality:{needsReview:true,flags:['confiance OCR basse']},uncertainWords:[{text:'نص',confidence:22}],lastOcrAttemptAt:'2026-11-29T18:00:00Z'};
+  const summary=projectStoredPdfPage(original);
+  assert.equal(summary.error,'Extraction failed');
+  assert.equal(summary.ocrError,'OCR unavailable');
+  assert.equal(summary.quality.needsReview,true);
+  assert.deepEqual(summary.uncertainWords,original.uncertainWords);
+  assert.notEqual(summary.uncertainWords,original.uncertainWords);
+  assert.equal(summary.lastOcrAttemptAt,original.lastOcrAttemptAt);
+  assert.equal(summary.text,'');
+});
