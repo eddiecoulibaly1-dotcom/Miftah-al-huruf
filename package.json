@@ -4,7 +4,8 @@
   "private": true,
   "description": "Miftah al-Huruf — lecteur local, Abjad Maghrébi et Master Expert",
   "scripts": {
-    "check": "node --check app.js"
+    "check": "node --check app.js && node --check pdf-reader.js && node --check pdf-reader-core.js && node --check sw.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
