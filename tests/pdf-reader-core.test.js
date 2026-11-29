@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,normalizeSearchText,searchPages} from '../pdf-reader-core.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -6,3 +6,5 @@ test('search returns page previews and page numbering',()=>{assert.deepEqual(sea
 
 test('low OCR confidence is flagged for manual verification',()=>{const result=assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة والتحقق',54);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR basse'))});
 test('empty PDF page extraction remains empty and does not invent text',()=>{assert.equal(extractPageText([]),'');assert.deepEqual(searchPages([{page:1,text:''}],'العربي'),[])});
+
+test('OCR uncertainty list keeps only words below threshold and does not rewrite them',()=>{assert.deepEqual(extractUncertainWords([{text:'الحمد',confidence:90},{text:'؟',confidence:40},{text:'',confidence:10},{text:'unknown',confidence:null}]),[{text:'؟',confidence:40}]);assert.deepEqual(extractUncertainWords([{text:'abc',confidence:54},{text:'def',confidence:55}]),[{text:'abc',confidence:54}]);});

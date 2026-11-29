@@ -2,3 +2,14 @@ export function normalizeSearchText(value=''){return String(value).normalize('NF
 export function assessOCRQuality(text='',confidence=null){const value=String(text||'');const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;const digits=(value.match(/[0-9٠-٩]/g)||[]).length;const letters=(value.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length;const ratio=value.length?arabic/value.length:0;const flags=[];if(value.trim().length<20)flags.push('texte très court');if(ratio<0.25)flags.push('peu de caractères arabes');if(digits>=5&&digits>arabic*.35)flags.push('beaucoup de chiffres parasites');if(confidence!=null&&confidence<55)flags.push('confiance OCR basse');return {arabic,digits,letters,arabicRatio:ratio,confidence,needsReview:flags.length>0,flags};}
 export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.text||'').slice(0,180)}));}
 export function extractPageText(items=[]){let out='';for(const item of items){const text=String(item?.str||'');if(!text)continue;out+=text+(item.hasEOL?'\n':' ');}return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
+
+/** Returns OCR tokens below the review-confidence threshold. Never changes recognized text. */
+export function extractUncertainWords(words = [], threshold = 55) {
+  return (Array.isArray(words) ? words : []).map(word => {
+    const text = String(word?.text || '').trim();
+    const rawConfidence = word?.confidence;
+    const confidence = rawConfidence == null || rawConfidence === '' ? NaN : Number(rawConfidence);
+    return { text, confidence };
+  }).filter(word => word.text && Number.isFinite(word.confidence) && word.confidence < threshold)
+    .map(word => ({ text: word.text, confidence: Math.round(word.confidence) }));
+}

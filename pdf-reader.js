@@ -1,4 +1,4 @@
-import { assessOCRQuality, extractPageText, searchPages } from './pdf-reader-core.js';
+import { assessOCRQuality, extractPageText, extractUncertainWords, searchPages } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -66,7 +66,7 @@ export async function listCorpusOCR() {
       db.close();
       resolve((req.result || []).filter(d => d.type === 'corpus-ocr').map(d => ({
         book: d.book, page: d.page, text: d.text, confidence: d.confidence,
-        quality: d.quality, source: 'local-ocr'
+        quality: d.quality, uncertainWords: d.uncertainWords || [], source: 'local-ocr'
       })));
     };
     req.onerror = () => { db.close(); reject(req.error); };
@@ -77,7 +77,7 @@ export async function saveCorpusOCR(book, page, result) {
   const record = {
     id: 'corpus-ocr-' + book + '-' + page, type: 'corpus-ocr', book, page,
     text: String(result.text || ''), confidence: result.confidence,
-    quality: result.quality, updatedAt: new Date().toISOString()
+    quality: result.quality, uncertainWords: result.uncertainWords || [], updatedAt: new Date().toISOString()
   };
   await putDoc(record);
   return record;
@@ -227,7 +227,7 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     const previous = doc.pages[pageNo - 1] || {};
     const updated = {
       ...previous, page: pageNo, text, source: 'ocr', status: text ? 'ocr' : 'empty',
-      confidence, correction: null, quality: assessOCRQuality(text, confidence),
+      confidence, correction: null, quality: assessOCRQuality(text, confidence), uncertainWords: extractUncertainWords(result?.data?.words),
       originalText: previous.originalText ?? previous.text ?? '',
       originalSource: previous.originalSource ?? previous.source ?? 'none',
       originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
@@ -265,7 +265,7 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
     const text = String(result?.data?.text || '').trim();
     const confidence = Number(result?.data?.confidence || 0);
     const quality = assessOCRQuality(text, confidence);
-    return { text, confidence, quality, source: 'local-ocr' };
+    return { text, confidence, quality, uncertainWords: extractUncertainWords(result?.data?.words), source: 'local-ocr' };
   } finally {
     if (canvas) { canvas.width = 0; canvas.height = 0; }
   }
