@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -9,6 +9,7 @@ const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm';
 const TESSERACT_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js';
 const TESSERACT_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
 const TESSERACT_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1';
+const OCR_ASSET_CACHE = 'miftah-offline-ocr-v1';
 
 let pdfjsPromise = null;
 let tesseractWorkerPromise = null;
@@ -209,16 +210,72 @@ async function loadTesseract() {
   return tesseractWorkerPromise;
 }
 
-/** Load the OCR worker and Arabic/French language data while online, so subsequent OCR can work offline. */
+async function preloadOfflineAsset(url, label, cache) {
+  try {
+    const cached = await cache.match(url);
+    if (cached) return true;
+    const response = await fetch(url, { cache: 'reload' });
+    if (!response.ok || response.type === 'opaque') return false;
+    await cache.put(url, response.clone());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function cachedTesseractCore() {
+  if (!globalThis.caches) return false;
+  try {
+    const names = await caches.keys();
+    for (const name of names) {
+      const cache = await caches.open(name);
+      const keys = await cache.keys();
+      const urls = keys.map(key => key.url);
+      const matching = urls.filter(url => url.startsWith(TESSERACT_CORE) && /tesseract-core.*\\.wasm(?:\\.js)?/.test(url));
+      if (matching.some(url => url.endsWith('.wasm.js')) && matching.some(url => url.endsWith('.wasm'))) return true;
+    }
+  } catch {}
+  return false;
+}
+
+/** Preloads PDF.js and OCR resources; offline readiness is confirmed only if cache checks pass. */
 export async function prepareOfflineOCR(onProgress = () => {}) {
   ocrProgressListener = message => onProgress({
     status: message.status || 'Préparation OCR',
     progress: Number(message.progress || 0)
   });
-  onProgress({ status: 'Chargement du moteur OCR arabe/français', progress: 0 });
+  const resources = { pdfjs: false, pdfWorker: false, tesseractApi: false, tesseractWorker: false, arabicData: false, frenchData: false, tesseractCore: false };
+  let cache = null;
+  if (globalThis.caches) {
+    try { cache = await caches.open(OCR_ASSET_CACHE); } catch {}
+  }
+  const items = [
+    ['pdfjs', PDFJS_URL, 'PDF.js'],
+    ['pdfWorker', PDF_WORKER, 'Worker PDF.js'],
+    ['tesseractApi', TESSERACT_URL, 'API Tesseract'],
+    ['tesseractWorker', TESSERACT_WORKER, 'Worker Tesseract'],
+    ['arabicData', TESSERACT_LANG + '/ara.traineddata.gz', 'Modèle arabe'],
+    ['frenchData', TESSERACT_LANG + '/fra.traineddata.gz', 'Modèle français']
+  ];
+  onProgress({ status: 'Préchargement des ressources PDF et OCR…', progress: 0.02 });
+  for (let i = 0; i < items.length; i++) {
+    const [key, url, label] = items[i];
+    resources[key] = cache ? await preloadOfflineAsset(url, label, cache) : false;
+    onProgress({ status: (resources[key] ? 'En cache : ' : 'Cache non confirmé : ') + label, progress: 0.08 + (i + 1) * 0.11 });
+  }
+  // Importing PDF.js verifies that the module is usable in the current runtime.
+  await loadPdfJs();
+  onProgress({ status: 'Initialisation OCR et vérification des modèles arabe/français…', progress: 0.78 });
   await loadTesseract();
-  onProgress({ status: 'Moteur et modèles linguistiques prêts (cache local)', progress: 1 });
-  return { ready: true, languages: ['ara', 'fra'] };
+  resources.tesseractCore = await cachedTesseractCore();
+  const report = offlineResourceReport(resources);
+  onProgress({
+    status: report.ready
+      ? 'Ressources PDF et OCR vérifiées dans le cache hors connexion.'
+      : 'OCR initialisé, mais cache hors connexion incomplet : ' + report.missing.join(', '),
+    progress: 1
+  });
+  return { ready: true, offlineReady: report.ready, missing: report.missing, resources, languages: ['ara', 'fra'] };
 }
 
 export async function ocrPage(id, pageNo, onProgress = () => {}) {
