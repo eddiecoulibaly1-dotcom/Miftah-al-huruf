@@ -13,3 +13,9 @@ export function extractUncertainWords(words = [], threshold = 55) {
   }).filter(word => word.text && Number.isFinite(word.confidence) && word.confidence < threshold)
     .map(word => ({ text: word.text, confidence: Math.round(word.confidence) }));
 }
+
+/** Classify a page's extracted text without altering its source. Short text layers are treated as scan candidates. */
+export function classifyExtractedPage(text='') {
+  const value=String(text||'').trim();
+  return { text:value, source:value?'pdf-text':'none', status:value.length>=8?'text':'scanned' };
+}
