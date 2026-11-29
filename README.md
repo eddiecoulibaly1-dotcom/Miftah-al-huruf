@@ -19,10 +19,11 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 ## Lecteur texte et PDF importés (branche de développement)
 
-- Les livres embarqués conservent leur image originale et offrent un mode texte OCR / transcription locale par page.
+- Les livres embarqués conservent leur image originale et offrent un mode texte OCR / transcription locale par page. Les pages sans index OCR peuvent être reconnues à la demande depuis l’image embarquée (Tesseract arabe/français).
 - Les corrections sont stockées sur l'appareil et exportables; elles ne remplacent pas le texte OCR source.
 - L'import d'un PDF local extrait le texte natif page par page. Les pages scannées sont marquées et peuvent être OCRisées à la demande en arabe et français (Tesseract.js; première utilisation nécessite le téléchargement du moteur et des modèles).
 - Le PDF importé et ses textes sont enregistrés dans IndexedDB pour une réouverture locale. L'OCR hors ligne dépend du cache du moteur et des modèles déjà téléchargés.
+- OCR des pages images du corpus : résultats et corrections sauvegardés localement dans IndexedDB, réutilisés pour la recherche et exportables dans le backup JSON. Le moteur/modèles OCR doivent avoir été téléchargés une première fois pour fonctionner hors ligne.
 - Tests : `npm test`; syntaxe : `npm run check`. Un workflow de qualité et APK Android debug est ajouté sur la branche `dev/pdf-text-reader`.
 
 
