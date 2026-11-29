@@ -19,3 +19,11 @@ export function classifyExtractedPage(text='') {
   const value=String(text||'').trim();
   return { text:value, source:value?'pdf-text':'none', status:value.length>=8?'text':'scanned' };
 }
+
+
+/** Reports whether the required OCR/PDF runtime resources are confirmed cached for offline use. */
+export function offlineResourceReport(resources = {}) {
+  const required = ['pdfjs', 'pdfWorker', 'tesseractApi', 'tesseractWorker', 'arabicData', 'frenchData', 'tesseractCore'];
+  const missing = required.filter(name => resources[name] !== true);
+  return { ready: missing.length === 0, missing };
+}
