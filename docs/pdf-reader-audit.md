@@ -4,7 +4,7 @@
 
 ## État Git et préservation
 - Branche principale : `main`, commit `93cc96b9ee65f8d6fcd57d9076ce34607fd9365b`.
-- Branche de développement active : `dev/pdf-text-reader`, commit audité `f212c97cddf09750e4e32401b815fe478aa4ccce`.
+- Branche de développement active : `dev/pdf-text-reader`, commit audité `733888ad2939e6fcde3fbc8bb24f9e46a1f69351`.
 - PR de développement #1 : Draft, ouverte, non fusionnée. Aucun changement sur main/Production.
 - Clone local impossible dans l'environnement de cette session (résolution DNS GitHub indisponible); tests locaux non exécutés
 

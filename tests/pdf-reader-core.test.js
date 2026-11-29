@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair} from '../pdf-reader-core.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -50,5 +50,5 @@ test('uncertain-token matching is punctuation and diacritic tolerant but does no
  const source='بِسْمِ اللهِ. Français—test';
  const segments=highlightUncertainTokens(source,[{text:'بسم',confidence:40},{text:'français',confidence:50}]);
  assert.equal(segments.map(s=>s.text).join(''),source);
- assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>s.text),['بِسْمِ','Français','test']);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>s.text),['بِسْمِ','Français']);
 });
