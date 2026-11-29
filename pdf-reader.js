@@ -1,33 +1,306 @@
-import {assessOCRQuality,extractPageText,searchPages} from './pdf-reader-core.js';
-const DB_NAME='miftah-pdf-reader';const DB_VERSION=1;const STORE='documents';const PDFJS_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';const PDF_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';let pdfjsPromise=null;let tesseractWorkerPromise=null;let ocrProgressListener=()=>{};
-function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function putDoc(doc){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(doc);tx.oncomplete=()=>{db.close();resolve(doc)};tx.onerror=()=>{db.close();reject(tx.error)}})}
-export async function listDocuments(){
- const db=await openDb();
- return new Promise((resolve,reject)=>{
-  const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
-  req.onsuccess=()=>{
-   db.close();
-   const docs=(req.result||[]).filter(d=>d.type!=='corpus-ocr');
-   docs.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
-   resolve(docs.map(d=>({id:d.id,name:d.name,fileName:d.fileName,pageCount:d.pageCount,size:d.size,createdAt:d.createdAt,pages:d.pages.map(p=>({page:p.page,status:p.status,source:p.source,confidence:p.confidence,text:p.text,correction:p.correction}))})));
-  };
-  req.onerror=()=>{db.close();reject(req.error)};
- });
+import { assessOCRQuality, extractPageText, searchPages } from './pdf-reader-core.js';
+
+const DB_NAME = 'miftah-pdf-reader';
+const DB_VERSION = 1;
+const STORE = 'documents';
+const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
+const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm';
+const TESSERACT_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js';
+const TESSERACT_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
+const TESSERACT_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1';
+
+let pdfjsPromise = null;
+let tesseractWorkerPromise = null;
+let ocrProgressListener = () => {};
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
 
-export async function listCorpusOCR(){const db=await openDb();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();req.onsuccess=()=>{db.close();resolve((req.result||[]).filter(d=>d.type==='corpus-ocr').map(d=>({book:d.book,page:d.page,text:d.text,confidence:d.confidence,quality:d.quality,source:'local-ocr'})))};req.onerror=()=>{db.close();reject(req.error)}})}
-export async function saveCorpusOCR(book,page,result){const record={id:'corpus-ocr-'+book+'-'+page,type:'corpus-ocr',book,page,text:String(result.text||''),confidence:result.confidence,quality:result.quality,updatedAt:new Date().toISOString()};await putDoc(record);return record}
+async function putDoc(doc) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(doc);
+    tx.oncomplete = () => { db.close(); resolve(doc); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('Écriture locale annulée.')); };
+  });
+}
 
-export async function clearDocuments(){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
-export async function getDocument(id){const db=await openDb();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).get(id);req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
-async function loadPdfJs(){if(!pdfjsPromise)pdfjsPromise=import(PDFJS_URL).then(m=>{m.GlobalWorkerOptions.workerSrc=PDF_WORKER;return m});return pdfjsPromise}
-export async function importPdfDocument(file,onProgress=()=>{}){if(!file||file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Sélectionnez un fichier PDF.');const bytes=new Uint8Array(await file.arrayBuffer());const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument({data:bytes}).promise;const pages=[];for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){onProgress({percent:Math.round(pageNo/pdf.numPages*100),message:'Extraction du texte · page '+pageNo+'/'+pdf.numPages});const page=await pdf.getPage(pageNo);const content=await page.getTextContent();const text=extractPageText(content.items||[]);const status=text.length>=8?'text':content.items?.length?'scanned':'empty';pages.push({page:pageNo,text,source:text?'pdf-text':'none',status,confidence:null,correction:null});page.cleanup?.()}const doc={id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36),name:file.name.replace(/\.pdf$/i,''),fileName:file.name,mime:file.type||'application/pdf',size:file.size,pageCount:pdf.numPages,pages,createdAt:new Date().toISOString(),fileBytes:bytes};await putDoc(doc);pdf.destroy?.();onProgress({percent:100,message:'Document sauvegardé localement.'});return doc}
-async function loadPdfPage(id,pageNo){const doc=await getDocument(id);if(!doc)throw new Error('PDF non trouvé dans le stockage local.');const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument({data:doc.fileBytes}).promise;const page=await pdf.getPage(pageNo);return {doc,pdf,page,pdfjs}}
-export async function renderPage(canvas,id,pageNo,scale=1.35){const {pdf,page}=await loadPdfPage(id,pageNo);const viewport=page.getViewport({scale});canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;page.cleanup?.();pdf.destroy?.();return {width:canvas.width,height:canvas.height}}
-async function loadTesseract(){if(!tesseractWorkerPromise){const T=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm');tesseractWorkerPromise=T.createWorker('ara+fra',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',langPath:'https://tessdata.projectnaptha.com/4.0.0',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',cacheMethod:'write',logger:(message)=>ocrProgressListener(message)});}return tesseractWorkerPromise}
-export async function ocrPage(id,pageNo,onProgress=()=>{}){ocrProgressListener=(message)=>onProgress({status:message.status||'OCR',progress:message.progress||0});const {doc,pdf,page}=await loadPdfPage(id,pageNo);onProgress({status:'Rendu de la page',progress:.05});const viewport=page.getViewport({scale:2});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;onProgress({status:'Chargement OCR arabe/français — première utilisation longue',progress:.25});const worker=await loadTesseract();onProgress({status:'Reconnaissance arabe + français',progress:.4});const result=await worker.recognize(canvas);const text=String(result?.data?.text||'').trim();const confidence=Number(result?.data?.confidence||0);const updated={...doc.pages[pageNo-1],page:pageNo,text,source:'ocr',status:text?'ocr':'empty',confidence,correction:null,quality:assessOCRQuality(text,confidence)};doc.pages[pageNo-1]=updated;await putDoc(doc);onProgress({status:text?'OCR terminé — vérifiez le texte':'Aucun texte reconnu',progress:1});canvas.width=canvas.height=0;page.cleanup?.();pdf.destroy?.();return updated}
-export async function ocrImage(imageUrl,onProgress=()=>{}){ocrProgressListener=(message)=>onProgress({status:message.status||'OCR',progress:message.progress||0});onProgress({status:'Chargement de l’image',progress:.05});const image=new Image();image.src=imageUrl;await image.decode();const maxDimension=1800;const scale=Math.min(2,maxDimension/Math.max(image.naturalWidth,image.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);onProgress({status:'Chargement OCR arabe/français',progress:.15});const worker=await loadTesseract();onProgress({status:'Reconnaissance de la page',progress:.35});const result=await worker.recognize(canvas);const text=String(result?.data?.text||'').trim();const confidence=Number(result?.data?.confidence||0);const quality=assessOCRQuality(text,confidence);canvas.width=canvas.height=0;return {text,confidence,quality,source:'local-ocr'}}
-export async function savePageText(id,pageNo,text){const doc=await getDocument(id);if(!doc)throw new Error('PDF non trouvé.');const previous=doc.pages[pageNo-1];doc.pages[pageNo-1]={...previous,originalText:previous.originalText??previous.text,originalSource:previous.originalSource??previous.source,originalStatus:previous.originalStatus??previous.status,originalConfidence:previous.originalConfidence??previous.confidence,text:String(text||''),correction:String(text||''),source:'manual',status:String(text||'').trim()?'text':'empty'};await putDoc(doc);return doc}
-export async function restorePageSource(id,pageNo){const doc=await getDocument(id);if(!doc)throw new Error('PDF non trouvé.');const p=doc.pages[pageNo-1];p.text=p.originalText??'';p.source=p.originalSource??'pdf-text';p.status=p.originalStatus??(p.text?'text':'empty');p.confidence=p.originalConfidence??null;p.correction=null;await putDoc(doc);return doc}
-export function searchDocument(doc,query){return searchPages(doc?.pages||[],query)}export {assessOCRQuality,extractPageText};
+export async function listDocuments() {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+    req.onsuccess = () => {
+      db.close();
+      const docs = (req.result || []).filter(d => d.type !== 'corpus-ocr');
+      docs.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      resolve(docs.map(d => ({
+        id: d.id, name: d.name, fileName: d.fileName, pageCount: d.pageCount,
+        size: d.size, createdAt: d.createdAt,
+        pages: (d.pages || []).map(p => ({
+          page: p.page, status: p.status, source: p.source, confidence: p.confidence,
+          text: p.text, correction: p.correction
+        }))
+      })));
+    };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+export async function listCorpusOCR() {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+    req.onsuccess = () => {
+      db.close();
+      resolve((req.result || []).filter(d => d.type === 'corpus-ocr').map(d => ({
+        book: d.book, page: d.page, text: d.text, confidence: d.confidence,
+        quality: d.quality, source: 'local-ocr'
+      })));
+    };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+export async function saveCorpusOCR(book, page, result) {
+  const record = {
+    id: 'corpus-ocr-' + book + '-' + page, type: 'corpus-ocr', book, page,
+    text: String(result.text || ''), confidence: result.confidence,
+    quality: result.quality, updatedAt: new Date().toISOString()
+  };
+  await putDoc(record);
+  return record;
+}
+
+export async function clearDocuments() {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).clear();
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+export async function getDocument(id) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(id);
+    req.onsuccess = () => { db.close(); resolve(req.result || null); };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+async function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import(PDFJS_URL).then(m => {
+      m.GlobalWorkerOptions.workerSrc = PDF_WORKER;
+      return m;
+    }).catch(error => {
+      pdfjsPromise = null;
+      throw error;
+    });
+  }
+  return pdfjsPromise;
+}
+
+export async function importPdfDocument(file, onProgress = () => {}) {
+  if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+    throw new Error('Sélectionnez un fichier PDF.');
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const pdfjs = await loadPdfJs();
+  const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+  const pages = [];
+  try {
+    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+      onProgress({ percent: Math.round(pageNo / pdf.numPages * 100), message: 'Extraction du texte · page ' + pageNo + '/' + pdf.numPages });
+      const page = await pdf.getPage(pageNo);
+      try {
+        const content = await page.getTextContent();
+        const text = extractPageText(content.items || []);
+        const status = text.length >= 8 ? 'text' : 'scanned';
+        pages.push({ page: pageNo, text, source: text ? 'pdf-text' : 'none', status, confidence: null, correction: null });
+      } finally {
+        page.cleanup?.();
+      }
+    }
+    const doc = {
+      id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
+      name: file.name.replace(/\.pdf$/i, ''), fileName: file.name,
+      mime: file.type || 'application/pdf', size: file.size, pageCount: pdf.numPages,
+      pages, createdAt: new Date().toISOString(), fileBytes: bytes
+    };
+    await putDoc(doc);
+    onProgress({ percent: 100, message: 'Document sauvegardé localement.' });
+    return doc;
+  } finally {
+    pdf.destroy?.();
+  }
+}
+
+async function loadPdfPage(id, pageNo) {
+  const doc = await getDocument(id);
+  if (!doc) throw new Error('PDF non trouvé dans le stockage local.');
+  const pdfjs = await loadPdfJs();
+  const pdf = await pdfjs.getDocument({ data: doc.fileBytes }).promise;
+  try {
+    const page = await pdf.getPage(pageNo);
+    return { doc, pdf, page, pdfjs };
+  } catch (error) {
+    pdf.destroy?.();
+    throw error;
+  }
+}
+
+export async function renderPage(canvas, id, pageNo, scale = 1.35) {
+  const { pdf, page } = await loadPdfPage(id, pageNo);
+  try {
+    const viewport = page.getViewport({ scale });
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    return { width: canvas.width, height: canvas.height };
+  } finally {
+    page.cleanup?.();
+    pdf.destroy?.();
+  }
+}
+
+async function loadTesseract() {
+  if (!tesseractWorkerPromise) {
+    tesseractWorkerPromise = import(TESSERACT_URL).then(T => T.createWorker('ara+fra', 1, {
+      workerPath: TESSERACT_WORKER,
+      langPath: TESSERACT_LANG,
+      corePath: TESSERACT_CORE,
+      cacheMethod: 'write',
+      logger: message => ocrProgressListener(message)
+    })).catch(error => {
+      // Allow a retry after network, cache, or language-model failures.
+      tesseractWorkerPromise = null;
+      throw error;
+    });
+  }
+  return tesseractWorkerPromise;
+}
+
+/** Load the OCR worker and Arabic/French language data while online, so subsequent OCR can work offline. */
+export async function prepareOfflineOCR(onProgress = () => {}) {
+  ocrProgressListener = message => onProgress({
+    status: message.status || 'Préparation OCR',
+    progress: Number(message.progress || 0)
+  });
+  onProgress({ status: 'Chargement du moteur OCR arabe/français', progress: 0 });
+  await loadTesseract();
+  onProgress({ status: 'Moteur et modèles linguistiques prêts (cache local)', progress: 1 });
+  return { ready: true, languages: ['ara', 'fra'] };
+}
+
+export async function ocrPage(id, pageNo, onProgress = () => {}) {
+  ocrProgressListener = message => onProgress({ status: message.status || 'OCR', progress: Number(message.progress || 0) });
+  const { doc, pdf, page } = await loadPdfPage(id, pageNo);
+  let canvas = null;
+  try {
+    onProgress({ status: 'Rendu de la page', progress: 0.05 });
+    const viewport = page.getViewport({ scale: 2 });
+    canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    onProgress({ status: 'Chargement OCR arabe/français — première utilisation longue', progress: 0.25 });
+    const worker = await loadTesseract();
+    onProgress({ status: 'Reconnaissance arabe + français', progress: 0.4 });
+    const result = await worker.recognize(canvas);
+    const text = String(result?.data?.text || '').trim();
+    const confidence = Number(result?.data?.confidence || 0);
+    const previous = doc.pages[pageNo - 1] || {};
+    const updated = {
+      ...previous, page: pageNo, text, source: 'ocr', status: text ? 'ocr' : 'empty',
+      confidence, correction: null, quality: assessOCRQuality(text, confidence),
+      originalText: previous.originalText ?? previous.text ?? '',
+      originalSource: previous.originalSource ?? previous.source ?? 'none',
+      originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
+      originalConfidence: previous.originalConfidence ?? previous.confidence ?? null
+    };
+    doc.pages[pageNo - 1] = updated;
+    await putDoc(doc);
+    onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
+    return updated;
+  } finally {
+    if (canvas) { canvas.width = 0; canvas.height = 0; }
+    page.cleanup?.();
+    pdf.destroy?.();
+  }
+}
+
+export async function ocrImage(imageUrl, onProgress = () => {}) {
+  ocrProgressListener = message => onProgress({ status: message.status || 'OCR', progress: Number(message.progress || 0) });
+  onProgress({ status: 'Chargement de l’image', progress: 0.05 });
+  const image = new Image();
+  image.src = imageUrl;
+  await image.decode();
+  let canvas = null;
+  try {
+    const maxDimension = 1800;
+    const scale = Math.min(2, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+    canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    onProgress({ status: 'Chargement OCR arabe/français', progress: 0.15 });
+    const worker = await loadTesseract();
+    onProgress({ status: 'Reconnaissance de la page', progress: 0.35 });
+    const result = await worker.recognize(canvas);
+    const text = String(result?.data?.text || '').trim();
+    const confidence = Number(result?.data?.confidence || 0);
+    const quality = assessOCRQuality(text, confidence);
+    return { text, confidence, quality, source: 'local-ocr' };
+  } finally {
+    if (canvas) { canvas.width = 0; canvas.height = 0; }
+  }
+}
+
+export async function savePageText(id, pageNo, text) {
+  const doc = await getDocument(id);
+  if (!doc) throw new Error('PDF non trouvé.');
+  const previous = doc.pages[pageNo - 1];
+  doc.pages[pageNo - 1] = {
+    ...previous, originalText: previous.originalText ?? previous.text,
+    originalSource: previous.originalSource ?? previous.source,
+    originalStatus: previous.originalStatus ?? previous.status,
+    originalConfidence: previous.originalConfidence ?? previous.confidence,
+    text: String(text || ''), correction: String(text || ''),
+    source: 'manual', status: String(text || '').trim() ? 'text' : 'empty'
+  };
+  await putDoc(doc);
+  return doc;
+}
+
+export async function restorePageSource(id, pageNo) {
+  const doc = await getDocument(id);
+  if (!doc) throw new Error('PDF non trouvé.');
+  const page = doc.pages[pageNo - 1];
+  page.text = page.originalText ?? '';
+  page.source = page.originalSource ?? 'pdf-text';
+  page.status = page.originalStatus ?? (page.text ? 'text' : 'empty');
+  page.confidence = page.originalConfidence ?? null;
+  page.correction = null;
+  await putDoc(doc);
+  return doc;
+}
+
+export function searchDocument(doc, query) {
+  return searchPages(doc?.pages || [], query);
+}
+export { assessOCRQuality, extractPageText };
