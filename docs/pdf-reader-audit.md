@@ -37,3 +37,7 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 2. Re-OCR Bourdah depuis le PDF original haute résolution et comparer à l'index actuel; ne remplacer les textes que si l'évaluation montre un gain.
 3. Tester préparation OCR réellement hors connexion sur PWA et APK (action manuelle/device nécessaire).
 4. Évaluer OCR natif Android seulement après mesures performance/mémoire/qualité.
+
+## Ré-OCR local réalisé dans ce cycle
+- Trois pages Idrīsiyya (6, 7, 9) ont été remplacées par Tesseract 5.5.0 `ara+fra`, 140 DPI; confidence 76.8–86.3. Les mots à confiance faible sont listés pour surlignage inline.
+- Les pages 1–5, 8 et 10 ne sont pas remplacées dans cette passe, car le gain n'était pas clair. OCR non corrigé; comparer à l'image.
