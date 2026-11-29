@@ -2,13 +2,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - dev/pdf-text-reader
-  pull_request:
-    branches:
-      - main
 
 jobs:
   quality:
