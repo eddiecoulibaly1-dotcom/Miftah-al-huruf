@@ -14,7 +14,7 @@ Prototype mobile-first/offline reader for La Bourdah, Sirr Idrissiya, Barhout/Ce
 ## Android/APK
 This package is web/PWA source prepared for Capacitor. A compiled/signed APK is **not included** because the current build environment does not contain a working Android SDK/Gradle toolchain. To package it, put the contents in a Capacitor project, add Android, copy the web assets, and build the release APK with Android Studio/Gradle.
 
-The four source PDFs are included as files; the three main books also have compressed page images for offline reading.
+Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.pdf` est présent comme PDF. Les trois corpus principaux sont embarqués sous forme d’images de pages; leur index OCR contient 85/87 pages de La Bourdah, 31/66 pages des Noms Idrīsiyya et 0/34 pages de Barhout. Les 71 pages sans texte OCR sont signalées comme nécessitant une transcription/OCR.
 
 
 ## Lecteur texte et PDF importés (branche de développement)
@@ -24,3 +24,11 @@ The four source PDFs are included as files; the three main books also have compr
 - L'import d'un PDF local extrait le texte natif page par page. Les pages scannées sont marquées et peuvent être OCRisées à la demande en arabe et français (Tesseract.js; première utilisation nécessite le téléchargement du moteur et des modèles).
 - Le PDF importé et ses textes sont enregistrés dans IndexedDB pour une réouverture locale. L'OCR hors ligne dépend du cache du moteur et des modèles déjà téléchargés.
 - Tests : `npm test`; syntaxe : `npm run check`. Un workflow de qualité et APK Android debug est ajouté sur la branche `dev/pdf-text-reader`.
+
+
+### Audit OCR (main, 29 novembre 2026)
+
+- La Bourdah : 85 pages OCR non vides sur 87; 13 pages textuelles signalées faibles par l’heuristique.
+- Noms Idrīsiyya : 31/66 pages OCR non vides; 2 pages textuelles signalées faibles.
+- Barhout : 0/34 pages OCR textuelles; images uniquement.
+- Total : 116 pages avec texte OCR, 71 sans texte. Les alertes de qualité sont heuristiques, pas une validation linguistique.
