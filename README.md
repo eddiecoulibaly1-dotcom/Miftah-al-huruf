@@ -41,3 +41,10 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Une erreur d’extraction sur une page ne bloque plus l’import des autres pages. L’erreur est conservée par page et le texte peut être récupéré par OCR.
 - Une tentative OCR en échec est mémorisée sans écraser le texte déjà extrait/reconnu; le traitement de toutes les pages continue et affiche les pages en échec.
 - Le Service Worker version 1.1.3 ne renvoie la page d’accueil que pour les navigations en mode hors connexion; les requêtes de ressources en échec ne reçoivent plus un HTML fallback inadapté.
+
+
+### Correctif de fiabilité PDF (cycle 29 novembre 2026)
+
+- Les octets du PDF sont désormais clonés avant d'être passés à PDF.js : le worker PDF.js peut transférer/détacher son tableau, ce qui risquait de rendre les octets stockés inutilisables pour la réouverture et le rendu ultérieur. L'original reste conservé pour IndexedDB.
+- Le résultat de la préparation OCR hors connexion ne renvoie plus `ready: true` quand les ressources sont initialisées mais que le cache offline reste incomplet. `initialized` indique l'initialisation runtime, `ready`/`offlineReady` ne sont vrais que si toutes les ressources attendues sont confirmées.
+- Test de régression ajouté pour la copie des octets PDF et l'absence d'altération de la source.

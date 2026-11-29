@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -122,7 +122,7 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
   const pages = [];
   try {
     for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
@@ -169,7 +169,7 @@ async function loadPdfPage(id, pageNo) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé dans le stockage local.');
   const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: doc.fileBytes }).promise;
+  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(doc.fileBytes) }).promise;
   try {
     const page = await pdf.getPage(pageNo);
     return { doc, pdf, page, pdfjs };
@@ -275,7 +275,7 @@ export async function prepareOfflineOCR(onProgress = () => {}) {
       : 'OCR initialisé, mais cache hors connexion incomplet : ' + report.missing.join(', '),
     progress: 1
   });
-  return { ready: true, offlineReady: report.ready, missing: report.missing, resources, languages: ['ara', 'fra'] };
+  return { ready: report.ready, initialized: true, offlineReady: report.ready, missing: report.missing, resources, languages: ['ara', 'fra'] };
 }
 
 export async function ocrPage(id, pageNo, onProgress = () => {}) {

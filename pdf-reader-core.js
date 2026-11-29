@@ -1,3 +1,12 @@
+/** Copy PDF bytes before passing them to PDF.js; its worker may transfer/detach the typed array. */
+export function clonePdfBytesForWorker(value) {
+  if (value instanceof Uint8Array) return value.slice();
+  if (value instanceof ArrayBuffer) return new Uint8Array(value.slice(0));
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength));
+  if (Array.isArray(value)) return Uint8Array.from(value);
+  throw new TypeError('Données PDF invalides : octets attendus.');
+}
+
 export function normalizeSearchText(value=''){return String(value).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ى]/g,'ي').replace(/[ة]/g,'ه').toLocaleLowerCase();}
 export function assessOCRQuality(text='',confidence=null){const value=String(text||'');const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;const digits=(value.match(/[0-9٠-٩]/g)||[]).length;const letters=(value.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length;const ratio=value.length?arabic/value.length:0;const flags=[];if(value.trim().length<20)flags.push('texte très court');if(ratio<0.25)flags.push('peu de caractères arabes');if(digits>=5&&digits>arabic*.35)flags.push('beaucoup de chiffres parasites');if(confidence!=null&&confidence<55)flags.push('confiance OCR basse');return {arabic,digits,letters,arabicRatio:ratio,confidence,needsReview:flags.length>0,flags};}
 export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.text||'').slice(0,180)}));}
