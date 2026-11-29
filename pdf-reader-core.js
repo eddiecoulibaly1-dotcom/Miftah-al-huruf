@@ -36,3 +36,21 @@ export function offlineResourceReport(resources = {}) {
   const missing = required.filter(name => resources[name] !== true);
   return { ready: missing.length === 0, missing };
 }
+
+
+/** Safe library projection: keep page diagnostics visible after documents are reopened. */
+export function projectStoredPdfPage(page = {}) {
+  return {
+    page: page.page ?? null,
+    status: page.status ?? 'empty',
+    source: page.source ?? 'none',
+    confidence: page.confidence ?? null,
+    text: String(page.text ?? ''),
+    correction: page.correction ?? null,
+    error: page.error ?? null,
+    ocrError: page.ocrError ?? null,
+    quality: page.quality ?? null,
+    uncertainWords: Array.isArray(page.uncertainWords) ? page.uncertainWords.slice() : [],
+    lastOcrAttemptAt: page.lastOcrAttemptAt ?? null
+  };
+}
