@@ -36,3 +36,19 @@ test('offline Tesseract core readiness requires a matching wrapper and WASM pair
  assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js'],prefix),false);
  assert.equal(hasCachedTesseractCorePair(['https://other.invalid/tesseract-core.wasm.js','https://other.invalid/tesseract-core.wasm'],prefix),false);
 });
+
+
+test('uncertain-token highlighting preserves exact source text and flags Arabic/French tokens',()=>{
+ const source='الحمدُ لله، merci !';
+ const segments=highlightUncertainTokens(source,[{text:'الحمد',confidence:22},{text:'merci',confidence:48},{text:'لله',confidence:90}]);
+ assert.equal(segments.map(s=>s.text).join(''),source);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22],['merci',48]]);
+ assert.equal(segments.some(s=>s.text==='لله،'&&s.uncertain),false);
+});
+
+test('uncertain-token matching is punctuation and diacritic tolerant but does not change text',()=>{
+ const source='بِسْمِ اللهِ. Français—test';
+ const segments=highlightUncertainTokens(source,[{text:'بسم',confidence:40},{text:'français',confidence:50}]);
+ assert.equal(segments.map(s=>s.text).join(''),source);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>s.text),['بِسْمِ','Français','test']);
+});

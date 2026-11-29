@@ -61,3 +61,26 @@ export function hasCachedTesseractCorePair(urls = [], prefix = '') {
   const wrappers = entries.filter(url => url.startsWith(prefix) && /tesseract-core(?:-[a-z0-9-]+)?\.wasm\.js$/.test(url));
   return wrappers.some(wrapper => entries.includes(wrapper.replace(/\.js$/, '')));
 }
+
+/** Token-level confidence map for OCR text. Source text and spacing are preserved. */
+export function highlightUncertainTokens(text = '', words = []) {
+  const source = String(text ?? '');
+  const confidenceByToken = new Map();
+  const keyOf = value => normalizeSearchText(value).replace(/[^\\p{L}\\p{M}\\p{N}]/gu, '');
+  for (const word of (Array.isArray(words) ? words : [])) {
+    const key = keyOf(word?.text || '');
+    const confidence = Number(word?.confidence);
+    if (!key || !Number.isFinite(confidence)) continue;
+    const previous = confidenceByToken.get(key);
+    confidenceByToken.set(key, previous == null ? confidence : Math.min(previous, confidence));
+  }
+  const segments = [];
+  const matcher = /[\\p{L}\\p{M}\\p{N}]+|[^\\p{L}\\p{M}\\p{N}]+/gu;
+  for (const match of source.matchAll(matcher)) {
+    const value = match[0];
+    const key = keyOf(value);
+    const confidence = key ? confidenceByToken.get(key) : undefined;
+    segments.push({ text: value, uncertain: confidence != null, confidence: confidence ?? null });
+  }
+  return segments;
+}

@@ -64,7 +64,9 @@ export async function listCorpusOCR() {
       db.close();
       resolve((req.result || []).filter(d => d.type === 'corpus-ocr').map(d => ({
         book: d.book, page: d.page, text: d.text, confidence: d.confidence,
-        quality: d.quality, uncertainWords: d.uncertainWords || [], source: 'local-ocr'
+        quality: d.quality, uncertainWords: d.uncertainWords || [], correction: d.correction ?? null,
+        correctionUpdatedAt: d.correctionUpdatedAt ?? null, ocrError: d.ocrError ?? null,
+        lastOcrAttemptAt: d.lastOcrAttemptAt ?? null, source: 'local-ocr'
       })));
     };
     req.onerror = () => { db.close(); reject(req.error); };
@@ -75,8 +77,51 @@ export async function saveCorpusOCR(book, page, result) {
   const record = {
     id: 'corpus-ocr-' + book + '-' + page, type: 'corpus-ocr', book, page,
     text: String(result.text || ''), confidence: result.confidence,
-    quality: result.quality, uncertainWords: result.uncertainWords || [], updatedAt: new Date().toISOString()
+    quality: result.quality, uncertainWords: result.uncertainWords || [], ocrError: null,
+    lastOcrAttemptAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
+  const existing = await getDocument(record.id);
+  if (existing?.correction != null) {
+    record.correction = existing.correction;
+    record.correctionUpdatedAt = existing.correctionUpdatedAt;
+    record.correctionBaseText = existing.correctionBaseText ?? existing.text ?? '';
+  }
+  await putDoc(record);
+  return record;
+}
+
+/** Persist a user correction beside the OCR source in IndexedDB, independent of localStorage quota. */
+export async function saveCorpusCorrection(book, page, correction, originalText = '') {
+  const id = 'corpus-ocr-' + book + '-' + page;
+  const existing = await getDocument(id);
+  const record = existing || { id, type: 'corpus-ocr', book, page, text: String(originalText || ''), confidence: null, quality: null, uncertainWords: [], source: 'local-ocr' };
+  record.correction = String(correction ?? '');
+  record.correctionBaseText = existing?.text ?? String(originalText || '');
+  record.correctionUpdatedAt = new Date().toISOString();
+  record.updatedAt = new Date().toISOString();
+  await putDoc(record);
+  return record;
+}
+
+export async function clearCorpusCorrection(book, page) {
+  const id = 'corpus-ocr-' + book + '-' + page;
+  const record = await getDocument(id);
+  if (!record) return null;
+  record.correction = null;
+  delete record.correctionBaseText;
+  delete record.correctionUpdatedAt;
+  record.updatedAt = new Date().toISOString();
+  await putDoc(record);
+  return record;
+}
+
+/** Persist page OCR failures without discarding previous text or manual corrections. */
+export async function saveCorpusOCRFailure(book, page, error) {
+  const id = 'corpus-ocr-' + book + '-' + page;
+  const record = await getDocument(id) || { id, type: 'corpus-ocr', book, page, text: '', confidence: null, quality: null, uncertainWords: [] };
+  record.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);
+  record.lastOcrAttemptAt = new Date().toISOString();
+  record.updatedAt = new Date().toISOString();
   await putDoc(record);
   return record;
 }
@@ -383,4 +428,4 @@ export async function savePageOCRFailure(id, pageNo, error) {
 export function searchDocument(doc, query) {
   return searchPages(doc?.pages || [], query);
 }
-export { assessOCRQuality, extractPageText };
+export { assessOCRQuality, extractPageText, highlightUncertainTokens };
