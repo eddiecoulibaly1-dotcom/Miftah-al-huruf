@@ -231,7 +231,7 @@ async function cachedTesseractCore() {
       const cache = await caches.open(name);
       const keys = await cache.keys();
       const urls = keys.map(key => key.url);
-      const matching = urls.filter(url => url.startsWith(TESSERACT_CORE) && /tesseract-core.*\\.wasm(?:\\.js)?/.test(url));
+      const matching = urls.filter(url => url.startsWith(TESSERACT_CORE) && /tesseract-core.*\.wasm(?:\.js)?/.test(url));
       if (matching.some(url => url.endsWith('.wasm.js')) && matching.some(url => url.endsWith('.wasm'))) return true;
     }
   } catch {}
