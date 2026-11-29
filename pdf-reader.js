@@ -241,7 +241,7 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     const previous = doc.pages[pageNo - 1] || {};
     const updated = {
       ...previous, page: pageNo, text, source: 'ocr', status: text ? 'ocr' : 'empty',
-      confidence, correction: null, quality: assessOCRQuality(text, confidence), uncertainWords: extractUncertainWords(result?.data?.words),
+      confidence, correction: null, ocrError: null, quality: assessOCRQuality(text, confidence), uncertainWords: extractUncertainWords(result?.data?.words),
       originalText: previous.originalText ?? previous.text ?? '',
       originalSource: previous.originalSource ?? previous.source ?? 'none',
       originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
@@ -310,6 +310,19 @@ export async function restorePageSource(id, pageNo) {
   page.status = page.originalStatus ?? (page.text ? 'text' : 'empty');
   page.confidence = page.originalConfidence ?? null;
   page.correction = null;
+  await putDoc(doc);
+  return doc;
+}
+
+
+/** Persist a failed OCR attempt without replacing any existing page text. */
+export async function savePageOCRFailure(id, pageNo, error) {
+  const doc = await getDocument(id);
+  if (!doc) throw new Error('PDF non trouvé.');
+  const page = doc.pages[pageNo - 1];
+  if (!page) throw new Error('Page PDF introuvable.');
+  page.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);
+  page.lastOcrAttemptAt = new Date().toISOString();
   await putDoc(doc);
   return doc;
 }
