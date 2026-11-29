@@ -11,7 +11,7 @@
 Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne sont pas intégrés au dépôt/app (pour éviter ~25,5 MB supplémentaires dans l'APK). Le dépôt contient les images de page, complètes, et la vision originale image reste disponible.
 - **Bourdah** — 9,896,635 octets; 87 pages; aucune couche texte extractible; images de page présentes. SHA-256 `dcefb612e6f843a6cb624873a53ed9cb6e4ddac7224d9efc90bf3598d4e91789`.
 - **Idrīsiyya** — 8,616,779 octets; 66 pages; aucune couche texte extractible; images de page présentes. SHA-256 `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`.
-- **Barhout** — 6,741,389 octets; 34 pages; 33 pages ont une couche textuelle Latin/Turc (10,577 caractères au total), aucune couche arabe; images de page présentes. SHA-256 `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
+- **Barhout** — 6,741,389 octets; 34 pages; 33 pages ont une couche textuelle Latin/Turc (10,758 caractères selon l’extraction Library utilisée dans ce cycle), aucune couche arabe; images de page présentes. SHA-256 `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
 - Source technique `assets/technique.pdf` : 70 pages; texte extrait seulement ~972 caractères, pages largement scannées; le lecteur PDF importé peut OCRiser les pages.
 
 ## Couverture OCR préindexée au début de cet audit
@@ -41,3 +41,19 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 ## Ré-OCR local réalisé dans ce cycle
 - Trois pages Idrīsiyya (6, 7, 9) ont été remplacées par Tesseract 5.5.0 `ara+fra`, 140 DPI; confidence 76.8–86.3. Les mots à confiance faible sont listés pour surlignage inline.
 - Les pages 1–5, 8 et 10 ne sont pas remplacées dans cette passe, car le gain n'était pas clair. OCR non corrigé; comparer à l'image.
+
+## Couche texte Barhout intégrée au lecteur hors ligne (29 novembre 2026)
+- La couche textuelle native du PDF source a été extraite page par page et ajoutée à l’index embarqué pour les pages 2–34 : 33 pages, 10 758 caractères selon l’extraction Library, langue marquée `tr-Latn`. Le texte reste brut, sans correction ni traduction automatique.
+- La page 1 n’a pas de couche texte. Une passe OCR Tesseract 5.5.0 `ara+fra` à 180 DPI (PSM 3/6/11) a donné une confiance moyenne d’environ 41–49 % et seulement des fragments; elle n’est pas préindexée afin d’éviter un texte trompeur. OCR à la demande et correction manuelle restent disponibles.
+- L’interface indique maintenant explicitement « Texte natif PDF · turc/latin » et n’applique pas l’heuristique « faible OCR » à ces pages. Elle affiche un avertissement de provenance, sans suggérer une transcription OCR.
+- La correspondance des pages 2–34 a été vérifiée sur les marqueurs de page de l’extraction. Les pages images d’origine restent la référence visuelle; le PDF source n’est pas ajouté à l’APK.
+
+## Ré-OCR exploratoire Bourdah (29 novembre 2026)
+- Pages 2–10 testées à 180 DPI, `ara+fra`, PSM 3 et 6 : résultats fragmentaires, confiance généralement faible (≈28–61 %). Les pages de couverture/titre peuvent produire des scores plus hauts sans être une transcription utile.
+- Pages 5–6 testées à 300 DPI, arabe seul, PSM 6/11/13 : ≈23–42 %, texte calligraphique très mal reconnu.
+- Aucun remplacement de l’index Bourdah n’a été fait dans cette passe. Les pages restent accessibles en image fidèle et OCR à la demande; le texte religieux n’est pas reconstruit ni corrigé à partir d’un OCR incertain.
+
+## Fiabilité CI — correction confidence-highlighting (29 novembre 2026)
+- Les échecs CI précédents ont révélé des regex Unicode property escapes double-échappées dans le helper de surlignage, ce qui empêchait la correspondance arabe/française et faisait échouer les tests 13–15.
+- Le correctif a été appliqué; le run PR 125 sur le commit `dbb4f392` a validé `npm run check` et `npm test`. Build Android debug encore en cours à la rédaction.
+- Un import manquant de `highlightUncertainTokens` dans `pdf-reader.js` a également été corrigé; `node --check` passe sur le head courant.
