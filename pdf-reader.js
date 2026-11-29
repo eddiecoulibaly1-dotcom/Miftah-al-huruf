@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -228,8 +228,7 @@ async function cachedTesseractCore() {
       const cache = await caches.open(name);
       const keys = await cache.keys();
       const urls = keys.map(key => key.url);
-      const matching = urls.filter(url => url.startsWith(TESSERACT_CORE) && /tesseract-core.*\.wasm(?:\.js)?/.test(url));
-      if (matching.some(url => url.endsWith('.wasm.js')) && matching.some(url => url.endsWith('.wasm'))) return true;
+      if (hasCachedTesseractCorePair(urls, TESSERACT_CORE)) return true;
     }
   } catch {}
   return false;

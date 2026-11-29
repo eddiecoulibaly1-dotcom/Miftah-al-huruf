@@ -54,3 +54,10 @@ export function projectStoredPdfPage(page = {}) {
     lastOcrAttemptAt: page.lastOcrAttemptAt ?? null
   };
 }
+
+/** Confirms a Tesseract core wrapper and its matching WASM binary are both cached. */
+export function hasCachedTesseractCorePair(urls = [], prefix = '') {
+  const entries = (Array.isArray(urls) ? urls : []).map(value => String(value).split(/[?#]/, 1)[0]);
+  const wrappers = entries.filter(url => url.startsWith(prefix) && /tesseract-core(?:-[a-z0-9-]+)?\.wasm\.js$/.test(url));
+  return wrappers.some(wrapper => entries.includes(wrapper.replace(/\.js$/, '')));
+}

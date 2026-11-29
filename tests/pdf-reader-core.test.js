@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage} from '../pdf-reader-core.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -26,4 +26,13 @@ test('reopened PDF summaries retain extraction errors, OCR errors, and uncertain
   assert.notEqual(summary.uncertainWords,original.uncertainWords);
   assert.equal(summary.lastOcrAttemptAt,original.lastOcrAttemptAt);
   assert.equal(summary.text,'');
+});
+
+
+test('offline Tesseract core readiness requires a matching wrapper and WASM pair',()=>{
+ const prefix='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/';
+ assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js',prefix+'tesseract-core-simd.wasm'],prefix),true);
+ assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js',prefix+'tesseract-core.wasm'],prefix),false);
+ assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js'],prefix),false);
+ assert.equal(hasCachedTesseractCorePair(['https://other.invalid/tesseract-core.wasm.js','https://other.invalid/tesseract-core.wasm'],prefix),false);
 });
