@@ -33,3 +33,11 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Noms Idrīsiyya : 31/66 pages OCR non vides; 2 pages textuelles signalées faibles.
 - Barhout : 0/34 pages OCR textuelles; images uniquement.
 - Total : 116 pages avec texte OCR, 71 sans texte. Les alertes de qualité sont heuristiques, pas une validation linguistique.
+
+
+### Robustesse de l’import PDF (29 novembre 2026)
+
+- Les pages avec couche texte très courte sont classées comme candidates OCR sans supprimer la couche native; l’utilisateur peut vérifier l’original.
+- Une erreur d’extraction sur une page ne bloque plus l’import des autres pages. L’erreur est conservée par page et le texte peut être récupéré par OCR.
+- Une tentative OCR en échec est mémorisée sans écraser le texte déjà extrait/reconnu; le traitement de toutes les pages continue et affiche les pages en échec.
+- Le Service Worker version 1.1.3 ne renvoie la page d’accueil que pour les navigations en mode hors connexion; les requêtes de ressources en échec ne reçoivent plus un HTML fallback inadapté.
