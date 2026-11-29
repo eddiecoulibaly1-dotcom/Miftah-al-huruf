@@ -65,7 +65,7 @@ export function hasCachedTesseractCorePair(urls = [], prefix = '') {
 /** Conservative confidence mapping. Align duplicate OCR tokens by occurrence; if counts differ, skip that token to avoid false highlights. Source text and spacing are preserved. */
 export function highlightUncertainTokens(text = '', words = []) {
   const source = String(text ?? '');
-  const keyOf = value => normalizeSearchText(value).replace(/[^\\p{L}\\p{M}\\p{N}]/gu, '');
+  const keyOf = value => normalizeSearchText(value).replace(/[^\p{L}\p{M}\p{N}]/gu, '');
   const confidenceByToken = new Map();
   for (const word of (Array.isArray(words) ? words : [])) {
     const key = keyOf(word?.text || '');
@@ -75,7 +75,7 @@ export function highlightUncertainTokens(text = '', words = []) {
     if (!confidenceByToken.has(key)) confidenceByToken.set(key, []);
     confidenceByToken.get(key).push(confidence);
   }
-  const matcher = /[\\p{L}\\p{M}\\p{N}]+|[^\\p{L}\\p{M}\\p{N}]+/gu;
+  const matcher = /[\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+/gu;
   const tokens = [...source.matchAll(matcher)];
   const sourceCounts = new Map();
   for (const match of tokens) {
