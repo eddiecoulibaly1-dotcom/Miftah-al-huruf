@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -10,7 +10,8 @@ test('empty PDF page extraction remains empty and does not invent text',()=>{ass
 
 test('OCR uncertainty list keeps only words below threshold and does not rewrite them',()=>{assert.deepEqual(extractUncertainWords([{text:'الحمد',confidence:90},{text:'؟',confidence:40},{text:'',confidence:10},{text:'unknown',confidence:null}]),[{text:'؟',confidence:40}]);assert.deepEqual(extractUncertainWords([{text:'abc',confidence:54},{text:'def',confidence:55}]),[{text:'abc',confidence:54}]);});
 
-test('native PDF extraction distinguishes text, short text-layer candidates, and empty scanned pages',()=>{assert.deepEqual(classifyExtractedPage('  Texte natif suffisant  '),{text:'Texte natif suffisant',source:'pdf-text',status:'text'});assert.deepEqual(classifyExtractedPage('Page 2'),{text:'Page 2',source:'pdf-text',status:'scanned'});assert.deepEqual(classifyExtractedPage(''),{text:'',source:'none',status:'scanned'});});
+test('native PDF extraction distinguishes text, short text-layer candidates, empty scans, and direction',()=>{assert.deepEqual(classifyExtractedPage('  Texte natif suffisant  '),{text:'Texte natif suffisant',source:'pdf-text',status:'text',direction:'ltr'});assert.deepEqual(classifyExtractedPage('بسم الله الرحمن'),{text:'بسم الله الرحمن',source:'pdf-text',status:'text',direction:'rtl'});assert.deepEqual(classifyExtractedPage('Page 2'),{text:'Page 2',source:'pdf-text',status:'scanned',direction:'ltr'});assert.deepEqual(classifyExtractedPage(''),{text:'',source:'none',status:'scanned',direction:'auto'});});
+test('RTL direction follows the dominant Arabic/Latin script and falls back for neutral or tied text',()=>{assert.equal(detectTextDirection('بسم الله الرحمن الرحيم'),'rtl');assert.equal(detectTextDirection('Bonjour, texte français'),'ltr');assert.equal(detectTextDirection('123 — ?'),'auto');assert.equal(detectTextDirection('ع a'),'auto');});
 
 test('offline resource readiness is conservative and lists missing assets',()=>{const full={pdfjs:true,pdfWorker:true,tesseractApi:true,tesseractWorker:true,arabicData:true,frenchData:true,tesseractCore:true};assert.deepEqual(offlineResourceReport(full),{ready:true,missing:[]});assert.deepEqual(offlineResourceReport({pdfjs:true}),{ready:false,missing:['pdfWorker','tesseractApi','tesseractWorker','arabicData','frenchData','tesseractCore']});});
 
@@ -18,7 +19,7 @@ test('PDF.js worker receives a copy and cannot detach stored PDF bytes',()=>{con
 
 
 test('reopened PDF summaries retain extraction errors, OCR errors, and uncertainty markers',()=>{
-  const original={page:4,status:'error',source:'none',text:'',error:'Extraction failed',ocrError:'OCR unavailable',quality:{needsReview:true,flags:['confiance OCR basse']},uncertainWords:[{text:'نص',confidence:22}],lastOcrAttemptAt:'2026-11-29T18:00:00Z'};
+  const original={page:4,status:'error',source:'none',text:'',error:'Extraction failed',ocrError:'OCR unavailable',direction:'rtl',quality:{needsReview:true,flags:['confiance OCR basse']},uncertainWords:[{text:'نص',confidence:22}],lastOcrAttemptAt:'2026-11-29T18:00:00Z'};
   const summary=projectStoredPdfPage(original);
   assert.equal(summary.error,'Extraction failed');
   assert.equal(summary.ocrError,'OCR unavailable');
@@ -27,6 +28,7 @@ test('reopened PDF summaries retain extraction errors, OCR errors, and uncertain
   assert.notEqual(summary.uncertainWords,original.uncertainWords);
   assert.equal(summary.lastOcrAttemptAt,original.lastOcrAttemptAt);
   assert.equal(summary.text,'');
+  assert.equal(summary.direction,'rtl');
 });
 
 

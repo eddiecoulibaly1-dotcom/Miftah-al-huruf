@@ -61,3 +61,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 ## Recherche texte Barhout — normalisation turque (29 novembre 2026)
 - Le moteur de recherche normalise désormais les accents latins et les I turcs pointés/non pointés dans la clé de recherche (ex. `İmamı` → `imami`). Cette normalisation ne modifie jamais le texte affiché ni les corrections sauvegardées.
 - Test de régression ajouté pour les recherches turques et pour la normalisation arabe déjà en place.
+
+
+## Direction RTL et CI Android — 29 novembre 2026
+- Ajout d'une détection de direction par script dominant (arabe/latin) pour les pages PDF importées et OCR; texte neutre/ambigu garde `dir=auto`.
+- Direction conservée dans les métadonnées de page, projection IndexedDB et restauration de source; corrections manuelles recalculent la direction sans toucher au contenu.
+- Tests de régression pour arabe, latin, texte neutre et mélange équilibré.
+- CI Android: cache Gradle et retries bornés (3 essais) uniquement pour erreurs réseau/throttling identifiées (HTTP 429/5xx, timeout, DNS, reset). Les erreurs de compilation non transitoires échouent immédiatement.

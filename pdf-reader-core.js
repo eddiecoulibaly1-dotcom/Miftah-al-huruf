@@ -7,6 +7,16 @@ export function clonePdfBytesForWorker(value) {
   throw new TypeError('Données PDF invalides : octets attendus.');
 }
 
+/** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
+export function detectTextDirection(value='') {
+  const text=String(value||'');
+  const arabic=(text.match(/[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]/g)||[]).length;
+  const latin=(text.match(/[\p{Script=Latin}]/gu)||[]).length;
+  if(arabic>latin)return 'rtl';
+  if(latin>arabic)return 'ltr';
+  return 'auto';
+}
+
 export function normalizeSearchText(value=''){return String(value).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ى]/g,'ي').replace(/[ة]/g,'ه').normalize('NFD').replace(/[\p{M}]/gu,'').replace(/[ı]/g,'i').toLocaleLowerCase();}
 export function assessOCRQuality(text='',confidence=null){const value=String(text||'');const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;const digits=(value.match(/[0-9٠-٩]/g)||[]).length;const letters=(value.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length;const ratio=value.length?arabic/value.length:0;const flags=[];if(value.trim().length<20)flags.push('texte très court');if(ratio<0.25)flags.push('peu de caractères arabes');if(digits>=5&&digits>arabic*.35)flags.push('beaucoup de chiffres parasites');if(confidence!=null&&confidence<55)flags.push('confiance OCR basse');return {arabic,digits,letters,arabicRatio:ratio,confidence,needsReview:flags.length>0,flags};}
 export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.text||'').slice(0,180)}));}
@@ -26,7 +36,7 @@ export function extractUncertainWords(words = [], threshold = 55) {
 /** Classify a page's extracted text without altering its source. Short text layers are treated as scan candidates. */
 export function classifyExtractedPage(text='') {
   const value=String(text||'').trim();
-  return { text:value, source:value?'pdf-text':'none', status:value.length>=8?'text':'scanned' };
+  return { text:value, source:value?'pdf-text':'none', status:value.length>=8?'text':'scanned', direction:detectTextDirection(value) };
 }
 
 
@@ -44,6 +54,7 @@ export function projectStoredPdfPage(page = {}) {
     page: page.page ?? null,
     status: page.status ?? 'empty',
     source: page.source ?? 'none',
+    direction: page.direction ?? detectTextDirection(page.text ?? ''),
     confidence: page.confidence ?? null,
     text: String(page.text ?? ''),
     correction: page.correction ?? null,
