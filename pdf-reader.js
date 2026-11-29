@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -49,10 +49,7 @@ export async function listDocuments() {
       resolve(docs.map(d => ({
         id: d.id, name: d.name, fileName: d.fileName, pageCount: d.pageCount,
         size: d.size, createdAt: d.createdAt,
-        pages: (d.pages || []).map(p => ({
-          page: p.page, status: p.status, source: p.source, confidence: p.confidence,
-          text: p.text, correction: p.correction
-        }))
+        pages: (d.pages || []).map(projectStoredPdfPage)
       })));
     };
     req.onerror = () => { db.close(); reject(req.error); };
