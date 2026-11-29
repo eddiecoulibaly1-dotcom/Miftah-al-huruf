@@ -1,4 +1,4 @@
-import { assessOCRQuality, extractPageText, extractUncertainWords, searchPages } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, extractUncertainWords, searchPages } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -125,16 +125,30 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   const pages = [];
   try {
     for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
-      onProgress({ percent: Math.round(pageNo / pdf.numPages * 100), message: 'Extraction du texte · page ' + pageNo + '/' + pdf.numPages });
-      const page = await pdf.getPage(pageNo);
+      let page = null;
+      let extractionError = null;
+      let text = '';
       try {
+        page = await pdf.getPage(pageNo);
         const content = await page.getTextContent();
-        const text = extractPageText(content.items || []);
-        const status = text.length >= 8 ? 'text' : 'scanned';
-        pages.push({ page: pageNo, text, source: text ? 'pdf-text' : 'none', status, confidence: null, correction: null });
+        text = extractPageText(content.items || []);
+      } catch (error) {
+        extractionError = String(error?.message || error || 'Erreur inconnue').slice(0, 240);
       } finally {
-        page.cleanup?.();
+        page?.cleanup?.();
       }
+      if (extractionError) {
+        // A single damaged page must not abort the whole document import.
+        pages.push({ page: pageNo, text: '', source: 'none', status: 'error', error: extractionError, confidence: null, correction: null });
+      } else {
+        pages.push({ page: pageNo, ...classifyExtractedPage(text), confidence: null, correction: null });
+      }
+      onProgress({
+        percent: Math.round(pageNo / pdf.numPages * 100),
+        message: extractionError
+          ? 'Extraction échouée · page ' + pageNo + '/' + pdf.numPages + ' (import poursuivi)'
+          : 'Extraction du texte · page ' + pageNo + '/' + pdf.numPages
+      });
     }
     const doc = {
       id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
