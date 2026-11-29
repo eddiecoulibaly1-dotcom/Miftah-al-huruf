@@ -62,25 +62,41 @@ export function hasCachedTesseractCorePair(urls = [], prefix = '') {
   return wrappers.some(wrapper => entries.includes(wrapper.replace(/\.js$/, '')));
 }
 
-/** Token-level confidence map for OCR text. Source text and spacing are preserved. */
+/** Conservative confidence mapping. Align duplicate OCR tokens by occurrence; if counts differ, skip that token to avoid false highlights. Source text and spacing are preserved. */
 export function highlightUncertainTokens(text = '', words = []) {
   const source = String(text ?? '');
+  const keyOf = value => normalizeSearchText(value).replace(/[^\\p{L}\\p{M}\\p{N}]/gu, '');
   const confidenceByToken = new Map();
-  const keyOf = value => normalizeSearchText(value).replace(/[^\p{L}\p{M}\p{N}]/gu, '');
   for (const word of (Array.isArray(words) ? words : [])) {
     const key = keyOf(word?.text || '');
-    const confidence = Number(word?.confidence);
-    if (word?.confidence == null || word.confidence === '' || !key || !Number.isFinite(confidence) || confidence >= 55) continue;
-    const previous = confidenceByToken.get(key);
-    confidenceByToken.set(key, previous == null ? confidence : Math.min(previous, confidence));
+    if (!key) continue;
+    const raw = word?.confidence;
+    const confidence = raw == null || raw === '' || !Number.isFinite(Number(raw)) ? null : Number(raw);
+    if (!confidenceByToken.has(key)) confidenceByToken.set(key, []);
+    confidenceByToken.get(key).push(confidence);
   }
+  const matcher = /[\\p{L}\\p{M}\\p{N}]+|[^\\p{L}\\p{M}\\p{N}]+/gu;
+  const tokens = [...source.matchAll(matcher)];
+  const sourceCounts = new Map();
+  for (const match of tokens) {
+    const key = keyOf(match[0]);
+    if (key) sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
+  }
+  const seen = new Map();
   const segments = [];
-  const matcher = /[\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+/gu;
-  for (const match of source.matchAll(matcher)) {
+  for (const match of tokens) {
     const value = match[0];
     const key = keyOf(value);
-    const confidence = key ? confidenceByToken.get(key) : undefined;
-    segments.push({ text: value, uncertain: confidence != null, confidence: confidence ?? null });
+    let confidence = null;
+    if (key) {
+      const occurrence = seen.get(key) || 0;
+      seen.set(key, occurrence + 1);
+      const values = confidenceByToken.get(key) || [];
+      // Partial/ambiguous word lists are common in OCR exports. Never project
+      // one confidence score onto repeated occurrences or an unmatched token.
+      if (values.length === sourceCounts.get(key)) confidence = values[occurrence] ?? null;
+    }
+    segments.push({ text: value, uncertain: confidence != null && confidence < 55, confidence: confidence ?? null });
   }
   return segments;
 }

@@ -38,13 +38,22 @@ test('offline Tesseract core readiness requires a matching wrapper and WASM pair
 });
 
 
-test('uncertain-token highlighting preserves exact source text and flags Arabic/French tokens',()=>{
+test('uncertain-token highlighting preserves exact source and conservatively handles ambiguous duplicates',()=>{
  const source='الحمدُ لله، merci !';
  const segments=highlightUncertainTokens(source,[{text:'الحمد',confidence:22},{text:'merci',confidence:48},{text:'لله',confidence:90},{text:'merci',confidence:null}]);
  assert.equal(segments.map(s=>s.text).join(''),source);
- assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22],['merci',48]]);
- assert.equal(segments.some(s=>s.text==='لله،'&&s.uncertain),false);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22]]);
+ assert.equal(segments.some(s=>s.text==='لله'&&s.uncertain),false);
  assert.equal(segments.some(s=>s.text==='merci'&&s.uncertain),false);
+});
+
+test('duplicate source words align per occurrence only when OCR token counts match',()=>{
+ const source='word word';
+ const segments=highlightUncertainTokens(source,[{text:'word',confidence:20},{text:'word',confidence:90}]);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>s.text),['word']);
+ assert.equal(segments.map(s=>s.text).join(''),source);
+ const ambiguous=highlightUncertainTokens(source,[{text:'word',confidence:20}]);
+ assert.equal(ambiguous.some(s=>s.uncertain),false);
 });
 
 test('uncertain-token matching is punctuation and diacritic tolerant but does not change text',()=>{
