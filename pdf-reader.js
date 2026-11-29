@@ -96,7 +96,8 @@ export async function saveCorpusCorrection(book, page, correction, originalText 
   const existing = await getDocument(id);
   const record = existing || { id, type: 'corpus-ocr', book, page, text: String(originalText || ''), confidence: null, quality: null, uncertainWords: [], source: 'local-ocr' };
   record.correction = String(correction ?? '');
-  record.correctionBaseText = existing?.text ?? String(originalText || '');
+  record.text = existing?.text || String(originalText || '');
+  record.correctionBaseText = existing?.text || String(originalText || '');
   record.correctionUpdatedAt = new Date().toISOString();
   record.updatedAt = new Date().toISOString();
   await putDoc(record);

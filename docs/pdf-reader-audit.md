@@ -3,33 +3,37 @@
 **Date : 29 novembre 2026.**
 
 ## État Git et préservation
-- Branche principale : `main`, commit `93cc96b9ee65f8d6fcd57d9076ce34607fd9365b`.
-- Branche de développement active : `dev/pdf-text-reader`, commit audité `733888ad2939e6fcde3fbc8bb24f9e46a1f69351`.
-- PR de développement #1 : Draft, ouverte, non fusionnée. Aucun changement sur main/Production.
-- Clone local impossible dans l'environnement de cette session (résolution DNS GitHub indisponible); tests locaux non exécutés
+- `main` : commit `93cc96b9ee65f8d6fcd57d9076ce34607fd9365b` (intact).
+- Branche de développement : `dev/pdf-text-reader`; PR #1 Draft ouverte, non fusionnée.
+- Aucun changement Main/Production. Clone local via Git impossible dans cette session (DNS GitHub indisponible); les tests sont exécutés par GitHub Actions.
 
-## Corpus source
-- Bourdah : 87 images, pages 1–87 présentes; OCR préindexé non vide sur 85/87 pages.
-- Noms Idrīsiyya : 66 images, pages 1–66 présentes; OCR préindexé non vide sur 31/66 pages.
-- Barhout : 34 images, pages 1–34 présentes; OCR préindexé non vide sur 0/34 pages. OCR image à la demande.
-- Les PDF source de ces trois ouvrages ne sont pas présents dans le dépôt; les images de page sont conservées. Seul `assets/technique.pdf` (12,896,270 octets) est suivi comme PDF.
-- OCR préindexé non validé : il doit rester signalé comme reconnaissance automatique; vérification visuelle obligatoire pour citations, calculs et contenu religieux/technique.
+## Audit des PDFs source
+Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne sont pas intégrés au dépôt/app (pour éviter ~25,5 MB supplémentaires dans l'APK). Le dépôt contient les images de page, complètes, et la vision originale image reste disponible.
+- **Bourdah** — 9,896,635 octets; 87 pages; aucune couche texte extractible; images de page présentes. SHA-256 `dcefb612e6f843a6cb624873a53ed9cb6e4ddac7224d9efc90bf3598d4e91789`.
+- **Idrīsiyya** — 8,616,779 octets; 66 pages; aucune couche texte extractible; images de page présentes. SHA-256 `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`.
+- **Barhout** — 6,741,389 octets; 34 pages; 33 pages ont une couche textuelle Latin/Turc (10,577 caractères au total), aucune couche arabe; images de page présentes. SHA-256 `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
+- Source technique `assets/technique.pdf` : 70 pages; texte extrait seulement ~972 caractères, pages largement scannées; le lecteur PDF importé peut OCRiser les pages.
 
-## Architecture actuelle
-- PDF.js 4.10.38 : rendu fidèle et extraction de couche texte page par page pour PDF importés.
-- Tesseract.js 5.1.1 : OCR local en langues `ara+fra`, sur pages PDF scannées et images des livres.
-- IndexedDB : documents PDF, texte OCR, confiance, mots à vérifier, corrections et erreurs de page.
-- Service Worker / Cache Storage : préchargement explicite des ressources OCR et PDF; readiness report conservateur.
-- CI GitHub Actions : `npm run check`, `npm test`, puis build Android debug `assembleDebug` et artifact.
+## Couverture OCR préindexée au début de cet audit
+- Bourdah : 85/87 pages non vides; OCR existant sans confidence/token-level uncertainty.
+- Idrīsiyya : 31/66 pages non vides.
+- Barhout : 0/34 pages préindexées; OCR à la demande. La couche PDF existante (quand le PDF source est disponible) est Turkish/Latin, pas Arabic.
+- Les textes OCR sont des reconnaissances automatiques, non corrigées; une faible confiance doit être signalée et comparée à l'image.
 
-## Dernière validation CI connue avant cette amélioration
-- Commit `f212c97cddf09750e4e32401b815fe478aa4ccce` : Quality PASS et Android Debug PASS.
-- Run : https://github.com/eddiecoulibaly1-dotcom/Miftah-al-huruf/actions/runs/46306999711
-- Artifact APK debug : 28,413,741 octets; digest SHA-256 `b8e14764d90ed06e30540f8afc0fc5715dac54525249eed2ffbf40ce4b933a5e`; expiration 27 février 2027.
-- Preview Vercel non détectée lors de l'audit; aucun test d'installation sur appareil Android ni test réel en mode avion n'est attesté.
+## Architecture et tests
+- PDF.js 4.10.38 : rendu fidèle, extraction de couche texte page par page.
+- Tesseract.js 5.1.1 : OCR local `ara+fra` pour pages scannées, progression et confiance.
+- IndexedDB : PDF importés, texte OCR, corrections manuelles, erreurs de page; localStorage backup.
+- Service Worker/Cache Storage : préparation explicite des ressources OCR; readiness report conservateur.
+- CI : `npm run check`, `npm test`, build Android debug `assembleDebug` + artifact.
 
-## Risques / prochaines priorités
-1. Tester réellement la préparation OCR hors connexion après téléchargement (PWA et APK) : les dépendances restent servies depuis des CDN et la readiness de cache ne remplace pas le test en mode avion.
-2. Améliorer la correction et l'affichage des tokens OCR incertains (fait dans ce cycle : surlignage inline et correction IndexedDB).
-3. Obtenir les PDF originaux des trois ouvrages si disponibles/licenciés, pour les intégrer comme source de rendu PDF fidèle, sans supprimer les images actuelles.
-4. Évaluer un moteur OCR natif Android seulement après mesures de performance, mémoire et qualité; garder le pipeline web/PWA pour les appareils et environnements compatibles.
+## CI connue (head 4fab46d)
+- Run 46312829457 — Quality PASS et Android Debug PASS.
+- Artifact debug APK : 28,415,610 octets; SHA-256 `2dc9ab2c3d539655b1db72f7b78f5f1547fcce2ed9eda577760e7dc43bca6322`; expiration 27 février 2027.
+- Vercel : aucun projet Git lié trouvé pour ce dépôt; Preview absente. Test Android appareil et mode avion non attestés.
+
+## Prochaines priorités
+1. Préindexer OCR arabe avec confidence pour les pages Idrīsiyya/Barhout, en préservant le texte source PDF Latin/Turc séparément.
+2. Re-OCR Bourdah depuis le PDF original haute résolution et comparer à l'index actuel; ne remplacer les textes que si l'évaluation montre un gain.
+3. Tester préparation OCR réellement hors connexion sur PWA et APK (action manuelle/device nécessaire).
+4. Évaluer OCR natif Android seulement après mesures performance/mémoire/qualité.

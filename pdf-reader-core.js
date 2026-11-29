@@ -70,7 +70,7 @@ export function highlightUncertainTokens(text = '', words = []) {
   for (const word of (Array.isArray(words) ? words : [])) {
     const key = keyOf(word?.text || '');
     const confidence = Number(word?.confidence);
-    if (!key || !Number.isFinite(confidence) || confidence >= 55) continue;
+    if (word?.confidence == null || word.confidence === '' || !key || !Number.isFinite(confidence) || confidence >= 55) continue;
     const previous = confidenceByToken.get(key);
     confidenceByToken.set(key, previous == null ? confidence : Math.min(previous, confidence));
   }
