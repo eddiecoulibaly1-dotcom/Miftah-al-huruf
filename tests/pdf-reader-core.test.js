@@ -73,6 +73,6 @@ test('Barhout offline index preserves the native Turkish PDF text layer page by 
  assert.equal(pages[0].extraction,'none');
  assert.equal(pages.filter(entry=>entry.extraction==='pdf-text-layer').length,33);
  assert.ok(pages.slice(1).every(entry=>entry.language==='tr-Latn'&&entry.text.trim().length>0));
- assert.ok(pages.slice(1).every(entry=>entry.source.includes('native')||entry.source.includes('native')));
+ assert.ok(pages.slice(1).every(entry=>entry.source.includes('PDF native')));
  assert.ok(pages.slice(1).reduce((total,entry)=>total+entry.text.length,0)>10000);
 });
