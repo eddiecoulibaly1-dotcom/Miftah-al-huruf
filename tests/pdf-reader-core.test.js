@@ -76,3 +76,9 @@ test('Barhout offline index preserves the native Turkish PDF text layer page by 
  assert.ok(pages.slice(1).every(entry=>entry.source.includes('PDF native')));
  assert.ok(pages.slice(1).reduce((total,entry)=>total+entry.text.length,0)>10000);
 });
+
+test('search removes Latin diacritics and normalizes Turkish dotted/dotless I without altering source',()=>{
+ assert.equal(normalizeSearchText('İmamı Ali Şükür'), 'imami ali sukur');
+ assert.deepEqual(searchPages([{page:2,text:'İmamı Ali Kerreme Allâhu Vechenin'}],'imami ali').map(result=>result.page),[2]);
+ assert.equal(normalizeSearchText('ى ة'),'ي ه');
+});

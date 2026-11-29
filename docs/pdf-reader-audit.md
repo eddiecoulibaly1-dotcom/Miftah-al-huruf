@@ -57,3 +57,7 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Les échecs CI précédents ont révélé des regex Unicode property escapes double-échappées dans le helper de surlignage, ce qui empêchait la correspondance arabe/française et faisait échouer les tests 13–15.
 - Le correctif a été appliqué; le run PR 125 sur le commit `dbb4f392` a validé `npm run check` et `npm test`. Build Android debug encore en cours à la rédaction.
 - Un import manquant de `highlightUncertainTokens` dans `pdf-reader.js` a également été corrigé; `node --check` passe sur le head courant.
+
+## Recherche texte Barhout — normalisation turque (29 novembre 2026)
+- Le moteur de recherche normalise désormais les accents latins et les I turcs pointés/non pointés dans la clé de recherche (ex. `İmamı` → `imami`). Cette normalisation ne modifie jamais le texte affiché ni les corrections sauvegardées.
+- Test de régression ajouté pour les recherches turques et pour la normalisation arabe déjà en place.
