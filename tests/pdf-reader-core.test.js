@@ -461,3 +461,37 @@ test('Idrissiyya pages 43-46 remain raw OCR candidates with uncertainty and sour
  assert.ok(pages[1].quality.flags.includes('En-tête inclus dans OCR; comparer à l’image'));
  assert.ok(pages[2].quality.flags.includes('OCR faible; vérifier intégralement avant citation'));
 });
+
+
+test('Idrissiyya pages 47-48 add raw OCR candidates with documented crop methods and uncertainty',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const pages=[47,48].map(page=>index.find(x=>x.book==='idrissiya'&&x.page===page));
+ assert.ok(pages.every(Boolean));
+ assert.deepEqual(pages.map(p=>p.confidence),[86,87.3]);
+ assert.deepEqual(pages.map(p=>p.quality.wordCount),[221,205]);
+ assert.deepEqual(pages.map(p=>p.quality.lowConfidence55),[11,9]);
+ assert.deepEqual(pages.map(p=>p.quality.lowConfidence40),[6,4]);
+ assert.deepEqual(pages.map(p=>p.uncertainWords.length),[11,9]);
+ assert.deepEqual(pages.map(p=>p.quality.medianConfidence),[92,92]);
+ for(const page of pages){
+  assert.ok(page.text.length>1000);
+  assert.equal(page.language,'ara');
+  assert.equal(page.direction,'rtl');
+  assert.equal(page.quality.needsReview,true);
+  assert.ok(page.source.includes('180 DPI'));
+  assert.ok(page.source.includes('non vérifié'));
+  assert.ok(page.source.includes('recadrage'));
+  assert.ok(page.quality.flags.includes('OCR automatique non vérifié'));
+  assert.ok(page.quality.flags.includes('OCR incomplet possible; comparer à l’image'));
+  assert.ok(page.quality.flags.includes('En-tête exclu du recadrage OCR; comparer à l’image'));
+  assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+  assert.equal(page.correction,undefined);
+  const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+  assert.equal(segments.map(s=>s.text).join(''),page.text);
+  assert.ok(segments.some(s=>s.uncertain));
+ }
+ assert.ok(pages[0].source.includes('PSM 4'));
+ assert.ok(pages[0].source.includes('seuil Otsu'));
+ assert.ok(pages[1].source.includes('PSM 6'));
+ assert.ok(pages[1].source.includes('adaptatif Gaussian 35/11'));
+});
