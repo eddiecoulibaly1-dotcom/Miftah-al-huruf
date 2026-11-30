@@ -26,7 +26,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertEqual(candidate["text"], raw.strip())
         self.assertEqual(candidate["ocrTextSha256"], hashlib.sha256(raw.strip().encode("utf-8")).hexdigest())
         self.assertEqual(len(candidate["ocrTextSha256"]), 64)
-        self.assertEqual(candidate["method"], "otsu")
+        self.assertEqual(candidate["method"], "rotate-ccw-90-otsu")
         self.assertEqual(candidate["psm"], 6)
         self.assertEqual(candidate["cropTopRatio"], 0.065)
         self.assertEqual(candidate["rotationDegrees"], 90)
@@ -45,6 +45,16 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertEqual(dimensions, (120, 160))
             self.assertEqual(len(digest), 64)
             self.assertEqual(len(variants), 12)
+
+    def test_landscape_scan_generates_counterclockwise_rotation_variants(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "landscape.jpg"
+            Image.new("L", (160, 120), 245).save(image)
+            variants, digest, dimensions = preprocess_variants(image)
+            self.assertEqual(dimensions, (160, 120), "source dimensions remain unchanged in provenance")
+            self.assertEqual(len(variants), 12)
+            self.assertTrue(all(method.startswith("rotate-ccw-90-") for method, _, _ in variants))
+            self.assertEqual(len(digest), 64)
 
     def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
         summary = summarize_words([{"text": "garbage", "confidence": -1}])
