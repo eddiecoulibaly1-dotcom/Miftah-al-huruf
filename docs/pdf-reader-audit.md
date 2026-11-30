@@ -89,3 +89,9 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Text display, search and TXT export prefer the saved correction when present. OCR uncertainty highlights are not applied over the manual correction overlay.
 - Restoring the original PDF text layer clears correction metadata explicitly.
 - Added three regression tests for correction retention, stale-base warning state, and corrected-text search.
+
+
+## Cycle 11.2 — synchronisation de l’état des corrections (30 novembre 2026)
+- Après sauvegarde d’une correction OCR de page du corpus, l’UI met à jour immédiatement le cache local IndexedDB en mémoire, pour afficher la date et l’état de revue sans attendre un rechargement.
+- Après restauration du texte OCR, l’UI remplace également son état local par le record nettoyé, évitant d’afficher une correction ou une alerte périmée.
+- Aucun texte source/OCR n’est modifié par ces opérations de synchronisation.
