@@ -1,5 +1,8 @@
 import unittest
-from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words\nfrom PIL import Image\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path
+from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words
+from PIL import Image
+from tempfile import TemporaryDirectory
+from pathlib import Path
 
 class OCRCandidateTest(unittest.TestCase):
     def test_confidence_counts_are_thresholded_and_tokens_preserved(self):
@@ -17,7 +20,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertEqual([w["text"] for w in summary["uncertainWords"]], ["الله", "؟"])
 
     def test_candidate_keeps_raw_text_and_requires_manual_review(self):
-        raw = "بسم الله\n الرحمن الرحيم  "
+        raw = "بسم الله\\n الرحمن الرحيم  "
         candidate = build_candidate(raw, "otsu", 6, [{"text": "بسم", "confidence": 88}], 0.065)
         self.assertEqual(candidate["text"], raw.strip())
         self.assertEqual(candidate["method"], "otsu")
@@ -28,7 +31,18 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertTrue(candidate["needsHumanReview"])
 
     def test_upscale_variants_are_present_and_source_hash_is_stable(self):
-        with TemporaryDirectory() as tmp:\n            image = Path(tmp) / 'sample.jpg'\n            Image.new('L', (120, 160), 245).save(image)\n            variants, digest, dimensions = preprocess_variants(image)\n            methods = [method for method, _, _ in variants]\n            self.assertIn('adaptive71-22-upscale-2x-crop-0.065', methods)\n            self.assertIn('otsu-upscale-2x-crop-0.065', methods)\n            self.assertEqual(dimensions, (120, 160))\n            self.assertEqual(len(digest), 64)\n            self.assertEqual(len(variants), 12)\n\n    def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "sample.jpg"
+            Image.new("L", (120, 160), 245).save(image)
+            variants, digest, dimensions = preprocess_variants(image)
+            methods = [method for method, _, _ in variants]
+            self.assertIn("adaptive71-22-upscale-2x-crop-0.065", methods)
+            self.assertIn("otsu-upscale-2x-crop-0.065", methods)
+            self.assertEqual(dimensions, (120, 160))
+            self.assertEqual(len(digest), 64)
+            self.assertEqual(len(variants), 12)
+
+    def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
         summary = summarize_words([{"text": "garbage", "confidence": -1}])
         self.assertEqual(summary["wordCount"], 0)
         self.assertIsNone(summary["meanConfidence"])
