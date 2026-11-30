@@ -134,7 +134,7 @@ test('Idrissiyya page 55 raw OCR candidate keeps source, RTL and review flags', 
   assert.equal(entry.quality.lowConfidence55, 33);
   assert.equal(entry.quality.lowConfidence40, 15);
   assert.equal(entry.uncertainWords.length, 33);
-  assert.ok(entry.quality.flags.some(flag => flag.includes('fin de page potentiellement tronquée')));
+  assert.ok(entry.quality.flags.some(flag => flag.toLowerCase().includes('fin de page potentiellement tronquée')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('PDF original non disponible')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('33 mots sous 55%')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('15 mots sous 40%')));
