@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 51, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 52, barhout: 33 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
@@ -50,8 +50,39 @@ test('page 52 OCR confidence counts agree with stored uncertainty markers', () =
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
 });
 
-test('unprocessed neighboring page 53 remains blank instead of receiving guessed text', () => {
+test('Idrissiyya page 53 is a low-quality rotated raw OCR candidate with integrity metadata', () => {
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 53);
+  assert.ok(entry);
+  assert.ok(entry.text.length > 1000);
+  assert.equal(entry.extraction, 'ocr-indexed');
+  assert.equal(entry.language, 'ara');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.verificationStatus, 'non vérifié');
+  assert.equal(entry.rotationDegrees, 90);
+  assert.equal(entry.confidence, 71.5);
+  assert.equal(entry.quality.medianConfidence, 84);
+  assert.equal(entry.quality.wordCount, 259);
+  assert.equal(entry.quality.lowConfidence55, 57);
+  assert.equal(entry.quality.lowConfidence40, 37);
+  assert.equal(entry.uncertainWords.length, 57);
+  assert.ok(entry.quality.flags.some(flag => flag.includes('faible qualité')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('37 mots sous 40%')));
+  assert.ok(entry.source.includes('rotation 90° antihoraire'));
+  assert.ok(entry.source.includes('PDF original non disponible'));
+  assert.equal(entry.sourceImageSha256, '667336b4ec3908993b8a8a60511e21d0856e6a55e7e0c9c9e771b1262d06dbc1');
+  assert.equal(entry.ocrTextSha256, '06b9fcef109cec877ea50ec49b282c88294f6b04f754bd53c53e4b25c7ec01f5');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
+});
+
+test('page 53 OCR uncertainty counts are consistent with exact stored tokens', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 53);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 57);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 37);
+  assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
+});
+
+test('unprocessed neighboring page 54 remains blank instead of receiving guessed text', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 54);
   assert.ok(entry);
   assert.equal(entry.text, '');
 });
