@@ -1,5 +1,277 @@
 [
   {
+    "book": "barhout",
+    "page": 1,
+    "text": "",
+    "source": "Couche texte PDF absente — OCR image requis",
+    "extraction": "none",
+    "language": null
+  },
+  {
+    "book": "barhout",
+    "page": 2,
+    "text": "İmamı Ali Kerreme Allâhu Vechenin\n    Celcelutiye Kasidesi\n\n\n\n\n   Sırların hazinesi olan “Bismillah” ile başlarım. Onun\n   ile o hazineyi keşfederim.\n\n\n\n\n   Ardından mahlukatın en hayırlısı, dalalet ve yanlış-\n   lıkların ortadan kaldrıcısı Hz. Muhammed’e (a.s.m.)\n   salat getiririm.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 3,
+    "text": "ilahi! Kusursuz olan Allah, Ehad, Bedi’ ve Kadir isimleri-\nni şefaatçı kılıp niyazla Senden istiyorum!\n\n\n\n\nKadri muazzam olan ismin hürmetine Senden niyaz\nediyorum Ya ilahi, işlerimi kolaylaştır.\n\n\n\n\nYa Hayy, ya Kayyum! Allah, Ehad, Bedi’ ve Basit isim-\nlerini şefaatçı yaparak ve ümitle Sana yalvarıyorum.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 4,
+    "text": "Ey yaratma mertebelerinin en yükseğinde bulunan\nAllah’ım! Sabit ve Cebbar isimlerinin hakkı, uyumaz\nsıfatın ve ateşleri söndüren Halim ismin hürmeti için!\n\n\n\n\nEy çabuk imdada koşan Rabbim! Allah, Ehad isim-\nlerinin ve dualara suratle cevap veren Bedi’ isminin\nhürmetine Sana yalvarıyorum.\n\n\n\n\nKayyum ismin hürmetine, kalbimi ondaki kirlerden\ntemizleyerek ihya et! Ona Senin sırrın yerleşip ışık\nsaçsın!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 5,
+    "text": "O sırrın nurunun parıltılarından üzerimde bir aydınlık\nbulunsun. Böylece yüzümde bir ışıltı zuhur edip parıl-\ndasın!\n\n\n\n\nKalbime rahmet sağnakları dökülsün de onu Kerim\nolan Mevlamizin hikmet incileriyle dile getirsin!\n\n\n\n\nHer yandan beni nurlar kuşatsın da büyük Mevlâmızın\nheybeti bizi kaplasın!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 6,
+    "text": "Sen her türlü noksandan munezzehsin, ey yaratma\nve her an yoktan çoklukla var etme mertebesinin en\nyükseğinde bulunan ve ölüleri en kerimane tarzda\ndirilten Allah’ım!\n\n\n\n\nBir araya getirilmiş hece harflerinin (Kur’an’daki bazı\nsurelerin başında bulunan mukattaat harflerinin) hak-\nkı için beni maksadıma ve her türlü ihtiyaçlarıma er-\ndir.\n\n\n\n\nYüce İsm-i A’zamın ve Kur’an’ın her tarafı kuşatan nu-\nruyla irademe yerleştirilen harflerin sırrı hürmetine,",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 7,
+    "text": "Nurlardan üzerime ısık saçacak bir feyiz akıt ve ism-i\nHakim’inle kalbimin cansızlığını ihya eyle!\n\n\n\n\nNe olur ism-i Cebbar’ınla, bana bir heybet ve celal giy-\ndir ve düşmanlarımın ellerini benden çektir.\n\n\n\n\nKadri Yüce, Selam, Aziz ve Celil ism-i şeriflerinin hür-\nmetine beni her türlü düşman ve hasetçiden koru!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 8,
+    "text": "Bunu Celal, Rauf, Münezzeh, Kuddüs ve kendisiyle\nkaranlıkların dağıldığı Rahim isimlerinin nuruyla\nlutfet!\n\n\n\n\nEy Rabbim! O nur ile ihtiyaçlarımı gider. Selam ve\nHayy ism-i şeriflerinle hacetimi suratle yerine getir.\n\n\n\n\nMa’bud, Hu, Samed ve şehid isimlerinin hürmetine\ney Yüce! Kâfi isminle işlerimi kolaylaştır!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 9,
+    "text": "Ey celal sahibi! Ve ey Halim! Senin yardımınla açılacak\nbir ilmin sırlarıyla bana bir ikram lutfeyle!\n\n\n\n\nSırları kesin ve inkişaf etmiş Kur’an-ı Hakim’in nurani\nve açık ifadeleriyle beni her türlü korku ve sıkıntıdan\nkurtar.\n\n\n\n\nEy celâl sahibi ve ey kırık gönülleri üzüntüden kurta-\nrıp saran! “Kün=ol” fiilinin “Kâfi hürmetine beni koru!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 10,
+    "text": "Tehlikeler deryasında beni güvende kıl ve o deryadan\nen hayırlı bir selâmet sahiline çıkmayı ihsan eyle. Sen-\nsin benim sığınağım. Sıkıntılar ancak Seninle ortadan\nkalkar.\n\n\n\n\nRahmet olan yağmurun sağnak hâli gibi üzerime rızık\nyağdır. Her ne kadar günahta aşırı da gitseler âlemlerin\nümidi yalnız Sensin!\n\n\n\n\nEy Celâl Sahibi! Basîr ism-i şerifin hürmetine düşman-\nlarımızı sağır, dilsiz, kör ve konuşamaz eyle!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 11,
+    "text": "Alîm ve Ganî isimlerinle beraber Sabûr isminin de\nkal’asma sığınarak, yanlışlıktan korunurum.\n\n\n\n\nBütün âlemlerin kalblerini Risâle-i Nur’a ısındır ve Fet-\ntah isminle ona makbuliyet ihsan eyle!)\n\n\n\n\nYa İlâhî! Selâm ism-i şerifin hürmetine işlerimizi kolay-\nlaştır ve bize izzet ve yücelik ver!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 12,
+    "text": "Üzerimize af örtüsünü ger ve kalblerimize şifa ver.\nKalbleri manevî hastalık kirlerinden temizleyip şifaya\nkavuşturan yalnız Sensin.\n\n\n\n\nAllah’ım! Hû ism-i şerifin hürmetine, bütün rızkımızda\nbize bereket ihsan eyle ve güçlük düğümlerini çöz de\nrahatlayalım\n\n\n\n\nEy Gerçek Ma’bûd, yâ Hû ve yâ Hayre’l-Hâhkîn! Ve ey\nbizim için rızıklar cömertliğinden coşup gelen!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 13,
+    "text": "Her yönden gelen düşmanı Senin yardımınla defederiz.\nSen de isminle onlara uzaktan atar ve onları dağıtırsın\n\n\n\n\nEy Celâl Sahibi! Çöl kelerinin, yanına koşarak gelip\nşikâyetini arz ettiği Zât’ın (Hz. Muhammed’in) şanı\nhürmetine onları yüzüstü ve yardımsız bırak!\n\n\n\n\nYâ İlâhî! Benim ümidim ve seyyidim yalnız Sensin. Beni\ntahkir etmek isteyen ordunun düzenini",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 14,
+    "text": "Kesin yeminlerin (Yeminle başladığın Kur’ân sûre ve\nâyetleri) ve muhtevaları hürmetine, bütün zararlıların\ntuzaklarını benden defet.\n\n\n\n\nEy eski ümmetlerden beri kendisinden dilekte bulu-\nnulanların en hayırlısı, ihsanda bulunanların en kerimi\nve ümit kapılarının en değerlisi!\n\n\n\n\nEy gizliliklere ilmiyle nüfuz eden Nûr! isminle, yıldızı-\nmı çağlar ve asırlar boyu nurlu kıl ve parlamaya de-\nvam ettir",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 15,
+    "text": "Nurun kandili gizli, fakat açık bir biçimde\ntutuşturulur. Kandiller kandili gizli olarak nurlanır",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 16,
+    "text": "izzet, azamet, celâl ve kibriya sahibi münezzeh ve mu-\nkaddes olan Zât-ı Rahîm’in nuruyla küfrün ateşi sön-\ndürülür.\n\n\n\n\nMa’bûd-u bilhak (el-İlâh) Hû, Samed, Zü’1-Batş (Düş-\nmanlarını kıskıvrak yakalayan), Cebbar (Hükmüne\nkarşı konulmaz) ve Halim olan Zâtın yardımıyla (o nûr)\ndüşmanlarının ateşini bastıracak     .\n\n\n\n\nGerçek ma’bûd, Hak olan ve hakkı gerçekleştiren,\nCemîl, Vedûd ve Mucîb olan Zâtın yardımıyla insanla-\nra kendisini sevdirecektir",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 17,
+    "text": "Hak ism-i şerifin hürmetine duamı kabul buyur, benim\nyanımda ol, düşmanlarıma karşı bana kâfi gel, çünkü\nartık onlar çok ileri gittiler",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 18,
+    "text": "Ey Rab ve Rahman olan Allah’ım! Hiç şüphesiz Sen hak\nma’-bûdsun! Ey kuvvetli mededkârım! Şiddetli fırtına-\nlar peş peşe kopmaktadır\n\n\n\n\nKâfirlerden korunmak ve düşmana şiddetle hücum\netmek ancak Senin yardımınladır. Senin yüce kapına\ngelip sığınan kimsenin karanlığı dağılır\n\n\n\n\nTâ Hâ, Yâ Sîn, Tâ Sîn ve Tâ Sîn Mîm (Kasas ve Şuara\nSûreleri hürmetine bize yönelip gelen bir saadete er-\nmek için bizim yardımcımız",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 19,
+    "text": "Kâf Hâ Yâ Ayn Sâd (Meryem) Sûresi ile, bizi dört bir\nyandan kuşatan kem gözlere karşı korunuruz ve bu\nbize yeter.\n\n\n\n\nHâ Mîm Ayn Sîn Kaf (Şûra) Sûresi bizi koruyan sığına-\nğımız olsun; onun karşısında dağlar bile sarsılır\n\n\n\n\nKâf, Nûn ve Hâ Mîm Sûreleri hürmetine bu himayeyi\ngerçekleştir... Duhân Sûresinde de muhkem kılınmış\nbir sır vardır",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 20,
+    "text": "Elif Lâm ile başlayan sûreler, Nisa Sûresi, Mâide Sûresi,\nEn’âm Sûresi ve nurlu kılınmış Nûr Sûresi hürmetine...\n\n\n\n\nElif Lâm Râ ile başlayan (Yûnus, Hûd, Yusuf, İbrahim,\nHicr) sûreleri sırrı ve îsm-i A’zam’ın nuruyla, işlediğim\nher günahtan vazgeçerek yükseldim.\n\n\n\n\nElif Lâm Mîm Râ (Ra’d) Süresiyle yüce olan ruhanîler ve\nmelekler meclisine yükseldim.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 21,
+    "text": "Amme, Abese, Nâziat, Tarık, Ve’s-Semâi Zâti’l-Burûci\nve Zilzâl sûreleri hürmetine...\n\n\n\n\nTebâreke, Nûn, Seele Sâilün, Tehmîz (Hümeze), İze’ş-\nŞemsü Küvvirat Sûreleri hakkı için...",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 22,
+    "text": "Zâriyât, Necm ve Kamer Sûreleri hürmetine işlerim\nbana kolaylaşsın,\n\n\n\n\nHizb hizb, âyet âyet, okuyucuların okudukları ve inmiş\nolanlar adedince Kur’ân Sûreleri hakkı için.\n\n\n\n\nEy Mevlâm! Kendilerine kitab indirdiğin her peygam-\nbere ihsanda bulunan fazlını diliyorum.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 23,
+    "text": "Âyetü’l-Kübrâ hürmetine beni kurtar, emanet ve em-\nniyet ver.\n\n\n\n\n   Esmâi Hüsna hakkı için beni dağınıklıktan koru.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 24,
+    "text": "O harfler Merih yıldızı gibi yüksek ve âlîdir. Asâ-yı Musa\nismiyle karanlıklar dağılır.\n\n\n\n\nBunların sırrını kendime şefaatçı ederek Senden ni-\nyazda bulunuyorum. Bu, insanların kendisiyle doğru\nyolu bulduğu zillet ve tevâzû sahibi birinin tevessülü\ngibi olsun.\n\n\n\n\nEy merhametli Rabbim! Bunlar öyle harflerdir ki,\nmânâları sebebiyle çağlar ve zamanlar boyu üstünlük\nKendilerine bahşedilmiş ve yüceltilmişlerdir.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 25,
+    "text": "Ey Allah’ım! Gerçekten bütün âyetler ve ihtiva ettikle-\nriyle Sana tevessülde bulunarak yalvardım.\n\n\n\n\nİşte onlar, nûr harfleridir. Onların hasiyet ve meziyet-\nlerini bende topla, mânâlarım gerçekleştir. Her türlü\nhayır onlarla tamamlanır.\n\n\n\n\nBana itaat eden yardımcı bir hizmetçi gönder. Onunla\nsıkıntım ortadan kalksın.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 26,
+    "text": "Ümmü’l-Kitâp olan Fatiha Sûresi ve arkasından gelen\nsûreler hürmetine bu konuda bana itaat edecek bir\nhizmetçi musahhar kıl.\n\n\n\n\nEy Mevlâm! Kendisiyle çağrıldığında bütün işlerin ko-\nlaylaştığı isminle (İsm-i A’zam) Sana yalvarıyorum.\n\n\n\n\nİlâhî! Peygamberlerin Sana manen yaklaşmak için\nkendilerine şefaatçı kıldıkları kelimeler hürmetine\ngüçsüzlüğüme merhamet et. Günahlarımı bağışla.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 27,
+    "text": "Ey Yaratıcım ve Seyyidim (Efendim)! İhtiyacımı yerine\ngetir! İşlerimi Sana havale ediyorum.\n\n\n\n\nYa Rabbi! Hz. Muhammed’i (a.s.m.) ve burada topla-\nnan güzel isimlerini şefaatçı ederek Senden niyaz edi-\nyorum!\n\n\n\n\nYâ İlâhî! Günah ve yersiz bir bakışa varıncaya kadar\nbütün hatalarımdan dolayı tevbe etmeyi şu miskin\nkuluna lûtfeyle ve hatasından geç!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 28,
+    "text": "Beni hayır, ihlas ve takvaya muvaffak kıl ve yüce top-\nlulukla birlikte beni Firdevs cennetine yerleştir!\n\n\n\n\nHayatımda ve ölüp kabrin karanlığına vardığımda\nda bana merhametli ol ve böylece o karanlık nura\naçılsın.\n\n\n\n\nYâ İlâhî! Ne olur, Mahşerde amel sayfamı lûtfunla ak\neyle! Ve eğer hafif gelecek olursa sevap terazimi ağır\ngetir.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 29,
+    "text": "Beni, keskin olan Sırat köprüsünden koşarak geçir ve o\nbüyük Cehennem ateşinden ve içindekilerden koru!\n\n\n\n\nİşlediğim her günahtan dolayı beni affet. Çok da olsa\nbüyük günahlarımı bağışla!\n\n\n\n\nEy kadri yüce İsmi taşıyan! Bütün tehlikeli işlerden\nkurtuldun ve selâmete erdin.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 30,
+    "text": "Savaş, korkma! Harbet, çekinme! Vahşî ve yırtıcı hay-\n vanlarla dolu her yere gir!\n\n\n\n\nSaldır, kaçma! Dilediğin düşmanla mücadele et! Dört ya-\nnını kuşatmış da olsa hiçbir kralın gücünden korkma!\n\n\n\n\n Ne bir yılandan korkarsın, ne bir akrep görürsün. Ne\n de bir arslan gürleyerek sana gelir.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 31,
+    "text": "Ne bir kılıçtan, ne bir hançerin yaralamasından, ne bir\nmızraktan ve ne ortalığı almış kötülük ve tehlikeden\nkorkma!\n\n\n\n\nBunu okuyanın mükâfatı Hz. Muhammed’in (a.s.m.)\nşefaatidir. Saf saf dizilmiş hurilerle birlikte Cennette\ntoplanır.\n\n\n\n\nBil ki, Muhammed Mustafa (a.s.m.) en üstün Peyg-\namberdir. Allah’ın yeryüzüne yayılmış kullarının en\nfaziletlisidir.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 32,
+    "text": "Yüce şanından dolayı her dileğinin başında onu an,\nonu şefaatçı et ki zulüm ve tecavüzden kurtulasın.\n\n\n\n\nYâ İlâhî! Her gün, her an ve her rüzgâr estikçe o seçkin\nMustafa’ya salât eyle\n\n\n\n\nO seçilmiş Muhammed’e (a.s.m.) ve bütün Âline yer-\nyüzünün bitkileri ve kıyamete kadar esen rüzgâr ade-\ndince salât eyle!",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 33,
+    "text": "Parıldayan şimşeklerle birlikte bulutlardan dökülen\nyağmurlar adedince ve yeri göğü dolduracak kadar\nsalât eyle!\n\n\n\n\nBizzat Hz. Allah’ın ve meleklerinin ona salât ve selâm\ngetirmesi (Onun büyüklüğünü göstermesi bakımın-\ndan) sana yeter.\n\n\n\n\nO halde sen de, yıllar ve günler sürdükçe ve güneş ışık\nsaçmaya devam ettikçe, sürekli olarak ve şefaatini di-\nleyerek ona salât getir.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
+    "book": "barhout",
+    "page": 34,
+    "text": "Âl-i Hâşim’den (Haşim Oğullarından) o paklara, hacı-\n lar Kâbeyi ziyaret edip onu selâmlamaları adedince\n selâm eyle!\n\n\n\n\nYâ İlâhî! Hz. Ebû Bekir ve Ömer’den, Hz. Osman ve sarsıl-\nmaz Haydar’dan da (Allah’ın Arslanı Hz. Ali’den) razı ol!\n\n\n\n\n Aynı şekilde bütün Âl ve Ashabından, evliya ve salih-\n lerden ve bunlara tâbi herkesten razı ol!\n\n\n\n\n Bu, Hz. Muhammed’in (a.s.m.) amcasıoğlu Hz. Ali’nin\n sözleridir. Onda mahlûkât için ilimlerin özü ve sırrı\n toplanmıştır.",
+    "source": "Couche texte PDF native — turc/latin (extraction brute)",
+    "extraction": "pdf-text-layer",
+    "language": "tr-Latn"
+  },
+  {
     "book": "bourda",
     "page": 1,
     "text": "مو و 2 وا 1 ل",
@@ -1710,14 +1982,360 @@
   {
     "book": "idrissiya",
     "page": 39,
-    "text": "",
-    "source": ""
+    "text": "خلء عكتلا.وترود فيه حوتًا مشويا [سمكة مشوية] فحيث فقدت الحوت\nفهناك عبدئ الخضر فأخذ موسى مكتلاً ووضع فيه حونًا مشوياً وسافر هو\nوقناه هوشع بن نون فلما قال له آننا غداءنا لقد لقينا من سفرنا هذا نصبًا\nين تعنيّ فظر يوشع بن نون فى المكتل فلم يجد الحوت فأخصبر مصيدنا\nمنومى بلك وقال أنا فقدت الحوت فى الموضع الفلانسى ونسيت أن أذكر\nيك ذلك فقال موسى ذلك ما كنا نبغ ارجع بنا إلى الموضع الذى فقدت\nفيه الحسرت فرجعا فدخمل سيدنا موسى عليه السلام إلى الموضع المذكور\nقوجد الخضر عليه السلام جالسا على سجادة خضراء فقال موسى للخضر\nهل أتبعك على أن تعلمنى مما علمت رشدًا فقال له كما أخبرنا اله تعالى\nإنك لن تستطيع معى صسراء وقال له أيضا با مومى إنك على علم لم\nاعلمه وأنا على علم لم تعلمه فقال له موسى ستجدنى إن شاء الله صابرا\nولا أعصى لك أمرًا فقال له الخضر إن اتبعتنى فلا تسألنى عن شىء حتى\nأحدث لك منه ذكر! فانطلف يمشيان على ماحل البحر فإذا بسفينة مرت\nعليهما الا تلصاحب الفية هل تحملنا فى سفيتك من غير نول [أجر]\nوقيل أعطوه نولا فنف دخلا فى خة الجر فإذا لاخحُضر عليه السلام أخدذ\nلوحا من وسط امينة وقطعه فقال سيمد موسي عليه السلا (أحرقته\nلتغرق أهلها نقد حنت شيك ,م ) يعلى هنا لاما م الماء وهم جفال\nواركر عليه عل خصر كما احير الله لعلى كلم أقر الث ل اتستطية معى\nصبرا فاعتفر موسو وول له ذأ لذ حشر مسبت ولا تر هقى امل حرق\nعسرأ صف أب الى سد جر لش حدم حم ألفية ءومكي فيه هم",
+    "source": "OCR arabe automatique (Tesseract 5.5.0, 180 DPI, PSM 6, Otsu, recadrage sans en-tête) — non vérifié; comparer à l’image",
+    "confidence": 72.9,
+    "language": "ara",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "En-tête exclu du recadrage OCR; comparer à l’image",
+        "64 mots sous 55% de confiance",
+        "31 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 87.1,
+      "wordCount": 257,
+      "lowConfidence55": 64,
+      "lowConfidence40": 31
+    },
+    "uncertainWords": [
+      {
+        "text": "خلء",
+        "confidence": 41
+      },
+      {
+        "text": "عكتلا.وترود",
+        "confidence": 50
+      },
+      {
+        "text": "فيه",
+        "confidence": 48
+      },
+      {
+        "text": "حوتًا",
+        "confidence": 23
+      },
+      {
+        "text": "هوشع",
+        "confidence": 19
+      },
+      {
+        "text": "ين",
+        "confidence": 43
+      },
+      {
+        "text": "تعنيّ",
+        "confidence": 45
+      },
+      {
+        "text": "فأخصبر",
+        "confidence": 54
+      },
+      {
+        "text": "مصيدنا",
+        "confidence": 35
+      },
+      {
+        "text": "منومى",
+        "confidence": 45
+      },
+      {
+        "text": "بلك",
+        "confidence": 44
+      },
+      {
+        "text": "فيه",
+        "confidence": 53
+      },
+      {
+        "text": "فدخمل",
+        "confidence": 47
+      },
+      {
+        "text": "اعلمه",
+        "confidence": 42
+      },
+      {
+        "text": "ذكر!",
+        "confidence": 29
+      },
+      {
+        "text": "يمشيان",
+        "confidence": 54
+      },
+      {
+        "text": "الا",
+        "confidence": 0
+      },
+      {
+        "text": "تلصاحب",
+        "confidence": 40
+      },
+      {
+        "text": "تحملنا",
+        "confidence": 41
+      },
+      {
+        "text": "فنف",
+        "confidence": 48
+      },
+      {
+        "text": "الجر",
+        "confidence": 24
+      },
+      {
+        "text": "فإذا",
+        "confidence": 48
+      },
+      {
+        "text": "لاخحُضر",
+        "confidence": 0
+      },
+      {
+        "text": "أخدذ",
+        "confidence": 47
+      },
+      {
+        "text": "لوحا",
+        "confidence": 33
+      },
+      {
+        "text": "امينة",
+        "confidence": 45
+      },
+      {
+        "text": "وقطعه",
+        "confidence": 49
+      },
+      {
+        "text": "فقال",
+        "confidence": 48
+      },
+      {
+        "text": "سيمد",
+        "confidence": 40
+      },
+      {
+        "text": "موسي",
+        "confidence": 26
+      },
+      {
+        "text": "السلا",
+        "confidence": 18
+      },
+      {
+        "text": ",م",
+        "confidence": 0
+      },
+      {
+        "text": ")",
+        "confidence": 26
+      },
+      {
+        "text": "يعلى",
+        "confidence": 25
+      },
+      {
+        "text": "لاما",
+        "confidence": 25
+      },
+      {
+        "text": "م",
+        "confidence": 43
+      },
+      {
+        "text": "الماء",
+        "confidence": 0
+      },
+      {
+        "text": "جفال",
+        "confidence": 38
+      },
+      {
+        "text": "واركر",
+        "confidence": 0
+      },
+      {
+        "text": "احير",
+        "confidence": 37
+      },
+      {
+        "text": "الله",
+        "confidence": 54
+      },
+      {
+        "text": "لعلى",
+        "confidence": 30
+      },
+      {
+        "text": "الث",
+        "confidence": 49
+      },
+      {
+        "text": "ل",
+        "confidence": 45
+      },
+      {
+        "text": "اتستطية",
+        "confidence": 26
+      },
+      {
+        "text": "صبرا",
+        "confidence": 49
+      },
+      {
+        "text": "فاعتفر",
+        "confidence": 35
+      },
+      {
+        "text": "وول",
+        "confidence": 45
+      },
+      {
+        "text": "ذأ",
+        "confidence": 15
+      },
+      {
+        "text": "لذ",
+        "confidence": 48
+      },
+      {
+        "text": "حشر",
+        "confidence": 22
+      },
+      {
+        "text": "مسبت",
+        "confidence": 32
+      },
+      {
+        "text": "تر",
+        "confidence": 46
+      },
+      {
+        "text": "امل",
+        "confidence": 54
+      },
+      {
+        "text": "حرق",
+        "confidence": 50
+      },
+      {
+        "text": "عسرأ",
+        "confidence": 42
+      },
+      {
+        "text": "صف",
+        "confidence": 34
+      },
+      {
+        "text": "الى",
+        "confidence": 18
+      },
+      {
+        "text": "سد",
+        "confidence": 7
+      },
+      {
+        "text": "جر",
+        "confidence": 7
+      },
+      {
+        "text": "لش",
+        "confidence": 53
+      },
+      {
+        "text": "حدم",
+        "confidence": 39
+      },
+      {
+        "text": "ألفية",
+        "confidence": 20
+      },
+      {
+        "text": "ءومكي",
+        "confidence": 8
+      }
+    ]
   },
   {
     "book": "idrissiya",
     "page": 40,
-    "text": "",
-    "source": ""
+    "text": "من أحسن ما يوجد من الصبيان وكان حئيلة أبويه ليس لهما غيره فجاء\nالخضر عليه السلام إلى الصبى وقطع عنقه فمات الصبى فارتعب موسى\nعليه السلام من ذلك الفعل وقال أقتلت نفسا ذكية بغسير نفس لقد جئت\nشيئًا منكرًا أنكر مما قبله فقال الخضر كما أخبر الله تعالى ألم أقل لك إنك\nلن تستطيع معى صبرًا فحصل لسيدنا موسى عليه السلام غاية المشقة من\nذلك أولا لأنه شارطه على عدم ابتداء الكلام وثانيًا على خرق السفينة\nوقتل الغلام فقال سيدنا موسى للخضر: (إن سألتك عن شىء بعدها فلا\nتصاحبنى قد بلغت من لدنى عذرًا) فانطلقا يمشيان فأمسى عليهما\nالوقت فدخلا قرية يقال لها أنطاكية فطلبا أن يضيفهما أحد فلم يضيفوهما\nلبخلهم فوجدا فيها جدارًا مائلاً فمسحه الخضر بيده فاعتدل وقيل نقضه\nوبناه فاعترض موسى وقال للخضر إن أهل هذه القرية لم يضيفونا ولم\nيكرمونا فتبنى لهم جدارهم لو شئت لاتخذت عليه أجرا فقال الخضر\nلموسى هذا فراق بينى وبينك سانبئك بتأويل ما لم تستطع عليه صبرا ثم\nبين له خرق السفينة أن كان أمامهم رجل ظالم يأخذ كل سفينة مرت عليه\nغصبًا والسفيئة كانت لجماعة مساكين فخرقها لاجل أن يعيبها فلا يأخذها\nالملك. وأما الغلام الذى قتله كان والديه يحبوئه حبّا شديدًا وكانا مؤمئين\nوكان الخضر عليه السلام قد نظر إما بطريق الكشف أو بطريق الإلهام؛ أن\nالغلام المذكور يؤول أمره إلى الكفر وإن أبويه يطاوعانه على دينه لشدة\nحبهما فيه. وأما الجدار فكان تمته كنز لغلامين يتيمين فى المدينة وهى\nالقرية المذكورة فحفئل الله الكئز لهما ببركة والدهما الصالح وقيل المراد\nبثوله تعالى وكان أبوهما صالخحًا جدهما السابع وأما الكنز فكان مالا وقيل",
+    "source": "OCR arabe automatique (Tesseract 5.5.0, 180 DPI, PSM 4, seuil adaptatif Gaussian 35/11, recadrage sans en-tête) — non vérifié; comparer à l’image",
+    "confidence": 86.9,
+    "language": "ara",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "En-tête exclu du recadrage OCR; comparer à l’image",
+        "14 mots sous 55% de confiance",
+        "7 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 92.2,
+      "wordCount": 254,
+      "lowConfidence55": 14,
+      "lowConfidence40": 7
+    },
+    "uncertainWords": [
+      {
+        "text": "حئيلة",
+        "confidence": 31
+      },
+      {
+        "text": "عدم",
+        "confidence": 53
+      },
+      {
+        "text": "عذرًا)",
+        "confidence": 54
+      },
+      {
+        "text": "الوقت",
+        "confidence": 39
+      },
+      {
+        "text": "فدخلا",
+        "confidence": 46
+      },
+      {
+        "text": "أجرا",
+        "confidence": 42
+      },
+      {
+        "text": "الخضر",
+        "confidence": 50
+      },
+      {
+        "text": "سفينة",
+        "confidence": 25
+      },
+      {
+        "text": "حبّا",
+        "confidence": 14
+      },
+      {
+        "text": "بطريق",
+        "confidence": 44
+      },
+      {
+        "text": "الإلهام؛",
+        "confidence": 9
+      },
+      {
+        "text": "فحفئل",
+        "confidence": 51
+      },
+      {
+        "text": "بثوله",
+        "confidence": 27
+      },
+      {
+        "text": "صالخحًا",
+        "confidence": 38
+      }
+    ]
   },
   {
     "book": "idrissiya",
@@ -1874,277 +2492,5 @@
     "page": 66,
     "text": "",
     "source": ""
-  },
-  {
-    "book": "barhout",
-    "page": 1,
-    "text": "",
-    "source": "Couche texte PDF absente — OCR image requis",
-    "extraction": "none",
-    "language": null
-  },
-  {
-    "book": "barhout",
-    "page": 2,
-    "text": "İmamı Ali Kerreme Allâhu Vechenin\n    Celcelutiye Kasidesi\n\n\n\n\n   Sırların hazinesi olan “Bismillah” ile başlarım. Onun\n   ile o hazineyi keşfederim.\n\n\n\n\n   Ardından mahlukatın en hayırlısı, dalalet ve yanlış-\n   lıkların ortadan kaldrıcısı Hz. Muhammed’e (a.s.m.)\n   salat getiririm.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 3,
-    "text": "ilahi! Kusursuz olan Allah, Ehad, Bedi’ ve Kadir isimleri-\nni şefaatçı kılıp niyazla Senden istiyorum!\n\n\n\n\nKadri muazzam olan ismin hürmetine Senden niyaz\nediyorum Ya ilahi, işlerimi kolaylaştır.\n\n\n\n\nYa Hayy, ya Kayyum! Allah, Ehad, Bedi’ ve Basit isim-\nlerini şefaatçı yaparak ve ümitle Sana yalvarıyorum.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 4,
-    "text": "Ey yaratma mertebelerinin en yükseğinde bulunan\nAllah’ım! Sabit ve Cebbar isimlerinin hakkı, uyumaz\nsıfatın ve ateşleri söndüren Halim ismin hürmeti için!\n\n\n\n\nEy çabuk imdada koşan Rabbim! Allah, Ehad isim-\nlerinin ve dualara suratle cevap veren Bedi’ isminin\nhürmetine Sana yalvarıyorum.\n\n\n\n\nKayyum ismin hürmetine, kalbimi ondaki kirlerden\ntemizleyerek ihya et! Ona Senin sırrın yerleşip ışık\nsaçsın!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 5,
-    "text": "O sırrın nurunun parıltılarından üzerimde bir aydınlık\nbulunsun. Böylece yüzümde bir ışıltı zuhur edip parıl-\ndasın!\n\n\n\n\nKalbime rahmet sağnakları dökülsün de onu Kerim\nolan Mevlamizin hikmet incileriyle dile getirsin!\n\n\n\n\nHer yandan beni nurlar kuşatsın da büyük Mevlâmızın\nheybeti bizi kaplasın!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 6,
-    "text": "Sen her türlü noksandan munezzehsin, ey yaratma\nve her an yoktan çoklukla var etme mertebesinin en\nyükseğinde bulunan ve ölüleri en kerimane tarzda\ndirilten Allah’ım!\n\n\n\n\nBir araya getirilmiş hece harflerinin (Kur’an’daki bazı\nsurelerin başında bulunan mukattaat harflerinin) hak-\nkı için beni maksadıma ve her türlü ihtiyaçlarıma er-\ndir.\n\n\n\n\nYüce İsm-i A’zamın ve Kur’an’ın her tarafı kuşatan nu-\nruyla irademe yerleştirilen harflerin sırrı hürmetine,",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 7,
-    "text": "Nurlardan üzerime ısık saçacak bir feyiz akıt ve ism-i\nHakim’inle kalbimin cansızlığını ihya eyle!\n\n\n\n\nNe olur ism-i Cebbar’ınla, bana bir heybet ve celal giy-\ndir ve düşmanlarımın ellerini benden çektir.\n\n\n\n\nKadri Yüce, Selam, Aziz ve Celil ism-i şeriflerinin hür-\nmetine beni her türlü düşman ve hasetçiden koru!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 8,
-    "text": "Bunu Celal, Rauf, Münezzeh, Kuddüs ve kendisiyle\nkaranlıkların dağıldığı Rahim isimlerinin nuruyla\nlutfet!\n\n\n\n\nEy Rabbim! O nur ile ihtiyaçlarımı gider. Selam ve\nHayy ism-i şeriflerinle hacetimi suratle yerine getir.\n\n\n\n\nMa’bud, Hu, Samed ve şehid isimlerinin hürmetine\ney Yüce! Kâfi isminle işlerimi kolaylaştır!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 9,
-    "text": "Ey celal sahibi! Ve ey Halim! Senin yardımınla açılacak\nbir ilmin sırlarıyla bana bir ikram lutfeyle!\n\n\n\n\nSırları kesin ve inkişaf etmiş Kur’an-ı Hakim’in nurani\nve açık ifadeleriyle beni her türlü korku ve sıkıntıdan\nkurtar.\n\n\n\n\nEy celâl sahibi ve ey kırık gönülleri üzüntüden kurta-\nrıp saran! “Kün=ol” fiilinin “Kâfi hürmetine beni koru!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 10,
-    "text": "Tehlikeler deryasında beni güvende kıl ve o deryadan\nen hayırlı bir selâmet sahiline çıkmayı ihsan eyle. Sen-\nsin benim sığınağım. Sıkıntılar ancak Seninle ortadan\nkalkar.\n\n\n\n\nRahmet olan yağmurun sağnak hâli gibi üzerime rızık\nyağdır. Her ne kadar günahta aşırı da gitseler âlemlerin\nümidi yalnız Sensin!\n\n\n\n\nEy Celâl Sahibi! Basîr ism-i şerifin hürmetine düşman-\nlarımızı sağır, dilsiz, kör ve konuşamaz eyle!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 11,
-    "text": "Alîm ve Ganî isimlerinle beraber Sabûr isminin de\nkal’asma sığınarak, yanlışlıktan korunurum.\n\n\n\n\nBütün âlemlerin kalblerini Risâle-i Nur’a ısındır ve Fet-\ntah isminle ona makbuliyet ihsan eyle!)\n\n\n\n\nYa İlâhî! Selâm ism-i şerifin hürmetine işlerimizi kolay-\nlaştır ve bize izzet ve yücelik ver!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 12,
-    "text": "Üzerimize af örtüsünü ger ve kalblerimize şifa ver.\nKalbleri manevî hastalık kirlerinden temizleyip şifaya\nkavuşturan yalnız Sensin.\n\n\n\n\nAllah’ım! Hû ism-i şerifin hürmetine, bütün rızkımızda\nbize bereket ihsan eyle ve güçlük düğümlerini çöz de\nrahatlayalım\n\n\n\n\nEy Gerçek Ma’bûd, yâ Hû ve yâ Hayre’l-Hâhkîn! Ve ey\nbizim için rızıklar cömertliğinden coşup gelen!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 13,
-    "text": "Her yönden gelen düşmanı Senin yardımınla defederiz.\nSen de isminle onlara uzaktan atar ve onları dağıtırsın\n\n\n\n\nEy Celâl Sahibi! Çöl kelerinin, yanına koşarak gelip\nşikâyetini arz ettiği Zât’ın (Hz. Muhammed’in) şanı\nhürmetine onları yüzüstü ve yardımsız bırak!\n\n\n\n\nYâ İlâhî! Benim ümidim ve seyyidim yalnız Sensin. Beni\ntahkir etmek isteyen ordunun düzenini",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 14,
-    "text": "Kesin yeminlerin (Yeminle başladığın Kur’ân sûre ve\nâyetleri) ve muhtevaları hürmetine, bütün zararlıların\ntuzaklarını benden defet.\n\n\n\n\nEy eski ümmetlerden beri kendisinden dilekte bulu-\nnulanların en hayırlısı, ihsanda bulunanların en kerimi\nve ümit kapılarının en değerlisi!\n\n\n\n\nEy gizliliklere ilmiyle nüfuz eden Nûr! isminle, yıldızı-\nmı çağlar ve asırlar boyu nurlu kıl ve parlamaya de-\nvam ettir",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 15,
-    "text": "Nurun kandili gizli, fakat açık bir biçimde\ntutuşturulur. Kandiller kandili gizli olarak nurlanır",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 16,
-    "text": "izzet, azamet, celâl ve kibriya sahibi münezzeh ve mu-\nkaddes olan Zât-ı Rahîm’in nuruyla küfrün ateşi sön-\ndürülür.\n\n\n\n\nMa’bûd-u bilhak (el-İlâh) Hû, Samed, Zü’1-Batş (Düş-\nmanlarını kıskıvrak yakalayan), Cebbar (Hükmüne\nkarşı konulmaz) ve Halim olan Zâtın yardımıyla (o nûr)\ndüşmanlarının ateşini bastıracak     .\n\n\n\n\nGerçek ma’bûd, Hak olan ve hakkı gerçekleştiren,\nCemîl, Vedûd ve Mucîb olan Zâtın yardımıyla insanla-\nra kendisini sevdirecektir",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 17,
-    "text": "Hak ism-i şerifin hürmetine duamı kabul buyur, benim\nyanımda ol, düşmanlarıma karşı bana kâfi gel, çünkü\nartık onlar çok ileri gittiler",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 18,
-    "text": "Ey Rab ve Rahman olan Allah’ım! Hiç şüphesiz Sen hak\nma’-bûdsun! Ey kuvvetli mededkârım! Şiddetli fırtına-\nlar peş peşe kopmaktadır\n\n\n\n\nKâfirlerden korunmak ve düşmana şiddetle hücum\netmek ancak Senin yardımınladır. Senin yüce kapına\ngelip sığınan kimsenin karanlığı dağılır\n\n\n\n\nTâ Hâ, Yâ Sîn, Tâ Sîn ve Tâ Sîn Mîm (Kasas ve Şuara\nSûreleri hürmetine bize yönelip gelen bir saadete er-\nmek için bizim yardımcımız",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 19,
-    "text": "Kâf Hâ Yâ Ayn Sâd (Meryem) Sûresi ile, bizi dört bir\nyandan kuşatan kem gözlere karşı korunuruz ve bu\nbize yeter.\n\n\n\n\nHâ Mîm Ayn Sîn Kaf (Şûra) Sûresi bizi koruyan sığına-\nğımız olsun; onun karşısında dağlar bile sarsılır\n\n\n\n\nKâf, Nûn ve Hâ Mîm Sûreleri hürmetine bu himayeyi\ngerçekleştir... Duhân Sûresinde de muhkem kılınmış\nbir sır vardır",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 20,
-    "text": "Elif Lâm ile başlayan sûreler, Nisa Sûresi, Mâide Sûresi,\nEn’âm Sûresi ve nurlu kılınmış Nûr Sûresi hürmetine...\n\n\n\n\nElif Lâm Râ ile başlayan (Yûnus, Hûd, Yusuf, İbrahim,\nHicr) sûreleri sırrı ve îsm-i A’zam’ın nuruyla, işlediğim\nher günahtan vazgeçerek yükseldim.\n\n\n\n\nElif Lâm Mîm Râ (Ra’d) Süresiyle yüce olan ruhanîler ve\nmelekler meclisine yükseldim.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 21,
-    "text": "Amme, Abese, Nâziat, Tarık, Ve’s-Semâi Zâti’l-Burûci\nve Zilzâl sûreleri hürmetine...\n\n\n\n\nTebâreke, Nûn, Seele Sâilün, Tehmîz (Hümeze), İze’ş-\nŞemsü Küvvirat Sûreleri hakkı için...",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 22,
-    "text": "Zâriyât, Necm ve Kamer Sûreleri hürmetine işlerim\nbana kolaylaşsın,\n\n\n\n\nHizb hizb, âyet âyet, okuyucuların okudukları ve inmiş\nolanlar adedince Kur’ân Sûreleri hakkı için.\n\n\n\n\nEy Mevlâm! Kendilerine kitab indirdiğin her peygam-\nbere ihsanda bulunan fazlını diliyorum.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 23,
-    "text": "Âyetü’l-Kübrâ hürmetine beni kurtar, emanet ve em-\nniyet ver.\n\n\n\n\n   Esmâi Hüsna hakkı için beni dağınıklıktan koru.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 24,
-    "text": "O harfler Merih yıldızı gibi yüksek ve âlîdir. Asâ-yı Musa\nismiyle karanlıklar dağılır.\n\n\n\n\nBunların sırrını kendime şefaatçı ederek Senden ni-\nyazda bulunuyorum. Bu, insanların kendisiyle doğru\nyolu bulduğu zillet ve tevâzû sahibi birinin tevessülü\ngibi olsun.\n\n\n\n\nEy merhametli Rabbim! Bunlar öyle harflerdir ki,\nmânâları sebebiyle çağlar ve zamanlar boyu üstünlük\nKendilerine bahşedilmiş ve yüceltilmişlerdir.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 25,
-    "text": "Ey Allah’ım! Gerçekten bütün âyetler ve ihtiva ettikle-\nriyle Sana tevessülde bulunarak yalvardım.\n\n\n\n\nİşte onlar, nûr harfleridir. Onların hasiyet ve meziyet-\nlerini bende topla, mânâlarım gerçekleştir. Her türlü\nhayır onlarla tamamlanır.\n\n\n\n\nBana itaat eden yardımcı bir hizmetçi gönder. Onunla\nsıkıntım ortadan kalksın.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 26,
-    "text": "Ümmü’l-Kitâp olan Fatiha Sûresi ve arkasından gelen\nsûreler hürmetine bu konuda bana itaat edecek bir\nhizmetçi musahhar kıl.\n\n\n\n\nEy Mevlâm! Kendisiyle çağrıldığında bütün işlerin ko-\nlaylaştığı isminle (İsm-i A’zam) Sana yalvarıyorum.\n\n\n\n\nİlâhî! Peygamberlerin Sana manen yaklaşmak için\nkendilerine şefaatçı kıldıkları kelimeler hürmetine\ngüçsüzlüğüme merhamet et. Günahlarımı bağışla.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 27,
-    "text": "Ey Yaratıcım ve Seyyidim (Efendim)! İhtiyacımı yerine\ngetir! İşlerimi Sana havale ediyorum.\n\n\n\n\nYa Rabbi! Hz. Muhammed’i (a.s.m.) ve burada topla-\nnan güzel isimlerini şefaatçı ederek Senden niyaz edi-\nyorum!\n\n\n\n\nYâ İlâhî! Günah ve yersiz bir bakışa varıncaya kadar\nbütün hatalarımdan dolayı tevbe etmeyi şu miskin\nkuluna lûtfeyle ve hatasından geç!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 28,
-    "text": "Beni hayır, ihlas ve takvaya muvaffak kıl ve yüce top-\nlulukla birlikte beni Firdevs cennetine yerleştir!\n\n\n\n\nHayatımda ve ölüp kabrin karanlığına vardığımda\nda bana merhametli ol ve böylece o karanlık nura\naçılsın.\n\n\n\n\nYâ İlâhî! Ne olur, Mahşerde amel sayfamı lûtfunla ak\neyle! Ve eğer hafif gelecek olursa sevap terazimi ağır\ngetir.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 29,
-    "text": "Beni, keskin olan Sırat köprüsünden koşarak geçir ve o\nbüyük Cehennem ateşinden ve içindekilerden koru!\n\n\n\n\nİşlediğim her günahtan dolayı beni affet. Çok da olsa\nbüyük günahlarımı bağışla!\n\n\n\n\nEy kadri yüce İsmi taşıyan! Bütün tehlikeli işlerden\nkurtuldun ve selâmete erdin.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 30,
-    "text": "Savaş, korkma! Harbet, çekinme! Vahşî ve yırtıcı hay-\n vanlarla dolu her yere gir!\n\n\n\n\nSaldır, kaçma! Dilediğin düşmanla mücadele et! Dört ya-\nnını kuşatmış da olsa hiçbir kralın gücünden korkma!\n\n\n\n\n Ne bir yılandan korkarsın, ne bir akrep görürsün. Ne\n de bir arslan gürleyerek sana gelir.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 31,
-    "text": "Ne bir kılıçtan, ne bir hançerin yaralamasından, ne bir\nmızraktan ve ne ortalığı almış kötülük ve tehlikeden\nkorkma!\n\n\n\n\nBunu okuyanın mükâfatı Hz. Muhammed’in (a.s.m.)\nşefaatidir. Saf saf dizilmiş hurilerle birlikte Cennette\ntoplanır.\n\n\n\n\nBil ki, Muhammed Mustafa (a.s.m.) en üstün Peyg-\namberdir. Allah’ın yeryüzüne yayılmış kullarının en\nfaziletlisidir.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 32,
-    "text": "Yüce şanından dolayı her dileğinin başında onu an,\nonu şefaatçı et ki zulüm ve tecavüzden kurtulasın.\n\n\n\n\nYâ İlâhî! Her gün, her an ve her rüzgâr estikçe o seçkin\nMustafa’ya salât eyle\n\n\n\n\nO seçilmiş Muhammed’e (a.s.m.) ve bütün Âline yer-\nyüzünün bitkileri ve kıyamete kadar esen rüzgâr ade-\ndince salât eyle!",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 33,
-    "text": "Parıldayan şimşeklerle birlikte bulutlardan dökülen\nyağmurlar adedince ve yeri göğü dolduracak kadar\nsalât eyle!\n\n\n\n\nBizzat Hz. Allah’ın ve meleklerinin ona salât ve selâm\ngetirmesi (Onun büyüklüğünü göstermesi bakımın-\ndan) sana yeter.\n\n\n\n\nO halde sen de, yıllar ve günler sürdükçe ve güneş ışık\nsaçmaya devam ettikçe, sürekli olarak ve şefaatini di-\nleyerek ona salât getir.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
-  },
-  {
-    "book": "barhout",
-    "page": 34,
-    "text": "Âl-i Hâşim’den (Haşim Oğullarından) o paklara, hacı-\n lar Kâbeyi ziyaret edip onu selâmlamaları adedince\n selâm eyle!\n\n\n\n\nYâ İlâhî! Hz. Ebû Bekir ve Ömer’den, Hz. Osman ve sarsıl-\nmaz Haydar’dan da (Allah’ın Arslanı Hz. Ali’den) razı ol!\n\n\n\n\n Aynı şekilde bütün Âl ve Ashabından, evliya ve salih-\n lerden ve bunlara tâbi herkesten razı ol!\n\n\n\n\n Bu, Hz. Muhammed’in (a.s.m.) amcasıoğlu Hz. Ali’nin\n sözleridir. Onda mahlûkât için ilimlerin özü ve sırrı\n toplanmıştır.",
-    "source": "Couche texte PDF native — turc/latin (extraction brute)",
-    "extraction": "pdf-text-layer",
-    "language": "tr-Latn"
   }
 ]
