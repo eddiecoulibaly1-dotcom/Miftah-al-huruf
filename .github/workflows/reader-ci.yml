@@ -6,9 +6,17 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      page:
+        description: 'Idrīsiyya source page to OCR (1–66)'
+        required: true
+        default: '62'
+        type: string
 jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
+    env:
+      OCR_PAGE: ${{ github.event.inputs.page || '62' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Arabic OCR runtime
@@ -17,117 +25,24 @@ jobs:
           sudo apt-get install -y tesseract-ocr tesseract-ocr-ara
           python -m pip install --upgrade pip
           python -m pip install pillow pytesseract opencv-python-headless numpy
-      - name: Verify OCR candidate helper
+      - name: Verify OCR candidate helper and workflow
         run: python -m unittest tests/test_ocr_candidate.py
-      - name: Generate page 52 OCR candidates
-        run: python data/ocr_candidate.py --image assets/idrissiya/052.jpg --book idrissiya --page 52 --output ocr-candidates/idrissiya-052.json
-      - name: Upload page 52 OCR candidates and source
+      - name: Validate target page
+        run: |
+          if ! [[ "$OCR_PAGE" =~ ^[1-9][0-9]*$ ]] || [ "$OCR_PAGE" -gt 66 ]; then
+            echo "OCR_PAGE must be an integer from 1 to 66" >&2
+            exit 1
+          fi
+          test -f "assets/idrissiya/${OCR_PAGE}.jpg"
+      - name: Generate Idrīsiyya OCR candidates
+        run: python data/ocr_candidate.py --image "assets/idrissiya/${OCR_PAGE}.jpg" --book idrissiya --page "${OCR_PAGE}" --upscale-crop-top 0.02 --output "ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json"
+      - name: Upload Idrīsiyya OCR candidates and source
         uses: actions/upload-artifact@v4
         with:
-          name: OCR-candidates-Idrissiyya-page-52
+          name: OCR-candidates-Idrissiyya-page-${{ env.OCR_PAGE }}-repository-scan
           path: |
-            ocr-candidates/idrissiya-052.json
-            assets/idrissiya/052.jpg
-          if-no-files-found: error
-      - name: Generate page 53 OCR candidates
-        run: python data/ocr_candidate.py --image assets/idrissiya/053.jpg --book idrissiya --page 53 --output ocr-candidates/idrissiya-053.json
-      - name: Upload page 53 OCR candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-53
-          path: |
-            ocr-candidates/idrissiya-053.json
-            assets/idrissiya/053.jpg
-          if-no-files-found: error
-      - name: Generate page 54 OCR candidates (5% crop)
-        run: python data/ocr_candidate.py --image assets/idrissiya/054.jpg --book idrissiya --page 54 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-054.json
-      - name: Upload page 54 OCR candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-54
-          path: |
-            ocr-candidates/idrissiya-054.json
-            assets/idrissiya/054.jpg
-          if-no-files-found: error
-      - name: Generate page 55 OCR candidates (5% crop)
-        run: python data/ocr_candidate.py --image assets/idrissiya/055.jpg --book idrissiya --page 55 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-055.json
-      - name: Upload page 55 OCR candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-55
-          path: |
-            ocr-candidates/idrissiya-055.json
-            assets/idrissiya/055.jpg
-          if-no-files-found: error
-      - name: Generate page 57 OCR candidates (5% crop)
-        run: python data/ocr_candidate.py --image assets/idrissiya/057.jpg --book idrissiya --page 57 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-057.json
-      - name: Upload page 57 OCR candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-57
-          path: |
-            ocr-candidates/idrissiya-057.json
-            assets/idrissiya/057.jpg
-          if-no-files-found: error
-      - name: Generate page 56 OCR candidates (5% crop)
-        run: python data/ocr_candidate.py --image assets/idrissiya/056.jpg --book idrissiya --page 56 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-056.json
-      - name: Upload page 56 OCR candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-56
-          path: |
-            ocr-candidates/idrissiya-056.json
-            assets/idrissiya/056.jpg
-          if-no-files-found: error
-      - name: Generate page 58 OCR candidates (repository scan)
-        run: python data/ocr_candidate.py --image assets/idrissiya/058.jpg --book idrissiya --page 58 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-058-repository-scan.json
-      - name: Upload page 58 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-58-repository-scan
-          path: |
-            ocr-candidates/idrissiya-058-repository-scan.json
-            assets/idrissiya/058.jpg
-          if-no-files-found: error
-      - name: Generate page 59 OCR candidates (repository scan)
-        run: python data/ocr_candidate.py --image assets/idrissiya/059.jpg --book idrissiya --page 59 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-059-repository-scan.json
-      - name: Upload page 59 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-59-repository-scan
-          path: |
-            ocr-candidates/idrissiya-059-repository-scan.json
-            assets/idrissiya/059.jpg
-          if-no-files-found: error
-      - name: Generate page 60 OCR candidates (repository scan)
-        run: python data/ocr_candidate.py --image assets/idrissiya/060.jpg --book idrissiya --page 60 --upscale-crop-top 0.02 --output ocr-candidates/idrissiya-060-repository-scan.json
-      - name: Upload page 60 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-60-repository-scan
-          path: |
-            ocr-candidates/idrissiya-060-repository-scan.json
-            assets/idrissiya/060.jpg
-          if-no-files-found: error
-      - name: Generate page 62 OCR candidates (repository scan)
-        run: python data/ocr_candidate.py --image assets/idrissiya/062.jpg --book idrissiya --page 62 --upscale-crop-top 0.02 --output ocr-candidates/idrissiya-062-repository-scan.json
-      - name: Upload page 62 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-62-repository-scan
-          path: |
-            ocr-candidates/idrissiya-062-repository-scan.json
-            assets/idrissiya/062.jpg
-          if-no-files-found: error
-      - name: Generate page 61 OCR candidates (repository scan)
-        run: python data/ocr_candidate.py --image assets/idrissiya/061.jpg --book idrissiya --page 61 --upscale-crop-top 0.02 --output ocr-candidates/idrissiya-061-repository-scan.json
-      - name: Upload page 61 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-61-repository-scan
-          path: |
-            ocr-candidates/idrissiya-061-repository-scan.json
-            assets/idrissiya/061.jpg
+            ocr-candidates/idrissiya-${{ env.OCR_PAGE }}-repository-scan.json
+            assets/idrissiya/${{ env.OCR_PAGE }}.jpg
           if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
