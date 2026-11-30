@@ -52,9 +52,9 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 ### Développement OCR — état au 30 novembre 2026
 
-- Idrīsiyya : **52/66 pages (78,8%)** ont maintenant un texte indexé sur la branche de développement; pages 47–55 ajoutées comme candidates OCR non vérifiées.
+- Idrīsiyya : **52/66 pages (78,8%)** ont maintenant un texte indexé sur la branche de développement; pages 47–56 ajoutées comme candidates OCR non vérifiées.
 - Pages 47–51: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. La page 50 utilise le seuil adaptatif Gaussian 35/11, PSM 6, crop supérieur 6%; confiance 87,8%, 173 mots, 8 sous 55% et 7 sous 40%. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
-- La page 41 et les pages 56–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
+- La page 41 et les pages 57–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
 
 
 ### Cycle 25 — Idrīsiyya page 51 (30 novembre 2026)
@@ -86,7 +86,7 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Tesseract 5.5.0 Arabic, seuil adaptatif Gaussian 71/22, Lanczos 2×, crop supérieur 5%, PSM 6. Candidate: **81,4% moyenne**, médiane 90%, 244 mots, 30 sous 55%, 15 sous 40%, 1 280 caractères.
 - Texte brut **non vérifié**. Aucun mot n'est corrigé ou complété. Les 30 tokens incertains sont conservés; comparez au scan et au PDF original avant citation. Le hash SHA-256 du texte est testé.
 - Le pipeline CI génère désormais les candidates page 54 et l'image source. Le helper OCR accepte un ratio de crop configurable pour le candidat agrandi.
-- Couverture Idrīsiyya : **54/66 (81,8%)**; 12 pages restent sans texte (page 41 et 56–66). Total corpus: 172/187 pages indexées (92,0%); 15 pages sans texte.
+- Couverture Idrīsiyya : **55/66 (83,3%)**; 11 pages restent sans texte (page 41 et 57–66). Total corpus: 173/187 pages indexées (92,5%); 14 pages sans texte.
 - Le build Android CI vérifie désormais l'archive APK et publie son SHA-256 avec l'artifact; la stratégie de retry Maven Central est étendue à quatre tentatives avec backoff exponentiel en cas de 429/erreur transitoire. Un premier test Python a détecté que les labels de crop restaient hardcodés à 6,5%; ils sont maintenant calculés à partir du ratio configuré (test 5% ajouté).
 
 
@@ -95,5 +95,14 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Candidate OCR brute depuis `assets/idrissiya/055.jpg` (459×679 px; hash image conservé). PDF original non disponible; scan faible contraste.
 - Tesseract 5.5.0 Arabic, Adaptive Gaussian 71/22, Lanczos 2×, crop supérieur 5%, PSM 6. Candidate: **80,3% moyenne**, médiane 91%, 244 mots, 33 sous 55%, 15 sous 40%, 1 264 caractères.
 - Candidate **non vérifiée**, sans correction/paraphrase. 33 tokens incertains conservés. Fin de page possiblement tronquée; comparez au scan/PDF original avant citation.
-- CI génère maintenant les candidates page 55 avec le crop configurable 5% et upload l'image source. Le premier test PR a échoué uniquement sur une assertion de fin de texte qui ignorait le saut de ligne OCR; l'assertion a été ajustée pour conserver les retours ligne source; la comparaison de l'avertissement de fin de page est insensible à la casse. Tesseract CI est 5.3.4; le candidat indexé a été généré localement sous 5.5.0, les résultats ne sont donc pas strictement identiques.
+- CI génère maintenant les candidates page 55 avec le crop configurable 5% et upload l'image source. Le premier test PR a échoué uniquement sur une assertion de fin de texte qui ignorait le saut de ligne OCR; l'assertion a été ajustée pour conserver les retours ligne source; la comparaison de l'avertissement de fin de page est insensible à la casse. Tesseract CI est 5.3.4; pour page 55, la candidate CI reproduit exactement le texte indexé et les métriques (80,3/91/244/33/15). Pour page 54, les scores/textes CI 5.3.4 diffèrent de la candidate locale 5.5.0.
 - Couverture Idrīsiyya : **54/66 (81,8%)**; 12 pages restent sans texte (page 41 et 56–66). Total corpus: 172/187 pages indexées (92,0%); 15 pages sans texte.
+
+
+### Cycle 30 — Idrīsiyya page 56 (30 novembre 2026)
+
+- Candidate OCR brute depuis `assets/idrissiya/056.jpg` (448×677 px; hash image conservé). PDF original non disponible; scan faible contraste.
+- Tesseract 5.5.0 Arabic, adaptive Gaussian 71/22, Lanczos 2×, crop 5%, PSM 6. Candidate: **83,3% moyenne**, médiane 91%, 252 mots, 22 sous 55%, 12 sous 40%, 1 343 caractères.
+- Texte **non vérifié**, aucune correction/paraphrase; 22 tokens incertains gardés et 12 particulièrement faibles. Source scan prioritaire.
+- CI génère candidates page 56 avec le crop configurable et upload l'image source. Le PDF original doit être retrouvé pour validation.
+- Couverture Idrīsiyya : **55/66 (83,3%)**; 11 pages restent sans texte (page 41 et 57–66). Total corpus: 173/187 pages indexées (92,5%); 14 pages sans texte.

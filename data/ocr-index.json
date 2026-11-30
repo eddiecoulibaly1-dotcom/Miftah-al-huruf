@@ -3888,8 +3888,127 @@
   {
     "book": "idrissiya",
     "page": 56,
-    "text": "",
-    "source": ""
+    "text": "وماء ورد فى رق غزال ويعلقه فى حائط جاره الشرقية ويقول يا خدام هذا\nالاسم توكلوا بإلقاء محبتى فى قلب جارى فلان فإن الله تعالى يحنن\nجاره عليه ويقلب عداوته بمحبة بإذن تعالى. وهذا الاسم جلالى يصلح\nذكرا لمن كان اممه علي قمن أكثر من ذكره نال ها يتسمناه وقد أنزله الله\nتعالى على سيدنا يحيى بن زكريا عليهما اللام فببركته رفعه الله مكانًا\nعليا. وينبغى أن يكتب هذا الاسم على حسيطان المنزل قمن كتبه على\nحبطان منزله من أولهم إلى آخرهم كلما فرغ ابتدأ بهم وهلم جر إلى أن\nيجعله سطرً! واحدًا على أربعة حيطان البيت كالحزام فإن الله تعالى\nيحرس تلك الخيطان من الهدم ونقوى الحيطان على حمل اللقبل ولا\nتنهدم ويحرس ذلك المنزل من الحية والعقترب وجميعه الهوام المزذية وهو\nمن الامماء للحترمة التى لا يخيب من اشتغل بها.. ومن كان فى مرثبة\n” ويريد اعلن منها فليواظب على ذكرهدا الاسم الشريف فى كل يرم\n. أربعمانة مرة وقى كل ليلة أريعمائة مسرة ويطلب عن الله حاجته فإنها\nتقضى :بإذن الله تعالى وإذا ذكره الفقير ارتفع قدره. وبارك الله له فى ررقه\nويصلح ذكرا للخطباء والوعاظ وغيرهما من اصحاب الكلام وإذا ذكرته\nاثرأة التى لها ضرائر وهى مهجورة كانت صاحبة القول والمشورة عند\nزوجها وعند أهله وتصير. رئيسة المنزل وإن لم تحن ذكرء فليكتب لها\nحجاب على طولها للثمائة وستين مرة وتعلقه عليها.\n\nوهذا الاسم أنزله الله تعالى على سيدنا داود عليه السلام وعلى ولده\nسليمان عليه السلام فببركة هذا الاسم الشريف رفع الله قدرهما وفوائد هذا\nالاسم كثيرة لا تخصى ولا تستقصى والله يقول الحق رهو يهدى السبيل.",
+    "source": "OCR arabe brut (Tesseract 5.5.0, image assets/idrissiya/056.jpg 448×677, recadrage haut 5%, Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 6) — non vérifié; PDF original non disponible ce cycle; comparer à l’image.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 83.3,
+    "rotationDegrees": 0,
+    "ocrMethod": "adaptive Gaussian 71/22 + Lanczos 2× upscale, crop 5%",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      448,
+      677
+    ],
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié; comparer à l’image",
+        "Source image du dépôt 448×677; PDF original non disponible ce cycle",
+        "Scan à faible contraste; erreurs possibles; image source prioritaire",
+        "22 mots sous 55% de confiance",
+        "12 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 91,
+      "wordCount": 252,
+      "lowConfidence55": 22,
+      "lowConfidence40": 12
+    },
+    "uncertainWords": [
+      {
+        "text": "ذكرا",
+        "confidence": 36
+      },
+      {
+        "text": "اممه",
+        "confidence": 50
+      },
+      {
+        "text": "علي",
+        "confidence": 25
+      },
+      {
+        "text": "قمن",
+        "confidence": 35
+      },
+      {
+        "text": "حبطان",
+        "confidence": 48
+      },
+      {
+        "text": "سطرً!",
+        "confidence": 43
+      },
+      {
+        "text": "واحدًا",
+        "confidence": 32
+      },
+      {
+        "text": "الخيطان",
+        "confidence": 43
+      },
+      {
+        "text": "الحيطان",
+        "confidence": 36
+      },
+      {
+        "text": "اللقبل",
+        "confidence": 44
+      },
+      {
+        "text": "والعقترب",
+        "confidence": 45
+      },
+      {
+        "text": "للحترمة",
+        "confidence": 51
+      },
+      {
+        "text": "”",
+        "confidence": 8
+      },
+      {
+        "text": ".",
+        "confidence": 42
+      },
+      {
+        "text": "تقضى",
+        "confidence": 44
+      },
+      {
+        "text": ":بإذن",
+        "confidence": 18
+      },
+      {
+        "text": "زوجها",
+        "confidence": 31
+      },
+      {
+        "text": "وتصير.",
+        "confidence": 35
+      },
+      {
+        "text": "رئيسة",
+        "confidence": 35
+      },
+      {
+        "text": "للثمائة",
+        "confidence": 17
+      },
+      {
+        "text": "أنزله",
+        "confidence": 49
+      },
+      {
+        "text": "السبيل.",
+        "confidence": 39
+      }
+    ],
+    "ocrTextSha256": "6ae64ec1e2e92bcfa2c107c190b583e20c5c5277a75d5c173c88db6dff9627d",
+    "sourceImageSha256": "d073b29a870a608d3c4578b8b3226c04e5212bab9c6ec99cae5c6dadbb2c9150"
   },
   {
     "book": "idrissiya",

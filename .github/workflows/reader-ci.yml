@@ -61,6 +61,16 @@ jobs:
             ocr-candidates/idrissiya-055.json
             assets/idrissiya/055.jpg
           if-no-files-found: error
+      - name: Generate page 56 OCR candidates (5% crop)
+        run: python data/ocr_candidate.py --image assets/idrissiya/056.jpg --book idrissiya --page 56 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-056.json
+      - name: Upload page 56 OCR candidates and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-56
+          path: |
+            ocr-candidates/idrissiya-056.json
+            assets/idrissiya/056.jpg
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
