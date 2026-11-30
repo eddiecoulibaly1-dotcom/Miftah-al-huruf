@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -14,6 +14,20 @@ test('native text layer quality is assessed conservatively without altering extr
 test('RTL direction follows the dominant Arabic/Latin script and falls back for neutral or tied text',()=>{assert.equal(detectTextDirection('بسم الله الرحمن الرحيم'),'rtl');assert.equal(detectTextDirection('Bonjour, texte français'),'ltr');assert.equal(detectTextDirection('123 — ?'),'auto');assert.equal(detectTextDirection('ع a'),'auto');});
 
 test('offline resource readiness is conservative and lists missing assets',()=>{const full={pdfjs:true,pdfWorker:true,tesseractApi:true,tesseractWorker:true,arabicData:true,frenchData:true,tesseractCore:true};assert.deepEqual(offlineResourceReport(full),{ready:true,missing:[]});assert.deepEqual(offlineResourceReport({pdfjs:true}),{ready:false,missing:['pdfWorker','tesseractApi','tesseractWorker','arabicData','frenchData','tesseractCore']});});
+test('offline resource validation rejects cached error pages, empty files and wrong MIME types',async()=>{
+ assert.equal(await isOfflineAssetResponseUsable(new Response('module',{status:200,headers:{'content-type':'application/javascript'}}),'https://cdn.example/module.mjs'),true);
+ assert.equal(await isOfflineAssetResponseUsable(new Response('<html>CDN error</html>',{status:200,headers:{'content-type':'text/html'}}),'https://cdn.example/module.mjs'),false);
+ assert.equal(await isOfflineAssetResponseUsable(new Response('',{status:200,headers:{'content-type':'application/javascript'}}),'https://cdn.example/module.js'),false);
+ assert.equal(await isOfflineAssetResponseUsable(new Response('not js',{status:200,headers:{'content-type':'application/json'}}),'https://cdn.example/module.js'),false);
+ assert.equal(await isOfflineAssetResponseUsable(new Response('wasm',{status:404,headers:{'content-type':'application/wasm'}}),'https://cdn.example/core.wasm'),false);
+ assert.equal(await isOfflineAssetResponseUsable({ok:true,status:200,type:'opaque',headers:{get:()=>null},clone:()=>new Response('x')},'https://cdn.example/model.gz'),false);
+});
+test('offline gzip model cache validation checks the gzip signature',async()=>{
+ const url='https://tessdata.example/ara.traineddata.gz';
+ assert.equal(await isOfflineAssetResponseUsable(new Response(new Uint8Array([0x1f,0x8b,0x08,0x00]),{status:200,headers:{'content-type':'application/gzip'}}),url),true);
+ assert.equal(await isOfflineAssetResponseUsable(new Response(new Uint8Array([0x00,0x00,0x08]),{status:200,headers:{'content-type':'application/gzip'}}),url),false);
+});
+
 
 test('PDF.js worker receives a copy and cannot detach stored PDF bytes',()=>{const source=new Uint8Array([0,1,2,255]);const workerData=clonePdfBytesForWorker(source);assert.deepEqual(workerData,source);assert.notEqual(workerData.buffer,source.buffer);workerData[0]=9;assert.equal(source[0],0);assert.deepEqual(clonePdfBytesForWorker([1,2,3]),new Uint8Array([1,2,3]));});
 
@@ -55,6 +69,12 @@ test('offline Tesseract core readiness requires a matching wrapper and WASM pair
  assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js',prefix+'tesseract-core.wasm'],prefix),false);
  assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js'],prefix),false);
  assert.equal(hasCachedTesseractCorePair(['https://other.invalid/tesseract-core.wasm.js','https://other.invalid/tesseract-core.wasm'],prefix),false);
+});
+test('Tesseract core cache matching cannot accept a different patch version',()=>{
+ const exact='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/';
+ const wrong='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.10/';
+ assert.equal(hasCachedTesseractCorePair([wrong+'tesseract-core-simd.wasm.js',wrong+'tesseract-core-simd.wasm'], 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'),false);
+ assert.equal(hasCachedTesseractCorePair([exact+'tesseract-core-simd.wasm.js',exact+'tesseract-core-simd.wasm'], 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'),true);
 });
 
 
