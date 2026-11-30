@@ -142,3 +142,9 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Page PDF 33 (numéro imprimé 32) : seuil adaptatif Gaussian 39/7, PSM 6; confiance 79.4, médiane 91, 179 tokens; 28 tokens <55, 16 <40. Candidate intégrée, texte source non réécrit.
 - Page PDF 34 (numéro imprimé 33) : CLAHE + Otsu, PSM 6; confiance 78.0, médiane 91, 207 tokens; 34 tokens <55, 23 <40. Candidate intégrée, texte source non réécrit.
 - Les deux pages sont explicitement non vérifiées, marquent les tokens faibles et demandent comparaison visuelle; aucune correction/paraphrase. Test de corpus vérifie provenance, confiance, incertitudes et absence de correction.
+
+
+## Cycle 17 — OCR Idrīsiyya pages 35–36, candidates non vérifiées (30 novembre 2026)
+- Page PDF 35 (printed 34): Arabic Tesseract 5.5.0, 180 DPI, PSM 6, adaptive Gaussian 39/7; avg 76.2, median 90, 205 tokens, 37 under 55, 24 under 40. Integrated as unverified candidate with exact output and uncertainty markers.
+- Page PDF 36 (printed 35): 180 DPI, PSM 6, Otsu; avg 77.7, median 90, 231 tokens, 33 under 55, 21 under 40. Integrated as unverified candidate with provenance.
+- No manual correction, paraphrase, or replacement of source images. Tests verify candidate metadata and that uncertainty highlighting preserves exact OCR text.
