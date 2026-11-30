@@ -105,7 +105,7 @@ test('uncertain-token highlighting preserves exact source and warns on ambiguous
  assert.equal(segments.map(s=>s.text).join(''),source);
  assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22],['merci',48]]);
  assert.equal(segments.some(s=>s.text==='لله'&&s.uncertain),false);
- assert.equal(segments.some(s=>s.text==='merci'&&s.uncertain),false);
+ assert.deepEqual(segments.filter(s=>s.text==='merci'&&s.uncertain).map(s=>s.confidence),[48]);
 });
 
 test('duplicate source words align exactly and warn all occurrences when counts are ambiguous',()=>{
