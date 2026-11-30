@@ -133,3 +133,5 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Une entrée cache invalidée est supprimée puis re-téléchargée; seules les réponses vérifiées sont stockées.
 - Vérification Tesseract core désormais réelle : wrapper JS + WASM dans cache et contenus valides; suppression des paires invalides; comparaison du préfixe de version exact (évite 5.1.1/5.1.10).
 - Tests ajoutés : 3 nouveaux tests (réponses cache invalides, signature gzip, version exacte). CI à déclencher sur le nouveau commit; aucun test Android appareil réel.
+
+- CI Run 153 exposed a Node 22 stream-tee issue: awaiting `reader.cancel()` on a cloned Response could remain pending. Cancellation is now fire-and-forget after reading the first chunk; the quality suite will be rerun.
