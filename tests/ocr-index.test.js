@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 56, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 57, barhout: 33 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
@@ -228,4 +228,39 @@ test('unprocessed neighboring page 58 remains blank instead of receiving guessed
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 58);
   assert.ok(entry);
   assert.equal(entry.text, '');
+});
+
+test('Idrissiyya page 58 OCR uses high-resolution original PDF render and retains uncertainty', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 58);
+  assert.ok(entry);
+  assert.ok(entry.text.length > 1000);
+  assert.ok(entry.text.includes('أربعون فائدة'));
+  assert.ok(entry.text.includes('يصلى العسشاء'));
+  assert.equal(entry.extraction, 'ocr-indexed');
+  assert.equal(entry.language, 'ara');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.verificationStatus, 'non vérifié');
+  assert.equal(entry.confidence, 83.2);
+  assert.equal(entry.quality.medianConfidence, 91);
+  assert.equal(entry.quality.wordCount, 203);
+  assert.equal(entry.quality.lowConfidence55, 20);
+  assert.equal(entry.quality.lowConfidence40, 13);
+  assert.equal(entry.uncertainWords.length, 20);
+  assert.ok(entry.source.includes('PDF original de la Library'));
+  assert.equal(entry.sourcePdfPage, 58);
+  assert.equal(entry.printedPage, 57);
+  assert.equal(entry.renderDpi, 300);
+  assert.equal(entry.sourcePdfSha256, '7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def');
+  assert.equal(entry.renderSha256, '1234759416dc82242e61fb16895ef0e7dd67119c40a89f5bac5b9d5ba4cfd42d');
+  assert.equal(entry.ocrTextSha256, 'c71dcb2d7264a97f7a176b8165055d872960bfea19cab80b7cedbd15af1607d0');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
+});
+
+test('page 58 confidence and uncertain-word metadata are consistent', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 58);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 20);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 13);
+  assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('20 mots sous 55%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('13 mots sous 40%')));
 });
