@@ -456,3 +456,47 @@ test('page 62 OCR uncertainty markers match exact stored thresholds', () => {
   assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 23);
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
 });
+
+
+test('Idrissiyya page 63 preserves raw OCR completeness, provenance and integrity', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 63);
+  assert.ok(entry);
+  assert.equal(entry.text.length, 1077);
+  assert.ok(entry.text.includes('ياعجيب أعجب الصنائع'));
+  assert.ok(entry.text.includes('الاسم الحادى والأربعون'));
+  assert.ok(entry.text.endsWith('وهذء أشرف الفرائد.'));
+  assert.equal(entry.extraction, 'ocr-indexed');
+  assert.equal(entry.language, 'ara');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.verificationStatus, 'non vérifié');
+  assert.equal(entry.rotationDegrees, 0);
+  assert.equal(entry.confidence, 72.6);
+  assert.equal(entry.quality.medianConfidence, 85);
+  assert.equal(entry.quality.wordCount, 205);
+  assert.equal(entry.quality.lowConfidence55, 52);
+  assert.equal(entry.quality.lowConfidence40, 24);
+  assert.equal(entry.uncertainWords.length, 52);
+  assert.equal(entry.sourceImageSha256, '9320e4efd156306ce32a7ab4e86e099596163f20e0047bade7e99bc226d220ad');
+  assert.equal(entry.repositoryImageGitBlobSha, '3facc8ce40fb923620a97a3a72d03d8774ee3228');
+  assert.equal(entry.repositoryImageBytes, 28354);
+  assert.deepEqual(entry.sourceImageDimensions, [454, 666]);
+  assert.equal(entry.ocrTextSha256, '3d72361df202b9692dc4dfc9fe72c2e6f1d8cc8d8d63f4297921da9a5fa42d8e');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
+  assert.equal(entry.quality.alternativeCandidates[0].confidence, 80.6);
+  assert.equal(entry.quality.alternativeCandidates[0].wordCount, 197);
+  assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '1e242ea4b7c05d5b7175a86e5496e00c792b132799ae2ce17adb65d9b298d3f5');
+  assert.equal(entry.quality.alternativeCandidates[1].confidence, 79.5);
+  assert.equal(entry.quality.alternativeCandidates[1].wordCount, 199);
+  assert.equal(entry.quality.alternativeCandidates[1].ocrTextSha256, '848163ae3752a54830095b8ae1c9613827cf91897d3ecbe19dd4146df749aec2');
+  assert.ok(entry.quality.flags.some(flag => flag.includes('52 mots sous 55%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('24 mots sous 40%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('PDF original haute résolution non disponible')));
+});
+
+test('page 63 uncertainty markers retain low-confidence OCR tokens without rewriting source', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 63);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 52);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 24);
+  assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
+  assert.equal(index.find(item => item.book === 'idrissiya' && item.page === 64).text, '');
+});
