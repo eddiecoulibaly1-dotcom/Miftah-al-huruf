@@ -125,3 +125,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - OCR exploratoire Arabic-only, Tesseract 5.5.0, 180 DPI, PSM 6 sur Idrīsiyya pages 32–34 : page 32 moyenne 79.9 / médiane 91 (190 mots; 30 tokens <55, 15 <40); page 33 moyenne 73.2 (52 <55); page 34 moyenne 69.8 (60 <55). Pages 33–34 restent non intégrées car plus bruitées.
 - Page 32 ajoutée comme transcription candidate, jamais corrigée manuellement, avec provenance explicite, confidence, quality.needsReview=true, et 15 tokens très faibles surlignables (<40). Le lecteur continue d'avertir de vérifier l'image source; aucun texte natif ou correction humaine n'est remplacé.
 - Un test de corpus vérifie provenance, score, nombre de marqueurs incertains et absence de champ correction.
+
+
+## Cycle 15 — cache hors ligne validé par contenu (30 novembre 2026)
+- Audit : `preloadOfflineAsset` acceptait tout résultat déjà présent dans Cache Storage sans vérifier HTTP status, type opaque, contenu vide ou page HTML d'erreur; cela pouvait afficher « prêt hors ligne » avec des ressources invalides.
+- Nouvelle validation streaming non destructive : réponse HTTP 2xx, non opaque, body non vide, MIME cohérent pour scripts/WASM, rejet HTML; modèles `.traineddata.gz` vérifiés par signature gzip. Le body original n'est pas consommé.
+- Une entrée cache invalidée est supprimée puis re-téléchargée; seules les réponses vérifiées sont stockées.
+- Vérification Tesseract core désormais réelle : wrapper JS + WASM dans cache et contenus valides; suppression des paires invalides; comparaison du préfixe de version exact (évite 5.1.1/5.1.10).
+- Tests ajoutés : 3 nouveaux tests (réponses cache invalides, signature gzip, version exacte). CI à déclencher sur le nouveau commit; aucun test Android appareil réel.
