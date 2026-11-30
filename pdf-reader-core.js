@@ -112,8 +112,8 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
 export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '', incoming = {}) {
   // Imported backups are untrusted: only a non-empty string is a correction.
   // A blank editor value is not a deletion; the explicit clear action stores null.
-  const previousRecord = previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : {};
-  const incomingRecord = incoming && typeof incoming === 'object' && !Array.isArray(incoming) ? incoming : {};
+  const previousRecord = /** @type {Record<string, any>} */ (previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : {});
+  const incomingRecord = /** @type {Record<string, any>} */ (incoming && typeof incoming === 'object' && !Array.isArray(incoming) ? incoming : {});
   const hasIncomingCorrection = typeof incomingRecord.correction === 'string' && incomingRecord.correction.trim().length > 0;
   const hasPreviousCorrection = typeof previousRecord.correction === 'string' && previousRecord.correction.trim().length > 0;
   const source = hasIncomingCorrection ? incomingRecord : hasPreviousCorrection ? previousRecord : null;
