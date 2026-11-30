@@ -1,20 +1,11 @@
 #!/usr/bin/env python3
-"""Generate raw, comparative OCR candidates from a repository page image.
-
-This script never edits the corpus index and never selects a transcription for
-publication. Each candidate preserves Tesseract output and per-word confidence.
-"""
+"""Generate raw OCR variants for a scanned page; never edits the corpus index."""
 from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import statistics
-import subprocess
+import argparse, hashlib, json, statistics
 from pathlib import Path
 from typing import Any
-
 import cv2
+import numpy as np
 import pytesseract
 from PIL import Image, ImageOps
 from pytesseract import Output
@@ -42,44 +33,46 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]]) -> dict[str, Any]:
-    summary = summarize_words(words)
-    # Text remains the raw OCR result except for Tesseract's trailing whitespace.
+def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float) -> dict[str, Any]:
     return {
-        "method": method,
-        "psm": psm,
-        "text": raw_text.strip(),
-        "direction": "rtl",
-        "language": "ara",
-        "needsHumanReview": True,
-        **summary,
+        "method": method, "psm": psm, "cropTopRatio": crop_top_ratio,
+        "text": raw_text.strip(), "direction": "rtl", "language": "ara",
+        "needsHumanReview": True, **summarize_words(words),
     }
 
 
-def prepare_page(path: Path) -> tuple[Image.Image, str]:
-    original = Image.open(path).convert("L")
-    original = ImageOps.autocontrast(original)
-    crop_top = int(original.height * 0.065)
-    cropped = original.crop((0, crop_top, original.width, original.height))
-    return cropped, hashlib.sha256(path.read_bytes()).hexdigest()
+def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
+    source = Image.open(image_path).convert("L")
+    dimensions = (source.width, source.height)
+    digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+    variants = []
+    for crop_ratio in (0.0, 0.065):
+        top = int(source.height * crop_ratio)
+        crop = ImageOps.autocontrast(source.crop((0, top, source.width, source.height)))
+        gray = np.array(crop)
+        _, otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        adaptive35 = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 35, 11)
+        adaptive51 = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 51, 17)
+        clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
+        _, clahe_otsu = cv2.threshold(clahe, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        variants.extend([
+            (f"autocontrast-crop-{crop_ratio:.3f}", crop_ratio, crop),
+            (f"otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(otsu)),
+            (f"adaptive35-11-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive35)),
+            (f"adaptive51-17-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive51)),
+            (f"clahe-otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(clahe_otsu)),
+        ])
+    return variants, digest, dimensions
 
 
 def run_candidates(path: Path, book: str, page: int) -> dict[str, Any]:
-    cropped, source_sha = prepare_page(path)
-    image = cv2.cvtColor(__import__("numpy").array(cropped), cv2.COLOR_GRAY2BGR)
-    _, otsu = cv2.threshold(cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    adaptive = cv2.adaptiveThreshold(
-        cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-        cv2.THRESH_BINARY, 35, 11
-    )
-    variants = [("otsu", otsu), ("adaptive-gaussian-35-11", adaptive)]
+    variants, source_sha, dimensions = preprocess_variants(path)
     candidates = []
-    for method, processed in variants:
-        pil_image = Image.fromarray(processed)
+    for method, crop_ratio, image in variants:
         for psm in (6, 4):
             config = f"--psm {psm}"
-            raw = pytesseract.image_to_string(pil_image, lang="ara", config=config)
-            data = pytesseract.image_to_data(pil_image, lang="ara", config=config, output_type=Output.DICT)
+            raw = pytesseract.image_to_string(image, lang="ara", config=config)
+            data = pytesseract.image_to_data(image, lang="ara", config=config, output_type=Output.DICT)
             words = []
             for index, text in enumerate(data.get("text", [])):
                 text = str(text).strip()
@@ -89,22 +82,11 @@ def run_candidates(path: Path, book: str, page: int) -> dict[str, Any]:
                     confidence = -1
                 if text:
                     words.append({"text": text, "confidence": confidence})
-            candidate = build_candidate(raw, method, psm, words)
-            candidates.append(candidate)
-    candidates.sort(
-        key=lambda c: (
-            c["meanConfidence"] if c["meanConfidence"] is not None else -1,
-            c["wordCount"],
-        ),
-        reverse=True,
-    )
+            candidates.append(build_candidate(raw, method, psm, words, crop_ratio))
+    candidates.sort(key=lambda c: (c["meanConfidence"] if c["meanConfidence"] is not None else -1, c["wordCount"]), reverse=True)
     return {
-        "book": book,
-        "page": page,
-        "image": str(path),
-        "imageSha256": source_sha,
-        "tesseractVersion": str(pytesseract.get_tesseract_version()),
-        "cropTopRatio": 0.065,
+        "book": book, "page": page, "image": str(path), "imageDimensions": list(dimensions),
+        "imageSha256": source_sha, "tesseractVersion": str(pytesseract.get_tesseract_version()),
         "note": "Candidates are raw machine output, not verified transcription. Do not merge automatically.",
         "candidates": candidates,
     }
@@ -123,7 +105,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
-    print(f"Image SHA-256: {result['imageSha256']}")
+    print(f"Image SHA-256: {result['imageSha256']} ({result['imageDimensions'][0]}x{result['imageDimensions'][1]})")
     print("Candidate ranking:")
     for item in result["candidates"]:
         print(f"- {item['method']} PSM {item['psm']}: mean={item['meanConfidence']} median={item['medianConfidence']} words={item['wordCount']} <55={item['lowConfidence55']} <40={item['lowConfidence40']}")

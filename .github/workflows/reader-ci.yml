@@ -24,12 +24,15 @@ jobs:
       - name: Generate page 52 candidate artifact (push only)
         if: github.event_name == 'push'
         run: python data/ocr_candidate.py --image assets/idrissiya/052.jpg --book idrissiya --page 52 --output ocr-candidates/idrissiya-052.json
-      - name: Upload page 52 OCR candidates
+      - name: Include page 52 source image for visual review
+        if: github.event_name == 'push'
+        run: cp assets/idrissiya/052.jpg ocr-candidates/052-source.jpg
+      - name: Upload page 52 OCR candidates and source
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: OCR-candidates-Idrissiyya-page-52
-          path: ocr-candidates/idrissiya-052.json
+          path: ocr-candidates/*
           if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
