@@ -188,3 +188,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Coverage now **49/66 pages (74.2%)**; page 41 and pages 51–66 remain without transcription.
 - Regression test verifies the raw text length, confidence, counts, provenance, RTL, flags, absence of a correction field, and exact-text-preserving uncertainty highlighting.
 - Source PDF SHA-256: `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`.
+
+
+## Cycle 25 — Idrīsiyya page 51 OCR candidate (30 novembre 2026)
+
+- Matérialisé à nouveau le PDF source original (66 pages; SHA-256 déjà vérifié dans l'audit), rendu la page 51 à 180 DPI.
+- Comparaison prétraitements : Adaptive Gaussian 35/11, PSM 6, recadrage 6,5% haut (85,5%, médiane 92%, 245 mots, 18 sous 55%, 9 sous 40%); Otsu, PSM 6, même crop (retenu : 86,7%, médiane 92%, 246 mots, 15 sous 55%, 7 sous 40%, 1 295 caractères). Une variante CLAHE/recadrage 7,5% a dégradé le rappel et n'a pas été retenue.
+- Texte OCR brut intégré avec source, direction RTL, confidence et 15 mots incertains; statut non vérifié. Aucun mot n'a été corrigé, reconstruit ou paraphrasé. Le lecteur doit permettre de comparer la transcription à l'image assets/idrissiya/051.jpg.
+- Couverture portée à **50/66 pages (75,8%)**; pages 41 et 52–66 restent à traiter.

@@ -554,3 +554,33 @@ test('Idrissiyya page 50 adds an unverified adaptive-threshold OCR candidate wit
  assert.equal(segments.map(s=>s.text).join(''),page.text);
  assert.ok(segments.some(s=>s.uncertain));
 });
+
+test('Idrissiyya page 51 adds a raw unverified Otsu OCR candidate with RTL and exact uncertainty metadata',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const page=index.find(x=>x.book==='idrissiya'&&x.page===51);
+ assert.ok(page);
+ assert.ok(page.text.length>1200);
+ assert.equal(page.confidence,86.7);
+ assert.equal(page.quality.medianConfidence,92);
+ assert.equal(page.quality.wordCount,246);
+ assert.equal(page.quality.lowConfidence55,15);
+ assert.equal(page.quality.lowConfidence40,7);
+ assert.equal(page.uncertainWords.length,15);
+ assert.equal(page.language,'ara');
+ assert.equal(page.direction,'rtl');
+ assert.equal(page.quality.needsReview,true);
+ assert.ok(page.source.includes('Tesseract 5.5.0'));
+ assert.ok(page.source.includes('180 DPI'));
+ assert.ok(page.source.includes('PSM 6'));
+ assert.ok(page.source.includes('seuil Otsu'));
+ assert.ok(page.source.includes('recadrage 6,5% haut'));
+ assert.ok(page.source.includes('non vérifié'));
+ assert.ok(page.quality.flags.includes('OCR automatique non vérifié'));
+ assert.ok(page.quality.flags.includes('OCR incomplet possible; comparer à l’image'));
+ assert.ok(page.quality.flags.includes('En-tête exclu du recadrage OCR; comparer à l’image'));
+ assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+ assert.equal(page.correction,undefined);
+ const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+ assert.equal(segments.map(s=>s.text).join(''),page.text);
+ assert.ok(segments.some(s=>s.uncertain));
+});
