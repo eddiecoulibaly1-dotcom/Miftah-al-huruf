@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -349,7 +349,9 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
   let canvas = null;
   try {
     onProgress({ status: 'Rendu de la page', progress: 0.05 });
-    const viewport = page.getViewport({ scale: 2 });
+    const baseViewport = page.getViewport({ scale: 1 });
+    const scale = computeOcrRenderScale(baseViewport.width, baseViewport.height, 2, 1800);
+    const viewport = page.getViewport({ scale });
     canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
@@ -386,8 +388,7 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
   await image.decode();
   let canvas = null;
   try {
-    const maxDimension = 1800;
-    const scale = Math.min(2, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+    const scale = computeOcrRenderScale(image.naturalWidth, image.naturalHeight, 2, 1800);
     canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
