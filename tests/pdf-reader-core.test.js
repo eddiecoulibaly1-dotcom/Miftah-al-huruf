@@ -495,3 +495,33 @@ test('Idrissiyya pages 47-48 add raw OCR candidates with documented crop methods
  assert.ok(pages[1].source.includes('PSM 6'));
  assert.ok(pages[1].source.includes('adaptatif Gaussian 35/11'));
 });
+
+test('Idrissiyya page 49 OCR candidate keeps raw text, provenance, and uncertainty flags',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const page=index.find(x=>x.book==='idrissiya'&&x.page===49);
+ assert.ok(page);
+ assert.ok(page.text.length>1200);
+ assert.equal(page.confidence,87.2);
+ assert.equal(page.quality.medianConfidence,92);
+ assert.equal(page.quality.wordCount,238);
+ assert.equal(page.quality.lowConfidence55,12);
+ assert.equal(page.quality.lowConfidence40,9);
+ assert.equal(page.uncertainWords.length,12);
+ assert.equal(page.language,'ara');
+ assert.equal(page.direction,'rtl');
+ assert.equal(page.quality.needsReview,true);
+ assert.ok(page.source.includes('Tesseract 5.5.0'));
+ assert.ok(page.source.includes('180 DPI'));
+ assert.ok(page.source.includes('PSM 6'));
+ assert.ok(page.source.includes('adaptatif Gaussian 35/11'));
+ assert.ok(page.source.includes('recadrage 6% haut'));
+ assert.ok(page.source.includes('non vérifié'));
+ assert.ok(page.quality.flags.includes('OCR automatique non vérifié'));
+ assert.ok(page.quality.flags.includes('OCR incomplet possible; comparer à l’image'));
+ assert.ok(page.quality.flags.includes('En-tête exclu du recadrage OCR; comparer à l’image'));
+ assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+ assert.equal(page.correction,undefined);
+ const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+ assert.equal(segments.map(s=>s.text).join(''),page.text);
+ assert.ok(segments.some(s=>s.uncertain));
+});
