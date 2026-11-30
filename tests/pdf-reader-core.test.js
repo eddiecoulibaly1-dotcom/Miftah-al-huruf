@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -240,6 +240,18 @@ test('incoming correction accepts only a non-empty string and sanitizes invalid 
  assert.equal(mergeCorpusCorrectionMetadata({},'OCR', {correction:{invalid:true}}).correction,null);
 });
 
+
+test('PDF page number validation is strict, 1-based, and bounded',()=>{
+ assert.equal(isValidPdfPageNumber(1,1),true);
+ assert.equal(isValidPdfPageNumber(66,66),true);
+ assert.equal(isValidPdfPageNumber(67,66),false);
+ assert.equal(isValidPdfPageNumber(0,66),false);
+ assert.equal(isValidPdfPageNumber(-1,66),false);
+ assert.equal(isValidPdfPageNumber(1.5,66),false);
+ assert.equal(isValidPdfPageNumber('1',66),false);
+ assert.equal(isValidPdfPageNumber(1,0),false);
+ assert.equal(isValidPdfPageNumber(1,NaN),false);
+});
 
 test('corpus backup page keys strictly validate book names and page bounds',()=>{
  assert.deepEqual(parseCorpusOCRKey('bourda-87'),{book:'bourda',page:87});
