@@ -413,9 +413,10 @@ test('Idrissiyya pages 39-40 OCR candidates remain unverified with crop provenan
  }
  assert.equal(page39.uncertainWords.length,64);
  assert.equal(page40.uncertainWords.length,14);
- assert.equal(page39.quality.lowConfidence40,31);
+ assert.equal(page39.quality.lowConfidence40,33);
  assert.equal(page40.quality.lowConfidence40,7);
  assert.equal(page39.quality.flags[2],'64 mots sous 55% de confiance');
+ assert.equal(page39.quality.flags[3],'33 mots sous 40% (surlignés)');
  assert.equal(page40.quality.flags[2],'14 mots sous 55% de confiance');
 });
 
