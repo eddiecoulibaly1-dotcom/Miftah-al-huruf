@@ -5005,8 +5005,220 @@
   {
     "book": "idrissiya",
     "page": 62,
-    "text": "",
-    "source": ""
+    "text": "لسوت #الأسماء الا ريسيت السهروردية\n\n5\nوومن لخواصه» أن من كتبه فى يده اليمين مرة ومثلها فى اليد اليار\nورنعها إلى إلماء ودعا الله تعالى بأى حاجة كانت قضيت بإذن الله\nيوني وهذا الاسم جلالى انزله الله تعالى على سيدنا لوط علسيه السلام\nفرك نباء الله من كل مخوف وآهلك قومه ويصلح ذكرًا لمن كان اسمه\nعبد العظيم أو من كان اسمه عيد الغنى وهر من الأسماء الخليلة الغدر\n\nفمن عرف قدره استغنى به عن غَيره-\n\n«ومئ خواصه؛ أن من كتبه فى لوح فى خشب ووضعه فى مقدم\nالركب فإن الله تعالى ينجى تلك المركب من الغرق والحرق وهو ذكر\nلارياب الحكم والحكام والعلماء وأرياب المقامات وأصحاب السجاجيد\nوهو ذكر الأوناد والاغياب والاولياء والصالحين والله ذو الفنضل العظيم\nلله أعلم.\n\nالاسم التاسع والئلاثون\n(يا قريب الجيب المدانى كل شىء قربه يا قريب »\nخاصية هذا الاسم الشريف تقدمت بعفى فرائدهء فى الاسم التاسع\n\n3\n\nوالعشرين ,\n'نمن خواصه؛ء أن من أكثر من ذكره كان مجاب الدعوة ويتبعى أن\nيذكر يعد اللدعاء وهو اسم كمالى وقد أنزله الله تعالى على سيدنا\n\nإصماعيل عليه الام مببركته غهاء الله من الذبح وامتنجيب دعازمه رهو من\nالاسماء الجليلة القدر واله أعلم",
+    "source": "OCR arabe brut (Tesseract 5.3.4, image du dépôt assets/idrissiya/062.jpg 438×651, crop haut 2%, Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 4) — non vérifié; comparer intégralement à l’image. Le PDF original haute résolution n’a pas été disponible dans ce cycle. L’image fidèle reste assets/idrissiya/062.jpg.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 75.4,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 71/22 + Lanczos 2× upscale, crop 2%, PSM 4 (scan du dépôt)",
+    "psm": 4,
+    "tesseractVersion": "5.3.4",
+    "sourceImageDimensions": [
+      438,
+      651
+    ],
+    "sourceImageSha256": "6e8cf152af14165e6bfa5ca8098537b134fe254f715d51226b4d5eb49c5ba6a2",
+    "repositoryImagePath": "assets/idrissiya/062.jpg",
+    "repositoryImageGitBlobSha": "d9850e018c5764ef3006ca84fe673c642345844a",
+    "repositoryImageDimensions": [
+      438,
+      651
+    ],
+    "repositoryImageBytes": 24700,
+    "ocrTextSha256": "eb1da4110fc9be98b11ea870d5bb7001afa44ce4bfd053c968843acd32bd71b6",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement à l’image source",
+        "Scan du dépôt assets/idrissiya/062.jpg (438×651); PDF original haute résolution non disponible dans ce cycle",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "Début en continuation; en-tête très incertain, ne pas compléter automatiquement",
+        "36 mots sous 55% de confiance",
+        "23 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 88,
+      "wordCount": 187,
+      "lowConfidence55": 36,
+      "lowConfidence40": 23,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 71/22, crop supérieur 2%, Lanczos 2×, PSM 6",
+          "confidence": 74.6,
+          "medianConfidence": 88,
+          "wordCount": 192,
+          "lowConfidence55": 38,
+          "lowConfidence40": 22,
+          "ocrTextSha256": "5c767c46305a710364bc07238217506efaad55584e76ffc3c55f26ec8d7f1a94"
+        },
+        {
+          "method": "Adaptive Gaussian 51/17, crop supérieur 0%, PSM 4",
+          "confidence": 67.6,
+          "medianConfidence": 77,
+          "wordCount": 181,
+          "lowConfidence55": 51,
+          "lowConfidence40": 28,
+          "ocrTextSha256": "7f52488c59822548eea42010d2ec5ef31c4088b0d0be970dc91dbad3ce7164a9"
+        },
+        {
+          "method": "Adaptive Gaussian 51/17, crop supérieur 6,5%, PSM 6",
+          "confidence": 66.9,
+          "medianConfidence": 77,
+          "wordCount": 189,
+          "lowConfidence55": 56,
+          "lowConfidence40": 36,
+          "ocrTextSha256": "90e85c80588d705f905558268baf855ec5f43b31f5012055bd9418a3959a5dcf"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "لسوت",
+        "confidence": 44
+      },
+      {
+        "text": "الا",
+        "confidence": 38
+      },
+      {
+        "text": "ريسيت",
+        "confidence": 38
+      },
+      {
+        "text": "السهروردية",
+        "confidence": 45
+      },
+      {
+        "text": "لخواصه»",
+        "confidence": 44
+      },
+      {
+        "text": "ورنعها",
+        "confidence": 47
+      },
+      {
+        "text": "كانت",
+        "confidence": 0
+      },
+      {
+        "text": "يوني",
+        "confidence": 35
+      },
+      {
+        "text": "فرك",
+        "confidence": 34
+      },
+      {
+        "text": "نباء",
+        "confidence": 35
+      },
+      {
+        "text": "ذكرًا",
+        "confidence": 31
+      },
+      {
+        "text": "استغنى",
+        "confidence": 54
+      },
+      {
+        "text": "غَيره-",
+        "confidence": 12
+      },
+      {
+        "text": "خواصه؛",
+        "confidence": 23
+      },
+      {
+        "text": "وأصحاب",
+        "confidence": 41
+      },
+      {
+        "text": "وهو",
+        "confidence": 50
+      },
+      {
+        "text": "الفنضل",
+        "confidence": 26
+      },
+      {
+        "text": "لله",
+        "confidence": 44
+      },
+      {
+        "text": "والئلاثون",
+        "confidence": 49
+      },
+      {
+        "text": "(يا",
+        "confidence": 0
+      },
+      {
+        "text": "قريب",
+        "confidence": 30
+      },
+      {
+        "text": "»",
+        "confidence": 30
+      },
+      {
+        "text": "فرائدهء",
+        "confidence": 41
+      },
+      {
+        "text": "3",
+        "confidence": 32
+      },
+      {
+        "text": ",",
+        "confidence": 27
+      },
+      {
+        "text": "'نمن",
+        "confidence": 22
+      },
+      {
+        "text": "ويتبعى",
+        "confidence": 39
+      },
+      {
+        "text": "يذكر",
+        "confidence": 36
+      },
+      {
+        "text": "أنزله",
+        "confidence": 37
+      },
+      {
+        "text": "إصماعيل",
+        "confidence": 52
+      },
+      {
+        "text": "الام",
+        "confidence": 0
+      },
+      {
+        "text": "وامتنجيب",
+        "confidence": 23
+      },
+      {
+        "text": "الاسماء",
+        "confidence": 21
+      },
+      {
+        "text": "القدر",
+        "confidence": 46
+      },
+      {
+        "text": "واله",
+        "confidence": 30
+      },
+      {
+        "text": "أعلم",
+        "confidence": 52
+      }
+    ]
   },
   {
     "book": "idrissiya",
