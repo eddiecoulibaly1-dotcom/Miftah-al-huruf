@@ -243,10 +243,45 @@ export function projectStoredPdfPage(page = {}) {
   };
 }
 
-/** Confirms a Tesseract core wrapper and its matching WASM binary are both cached. */
+/** Validates a cached/fetched offline asset without consuming the original response body. */
+export async function isOfflineAssetResponseUsable(response, url = '') {
+  if (!response || response.ok !== true || response.type === 'opaque') return false;
+  const status = Number(response.status);
+  if (!Number.isInteger(status) || status < 200 || status >= 300) return false;
+  const length = response.headers?.get?.('content-length');
+  if (length != null && Number(length) === 0) return false;
+
+  const cleanUrl = String(url).split(/[?#]/, 1)[0].toLowerCase();
+  const contentType = String(response.headers?.get?.('content-type') || '').toLowerCase();
+  if (contentType.includes('text/html')) return false;
+  const isScript = /\.(?:mjs|js)$/.test(cleanUrl) || cleanUrl.endsWith('+esm');
+  const isWasm = cleanUrl.endsWith('.wasm');
+  const isGzipModel = cleanUrl.endsWith('.traineddata.gz');
+  if (isScript && contentType && !/(?:javascript|ecmascript|text\/plain)/.test(contentType)) return false;
+  if (isWasm && contentType && !/(?:wasm|octet-stream)/.test(contentType)) return false;
+  if (isGzipModel && contentType && !/(?:gzip|octet-stream)/.test(contentType)) return false;
+
+  try {
+    const reader = response.clone().body?.getReader();
+    if (!reader) return false;
+    const first = await reader.read();
+    await reader.cancel().catch(() => {});
+    const chunk = first.value;
+    if (!chunk || chunk.byteLength === 0) return false;
+    if (isGzipModel && (chunk[0] !== 0x1f || chunk[1] !== 0x8b)) return false;
+    const sample = new TextDecoder().decode(chunk.slice(0, 64)).trimStart().toLowerCase();
+    if (sample.startsWith('<!doctype html') || sample.startsWith('<html')) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Confirms a Tesseract core wrapper and matching WASM are cached under the exact version prefix. */
 export function hasCachedTesseractCorePair(urls = [], prefix = '') {
   const entries = (Array.isArray(urls) ? urls : []).map(value => String(value).split(/[?#]/, 1)[0]);
-  const wrappers = entries.filter(url => url.startsWith(prefix) && /tesseract-core(?:-[a-z0-9-]+)?\.wasm\.js$/.test(url));
+  const exactPrefix = String(prefix || '').replace(/\/?$/, '/');
+  const wrappers = entries.filter(url => url.startsWith(exactPrefix) && /tesseract-core(?:-[a-z0-9-]+)?\.wasm\.js$/.test(url));
   return wrappers.some(wrapper => entries.includes(wrapper.replace(/\.js$/, '')));
 }
 
