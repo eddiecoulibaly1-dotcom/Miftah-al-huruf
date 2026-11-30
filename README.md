@@ -168,3 +168,5 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Commit workflow : `a80aff910442b66ba1eb7bfc73196df2803c4e60`. Quality/Android/OCR du head actuel restent à revalider; le Run 312 précédent concerne le commit Cycle 32 et n’est pas une validation du head Cycle 36.
 
 - Réduction du temps CI OCR : au lieu de recalculer les candidates des pages historiques 52–61 à chaque validation, le job OCR traite désormais une page cible unique. Le déclenchement manuel accepte un numéro 1–66 (par défaut 62), valide la présence du scan et upload le JSON + image après génération. Un test Python de workflow vérifie l’ordre génération/upload et les chemins d’artifact.
+
+- Correctif CI : l’échec initial du ciblage page 62 provenait des noms d’images à trois chiffres (`062.jpg`), tandis que l’entrée de workflow est numérique (`62`). Le job formate maintenant le chemin source en `%03d` tout en conservant le numéro de page normal dans le JSON. Test de régression ajouté. La première validation Quality a passé; OCR avait échoué sur ce chemin avant correction. Nouvelle CI du commit de correction en attente.
