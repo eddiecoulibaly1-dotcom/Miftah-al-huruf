@@ -177,7 +177,7 @@ test('Idrissiyya page 56 raw OCR candidate preserves source and uncertainty meta
   assert.ok(entry.source.includes('assets/idrissiya/056.jpg'));
   assert.deepEqual(entry.sourceImageDimensions, [448, 677]);
   assert.equal(entry.sourceImageSha256, 'd073b29a870a608d3c4578b8b3226c04e5212bab9c6ec99cae5c6dadbb2c9150');
-  assert.equal(entry.ocrTextSha256, '6ae64ec1e2e92bcfa2c107c190b583e20c5c5277a75d5c173c88db6dff9627d');
+  assert.equal(entry.ocrTextSha256, '6ae64ec1e2e92bcfa2c107c190b583e20c5c5277a75d5c173c88db6dff9627d0');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
 });
 
