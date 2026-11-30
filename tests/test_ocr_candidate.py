@@ -65,6 +65,18 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertTrue(all(method.startswith("rotate-ccw-90-") for method, _, _ in variants))
             self.assertEqual(len(digest), 64)
 
+    def test_reader_ci_targets_one_page_and_uploads_generated_candidate(self):
+        workflow = Path(".github/workflows/reader-ci.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("inputs:", workflow)
+        self.assertIn("OCR_PAGE:", workflow)
+        self.assertIn("OCR_PAGE must be an integer from 1 to 66", workflow)
+        generation = workflow.index("Generate Idrīsiyya OCR candidates")
+        upload = workflow.index("Upload Idrīsiyya OCR candidates and source")
+        self.assertLess(generation, upload)
+        self.assertIn('ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json', workflow)
+        self.assertIn('assets/idrissiya/${{ env.OCR_PAGE }}.jpg', workflow)
+
     def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
         summary = summarize_words([{"text": "garbage", "confidence": -1}])
         self.assertEqual(summary["wordCount"], 0)
