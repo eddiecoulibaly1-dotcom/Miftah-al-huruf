@@ -34,9 +34,11 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float) -> dict[str, Any]:
+    normalized_text = raw_text.strip()
     return {
         "method": method, "psm": psm, "cropTopRatio": crop_top_ratio,
-        "text": raw_text.strip(), "direction": "rtl", "language": "ara",
+        "text": normalized_text, "ocrTextSha256": hashlib.sha256(normalized_text.encode("utf-8")).hexdigest(),
+        "direction": "rtl", "language": "ara",
         "needsHumanReview": True, **summarize_words(words),
     }
 
