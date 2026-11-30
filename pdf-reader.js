@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -267,9 +267,10 @@ async function loadTesseract() {
 async function preloadOfflineAsset(url, label, cache) {
   try {
     const cached = await cache.match(url);
-    if (cached) return true;
+    if (cached && await isOfflineAssetResponseUsable(cached, url)) return true;
+    if (cached) await cache.delete(url);
     const response = await fetch(url, { cache: 'reload' });
-    if (!response.ok || response.type === 'opaque') return false;
+    if (!await isOfflineAssetResponseUsable(response, url)) return false;
     await cache.put(url, response.clone());
     return true;
   } catch {
@@ -280,12 +281,21 @@ async function preloadOfflineAsset(url, label, cache) {
 async function cachedTesseractCore() {
   if (!globalThis.caches) return false;
   try {
+    const exactPrefix = TESSERACT_CORE.endsWith('/') ? TESSERACT_CORE : TESSERACT_CORE + '/';
     const names = await caches.keys();
     for (const name of names) {
       const cache = await caches.open(name);
       const keys = await cache.keys();
       const urls = keys.map(key => key.url);
-      if (hasCachedTesseractCorePair(urls, TESSERACT_CORE)) return true;
+      const wrappers = urls.filter(url => url.startsWith(exactPrefix) && /tesseract-core(?:-[a-z0-9-]+)?\.wasm\.js$/.test(url));
+      for (const wrapper of wrappers) {
+        const wasm = wrapper.replace(/\.js$/, '');
+        const wrapperResponse = await cache.match(wrapper);
+        const wasmResponse = await cache.match(wasm);
+        if (await isOfflineAssetResponseUsable(wrapperResponse, wrapper) && await isOfflineAssetResponseUsable(wasmResponse, wasm)) return true;
+        await cache.delete(wrapper);
+        await cache.delete(wasm);
+      }
     }
   } catch {}
   return false;
