@@ -22,13 +22,14 @@ class OCRCandidateTest(unittest.TestCase):
 
     def test_candidate_keeps_raw_text_and_requires_manual_review(self):
         raw = "بسم الله\\n الرحمن الرحيم  "
-        candidate = build_candidate(raw, "otsu", 6, [{"text": "بسم", "confidence": 88}], 0.065)
+        candidate = build_candidate(raw, "rotate-ccw-90-otsu", 6, [{"text": "بسم", "confidence": 88}], 0.065, 90)
         self.assertEqual(candidate["text"], raw.strip())
         self.assertEqual(candidate["ocrTextSha256"], hashlib.sha256(raw.strip().encode("utf-8")).hexdigest())
         self.assertEqual(len(candidate["ocrTextSha256"]), 64)
         self.assertEqual(candidate["method"], "otsu")
         self.assertEqual(candidate["psm"], 6)
         self.assertEqual(candidate["cropTopRatio"], 0.065)
+        self.assertEqual(candidate["rotationDegrees"], 90)
         self.assertEqual(candidate["direction"], "rtl")
         self.assertEqual(candidate["language"], "ara")
         self.assertTrue(candidate["needsHumanReview"])
