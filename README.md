@@ -48,3 +48,10 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Les octets du PDF sont désormais clonés avant d'être passés à PDF.js : le worker PDF.js peut transférer/détacher son tableau, ce qui risquait de rendre les octets stockés inutilisables pour la réouverture et le rendu ultérieur. L'original reste conservé pour IndexedDB.
 - Le résultat de la préparation OCR hors connexion ne renvoie plus `ready: true` quand les ressources sont initialisées mais que le cache offline reste incomplet. `initialized` indique l'initialisation runtime, `ready`/`offlineReady` ne sont vrais que si toutes les ressources attendues sont confirmées.
 - Test de régression ajouté pour la copie des octets PDF et l'absence d'altération de la source.
+
+
+### Développement OCR — état au 30 novembre 2026
+
+- Idrīsiyya : **47/66 pages (71,2%)** ont maintenant un texte indexé sur la branche de développement; les pages 47–48 sont des candidates OCR non vérifiées ajoutées au cycle 23.
+- Pages 47–48: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
+- La page 41 et les pages 49–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
