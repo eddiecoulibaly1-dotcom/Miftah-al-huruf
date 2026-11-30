@@ -5269,7 +5269,7 @@
           "wordCount": 197,
           "lowConfidence55": 23,
           "lowConfidence40": 11,
-          "ocrTextSha256": ""
+          "ocrTextSha256": "1e242ea4b7c05d5b7175a86e5496e00c792b132799ae2ce17adb65d9b298d3f5"
         },
         {
           "method": "Adaptive Gaussian 71/22 + Lanczos 2×, crop supérieur 2%, PSM 6",
@@ -5278,7 +5278,7 @@
           "wordCount": 199,
           "lowConfidence55": 30,
           "lowConfidence40": 19,
-          "ocrTextSha256": ""
+          "ocrTextSha256": "848163ae3752a54830095b8ae1c9613827cf91897d3ecbe19dd4146df749aec2"
         }
       ]
     },
