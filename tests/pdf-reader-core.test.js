@@ -22,6 +22,16 @@ test('offline resource validation rejects cached error pages, empty files and wr
  assert.equal(await isOfflineAssetResponseUsable(new Response('wasm',{status:404,headers:{'content-type':'application/wasm'}}),'https://cdn.example/core.wasm'),false);
  assert.equal(await isOfflineAssetResponseUsable({ok:true,status:200,type:'opaque',headers:{get:()=>null},clone:()=>new Response('x')},'https://cdn.example/model.gz'),false);
 });
+test('offline asset header checks tolerate stream chunk boundaries and verify WASM magic',async()=>{
+ const splitGzip=new Response(new ReadableStream({start(controller){controller.enqueue(new Uint8Array([0x1f]));controller.enqueue(new Uint8Array([0x8b,0x08,0x00,0x01]));controller.close();}}),{status:200,headers:{'content-type':'application/gzip'}});
+ assert.equal(await isOfflineAssetResponseUsable(splitGzip,'https://tessdata.example/ara.traineddata.gz'),true);
+ const validWasm=new Response(new Uint8Array([0x00,0x61,0x73,0x6d,0x01,0x00,0x00,0x00]),{status:200,headers:{'content-type':'application/wasm'}});
+ assert.equal(await isOfflineAssetResponseUsable(validWasm,'https://cdn.example/core.wasm'),true);
+ const invalidWasm=new Response(new Uint8Array([0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00]),{status:200,headers:{'content-type':'application/wasm'}});
+ assert.equal(await isOfflineAssetResponseUsable(invalidWasm,'https://cdn.example/core.wasm'),false);
+ const shortWasm=new Response(new Uint8Array([0x00,0x61,0x73]),{status:200,headers:{'content-type':'application/wasm'}});
+ assert.equal(await isOfflineAssetResponseUsable(shortWasm,'https://cdn.example/core.wasm'),false);
+});
 test('offline gzip model cache validation checks the gzip signature',async()=>{
  const url='https://tessdata.example/ara.traineddata.gz';
  assert.equal(await isOfflineAssetResponseUsable(new Response(new Uint8Array([0x1f,0x8b,0x08,0x00]),{status:200,headers:{'content-type':'application/gzip'}}),url),true);
