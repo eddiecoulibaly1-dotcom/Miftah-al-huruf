@@ -196,3 +196,14 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Comparaison prétraitements : Adaptive Gaussian 35/11, PSM 6, recadrage 6,5% haut (85,5%, médiane 92%, 245 mots, 18 sous 55%, 9 sous 40%); Otsu, PSM 6, même crop (retenu : 86,7%, médiane 92%, 246 mots, 15 sous 55%, 7 sous 40%, 1 295 caractères). Une variante CLAHE/recadrage 7,5% a dégradé le rappel et n'a pas été retenue.
 - Texte OCR brut intégré avec source, direction RTL, confidence et 15 mots incertains; statut non vérifié. Aucun mot n'a été corrigé, reconstruit ou paraphrasé. Le lecteur doit permettre de comparer la transcription à l'image assets/idrissiya/051.jpg.
 - Couverture portée à **50/66 pages (75,8%)**; pages 41 et 52–66 restent à traiter.
+
+
+## Cycle 27 — Idrīsiyya page 53 OCR candidate (30 novembre 2026)
+
+- CI source artifact: `assets/idrissiya/053.jpg`, 692×519 px, SHA-256 `667336b4ec3908993b8a8a60511e21d0856e6a55e7e0c9c9e771b1262d06dbc1`. The scan is sideways; source was retained unchanged.
+- Added orientation-aware candidate preprocessing: landscape images are rotated 90° counter-clockwise for OCR; method names and `rotationDegrees` record the transform. Landscape candidates also evaluate PSM 3. Portrait preprocessing remains unchanged. Source dimensions and hash refer to the original image.
+- CI compared 36 variants. Highest average-confidence Otsu/PSM 3 (75.0%, 87 median) produced only 143 words and missed much of the lower text. The more complete adaptive Gaussian 71/22 + Lanczos 2×, crop 6.5%, PSM 3 candidate was selected for indexing: **71.5% mean, 84 median, 259 words, 57 <55%, 37 <40%**.
+- Raw OCR is integrated as **low-quality, unverified** text, explicitly warning that it is incomplete and error-prone. The scan remains the source; no corrections, paraphrases or reconstructed text were added. The end is truncated at the page boundary.
+- Raw OCR SHA-256: `06b9fcef109cec877ea50ec49b282c88294f6b04f754bd53c53e4b25c7ec01f5`. Source-image SHA-256 is preserved in the index. Regression tests verify both hashes, rotation, RTL, confidence/count metadata, and uncertainty counts.
+- Coverage: **52/66 (78.8%)**. Page 41 and pages 54–66 remain blank/not indexed.
+- CI Run 268 (temporary validation PR #4) Quality: **57/57 tests PASS**, OCR candidate tests PASS, Android Debug build PASS. APK artifact verified: 29,512,376 bytes, SHA-256 `42a9e01135c8f33b8935fed69554b4e0d647ec61fe15491973ddc09f0ef1fd10`. The temporary PR was closed without merging; no Production/release action.
