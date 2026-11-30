@@ -172,3 +172,14 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Correctif CI : l’échec initial du ciblage page 62 provenait des noms d’images à trois chiffres (`062.jpg`), tandis que l’entrée de workflow est numérique (`62`). Le job formate maintenant le chemin source en `%03d` tout en conservant le numéro de page normal dans le JSON. Test de régression ajouté. La première validation Quality a passé; OCR avait échoué sur ce chemin avant correction. Nouvelle CI du commit de correction en attente.
 
 - Page 62 intégrée depuis la candidate CI retenue (scan dépôt uniquement): Adaptive Gaussian 71/22, crop 2%, Lanczos 2×, PSM 4, Tesseract 5.3.4; **75,4%** moyenne, médiane 88, 187 tokens, 36 sous 55%, 23 sous 40%, 1 004 caractères. Texte brut non vérifié, début en continuation et en-tête faible; aucune correction/paraphrase. Hashes source image + OCR, blob Git, dimensions et compteurs testés. Couverture Idrīsiyya **61/66**, corpus **179/187 (95,7%)**; pages sans texte: Bourdah 78,87; Idrīsiyya 41,63–66; Barhout 1.
+
+
+### Cycle 37 — Idrīsiyya page 63 (30 novembre 2026)
+
+- OCR candidates CI du scan assets/idrissiya/063.jpg (454×666; SHA-256 9320e4efd156306ce32a7ab4e86e099596163f20e0047bade7e99bc226d220ad), Tesseract 5.3.4 Arabic, 24 variantes (12 prétraitements × PSM 4/6).
+- Candidate intégrée pour la **complétude du contenu**, pas pour le score seul: Adaptive Gaussian 51/17, crop supérieur 6,5%, PSM 6. Elle conserve l’en-tête de l’« الاسم الأربعون », les deux vers OCR et la section 41, alors que les candidates plus confiantes omettent une partie du début. Moyenne **72,6%**, médiane 85%, 205 tokens; 52 sous 55%, 24 sous 40%, 1 077 caractères.
+- Candidate **faible qualité, non vérifiée**. L’en-tête et le numéro de page sont bruités; erreurs et passages incomplets possibles. Aucun texte n’a été corrigé, paraphrasé ou complété. Comparez chaque passage au scan original; ne pas citer sans vérification.
+- Alternatives enregistrées: Adaptive 71/22 + upscale 2×, crop 2%, PSM 4 (80,6%, médiane 91, 197 tokens, 23 sous 55%, 11 sous 40%) et PSM 6 (79,5%, 199 tokens, 30 sous 55%, 19 sous 40%). Elles sont plus confiantes mais moins complètes au début.
+- PDF original haute résolution indisponible; source scan dépôt uniquement. Hash OCR brut 3d72361df202b9692dc4dfc9fe72c2e6f1d8cc8d8d63f4297921da9a5fa42d8e; Git blob de l’image 3facc8ce40fb923620a97a3a72d03d8774ee3228. Tests de provenance, hash, compteurs et tokens incertains ajoutés.
+- Couverture recalculée : Idrīsiyya **62/66 (93,9%)**; pages 41 et 64–66 restent sans texte. Corpus **180/187 (96,3%)**, 7 pages sans texte (Bourdah 78/87; Idrīsiyya 41,64–66; Barhout 1).
+- Le workflow Reader CI cible maintenant la page 63 par défaut; le job OCR reste paramétrable 1–66. Quality PASS avant intégration; CI finale du commit d’intégration en cours.
