@@ -68,5 +68,5 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 - Candidate OCR intégrée depuis l’image du dépôt `assets/idrissiya/052.jpg` (439×671 px), pas depuis le PDF source original, qui n’a pas pu être récupéré dans ce cycle.
 - Tesseract 5.3.4 Arabic : crop supérieur 6,5%, agrandissement Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 4 (meilleure candidate CI). Confiance moyenne **82,9%**, médiane 91%, 242 mots, 25 sous 55%, 13 sous 40%.
-- Candidate **non vérifiée**, avec surlignage des incertitudes; aucune correction/paraphrase. Le scan image demeure la référence et le texte peut être incomplet. Couverture : **51/66 (77,3%)**.
+- Candidate **non vérifiée**, avec surlignage des incertitudes; aucune correction/paraphrase. Le scan image demeure la référence et le texte peut être incomplet. Les SHA-256 du texte OCR brut et de l’image source sont conservés et testés. Couverture : **51/66 (77,3%)**.
 - Le pipeline de comparaison CI inclut maintenant variantes prétraitées et image source en artifact; il n’intègre jamais automatiquement un résultat OCR.

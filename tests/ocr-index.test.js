@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
@@ -37,6 +38,9 @@ test('Idrissiyya page 52 candidate has source, RTL, and review metadata', () => 
   assert.equal(entry.uncertainWords.length, 25);
   assert.ok(entry.source.includes('assets/idrissiya/052.jpg'));
   assert.ok(entry.source.includes('PDF original non disponible'));
+  assert.equal(entry.sourceImageSha256, '2e1f29e404c29404da9318c1326e075a7f919b4b47b45baf4f9436895371d7f8');
+  assert.equal(entry.ocrTextSha256, '63b243ed003943154d65108280e3cdcd1c748ea909ed754509827f9a682653a7');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
 });
 
 test('page 52 OCR confidence counts agree with stored uncertainty markers', () => {
