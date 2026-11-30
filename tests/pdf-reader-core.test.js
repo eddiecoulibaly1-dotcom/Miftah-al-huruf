@@ -22,6 +22,17 @@ test('offline resource validation rejects cached error pages, empty files and wr
  assert.equal(await isOfflineAssetResponseUsable(new Response('wasm',{status:404,headers:{'content-type':'application/wasm'}}),'https://cdn.example/core.wasm'),false);
  assert.equal(await isOfflineAssetResponseUsable({ok:true,status:200,type:'opaque',headers:{get:()=>null},clone:()=>new Response('x')},'https://cdn.example/model.gz'),false);
 });
+test('offline script cache rejects CDN error bodies even when MIME claims JavaScript',async()=>{
+ const jsonError=new Response('{"error":"not found"}',{status:200,headers:{'content-type':'application/javascript'}});
+ const textError=new Response('Not Found',{status:200,headers:{'content-type':'text/plain'}});
+ const htmlError=new Response('<html>Gateway error</html>',{status:200,headers:{'content-type':'application/javascript'}});
+ const validScript=new Response('\uFEFF/*! bundled worker */\nexport const ready=true;',{status:200,headers:{'content-type':'application/javascript'}});
+ assert.equal(await isOfflineAssetResponseUsable(jsonError,'https://cdn.example/worker.js'),false);
+ assert.equal(await isOfflineAssetResponseUsable(textError,'https://cdn.example/worker.js'),false);
+ assert.equal(await isOfflineAssetResponseUsable(htmlError,'https://cdn.example/worker.js'),false);
+ assert.equal(await isOfflineAssetResponseUsable(validScript,'https://cdn.example/worker.js'),true);
+});
+
 test('offline asset header checks tolerate stream chunk boundaries and verify WASM magic',async()=>{
  const splitGzip=new Response(new ReadableStream({start(controller){controller.enqueue(new Uint8Array([0x1f]));controller.enqueue(new Uint8Array([0x8b,0x08,0x00,0x01]));controller.close();}}),{status:200,headers:{'content-type':'application/gzip'}});
  assert.equal(await isOfflineAssetResponseUsable(splitGzip,'https://tessdata.example/ara.traineddata.gz'),true);
