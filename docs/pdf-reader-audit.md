@@ -104,3 +104,8 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - `saveCorpusOCR` transmet le record entrant au helper de fusion.
 - Deux tests de régression ajoutés (correction restaurée depuis backup; correction locale conservée si backup sans correction).
 - Main et Production inchangées; validation CI à attendre sur le commit de ce cycle.
+
+
+### Validation locale — Cycle 12
+- Smoke test Node 22 exécuté sur les trois scénarios de fusion de corrections: incoming backup correction prioritized, existing local correction retained when the incoming backup has no correction, and empty correction state. **3 assertions passed**.
+- GitHub Actions run for commit `a5afb3c97d34aee7f6f3af1b5df884afd5210dd6` was not created yet. The runtime cannot clone the repository (DNS resolution of github.com unavailable), and the available GitHub connector exposes run inspection/re-run but no workflow dispatch. Full npm checks and APK build therefore remain pending; do not claim CI success for this commit.
