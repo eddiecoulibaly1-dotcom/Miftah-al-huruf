@@ -280,6 +280,13 @@ export async function isOfflineAssetResponseUsable(response, url = '') {
     if (isWasm && (sample.length < 4 || sample[0] !== 0x00 || sample[1] !== 0x61 || sample[2] !== 0x73 || sample[3] !== 0x6d)) return false;
     const preview = new TextDecoder().decode(new Uint8Array(sample)).trimStart().toLowerCase();
     if (preview.startsWith('<!doctype html') || preview.startsWith('<html')) return false;
+    if (isScript) {
+      // Some CDNs/proxies return short JSON/plain-text error payloads with a
+      // JavaScript MIME type. Don't mark those as offline-ready scripts.
+      const scriptPreview = preview.replace(/^\\uFEFF/, '').trimStart();
+      if (/^(?:\\{\\s*["']?(?:error|errors|message|status|code|detail)\\b|\\[\\s*\\{)/.test(scriptPreview)) return false;
+      if (/^(?:not found|forbidden|unauthorized|access denied|bad gateway|service unavailable|internal server error|too many requests|upstream error|error(?:\\b|:))/i.test(scriptPreview)) return false;
+    }
     return true;
   } catch {
     return false;
