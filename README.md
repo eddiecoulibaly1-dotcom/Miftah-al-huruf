@@ -131,3 +131,12 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - SHA-256 source PDFs: Bourdah `dcefb612e6f843a6cb624873a53ed9cb6e4ddac7224d9efc90bf3598d4e91789`; Idrīsiyya `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`; Barhout `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
 - Page 58 repository-scan comparison: 447×671 image, hash `a784fbc1cd3d3263bb5731239c2c54df3f51a3debdc155446415c78062b21ab4`; best CI candidate adaptive 71/22, 2×, crop 5%, PSM 4, mean 80.9%, median 90%, 205 words, 22 under 55%, 14 under 40%. High-resolution source-PDF candidate remains slightly higher-confidence and is the one integrated.
 - CI Run 310 completed: quality 69/69, Android Debug PASS, OCR candidate pipeline 52–58 PASS. Artifact page 58 candidate digest `sha256:1fd6c0630b329a8a27084196c7cf49e0c9ecaaed3613c17e58dc69b5852996ae`.
+
+
+### Cycle 33 — Idrīsiyya page 59 (30 novembre 2026)
+
+- OCR brut retenu depuis le PDF original de la Library, page PDF 59 (page imprimée 58), rendu 300 DPI (1995×2976), Tesseract 5.5.0 Arabic, crop haut 5%, Adaptive Gaussian 71/22, PSM 6.
+- Candidate : moyenne **81,4%**, médiane 91%, 257 mots; 30 sous 55%, 22 sous 40%, 1 323 caractères. Comparaison locale additionnelle : adaptive 51/17, PSM 6 (80,9%, 251 mots, 17 sous 40%) et Otsu PSM 4 (78,9%, 250 mots). Candidate intégrée choisie pour son score moyen et sa couverture de tokens; aucun texte OCR n'est corrigé.
+- Texte **non vérifié**, début en continuation, formule initiale très incertaine et fin tronquée (« حتى إن »). Le texte source est conservé avec hashes PDF, rendu et OCR; la vue fidèle reste assets/idrissiya/059.jpg. Le Git blob SHA et les dimensions de l'image embarquée sont testés.
+- Le workflow CI ajoute les candidates page 59 depuis l'image du dépôt pour une comparaison reproductible; le PDF Library n'est pas inclus dans le repo.
+- Couverture actuelle : Idrīsiyya **58/66 (87,9%)**; pages 41 et 60–66 à traiter. Corpus **176/187 (94,1%)**, 11 pages sans texte (Bourdah 2, Idrīsiyya 8, Barhout 1).

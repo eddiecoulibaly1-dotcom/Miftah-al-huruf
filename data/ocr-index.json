@@ -4385,8 +4385,185 @@
   {
     "book": "idrissiya",
     "page": 59,
-    "text": "",
-    "source": ""
+    "text": "الأخيرة ويقرأ سورة الكوثر ألف مرة ويصلى على النبى و بأى صيئة\nكانت ألف مرة ويقرأ هذا الاسم آلف مرة ثم يقول:\nقشقلهمناسنهليجلّه ‏ فذوالعرش محمود وهذا محم\nمائة مرة لكن يقولها بجلالة ويتصور أنه نين يدى النبى يه وأنه\nحاضر فى مجه فالذى يفعل ذلك على ثلاث مراتب فإن كان حجان\nخفيفًا فما يشعر إلا والنبى يَيدٍ أمام وجهه فى اليقظة وإن كان حجابه\nثقيادٌ لا يراه إلا منامًا. وإذا تعلقت آماله بشىء وصل إليه إن كان خيرا\nفخير وإن كان شراً فشر. روى أن شابًا صالخا قال لوالدته وكانت صالحة\nإنى أريد أن أرى النبى يَديةٍ فى المنام فقالت له يا بنى لا تشرب هذه الليلة\nمن الماء فإنك تراه فأصبح الشاب المذكور وأتى أمه وقال يا أماه إنى رأيت\nهذه الليلة أنى أشرب ماء كثيراً ولم أر النبى كه فقالت يا ولدى لعلك\nنمت عشطانًا وعلقت آمالك بالماء فقال نعم قالت له يا ولدى لو علقت\nآمالك بالنبى يَييدِ كما علقت آمالك بالماء لرأنه كما رأيت الماء فانظر\nيا أخى إلى هذا المشال اللطيف وهو جار فى كل أمر من الأمور فمن\nتعلقت آماله بأمر أدركه بإذن الله تعالى والتية سابقة للعمل. وهذا الاسم\nجمالى محض ويصلح ذكرًا لممن كان اسمه محمد وقد أنزله الله على لبينا\nمحمد يَِدّ وقد ذكر لنا أن سيدنا ومولانا الشيخ محمد الخرشي المالكى\nبمصر المحروسة كان يذكر هذا الاسم فجئنا إلى مصر واجتمعنا بالشيخ\nمحمد الخرشى وتذاكرنا وإياه فى علم الأسماء والخروف قوجدتاه بحرا\nطاميًا وذلك سئة خمس وثمانين بعد الآلف فذكر لى أته عالج فى جميع\nالأسماء فما حصل له الفتوح إلا ببركة هذا الاسم الشريف حتى إن",
+    "source": "OCR arabe brut (Tesseract 5.5.0, PDF original de la Library, page PDF 59 (page imprimée 58), rendu 300 DPI 1995×2976, crop supérieur 5%, seuil adaptatif Gaussian 71/22, PSM 6) — non vérifié; comparer intégralement à l’image source. L’image du dépôt assets/idrissiya/059.jpg reste la vue fidèle dans l’app.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 81.4,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 71/22, crop supérieur 5%, rendu PDF original 300 DPI",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      1995,
+      2976
+    ],
+    "sourceImageSha256": "2d53c2e73e609f3f95869254255fc2c488d15169de3f1d7fcc8ca63546aad986",
+    "sourcePdfName": "34832145-الروضة-السندسية-في-الاسماء-الادريسية-السهرورية(2).pdf",
+    "sourcePdfSha256": "7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def",
+    "sourcePdfPage": 59,
+    "printedPage": 58,
+    "renderDpi": 300,
+    "renderSha256": "2d53c2e73e609f3f95869254255fc2c488d15169de3f1d7fcc8ca63546aad986",
+    "repositoryImagePath": "assets/idrissiya/059.jpg",
+    "repositoryImageGitBlobSha": "23f6eebd40ae2b9d94b3e382db2ace789ed1a27a",
+    "repositoryImageDimensions": [
+      449,
+      670
+    ],
+    "repositoryImageBytes": 32975,
+    "ocrTextSha256": "8a93a6838e694597d111c396bc13fa3d5f2b318648ff72aff19aafb56e0463ec",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement au PDF original",
+        "Source PDF de la Library, page 59 (page imprimée 58), rendu 300 DPI; hash source et rendu enregistrés",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "Début en continuation et fin tronquée (candidate se termine par « حتى إن »); ne pas compléter",
+        "Ligne de formule au début très incertaine; ne pas interpréter",
+        "30 mots sous 55% de confiance",
+        "22 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 91,
+      "wordCount": 257,
+      "lowConfidence55": 30,
+      "lowConfidence40": 22,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 51/17, crop 5%, PSM 6",
+          "confidence": 80.9,
+          "medianConfidence": 91,
+          "wordCount": 251,
+          "lowConfidence55": 31,
+          "lowConfidence40": 17,
+          "ocrTextSha256": "3a27a375217de01c3bec33a8424a2255f37b24cc822663ce232edf5607fb7184"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "و",
+        "confidence": 36
+      },
+      {
+        "text": "صيئة",
+        "confidence": 33
+      },
+      {
+        "text": "ويقرأ",
+        "confidence": 42
+      },
+      {
+        "text": "آلف",
+        "confidence": 38
+      },
+      {
+        "text": "قشقلهمناسنهليجلّه ‏",
+        "confidence": 20
+      },
+      {
+        "text": "فذوالعرش",
+        "confidence": 45
+      },
+      {
+        "text": "يه",
+        "confidence": 31
+      },
+      {
+        "text": "مجه",
+        "confidence": 0
+      },
+      {
+        "text": "حجان",
+        "confidence": 43
+      },
+      {
+        "text": "خفيفًا",
+        "confidence": 50
+      },
+      {
+        "text": "يَيدٍ",
+        "confidence": 0
+      },
+      {
+        "text": "ثقيادٌ",
+        "confidence": 50
+      },
+      {
+        "text": "خيرا",
+        "confidence": 27
+      },
+      {
+        "text": "شابًا",
+        "confidence": 45
+      },
+      {
+        "text": "صالخا",
+        "confidence": 35
+      },
+      {
+        "text": "صالحة",
+        "confidence": 38
+      },
+      {
+        "text": "النبى",
+        "confidence": 35
+      },
+      {
+        "text": "يَديةٍ",
+        "confidence": 0
+      },
+      {
+        "text": "المنام",
+        "confidence": 26
+      },
+      {
+        "text": "كه",
+        "confidence": 0
+      },
+      {
+        "text": "يَييدِ",
+        "confidence": 0
+      },
+      {
+        "text": "لرأنه",
+        "confidence": 0
+      },
+      {
+        "text": "والتية",
+        "confidence": 33
+      },
+      {
+        "text": "محض",
+        "confidence": 47
+      },
+      {
+        "text": "أنزله",
+        "confidence": 35
+      },
+      {
+        "text": "يَِدّ",
+        "confidence": 0
+      },
+      {
+        "text": "بمصر",
+        "confidence": 36
+      },
+      {
+        "text": "الخرشى",
+        "confidence": 32
+      },
+      {
+        "text": "الآلف",
+        "confidence": 53
+      },
+      {
+        "text": "الفتوح",
+        "confidence": 24
+      }
+    ]
   },
   {
     "book": "idrissiya",
