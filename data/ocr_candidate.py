@@ -62,6 +62,21 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
             (f"adaptive51-17-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive51)),
             (f"clahe-otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(clahe_otsu)),
         ])
+    # Extra resolution recovery on the repository's low-resolution 052.jpg.
+    # Use an odd Gaussian block size after 2x enlargement; retain the image source.
+    crop_ratio = 0.065
+    top = int(source.height * crop_ratio)
+    crop = ImageOps.autocontrast(source.crop((0, top, source.width, source.height)))
+    scaled = crop.resize((crop.width * 2, crop.height * 2), Image.Resampling.LANCZOS)
+    scaled_gray = np.array(scaled)
+    _, scaled_otsu = cv2.threshold(scaled_gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    scaled_adaptive = cv2.adaptiveThreshold(
+        scaled_gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 71, 22
+    )
+    variants.extend([
+        ("otsu-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_otsu)),
+        ("adaptive71-22-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_adaptive)),
+    ])
     return variants, digest, dimensions
 
 
