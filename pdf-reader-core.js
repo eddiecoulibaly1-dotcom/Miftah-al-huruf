@@ -12,6 +12,15 @@ export function isValidPdfPageNumber(pageNo, pageCount) {
   return Number.isInteger(pageNo) && Number.isInteger(pageCount) && pageCount > 0 && pageNo >= 1 && pageNo <= pageCount;
 }
 
+/** Compute a bounded OCR render scale to limit mobile canvas memory use. */
+export function computeOcrRenderScale(width, height, preferredScale = 2, maxDimension = 1800) {
+  const values = [width, height, preferredScale, maxDimension];
+  if (values.some(value => typeof value !== 'number' || !Number.isFinite(value) || value <= 0)) {
+    throw new RangeError('Dimensions et paramètres OCR doivent être positifs et finis.');
+  }
+  return Math.min(preferredScale, maxDimension / Math.max(width, height));
+}
+
 /** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
 export function detectTextDirection(value='') {
   const text=String(value||'');
