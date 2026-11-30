@@ -22,7 +22,8 @@ test('Idrissiyya page 52 candidate has source, RTL, and review metadata', () => 
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 52);
   assert.ok(entry);
   assert.ok(entry.text.length > 1000);
-  assert.ok(entry.text.includes('خاصية هذا الاسم الشريف'));\n  assert.ok(entry.text.includes('الاسم الثانى والثلاثون'));
+  assert.ok(entry.text.includes('خاصية هذا الاسم الشريف'));
+  assert.ok(entry.text.includes('الاسم الثانى والثلاثون'));
   assert.equal(entry.extraction, 'ocr-indexed');
   assert.equal(entry.language, 'ara');
   assert.equal(entry.direction, 'rtl');
