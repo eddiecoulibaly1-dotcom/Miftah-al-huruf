@@ -3314,7 +3314,7 @@
     "quality": {
       "needsReview": true,
       "flags": [
-        "OCR automatique non vérifié — qualité faible",
+        "OCR automatique non vérifié — faible qualité",
         "Source image du dépôt 692×519; rotation 90° antihoraire; PDF original non disponible",
         "OCR incomplet et erreurs possibles; fin de page tronquée; comparer chaque ligne à l’image",
         "57 mots sous 55% de confiance",
