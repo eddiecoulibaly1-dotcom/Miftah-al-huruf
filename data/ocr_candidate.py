@@ -33,12 +33,12 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float) -> dict[str, Any]:
+def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float, rotation_degrees: int = 0) -> dict[str, Any]:
     normalized_text = raw_text.strip()
     return {
         "method": method, "psm": psm, "cropTopRatio": crop_top_ratio,
         "text": normalized_text, "ocrTextSha256": hashlib.sha256(normalized_text.encode("utf-8")).hexdigest(),
-        "direction": "rtl", "language": "ara",
+        "rotationDegrees": rotation_degrees, "direction": "rtl", "language": "ara",
         "needsHumanReview": True, **summarize_words(words),
     }
 
@@ -47,6 +47,10 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
     source = Image.open(image_path).convert("L")
     dimensions = (source.width, source.height)
     digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+    rotation_degrees = 90 if source.width > source.height else 0
+    rotation_prefix = "rotate-ccw-90-" if rotation_degrees else ""
+    if rotation_degrees:
+        source = source.rotate(90, expand=True)
     variants = []
     for crop_ratio in (0.0, 0.065):
         top = int(source.height * crop_ratio)
@@ -58,11 +62,11 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
         clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
         _, clahe_otsu = cv2.threshold(clahe, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         variants.extend([
-            (f"autocontrast-crop-{crop_ratio:.3f}", crop_ratio, crop),
-            (f"otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(otsu)),
-            (f"adaptive35-11-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive35)),
-            (f"adaptive51-17-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive51)),
-            (f"clahe-otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(clahe_otsu)),
+            (f"{rotation_prefix}autocontrast-crop-{crop_ratio:.3f}", crop_ratio, crop),
+            (f"{rotation_prefix}otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(otsu)),
+            (f"{rotation_prefix}adaptive35-11-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive35)),
+            (f"{rotation_prefix}adaptive51-17-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(adaptive51)),
+            (f"{rotation_prefix}clahe-otsu-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(clahe_otsu)),
         ])
     # Extra resolution recovery on the repository's low-resolution 052.jpg.
     # Use an odd Gaussian block size after 2x enlargement; retain the image source.
@@ -76,17 +80,18 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
         scaled_gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 71, 22
     )
     variants.extend([
-        ("otsu-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_otsu)),
-        ("adaptive71-22-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_adaptive)),
+        (f"{rotation_prefix}otsu-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_otsu)),
+        (f"{rotation_prefix}adaptive71-22-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_adaptive)),
     ])
     return variants, digest, dimensions
 
 
 def run_candidates(path: Path, book: str, page: int) -> dict[str, Any]:
     variants, source_sha, dimensions = preprocess_variants(path)
+    rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
     candidates = []
     for method, crop_ratio, image in variants:
-        for psm in (6, 4):
+        for psm in ((3, 6, 4) if rotation_degrees else (6, 4)):
             config = f"--psm {psm}"
             raw = pytesseract.image_to_string(image, lang="ara", config=config)
             data = pytesseract.image_to_data(image, lang="ara", config=config, output_type=Output.DICT)
@@ -99,11 +104,12 @@ def run_candidates(path: Path, book: str, page: int) -> dict[str, Any]:
                     confidence = -1
                 if text:
                     words.append({"text": text, "confidence": confidence})
-            candidates.append(build_candidate(raw, method, psm, words, crop_ratio))
+            candidates.append(build_candidate(raw, method, psm, words, crop_ratio, rotation_degrees))
     candidates.sort(key=lambda c: (c["meanConfidence"] if c["meanConfidence"] is not None else -1, c["wordCount"]), reverse=True)
     return {
         "book": book, "page": page, "image": str(path), "imageDimensions": list(dimensions),
-        "imageSha256": source_sha, "tesseractVersion": str(pytesseract.get_tesseract_version()),
+        "imageSha256": source_sha, "orientationRotationDegrees": rotation_degrees,
+        "tesseractVersion": str(pytesseract.get_tesseract_version()),
         "note": "Candidates are raw machine output, not verified transcription. Do not merge automatically.",
         "candidates": candidates,
     }
