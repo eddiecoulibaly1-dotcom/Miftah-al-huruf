@@ -52,9 +52,9 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 ### Développement OCR — état au 30 novembre 2026
 
-- Idrīsiyya : **51/66 pages (77,3%)** ont maintenant un texte indexé sur la branche de développement; pages 47–51 ajoutées comme candidates OCR non vérifiées.
+- Idrīsiyya : **52/66 pages (78,8%)** ont maintenant un texte indexé sur la branche de développement; pages 47–53 ajoutées comme candidates OCR non vérifiées.
 - Pages 47–51: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. La page 50 utilise le seuil adaptatif Gaussian 35/11, PSM 6, crop supérieur 6%; confiance 87,8%, 173 mots, 8 sous 55% et 7 sous 40%. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
-- La page 41 et les pages 53–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
+- La page 41 et les pages 54–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
 
 
 ### Cycle 25 — Idrīsiyya page 51 (30 novembre 2026)
@@ -70,3 +70,11 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Tesseract 5.3.4 Arabic : crop supérieur 6,5%, agrandissement Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 4 (meilleure candidate CI). Confiance moyenne **82,9%**, médiane 91%, 242 mots, 25 sous 55%, 13 sous 40%.
 - Candidate **non vérifiée**, avec surlignage des incertitudes; aucune correction/paraphrase. Le scan image demeure la référence et le texte peut être incomplet. Les SHA-256 du texte OCR brut et de l’image source sont conservés et testés. Couverture : **51/66 (77,3%)**.
 - Le pipeline de comparaison CI inclut maintenant variantes prétraitées et image source en artifact; il n’intègre jamais automatiquement un résultat OCR.
+
+
+### Cycle 27 — Idrīsiyya page 53 (30 novembre 2026)
+
+- La page 053 du dépôt est un scan paysage 692×519 orienté de côté. Le pipeline OCR détecte les images paysage, applique une rotation 90° antihoraire pour la reconnaissance, conserve la taille/hash source et marque la rotation dans chaque candidate. Les variantes paysage évaluent aussi PSM 3.
+- Candidate intégrée : Adaptive Gaussian 71/22 + Lanczos 2×, crop haut 6,5%, PSM 3, Tesseract 5.3.4 Arabic. Confiance moyenne **71,5%**, médiane 84%, 259 mots; **57 mots sous 55% et 37 sous 40%**. Candidate non vérifiée et de faible qualité; OCR incomplet, fin de page tronquée, erreurs possibles. Le scan reste prioritaire.
+- Aucun mot n'a été corrigé, paraphrasé ou complété. Le texte brut et ses tokens incertains sont conservés; SHA-256 du texte OCR et de l'image source sont testés. Couverture : **52/66 (78,8%)**.
+- Le pipeline CI compare candidates et upload les sources OCR en artifact. L'intégration ne remplace pas la vérification humaine.
