@@ -135,3 +135,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Tests ajoutés : 3 nouveaux tests (réponses cache invalides, signature gzip, version exacte). CI à déclencher sur le nouveau commit; aucun test Android appareil réel.
 
 - CI Run 153 exposed a Node 22 stream-tee issue: awaiting `reader.cancel()` on a cloned Response could remain pending. Cancellation is now fire-and-forget after reading the first chunk; the quality suite will be rerun.
+
+
+## Cycle 16 — OCR Idrīsiyya pages 33–34, candidates non vérifiées (30 novembre 2026)
+- Matérialisation du PDF original de 66 pages (8.62 MB) et rendu local 180 DPI; Tesseract 5.5.0 arabe. Les prétraitements contrastés ont été comparés, sans correction manuelle.
+- Page PDF 33 (numéro imprimé 32) : seuil adaptatif Gaussian 39/7, PSM 6; confiance 79.4, médiane 91, 179 tokens; 28 tokens <55, 16 <40. Candidate intégrée, texte source non réécrit.
+- Page PDF 34 (numéro imprimé 33) : CLAHE + Otsu, PSM 6; confiance 78.0, médiane 91, 207 tokens; 34 tokens <55, 23 <40. Candidate intégrée, texte source non réécrit.
+- Les deux pages sont explicitement non vérifiées, marquent les tokens faibles et demandent comparaison visuelle; aucune correction/paraphrase. Test de corpus vérifie provenance, confiance, incertitudes et absence de correction.
