@@ -3032,8 +3032,59 @@
   {
     "book": "idrissiya",
     "page": 50,
-    "text": "",
-    "source": ""
+    "text": "واليسار ورفع يديه إلى السماء ودعا الله تعالى على أى حاجة قضيت بإذن\nالله تعالى. ومن ذكره كل يوم ثلثمائة وستين مرة صباحًا ومثلها مساء كان\nمجاب القول مطاع الآمر وتسخرت له جميع المخلوقات ويجيبونه إلى\nما سأل ببركة هذا الاسم الشريف.\n\n(ومن خواصه) أن من عالج الأمور ولم تظهر له ثمرة فليواظب على\nهذا الاسم الشريف فإنه ينتج عمله وتصح جميع أعماله بإذن الله تعالى\nوهذا الاسم كمالى أنزله الله تعالى على سيدنا صالح عليه السلام فببركته\nكان اسمه أحمد وخواص هذا الاسم كثيرة عزيزة واختصرناها خوفًا من\n\nفإيا مذل كل جبار بقهر عزيز سلطانه يا مذل»\n\nخاصية هذا الاسم الكريم أن من كان له عدو متمرد عاق جبار وأراد\nإذلاله فليقرأه سبعة أيام كل يوم عقب الصلوات الخمس ألف مرة ويوكل\nباسم المطلوب فإن الله يذل ذلك الجبار ذلا لا عز بعده وإن كان ييبخر\nطول القراءة فلا بأس وإذا قرأه على دابة شموس (مستعصية فى مشيها)\n\nامن خواصهة أن من ذكره وكانت نفسه متكبرة طالبة للعلو ولأقعال\nالشر فإنها تنتبى عما هى طالبة وكتابته أحسن من تلاوته وإن أردت كتابته",
+    "source": "OCR arabe automatique (Tesseract 5.5.0, 180 DPI, PSM 6, seuil adaptatif Gaussian 35/11, recadrage 6% haut, en-tête exclu) — non vérifié; comparer à l’image",
+    "confidence": 87.8,
+    "language": "ara",
+    "direction": "rtl",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "OCR incomplet possible; comparer à l’image",
+        "En-tête exclu du recadrage OCR; comparer à l’image",
+        "8 mots sous 55% de confiance",
+        "7 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 92,
+      "wordCount": 173,
+      "lowConfidence55": 8,
+      "lowConfidence40": 7
+    },
+    "uncertainWords": [
+      {
+        "text": "الآمر",
+        "confidence": 44
+      },
+      {
+        "text": "خوفًا",
+        "confidence": 34
+      },
+      {
+        "text": "فإيا",
+        "confidence": 0
+      },
+      {
+        "text": "ييبخر",
+        "confidence": 29
+      },
+      {
+        "text": "امن",
+        "confidence": 3
+      },
+      {
+        "text": "خواصهة",
+        "confidence": 14
+      },
+      {
+        "text": "ولأقعال",
+        "confidence": 32
+      },
+      {
+        "text": "تنتبى",
+        "confidence": 12
+      }
+    ]
   },
   {
     "book": "idrissiya",
