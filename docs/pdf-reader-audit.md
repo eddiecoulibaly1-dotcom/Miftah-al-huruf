@@ -109,3 +109,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 ### Validation locale — Cycle 12
 - Smoke test Node 22 exécuté sur les trois scénarios de fusion de corrections: incoming backup correction prioritized, existing local correction retained when the incoming backup has no correction, and empty correction state. **3 assertions passed**.
 - GitHub Actions run for commit `a5afb3c97d34aee7f6f3af1b5df884afd5210dd6` was not created yet. The runtime cannot clone the repository (DNS resolution of github.com unavailable), and the available GitHub connector exposes run inspection/re-run but no workflow dispatch. Full npm checks and APK build therefore remain pending; do not claim CI success for this commit.
+
+
+## Cycle 14 — validation des clés de sauvegarde et import partiel sécurisé (30 novembre 2026)
+- Ajout d'une validation stricte des clés corpus `book-page` : livres connus seulement et limites 87/66/34 pages; les clés malformées, inconnues, avec zéro/leading zero ou hors plage sont rejetées.
+- `saveCorpusOCR`, correction, clear et échec OCR refusent désormais les cibles hors corpus, empêchant l'écriture de records arbitraires dans IndexedDB.
+- Le JSON d'export est restauré via une liste explicite de champs plutôt que `Object.assign` sur l'état; les maps OCR/corrections sont filtrées, bornées et assainies (texte non-string/oversized rejeté, confidence 0–100, uncertain words valides, qualité/horodatage nettoyés, unknown fields supprimés).
+- La restauration est partielle et tolérante : pages valides restaurées indépendamment; erreurs de page comptées sans interrompre le reste du backup.
+- 3 tests de régression ajoutés : limites de page/clé, filtrage OCR map hostile/malformed, corrections map string-only.
+- Vérification appareil Android et test mode avion restent manuels; aucun merge, Production ou release.

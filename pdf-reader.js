@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -75,26 +75,30 @@ export async function listCorpusOCR() {
 }
 
 export async function saveCorpusOCR(book, page, result = {}) {
-  // Backup/import payloads are untrusted. Ignore malformed OCR records rather
-  // than aborting the entire restore or coercing objects into source text.
+  if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   const incoming = result && typeof result === 'object' && !Array.isArray(result) ? result : {};
-  const text = typeof incoming.text === 'string' ? incoming.text : '';
+  const rawText = typeof incoming.text === 'string' ? incoming.text : '';
+  const sanitized = sanitizeCorpusOCRRecord({
+    text: rawText, confidence: incoming.confidence, quality: incoming.quality,
+    uncertainWords: incoming.uncertainWords, correction: incoming.correction,
+    correctionBaseText: incoming.correctionBaseText, correctionUpdatedAt: incoming.correctionUpdatedAt,
+    ocrError: incoming.ocrError, lastOcrAttemptAt: incoming.lastOcrAttemptAt
+  });
+  if (!sanitized) throw new Error('Résultat OCR invalide ou trop volumineux.');
   const record = {
     id: 'corpus-ocr-' + book + '-' + page, type: 'corpus-ocr', book, page,
-    text, confidence: incoming.confidence ?? null,
-    quality: incoming.quality ?? null,
-    uncertainWords: Array.isArray(incoming.uncertainWords) ? incoming.uncertainWords : [],
-    ocrError: null,
+    ...sanitized, ocrError: null,
     lastOcrAttemptAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
   const existing = await getDocument(record.id);
-  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text, incoming));
+  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text, sanitized));
   await putDoc(record);
   return record;
 }
 
 /** Persist a user correction beside the OCR source in IndexedDB, independent of localStorage quota. */
 export async function saveCorpusCorrection(book, page, correction, originalText = '') {
+  if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   const id = 'corpus-ocr-' + book + '-' + page;
   const existing = await getDocument(id);
   const record = existing || { id, type: 'corpus-ocr', book, page, text: String(originalText || ''), confidence: null, quality: null, uncertainWords: [], source: 'local-ocr' };
@@ -109,6 +113,7 @@ export async function saveCorpusCorrection(book, page, correction, originalText 
 }
 
 export async function clearCorpusCorrection(book, page) {
+  if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   const id = 'corpus-ocr-' + book + '-' + page;
   const record = await getDocument(id);
   if (!record) return null;
@@ -123,6 +128,7 @@ export async function clearCorpusCorrection(book, page) {
 
 /** Persist page OCR failures without discarding previous text or manual corrections. */
 export async function saveCorpusOCRFailure(book, page, error) {
+  if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   const id = 'corpus-ocr-' + book + '-' + page;
   const record = await getDocument(id) || { id, type: 'corpus-ocr', book, page, text: '', confidence: null, quality: null, uncertainWords: [] };
   record.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);

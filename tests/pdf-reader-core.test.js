@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -197,4 +197,35 @@ test('incoming correction accepts only a non-empty string and sanitizes invalid 
  assert.equal(merged.correctionUpdatedAt,null);
  assert.equal(merged.correctionNeedsReview,false);
  assert.equal(mergeCorpusCorrectionMetadata({},'OCR', {correction:{invalid:true}}).correction,null);
+});
+
+
+test('corpus backup page keys strictly validate book names and page bounds',()=>{
+ assert.deepEqual(parseCorpusOCRKey('bourda-87'),{book:'bourda',page:87});
+ assert.deepEqual(parseCorpusOCRKey('idrissiya-66'),{book:'idrissiya',page:66});
+ assert.deepEqual(parseCorpusOCRKey('barhout-34'),{book:'barhout',page:34});
+ for(const key of ['bourda-0','bourda-88','idrissiya-67','barhout-35','barhout-01','bourda-1-extra','unknown-1','__proto__-1',null,12]) assert.equal(parseCorpusOCRKey(key),null);
+ assert.equal(isValidCorpusOCRTarget('bourda',1),true);
+ assert.equal(isValidCorpusOCRTarget('barhout',35),false);
+ assert.equal(isValidCorpusOCRTarget('bourda','1'),false);
+});
+
+test('OCR backup map accepts only valid page keys and bounded plain records',()=>{
+ const backup=JSON.parse('{"bourda-2":{"text":"Arabic OCR","confidence":88,"correction":"Verified","correctionBaseText":"Arabic OCR","correctionUpdatedAt":"2026-11-30T01:00:00Z","uncertainWords":[{"text":"نص","confidence":33}],"quality":{"needsReview":true,"flags":["low confidence"],"letterRatio":0.8},"extra":"discard"},"bourda-88":{"text":"outside corpus"},"barhout-1":{"text":{},"confidence":150},"idrissiya-32":{"text":"Recovered page"},"__proto__":{"text":"unsafe"}}');
+ const sanitized=sanitizeCorpusOCRMap(backup);
+ assert.deepEqual(Object.keys(sanitized),['bourda-2','idrissiya-32']);
+ assert.equal(sanitized['bourda-2'].correction,'Verified');
+ assert.equal(sanitized['bourda-2'].correctionNeedsReview,false);
+ assert.equal(sanitized['bourda-2'].confidence,88);
+ assert.deepEqual(sanitized['bourda-2'].uncertainWords,[{text:'نص',confidence:33}]);
+ assert.deepEqual(sanitized['bourda-2'].quality.flags,['low confidence']);
+ assert.equal('extra' in sanitized['bourda-2'],false);
+ assert.deepEqual(sanitizeCorpusOCRMap([]),{});
+ assert.equal(sanitizeCorpusOCRMap({'bourda-1':{text:'x'.repeat(120001)}})['bourda-1'],undefined);
+});
+
+test('correction backup map keeps only valid keys and string values including explicit empty text',()=>{
+ const input=JSON.parse('{"bourda-1":"Correction","barhout-34":"","idrissiya-67":"invalid page","bourda-2":12,"idrissiya-3":"valid"}');
+ assert.deepEqual(sanitizeCorpusCorrectionMap(input),{'bourda-1':'Correction','barhout-34':'','idrissiya-3':'valid'});
+ assert.deepEqual(sanitizeCorpusCorrectionMap(null),{});
 });

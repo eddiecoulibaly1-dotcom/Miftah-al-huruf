@@ -139,6 +139,84 @@ export function offlineResourceReport(resources = {}) {
 }
 
 
+/** Valid corpus OCR targets: strict book/page bounds prevent malformed backup keys. */
+const CORPUS_PAGE_LIMITS = Object.freeze({ bourda: 87, idrissiya: 66, barhout: 34 });
+
+export function isValidCorpusOCRTarget(book, page) {
+  return Object.prototype.hasOwnProperty.call(CORPUS_PAGE_LIMITS, book) &&
+    Number.isInteger(page) && page >= 1 && page <= CORPUS_PAGE_LIMITS[book];
+}
+
+export function parseCorpusOCRKey(key) {
+  if (typeof key !== 'string') return null;
+  const match = key.match(/^(bourda|idrissiya|barhout)-([1-9]\d{0,2})$/);
+  if (!match) return null;
+  const book = match[1];
+  const page = Number(match[2]);
+  return isValidCorpusOCRTarget(book, page) ? { book, page } : null;
+}
+
+function isPlainRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+    (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+
+/** Sanitizes a single backup OCR record; invalid/oversized text is rejected, never truncated. */
+export function sanitizeCorpusOCRRecord(value) {
+  if (!isPlainRecord(value) || typeof value.text !== 'string' || value.text.length > 120000) return null;
+  const text = value.text;
+  const record = { text };
+  if (typeof value.confidence === 'number' && Number.isFinite(value.confidence) && value.confidence >= 0 && value.confidence <= 100) record.confidence = value.confidence;
+  if (isPlainRecord(value.quality)) {
+    const quality = {};
+    for (const key of ['arabic','latin','digits','letters','visible','letterRatio','arabicRatio','latinRatio','confidence']) {
+      const n = value.quality[key];
+      if (typeof n === 'number' && Number.isFinite(n) && (key.endsWith('Ratio') ? n >= 0 && n <= 1 : n >= 0 && n <= 100000)) quality[key] = n;
+    }
+    if (typeof value.quality.needsReview === 'boolean') quality.needsReview = value.quality.needsReview;
+    if (Array.isArray(value.quality.flags)) quality.flags = value.quality.flags.filter(flag => typeof flag === 'string').slice(0, 30);
+    if (Object.keys(quality).length) record.quality = quality;
+  }
+  if (Array.isArray(value.uncertainWords)) {
+    record.uncertainWords = value.uncertainWords.slice(0, 1000).filter(word => isPlainRecord(word) && typeof word.text === 'string' && word.text.length <= 1000 && typeof word.confidence === 'number' && Number.isFinite(word.confidence) && word.confidence >= 0 && word.confidence <= 100).map(word => ({ text: word.text, confidence: word.confidence }));
+  }
+  if (typeof value.correction === 'string' && value.correction.trim() && value.correction.length <= 120000) {
+    record.correction = value.correction;
+    record.correctionBaseText = typeof value.correctionBaseText === 'string' && value.correctionBaseText.length <= 120000 ? value.correctionBaseText : text;
+    record.correctionNeedsReview = record.correctionBaseText !== text;
+    if (typeof value.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(value.correctionUpdatedAt))) record.correctionUpdatedAt = value.correctionUpdatedAt;
+  }
+  if (typeof value.ocrError === 'string') record.ocrError = value.ocrError.slice(0, 240);
+  if (typeof value.lastOcrAttemptAt === 'string' && Number.isFinite(Date.parse(value.lastOcrAttemptAt))) record.lastOcrAttemptAt = value.lastOcrAttemptAt;
+  return record;
+}
+
+/** Import only known corpus keys and well-formed records; hostile/malformed entries are skipped. */
+export function sanitizeCorpusOCRMap(value) {
+  if (!isPlainRecord(value)) return {};
+  const result = {};
+  for (const [key, raw] of Object.entries(value)) {
+    const target = parseCorpusOCRKey(key);
+    if (!target) continue;
+    const record = sanitizeCorpusOCRRecord(raw);
+    if (!record) continue;
+    result[key] = record;
+    if (Object.keys(result).length >= 187) break;
+  }
+  return result;
+}
+
+/** Local correction backup projection accepts strings only and valid corpus page keys. */
+export function sanitizeCorpusCorrectionMap(value) {
+  if (!isPlainRecord(value)) return {};
+  const result = {};
+  for (const [key, text] of Object.entries(value)) {
+    if (parseCorpusOCRKey(key) && typeof text === 'string' && text.length <= 120000) result[key] = text;
+    if (Object.keys(result).length >= 187) break;
+  }
+  return result;
+}
+
 /** Safe library projection: keep page diagnostics visible after documents are reopened. */
 export function projectStoredPdfPage(page = {}) {
   return {
