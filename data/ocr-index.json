@@ -5523,6 +5523,7 @@
     "quality": {
       "needsReview": true,
       "flags": [
+        "Titre de section visible « خاتمة » non reconnu par l’OCR; ne pas l’ajouter automatiquement à la transcription",
         "OCR brut non vérifié; comparer intégralement au PDF original et à l’image fidèle",
         "PDF original Library SHA-256 7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def; page PDF 64 (page imprimée 63), rendu 180 DPI 1247×1847, SHA-256 d63aae861ed2dae9c43b30951e9e757b53b52e9ae6a2dc1fa4b0902d8b3fb66e",
         "Comparaison scan du dépôt assets/idrissiya/064.jpg: candidate CI 81,9%, médiane 91%, 215 tokens, 20 sous 55%, 12 sous 40%; source scan basse résolution",
