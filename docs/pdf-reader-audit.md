@@ -170,3 +170,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Les deux pages sont ajoutées comme **OCR brut non vérifié**, avec méthode, confiance, direction RTL et mots incertains. Aucun texte n'a été corrigé, paraphrasé ou reconstruit. Les marqueurs demandent de comparer l'image avant toute citation.
 - Tests de corpus ajoutés: provenance, méthode, direction, compte de mots, seuils de confiance, absence de correction manuelle et conservation exacte du texte lors du surlignage.
 - Couverture Idrīsiyya: **47/66 pages (71,2%)**; pages 41 et 49–66 restent sans transcription. La prochaine cible est la page 49, en gardant la page 41 pour une tentative de prétraitement séparée.
+
+
+### Cycle 23.2 — OCR Idrīsiyya page 49
+
+- Page PDF 49 rendue à 180 DPI; aucune couche texte native. Tesseract 5.5.0 arabe, PSM 6, adaptatif Gaussian 35/11, recadrage 6% haut: confiance 87,2, médiane 92, 238 mots, 12 sous 55%, 9 sous 40%.
+- Candidate OCR ajoutée en brut avec provenance, RTL, liste d'incertitudes, et statut non vérifié. Les erreurs évidentes restent non corrigées; comparer à l'image source avant citation.
+- Couverture portée à **48/66 pages (72,7%)**; pages 41 et 50–66 restent sans transcription.
