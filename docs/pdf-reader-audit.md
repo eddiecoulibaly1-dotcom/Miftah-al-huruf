@@ -68,3 +68,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Direction conservée dans les métadonnées de page, projection IndexedDB et restauration de source; corrections manuelles recalculent la direction sans toucher au contenu.
 - Tests de régression pour arabe, latin, texte neutre et mélange équilibré.
 - CI Android: cache Gradle et retries bornés (3 essais) uniquement pour erreurs réseau/throttling identifiées (HTTP 429/5xx, timeout, DNS, reset). Les erreurs de compilation non transitoires échouent immédiatement.
+
+
+## Détection de couches texte PDF faibles — 30 novembre 2026
+- Ajout d'une évaluation conservatrice de la couche texte native : longueur courte, densité de lettres, caractères de remplacement et caractères de contrôle sont signalés.
+- Le texte extrait n'est jamais supprimé ni réécrit; une couche faible reste visible, mais la page est proposée comme candidate OCR. L'utilisateur peut comparer l'image originale, lancer OCR et restaurer la source.
+- La qualité est un indicateur heuristique, pas une certification linguistique; les pages numériques/tableaux peuvent être signalées pour revue.
+- Tests de régression couvrent texte français/arabe propre, couche courte, chiffres, caractères de remplacement/contrôle, conservation du texte et RTL.
+- Ajout de lint ESLint et typecheck ciblé sur le module de logique PDF pur JavaScript; CI Quality et Android incluent ces checks.

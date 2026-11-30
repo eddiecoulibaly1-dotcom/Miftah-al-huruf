@@ -33,10 +33,28 @@ export function extractUncertainWords(words = [], threshold = 55) {
     .map(word => ({ text: word.text, confidence: Math.round(word.confidence) }));
 }
 
-/** Classify a page's extracted text without altering its source. Short text layers are treated as scan candidates. */
+/** Evaluate the extracted text layer conservatively. Flags are diagnostic only and never alter text. */
+export function assessTextLayerQuality(text='') {
+  const value=String(text||'');
+  const visible=[...value].filter(char=>!/\s/u.test(char));
+  const letters=[...value].filter(char=>/\p{L}/u.test(char)).length;
+  const replacements=[...value].filter(char=>char==='\uFFFD').length;
+  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
+  const alphaRatio=visible.length?letters/visible.length:0;
+  const flags=[];
+  if(value.trim().length<20)flags.push('couche texte courte');
+  if(letters<8)flags.push('peu de lettres');
+  if(alphaRatio<0.3)flags.push('faible densité de lettres');
+  if(replacements)flags.push('caractères de remplacement');
+  if(controls)flags.push('caractères de contrôle');
+  return {needsReview:flags.length>0,flags,length:value.length,letterCount:letters,alphaRatio:Number(alphaRatio.toFixed(3))};
+}
+
+/** Classify extracted text without rewriting it; weak layers remain visible and can be OCR-reviewed. */
 export function classifyExtractedPage(text='') {
   const value=String(text||'').trim();
-  return { text:value, source:value?'pdf-text':'none', status:value.length>=8?'text':'scanned', direction:detectTextDirection(value) };
+  const quality=assessTextLayerQuality(value);
+  return {text:value,source:value?'pdf-text':'none',status:value.length>=20&&!quality.needsReview?'text':'scanned',direction:detectTextDirection(value),quality};
 }
 
 

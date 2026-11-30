@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run check
+      - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
   android-debug:
     needs: quality

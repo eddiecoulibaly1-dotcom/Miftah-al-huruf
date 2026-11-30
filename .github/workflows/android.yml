@@ -18,6 +18,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Syntax checks
         run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck core
+        run: npm run typecheck
       - name: Unit tests
         run: npm test
 
