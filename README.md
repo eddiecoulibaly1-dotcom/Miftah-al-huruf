@@ -124,3 +124,10 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - SHA-256 PDF source, rendu et texte OCR enregistrés et testés. La vue fidèle de l’app reste l’image du dépôt; l’OCR source est extrait du PDF Library haute résolution.
 - CI génère également des candidates OCR à partir de l’image du dépôt 058.jpg pour comparer le scan embarqué au candidat haute résolution; artifact dédié.
 - Audit recalculé directement sur `data/ocr-index.json`: Idrīsiyya **57/66 pages (86,4%)**; corpus **175/187 pages (93,6%)**, 12 pages sans texte (Bourdah 2, Idrīsiyya 9 dont page 41 et 59–66, Barhout 1). Les compteurs historiques des cycles 28–31 dans ce README ne sont pas parfaitement monotones; ce relevé de l’index actuel est la référence.
+
+### Cycle 32 — Source audit / CI OCR comparison (addendum)
+
+- Source PDFs audited with PyMuPDF: Bourdah 87 pages, no text layer, 87 image-only pages; Idrīsiyya 66 pages, no text layer, 66 image-only pages; Barhout 34 pages, page 1 image-only and pages 2–34 with native text. Text extraction count for Barhout: 10,611 raw characters, 10,577 after trimming each page. Earlier notes report 10,758; this audit records its extraction method and measured value.
+- SHA-256 source PDFs: Bourdah `dcefb612e6f843a6cb624873a53ed9cb6e4ddac7224d9efc90bf3598d4e91789`; Idrīsiyya `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`; Barhout `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
+- Page 58 repository-scan comparison: 447×671 image, hash `a784fbc1cd3d3263bb5731239c2c54df3f51a3debdc155446415c78062b21ab4`; best CI candidate adaptive 71/22, 2×, crop 5%, PSM 4, mean 80.9%, median 90%, 205 words, 22 under 55%, 14 under 40%. High-resolution source-PDF candidate remains slightly higher-confidence and is the one integrated.
+- CI Run 310 completed: quality 69/69, Android Debug PASS, OCR candidate pipeline 52–58 PASS. Artifact page 58 candidate digest `sha256:1fd6c0630b329a8a27084196c7cf49e0c9ecaaed3613c17e58dc69b5852996ae`.
