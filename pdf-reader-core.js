@@ -18,7 +18,30 @@ export function detectTextDirection(value='') {
 }
 
 export function normalizeSearchText(value=''){return String(value).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ى]/g,'ي').replace(/[ة]/g,'ه').normalize('NFD').replace(/[\p{M}]/gu,'').replace(/[ı]/g,'i').toLocaleLowerCase();}
-export function assessOCRQuality(text='',confidence=null){const value=String(text||'');const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;const digits=(value.match(/[0-9٠-٩]/g)||[]).length;const letters=(value.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length;const ratio=value.length?arabic/value.length:0;const flags=[];if(value.trim().length<20)flags.push('texte très court');if(ratio<0.25)flags.push('peu de caractères arabes');if(digits>=5&&digits>arabic*.35)flags.push('beaucoup de chiffres parasites');if(confidence!=null&&confidence<55)flags.push('confiance OCR basse');return {arabic,digits,letters,arabicRatio:ratio,confidence,needsReview:flags.length>0,flags};}
+export function assessOCRQuality(text='',confidence=null){
+  const value=String(text||'');
+  const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;
+  const latin=(value.match(/[\p{Script=Latin}]/gu)||[]).length;
+  const digits=(value.match(/[0-9٠-٩]/g)||[]).length;
+  const letters=arabic+latin;
+  const visible=[...value].filter(char=>!/\s/u.test(char)).length;
+  const letterRatio=visible?letters/visible:0;
+  const arabicRatio=value.length?arabic/value.length:0;
+  const latinRatio=letters?latin/letters:0;
+  const replacements=(value.match(/\uFFFD/g)||[]).length;
+  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
+  const flags=[];
+  if(value.trim().length<20)flags.push('texte très court');
+  if(visible>=20&&letterRatio<0.3)flags.push('faible densité de caractères alphabétiques');
+  // French/Latin pages are valid output from ara+fra; don't mislabel them as Arabic OCR failure.
+  if(letters>=12&&arabicRatio<0.25&&latinRatio<0.5)flags.push('faible présence de scripts linguistiques attendus');
+  if(digits>=5&&digits>letters*.35)flags.push('beaucoup de chiffres parasites');
+  if(replacements)flags.push('caractères de remplacement');
+  if(controls)flags.push('caractères de contrôle');
+  if(confidence!=null&&Number.isFinite(Number(confidence))&&Number(confidence)<55)flags.push('confiance OCR basse');
+  return {arabic,latin,digits,letters,arabicRatio,latinRatio,letterRatio,confidence,needsReview:flags.length>0,flags};
+}
+
 export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.text||'').slice(0,180)}));}
 export function extractPageText(items=[]){let out='';for(const item of items){const text=String(item?.str||'');if(!text)continue;out+=text+(item.hasEOL?'\n':' ');}return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
 

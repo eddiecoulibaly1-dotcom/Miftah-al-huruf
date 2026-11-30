@@ -84,3 +84,24 @@ test('search removes Latin diacritics and normalizes Turkish dotted/dotless I wi
  assert.deepEqual(searchPages([{page:2,text:'İmamı Ali Kerreme Allâhu Vechenin'}],'imami ali').map(result=>result.page),[2]);
  assert.equal(normalizeSearchText('ى ة'),'ي ه');
 });
+
+test('OCR quality accepts French/Latin pages from the bilingual Arabic-French OCR engine',()=>{
+ const french='Cette transcription française contient un texte complet et lisible pour vérifier la qualité.';
+ const fr=assessOCRQuality(french,88);
+ assert.equal(fr.needsReview,false);
+ assert.ok(fr.latin>fr.arabic);
+ assert.ok(!fr.flags.includes('peu de caractères arabes'));
+});
+test('OCR quality accepts Turkish/Latin native or OCR text without Arabic false warning',()=>{
+ const turkish='İmamı Ali Kerreme Allâhu Vechenin hayatı ve sözleri';
+ const tr=assessOCRQuality(turkish,82);
+ assert.equal(tr.needsReview,false);
+ assert.ok(tr.latin>0);
+});
+test('OCR quality handles mixed Arabic and French and still flags noisy pages',()=>{
+ const mixed=assessOCRQuality('بسم الله الرحمن الرحيم — Texte français lisible',86);
+ assert.equal(mixed.needsReview,false);
+ const noisy=assessOCRQuality('%%%%%% ١٢٣٤٥٦٧٨ !!!! \uFFFD',null);
+ assert.equal(noisy.needsReview,true);
+ assert.ok(noisy.flags.includes('caractères de remplacement'));
+});
