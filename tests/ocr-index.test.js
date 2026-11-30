@@ -253,7 +253,11 @@ test('Idrissiyya page 59 is raw high-resolution PDF OCR with provenance and revi
   assert.equal(entry.ocrTextSha256, '8a93a6838e694597d111c396bc13fa3d5f2b318648ff72aff19aafb56e0463ec');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
   assert.equal(entry.quality.alternativeCandidates[0].confidence, 80.9);
+  assert.equal(entry.quality.alternativeCandidates[0].medianConfidence, 91);
+  assert.equal(entry.quality.alternativeCandidates[0].wordCount, 251);
+  assert.equal(entry.quality.alternativeCandidates[0].lowConfidence55, 31);
   assert.equal(entry.quality.alternativeCandidates[0].lowConfidence40, 17);
+  assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '3a27a375217de01c3bec33a8424a2255f37b24cc822663ce232edf5607fb7184');
 });
 
 test('page 59 confidence counts and truncation flags match stored uncertainty', () => {
