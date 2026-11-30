@@ -391,10 +391,23 @@ test('Idrissiyya page 61 is raw high-resolution PDF OCR with provenance and unce
   assert.equal(entry.ocrTextSha256, 'a9247d262273679cd60f73ba140ebce915c7c1fa35eb3812f1cf524011586e08');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
   assert.equal(entry.quality.alternativeCandidates[0].confidence, 80.8);
+  assert.equal(entry.quality.alternativeCandidates[0].medianConfidence, 91);
   assert.equal(entry.quality.alternativeCandidates[0].wordCount, 177);
+  assert.equal(entry.quality.alternativeCandidates[0].lowConfidence55, 26);
   assert.equal(entry.quality.alternativeCandidates[0].lowConfidence40, 13);
+  assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '78ff913d1ff3b3f1af2fac9e06135de956494172b2fb38a958659fd7cd9f0a9d');
   assert.equal(entry.quality.alternativeCandidates[1].confidence, 78.6);
+  assert.equal(entry.quality.alternativeCandidates[1].medianConfidence, 91);
+  assert.equal(entry.quality.alternativeCandidates[1].wordCount, 171);
+  assert.equal(entry.quality.alternativeCandidates[1].lowConfidence55, 27);
+  assert.equal(entry.quality.alternativeCandidates[1].lowConfidence40, 20);
+  assert.equal(entry.quality.alternativeCandidates[1].ocrTextSha256, '875a9148a82cbc512a526ba64c0058dc43dabfabd6ab0e40738d7636a1b4bce7');
   assert.equal(entry.quality.alternativeCandidates[2].confidence, 76.7);
+  assert.equal(entry.quality.alternativeCandidates[2].medianConfidence, 90);
+  assert.equal(entry.quality.alternativeCandidates[2].wordCount, 209);
+  assert.equal(entry.quality.alternativeCandidates[2].lowConfidence55, 38);
+  assert.equal(entry.quality.alternativeCandidates[2].lowConfidence40, 22);
+  assert.equal(entry.quality.alternativeCandidates[2].ocrTextSha256, '53c1e7e9cb32d5e2cc254976e5190d2f8615828ec0fc4289949ad7ba1e91fd1c');
 });
 
 test('page 61 uncertainty counts and unrecognized title are flagged', () => {
