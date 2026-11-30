@@ -3561,8 +3561,159 @@
   {
     "book": "idrissiya",
     "page": 54,
-    "text": "",
-    "source": ""
+    "text": "لماحبه الهية والقبول ويرتفع قدره عند الناس. وإن كان خحاملاً ظهر له\nالقبوك ظهررً تامآ بإذن الله تعالى . هذا والاسم جلالى أنزله الله تعالى على\nسيدنا محمد يي قببركته كان يَف مهابًا معظمًا فى قومه وعشيرته لا يراه\nاجد إلا هابه وبرعب مته كما قال البوصيرى:\n\nكانه وهو فرد من جلالته 2 فى عسكر حين تلقاه وفى حشم\n\nوعلمه ينْةِ ليدنا عمر بن الخطاب رضى الله عنه فيسركته هابه كل\nشىه حتى الشيطان فذلك قال يبن ما سلك عمر فج إلا وسلك الشيطان\nفجاً آخر ويصلح ذكرا لمن كان اسمه عمر ولمن كان اسمه خخليل وهو من\nالأسماء الواضحة الأسرار فاحتفظ عليه فإذا لازمته لا تتركه وإلا قيخشى\nعليك من الضرر. /\n\n«ومن خواصه» أن من كان يعانى الروحانى واشتغل به فإنه لا يضره\nجن ولا إنس وتهرب الشباطين منه بإذن اللّه تعالى. ويصلح ذكرًا للملوك\n\n| وآزياب الدولة السلطانية فإنه إذا داوم عليه ملك استقام ملكه وهابته\n\nرعيته. وإذا أكثر من ذكره الملك وكان بين يديه متداعييين وهما على\nالباطل أظهر الله للملك حالهما وعرف حصقيقتهما وعرف المحق من المبطل\nيسركة هذا الاسم الشريف وقد لقناه للملك مولاى إسماعيل سلطان\nالغرب فكان يكثر من ذكره فكان معظمًا مبجلاً موقرا ذا هيبة وجلال وكان\nيغدق على يسبب ذلك لما رآه من فضلهء وكان يهابه كل من رآه ويقع فى\nقلبه الرعب. وفى سنه ثمانية عثسرة بعد الاثة والائف أنانى فى بلاد\nالغرب ثهاب من حضرة سلطان السلاطين احمد بن السلطان محمد وبيده\nأمر شرييف بطلب رجلا يكون عارفًا علم الأمسماء الروحانية وغير ذلك",
+    "source": "OCR arabe brut (Tesseract 5.5.0, image assets/idrissiya/054.jpg 465×678, recadrage haut 5%, Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 6) — non vérifié; PDF original non disponible ce cycle; comparer à l’image.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 81.4,
+    "rotationDegrees": 0,
+    "ocrMethod": "adaptive Gaussian 71/22 + Lanczos 2× upscale, crop 5%",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      465,
+      678
+    ],
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié; comparer à l’image",
+        "Source image du dépôt 465×678; PDF original non disponible ce cycle",
+        "Scan à faible contraste; erreurs possibles; image source prioritaire",
+        "30 mots sous 55% de confiance",
+        "15 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 90,
+      "wordCount": 244,
+      "lowConfidence55": 30,
+      "lowConfidence40": 15
+    },
+    "uncertainWords": [
+      {
+        "text": "خحاملاً",
+        "confidence": 53
+      },
+      {
+        "text": "القبوك",
+        "confidence": 53
+      },
+      {
+        "text": "ظهررً",
+        "confidence": 42
+      },
+      {
+        "text": "تعالى",
+        "confidence": 52
+      },
+      {
+        "text": ".",
+        "confidence": 52
+      },
+      {
+        "text": "سيدنا",
+        "confidence": 44
+      },
+      {
+        "text": "يي",
+        "confidence": 43
+      },
+      {
+        "text": "يَف",
+        "confidence": 32
+      },
+      {
+        "text": "اجد",
+        "confidence": 22
+      },
+      {
+        "text": "2",
+        "confidence": 36
+      },
+      {
+        "text": "ينْةِ",
+        "confidence": 29
+      },
+      {
+        "text": "فيسركته",
+        "confidence": 47
+      },
+      {
+        "text": "يبن",
+        "confidence": 23
+      },
+      {
+        "text": "فج",
+        "confidence": 43
+      },
+      {
+        "text": "فجاً",
+        "confidence": 44
+      },
+      {
+        "text": "خخليل",
+        "confidence": 27
+      },
+      {
+        "text": "وإلا",
+        "confidence": 53
+      },
+      {
+        "text": "الضرر.",
+        "confidence": 11
+      },
+      {
+        "text": "/",
+        "confidence": 0
+      },
+      {
+        "text": "للملوك",
+        "confidence": 37
+      },
+      {
+        "text": "وآزياب",
+        "confidence": 49
+      },
+      {
+        "text": "متداعييين",
+        "confidence": 54
+      },
+      {
+        "text": "حصقيقتهما",
+        "confidence": 41
+      },
+      {
+        "text": "الشريف",
+        "confidence": 32
+      },
+      {
+        "text": "قلبه",
+        "confidence": 0
+      },
+      {
+        "text": "الاثة",
+        "confidence": 37
+      },
+      {
+        "text": "شرييف",
+        "confidence": 34
+      },
+      {
+        "text": "عارفًا",
+        "confidence": 36
+      },
+      {
+        "text": "الأمسماء",
+        "confidence": 37
+      },
+      {
+        "text": "ذلك",
+        "confidence": 41
+      }
+    ],
+    "ocrTextSha256": "60bfe5b9dbf73b9be1bff265c85232ea664c30990354584d5239454205913ab0",
+    "sourceImageSha256": "dc1c94db175210310b17ffc7133dcde2182a8e55df621f34079eb92462a36a37"
   },
   {
     "book": "idrissiya",

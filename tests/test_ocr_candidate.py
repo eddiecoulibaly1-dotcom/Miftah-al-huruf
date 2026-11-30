@@ -46,6 +46,15 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertEqual(len(digest), 64)
             self.assertEqual(len(variants), 12)
 
+    def test_custom_upscale_crop_ratio_is_reflected_in_candidate_metadata(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "sample.jpg"
+            Image.new("L", (120, 160), 245).save(image)
+            variants, _, _ = preprocess_variants(image, 0.05)
+            candidate = next(item for item in variants if item[0] == "adaptive71-22-upscale-2x-crop-0.050")
+            self.assertEqual(candidate[1], 0.05)
+            self.assertEqual(candidate[2].size, (240, 304))
+
     def test_landscape_scan_generates_counterclockwise_rotation_variants(self):
         with TemporaryDirectory() as tmp:
             image = Path(tmp) / "landscape.jpg"

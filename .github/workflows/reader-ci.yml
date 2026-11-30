@@ -41,6 +41,16 @@ jobs:
             ocr-candidates/idrissiya-053.json
             assets/idrissiya/053.jpg
           if-no-files-found: error
+      - name: Generate page 54 OCR candidates (5% crop)
+        run: python data/ocr_candidate.py --image assets/idrissiya/054.jpg --book idrissiya --page 54 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-054.json
+      - name: Upload page 54 OCR candidates and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-54
+          path: |
+            ocr-candidates/idrissiya-054.json
+            assets/idrissiya/054.jpg
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
@@ -103,7 +113,7 @@ jobs:
         working-directory: android
         shell: bash
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             log="/tmp/gradle-assemble-$attempt.log"
             set +e
             ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"
@@ -114,16 +124,25 @@ jobs:
               echo 'Non-transient Gradle failure; stopping without retry.'
               exit "$status"
             fi
-            if [ "$attempt" -eq 3 ]; then
-              echo 'Transient repository/network failure after three attempts.'
+            if [ "$attempt" -eq 4 ]; then
+              echo 'Transient repository/network failure after four attempts.'
               exit "$status"
             fi
-            delay=$((attempt * 30))
-            echo "Transient repository/network failure; retrying in $delay seconds (attempt $attempt/3)."
+            delay=$((30 * 2 ** (attempt - 1)))
+            echo "Transient repository/network failure; retrying in $delay seconds (attempt $attempt/4)."
             sleep "$delay"
           done
+      - name: Verify APK archive and record SHA-256
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          unzip -tq "$apk"
+          sha256sum "$apk" | tee android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          stat -c 'APK size: %s bytes' "$apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Miftah-al-Huruf-debug-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error

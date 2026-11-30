@@ -12,7 +12,7 @@ Prototype mobile-first/offline reader for La Bourdah, Sirr Idrissiya, Barhout/Ce
 - PWA manifest/service worker.
 
 ## Android/APK
-This package is web/PWA source prepared for Capacitor. A compiled/signed APK is **not included** because the current build environment does not contain a working Android SDK/Gradle toolchain. To package it, put the contents in a Capacitor project, add Android, copy the web assets, and build the release APK with Android Studio/Gradle.
+This package is web/PWA source prepared for Capacitor. The development CI builds a **Debug APK artifact** on pull-request validation and verifies the archive plus SHA-256. This is a test build only; no release signing, publication, or production deployment is performed.
 
 Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.pdf` est présent comme PDF. Les trois corpus principaux sont embarqués sous forme d’images de pages; leur index OCR contient 85/87 pages de La Bourdah, 31/66 pages des Noms Idrīsiyya et 0/34 pages de Barhout. Les 71 pages sans texte OCR sont signalées comme nécessitant une transcription/OCR.
 
@@ -52,9 +52,9 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 ### Développement OCR — état au 30 novembre 2026
 
-- Idrīsiyya : **52/66 pages (78,8%)** ont maintenant un texte indexé sur la branche de développement; pages 47–53 ajoutées comme candidates OCR non vérifiées.
+- Idrīsiyya : **52/66 pages (78,8%)** ont maintenant un texte indexé sur la branche de développement; pages 47–54 ajoutées comme candidates OCR non vérifiées.
 - Pages 47–51: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. La page 50 utilise le seuil adaptatif Gaussian 35/11, PSM 6, crop supérieur 6%; confiance 87,8%, 173 mots, 8 sous 55% et 7 sous 40%. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
-- La page 41 et les pages 54–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
+- La page 41 et les pages 55–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
 
 
 ### Cycle 25 — Idrīsiyya page 51 (30 novembre 2026)
@@ -76,5 +76,15 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 - La page 053 du dépôt est un scan paysage 692×519 orienté de côté. Le pipeline OCR détecte les images paysage, applique une rotation 90° antihoraire pour la reconnaissance, conserve la taille/hash source et marque la rotation dans chaque candidate. Les variantes paysage évaluent aussi PSM 3.
 - Candidate intégrée : Adaptive Gaussian 71/22 + Lanczos 2×, crop haut 6,5%, PSM 3, Tesseract 5.3.4 Arabic. Confiance moyenne **71,5%**, médiane 84%, 259 mots; **57 mots sous 55% et 37 sous 40%**. Candidate non vérifiée et de faible qualité; OCR incomplet, fin de page tronquée, erreurs possibles. Le scan reste prioritaire.
-- Aucun mot n'a été corrigé, paraphrasé ou complété. Le texte brut et ses tokens incertains sont conservés; SHA-256 du texte OCR et de l'image source sont testés. Couverture : **52/66 (78,8%)**.
+- Aucun mot n'a été corrigé, paraphrasé ou complété. Le texte brut et ses tokens incertains sont conservés; SHA-256 du texte OCR et de l'image source sont testés. Couverture : **53/66 (80,3%)**.
 - Le pipeline CI compare candidates et upload les sources OCR en artifact. L'intégration ne remplace pas la vérification humaine.
+
+
+### Cycle 28 — Idrīsiyya page 54 (30 novembre 2026)
+
+- Candidate OCR brute intégrée à partir de `assets/idrissiya/054.jpg` (465×678 px; SHA-256 image conservé). Le PDF original n'a pas été disponible ce cycle.
+- Tesseract 5.5.0 Arabic, seuil adaptatif Gaussian 71/22, Lanczos 2×, crop supérieur 5%, PSM 6. Candidate: **81,4% moyenne**, médiane 90%, 244 mots, 30 sous 55%, 15 sous 40%, 1 280 caractères.
+- Texte brut **non vérifié**. Aucun mot n'est corrigé ou complété. Les 30 tokens incertains sont conservés; comparez au scan et au PDF original avant citation. Le hash SHA-256 du texte est testé.
+- Le pipeline CI génère désormais les candidates page 54 et l'image source. Le helper OCR accepte un ratio de crop configurable pour le candidat agrandi.
+- Couverture Idrīsiyya : **53/66 (80,3%)**; 13 pages restent sans texte (page 41 et 55–66). Total corpus: 171/187 pages indexées (91,4%); 16 pages sans texte.
+- Le build Android CI vérifie désormais l'archive APK et publie son SHA-256 avec l'artifact; la stratégie de retry Maven Central est étendue à quatre tentatives avec backoff exponentiel en cas de 429/erreur transitoire.

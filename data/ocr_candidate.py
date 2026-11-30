@@ -43,7 +43,7 @@ def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, 
     }
 
 
-def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
+def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
     source = Image.open(image_path).convert("L")
     dimensions = (source.width, source.height)
     digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
@@ -70,7 +70,7 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
         ])
     # Extra resolution recovery on the repository's low-resolution 052.jpg.
     # Use an odd Gaussian block size after 2x enlargement; retain the image source.
-    crop_ratio = 0.065
+    crop_ratio = upscale_crop_top
     top = int(source.height * crop_ratio)
     crop = ImageOps.autocontrast(source.crop((0, top, source.width, source.height)))
     scaled = crop.resize((crop.width * 2, crop.height * 2), Image.Resampling.LANCZOS)
@@ -86,8 +86,8 @@ def preprocess_variants(image_path: Path) -> tuple[list[tuple[str, float, Image.
     return variants, digest, dimensions
 
 
-def run_candidates(path: Path, book: str, page: int) -> dict[str, Any]:
-    variants, source_sha, dimensions = preprocess_variants(path)
+def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065) -> dict[str, Any]:
+    variants, source_sha, dimensions = preprocess_variants(path, upscale_crop_top)
     rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
     candidates = []
     for method, crop_ratio, image in variants:
@@ -121,10 +121,13 @@ def main() -> None:
     parser.add_argument("--book", default="idrissiya")
     parser.add_argument("--page", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--upscale-crop-top", type=float, default=0.065, help="Top crop ratio for 2x upscale candidates (0 to <1).")
     args = parser.parse_args()
+    if not 0 <= args.upscale_crop_top < 1:
+        parser.error("--upscale-crop-top must be in [0, 1)")
     if not args.image.is_file():
         raise SystemExit(f"Image source not found: {args.image}")
-    result = run_candidates(args.image, args.book, args.page)
+    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
