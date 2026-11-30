@@ -82,7 +82,7 @@ export async function saveCorpusOCR(book, page, result) {
     lastOcrAttemptAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
   const existing = await getDocument(record.id);
-  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text));
+  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text, result));
   await putDoc(record);
   return record;
 }

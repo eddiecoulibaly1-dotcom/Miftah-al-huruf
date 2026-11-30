@@ -156,3 +156,23 @@ test('search uses saved manual correction when present',()=>{
  assert.deepEqual(searchPages(pages,'corrigée'),[{page:4,preview:'Transcription corrigée'}]);
  assert.deepEqual(searchPages(pages,'source'),[]);
 });
+
+test('backup import prefers incoming correction and keeps its base/timestamp',()=>{
+ const local={text:'Old OCR',correction:'Local correction',correctionBaseText:'Old OCR',correctionUpdatedAt:'2026-11-30T01:00:00Z'};
+ const backup={text:'Refreshed OCR',correction:'Imported verified text',correctionBaseText:'Refreshed OCR',correctionUpdatedAt:'2026-11-30T02:00:00Z'};
+ const merged=mergeCorpusCorrectionMetadata(local,'Refreshed OCR',backup);
+ assert.equal(merged.correction,'Imported verified text');
+ assert.equal(merged.correctionBaseText,'Refreshed OCR');
+ assert.equal(merged.correctionUpdatedAt,backup.correctionUpdatedAt);
+ assert.equal(merged.correctionNeedsReview,false);
+});
+
+test('OCR backup without a correction does not erase an existing local correction',()=>{
+ const local={text:'Old OCR',correction:'Human verified',correctionBaseText:'Old OCR',correctionUpdatedAt:'2026-11-30T01:00:00Z'};
+ const incoming={text:'New OCR',correction:null};
+ const merged=mergeCorpusCorrectionMetadata(local,'New OCR',incoming);
+ assert.equal(merged.correction,'Human verified');
+ assert.equal(merged.correctionBaseText,'Old OCR');
+ assert.equal(merged.correctionUpdatedAt,local.correctionUpdatedAt);
+ assert.equal(merged.correctionNeedsReview,true);
+});

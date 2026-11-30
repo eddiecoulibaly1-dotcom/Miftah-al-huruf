@@ -109,15 +109,21 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
 }
 
 /** Preserve the corpus correction separately and flag when a refreshed OCR no longer matches its saved base. */
-export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '') {
-  if (previous?.correction == null) {
+export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '', incoming = {}) {
+  // Imported backups may carry a newer correction than the local IndexedDB record.
+  // Prefer a non-null correction in the incoming record; otherwise retain the
+  // existing local correction so an OCR refresh or correction-free backup does
+  // not erase verified user work.
+  const hasIncomingCorrection = incoming?.correction != null;
+  const source = hasIncomingCorrection ? incoming : previous;
+  if (source?.correction == null) {
     return { correction: null, correctionBaseText: null, correctionUpdatedAt: null, correctionNeedsReview: false };
   }
-  const baseText = String(previous.correctionBaseText ?? previous.text ?? '');
+  const baseText = String(source.correctionBaseText ?? source.text ?? (hasIncomingCorrection ? newOCRText : previous.text ?? ''));
   return {
-    correction: String(previous.correction),
+    correction: String(source.correction),
     correctionBaseText: baseText,
-    correctionUpdatedAt: previous.correctionUpdatedAt ?? null,
+    correctionUpdatedAt: source.correctionUpdatedAt ?? null,
     correctionNeedsReview: baseText !== String(newOCRText ?? '')
   };
 }

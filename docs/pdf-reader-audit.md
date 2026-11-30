@@ -95,3 +95,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Après sauvegarde d’une correction OCR de page du corpus, l’UI met à jour immédiatement le cache local IndexedDB en mémoire, pour afficher la date et l’état de revue sans attendre un rechargement.
 - Après restauration du texte OCR, l’UI remplace également son état local par le record nettoyé, évitant d’afficher une correction ou une alerte périmée.
 - Aucun texte source/OCR n’est modifié par ces opérations de synchronisation.
+
+
+## Cycle 12 — restauration des corrections depuis les sauvegardes (30 novembre 2026)
+- Audit de la fonction d'import de sauvegarde: elle ré-enregistrait les records OCR via `saveCorpusOCR`, mais cette fonction ne prenait pas en compte les corrections manuelles présentes dans le record importé. Une correction présente dans un backup pouvait donc être ignorée si IndexedDB local n'en contenait pas déjà une.
+- `mergeCorpusCorrectionMetadata` accepte maintenant un record entrant: une correction non-null provenant du backup est prioritaire, avec conservation de sa base et de son timestamp; si le backup n'apporte pas de correction, une correction locale existante est conservée.
+- Le statut `correctionNeedsReview` est recalculé par comparaison avec la transcription OCR actuelle; aucune fusion de texte ni correction automatique n'est effectuée.
+- `saveCorpusOCR` transmet le record entrant au helper de fusion.
+- Deux tests de régression ajoutés (correction restaurée depuis backup; correction locale conservée si backup sans correction).
+- Main et Production inchangées; validation CI à attendre sur le commit de ce cycle.
