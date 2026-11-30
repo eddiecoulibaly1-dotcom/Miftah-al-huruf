@@ -29,7 +29,7 @@ export function assessOCRQuality(text='',confidence=null){
   const arabicRatio=value.length?arabic/value.length:0;
   const latinRatio=letters?latin/letters:0;
   const replacements=(value.match(/\uFFFD/g)||[]).length;
-  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
+  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\r\n\t]/u.test(char)).length;
   const flags=[];
   if(value.trim().length<20)flags.push('texte très court');
   if(visible>=20&&letterRatio<0.3)flags.push('faible densité de caractères alphabétiques');
@@ -62,7 +62,7 @@ export function assessTextLayerQuality(text='') {
   const visible=[...value].filter(char=>!/\s/u.test(char));
   const letters=[...value].filter(char=>/\p{L}/u.test(char)).length;
   const replacements=[...value].filter(char=>char==='\uFFFD').length;
-  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
+  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\r\n\t]/u.test(char)).length;
   const alphaRatio=visible.length?letters/visible.length:0;
   const flags=[];
   if(value.trim().length<20)flags.push('couche texte courte');

@@ -105,3 +105,11 @@ test('OCR quality handles mixed Arabic and French and still flags noisy pages',(
  assert.equal(noisy.needsReview,true);
  assert.ok(noisy.flags.includes('caractères de remplacement'));
 });
+
+test('line breaks are whitespace, not corrupted control characters in quality flags',()=>{
+ const extracted='Texte PDF avec une ligne\nsuivante et un contenu français complet.';
+ const native=assessTextLayerQuality(extracted);
+ assert.equal(native.flags.includes('caractères de contrôle'),false);
+ const ocr=assessOCRQuality(extracted,90);
+ assert.equal(ocr.flags.includes('caractères de contrôle'),false);
+});
