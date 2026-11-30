@@ -159,7 +159,7 @@ test('Idrissiyya page 56 raw OCR candidate preserves source and uncertainty meta
   assert.equal(entry.text.length, 1343);
   assert.ok(entry.text.startsWith('وماء ورد فى رق غزال'));
   assert.ok(entry.text.endsWith('والله يقول الحق رهو يهدى السبيل.'));
-  assert.ok(entry.text.includes('الاسم الرابع والثلاثون'));
+  assert.ok(entry.text.includes('وهذا الاسم أنزله الله تعالى على سيدنا داود'));
   assert.equal(entry.extraction, 'ocr-indexed');
   assert.equal(entry.language, 'ara');
   assert.equal(entry.direction, 'rtl');

@@ -104,5 +104,5 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Candidate OCR brute depuis `assets/idrissiya/056.jpg` (448×677 px; hash image conservé). PDF original non disponible; scan faible contraste.
 - Tesseract 5.5.0 Arabic, adaptive Gaussian 71/22, Lanczos 2×, crop 5%, PSM 6. Candidate: **83,3% moyenne**, médiane 91%, 252 mots, 22 sous 55%, 12 sous 40%, 1 343 caractères.
 - Texte **non vérifié**, aucune correction/paraphrase; 22 tokens incertains gardés et 12 particulièrement faibles. Source scan prioritaire.
-- CI génère candidates page 56 avec le crop configurable et upload l'image source. Le PDF original doit être retrouvé pour validation.
+- CI génère candidates page 56 avec le crop configurable et upload l'image source. Le PDF original doit être retrouvé pour validation. Un test a été corrigé après avoir attendu un titre imprimé page 57 qui ne figure pas dans la transcription page 56; l'assertion cible maintenant la phrase de fin réellement indexée.
 - Couverture Idrīsiyya : **55/66 (83,3%)**; 11 pages restent sans texte (page 41 et 57–66). Total corpus: 173/187 pages indexées (92,5%); 14 pages sans texte.
