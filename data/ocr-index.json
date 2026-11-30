@@ -5496,8 +5496,124 @@
   {
     "book": "idrissiya",
     "page": 64,
-    "text": "",
-    "source": ""
+    "text": "اعلم يا أخى أن' كل ذاكر اسم من هذه الاسماء لابد له أن يرتقى إلى\nدرجة لم يعهدها وإن كل اسم يعطى ذاكره ما فى قوته وإن الهمم إذا\nتعلثت بأمر استجايته وإن هذه الأسماء الإدريسية هى المعول عليها عند\nالقوم فكم بأثمدها [بكحلها] استنارت حدقات وكم بجلبابها تسزبل\nسادات وكم من وضيع ارتقى بها إلى أعلى الدرجات:\n\nعليك بها ما عشت فيها منافسًا 2 وبع نفسك الدنيا بأفاسها العلّى\n\nوهذا الشرح أحسن شرح وجد فئ هذا الفن لأن هذه الأسماء نتيجة\nالعلاج صحيحة النتائج لا شك فيهاء واشتهر فضلها فى الآفاق ويكفى\nفيهاما روى أن النبى تَكِبَةٍ قال إن الله تعالى خلق أربعين درة من اللؤلؤ\nالمصفى وكتب على كل درة اسمًا من هذه الأسماء ووضعها فى حجرة\nوقفل عليهاء ثم قال وعزتى وجلالى ما يدعونى أحذا بهذه الأسماء إلا\nاستجيب له ولو كان فى قاع البحر. [والله أعلم]\n\nفائدة: ذكر علماء الأسماء أن هذه الأسماء الأربعين تقرأ على سبيل\nالررد كلها مرة واحدة فى كل يوم فمن واظب على ذلك حصل له كل\nخير ودفع عنه كل ضرر. وقراءتها تكفى عن جميع الأوراد والأحزاب.\nوفى هذا القدر كفابة لمن عرف ربه.\n\nقال مؤلفها العبد الفقير أبو محمد التونسى قد فرغت من شرحها فى\nثمانية أيام خلت من شهر صفر الخير سنة ‎1١‏ إحدى وعشرين ومائة",
+    "source": "OCR arabe brut depuis le PDF original Idrīsiyya de la Library, page PDF 64 (page imprimée 63), rendu 180 DPI (1247×1847), Tesseract 5.5.0 Arabic. Comparaison indépendante CI depuis assets/idrissiya/064.jpg (449×665) à 81,9%/91% médiane/215 tokens. Non vérifié; la ligne de date se poursuit/tronque, ne pas compléter. Image fidèle de l’app: assets/idrissiya/064.jpg.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 86.6,
+    "rotationDegrees": 0,
+    "ocrMethod": "PDF original Library, rendu 180 DPI, crop supérieur 5%, autocontrast + Adaptive Gaussian 51/17, PSM 6, Tesseract 5.5.0 Arabic",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      449,
+      665
+    ],
+    "sourceImageSha256": "9a8a890b671999ff1e9e6d81bf39a6d2d42a75e17dc1d72ee0ff5b0973f418fa",
+    "repositoryImagePath": "assets/idrissiya/064.jpg",
+    "repositoryImageGitBlobSha": "08831d3108be47d1bae809be1bf1a79773e8cef3",
+    "repositoryImageDimensions": [
+      449,
+      665
+    ],
+    "repositoryImageBytes": 27217,
+    "ocrTextSha256": "4fe724a5a7e6f645427fb7e3d6671004bda8eae252ea54f6611f66fe85366854",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement au PDF original et à l’image fidèle",
+        "PDF original Library SHA-256 7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def; page PDF 64 (page imprimée 63), rendu 180 DPI 1247×1847, SHA-256 d63aae861ed2dae9c43b30951e9e757b53b52e9ae6a2dc1fa4b0902d8b3fb66e",
+        "Comparaison scan du dépôt assets/idrissiya/064.jpg: candidate CI 81,9%, médiane 91%, 215 tokens, 20 sous 55%, 12 sous 40%; source scan basse résolution",
+        "OCR possible incomplet; fin/date de page en continuation ou tronquée; vérifier page 65, ne pas compléter automatiquement",
+        "12 mots sous 55% de confiance",
+        "5 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 92,
+      "wordCount": 207,
+      "lowConfidence55": 12,
+      "lowConfidence40": 5,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 51/17, crop 5%, PSM 4, PDF 180 DPI",
+          "confidence": 84.6,
+          "medianConfidence": 92,
+          "wordCount": 216,
+          "lowConfidence55": 17,
+          "lowConfidence40": 10,
+          "ocrTextSha256": "8ea6f9bfd10d7e592b59ad2fcfad67d85ef566d1171cd56ab7587dd6e14b4b22"
+        },
+        {
+          "method": "Adaptive Gaussian 51/17, crop 0%, PSM 6, PDF 180 DPI",
+          "confidence": 84.2,
+          "medianConfidence": 92,
+          "wordCount": 219,
+          "lowConfidence55": 23,
+          "lowConfidence40": 13,
+          "ocrTextSha256": "aafd2ae7f9169b3673d4810e2445ca37bdd6942431d055ea901ed7cab0d54e36"
+        },
+        {
+          "method": "Adaptive 71/22 2×, crop 2%, PSM 6, scan dépôt CI Tesseract 5.3.4",
+          "confidence": 81.9,
+          "medianConfidence": 91,
+          "wordCount": 215,
+          "lowConfidence55": 20,
+          "lowConfidence40": 12,
+          "ocrTextSha256": "46f861409642a1041e7c269e6502f30c20d6b3623b2bf77a527f61c699127919"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "تعلثت",
+        "confidence": 22
+      },
+      {
+        "text": "استجايته",
+        "confidence": 44
+      },
+      {
+        "text": "بأثمدها",
+        "confidence": 52
+      },
+      {
+        "text": "2",
+        "confidence": 51
+      },
+      {
+        "text": "بأفاسها",
+        "confidence": 44
+      },
+      {
+        "text": "العلّى",
+        "confidence": 17
+      },
+      {
+        "text": "لأن",
+        "confidence": 27
+      },
+      {
+        "text": "نتيجة",
+        "confidence": 48
+      },
+      {
+        "text": "تَكِبَةٍ",
+        "confidence": 0
+      },
+      {
+        "text": "اسمًا",
+        "confidence": 34
+      },
+      {
+        "text": "[والله",
+        "confidence": 53
+      },
+      {
+        "text": "ومائة",
+        "confidence": 54
+      }
+    ]
   },
   {
     "book": "idrissiya",
