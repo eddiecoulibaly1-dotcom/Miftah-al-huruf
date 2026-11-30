@@ -498,7 +498,7 @@ test('page 63 uncertainty markers retain low-confidence OCR tokens without rewri
   assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 52);
   assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 24);
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
-  assert.equal(index.find(item => item.book === 'idrissiya' && item.page === 64).text, '');
+  assert.equal(index.find(item => item.book === 'idrissiya' && item.page === 64).text.length, 1059);
 });
 
 test('Idrissiyya page 64 high-resolution PDF OCR remains raw with source and integrity metadata', () => {
@@ -517,10 +517,11 @@ test('Idrissiyya page 64 high-resolution PDF OCR remains raw with source and int
   assert.equal(entry.quality.lowConfidence55, 12);
   assert.equal(entry.quality.lowConfidence40, 5);
   assert.equal(entry.uncertainWords.length, 12);
-  assert.ok(entry.source.includes('7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def'));
-  assert.ok(entry.source.includes('d63aae861ed2dae9c43b30951e9e757b53b52e9ae6a2dc1fa4b0902d8b3fb66e'));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('d63aae861ed2dae9c43b30951e9e757b53b52e9ae6a2dc1fa4b0902d8b3fb66e')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('12 mots sous 55%')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('5 mots sous 40%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('خاتمة') && flag.includes('non reconnu')));
   assert.equal(entry.sourceImageSha256, '9a8a890b671999ff1e9e6d81bf39a6d2d42a75e17dc1d72ee0ff5b0973f418fa');
   assert.equal(entry.ocrTextSha256, '4fe724a5a7e6f645427fb7e3d6671004bda8eae252ea54f6611f66fe85366854');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
