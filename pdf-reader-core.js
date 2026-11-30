@@ -7,6 +7,11 @@ export function clonePdfBytesForWorker(value) {
   throw new TypeError('Données PDF invalides : octets attendus.');
 }
 
+/** Strict 1-based page bounds for PDF operations and persisted edits. */
+export function isValidPdfPageNumber(pageNo, pageCount) {
+  return Number.isInteger(pageNo) && Number.isInteger(pageCount) && pageCount > 0 && pageNo >= 1 && pageNo <= pageCount;
+}
+
 /** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
 export function detectTextDirection(value='') {
   const text=String(value||'');
