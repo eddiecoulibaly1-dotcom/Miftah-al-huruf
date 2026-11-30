@@ -109,6 +109,24 @@ jobs:
             ocr-candidates/idrissiya-060-repository-scan.json
             assets/idrissiya/060.jpg
           if-no-files-found: error
+      - name: Upload page 61 repository-scan candidates and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-61-repository-scan
+          path: |
+            ocr-candidates/idrissiya-061-repository-scan.json
+            assets/idrissiya/061.jpg
+          if-no-files-found: error
+      - name: Generate page 62 OCR candidates (repository scan)
+        run: python data/ocr_candidate.py --image assets/idrissiya/062.jpg --book idrissiya --page 62 --upscale-crop-top 0.02 --output ocr-candidates/idrissiya-062-repository-scan.json
+      - name: Upload page 62 repository-scan candidates and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-62-repository-scan
+          path: |
+            ocr-candidates/idrissiya-062-repository-scan.json
+            assets/idrissiya/062.jpg
+          if-no-files-found: error
       - name: Generate page 61 OCR candidates (repository scan)
         run: python data/ocr_candidate.py --image assets/idrissiya/061.jpg --book idrissiya --page 61 --upscale-crop-top 0.02 --output ocr-candidates/idrissiya-061-repository-scan.json
       - name: Upload page 61 repository-scan candidates and source
