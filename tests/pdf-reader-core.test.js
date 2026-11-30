@@ -286,4 +286,5 @@ test('Idrissiyya pages 33-34 are new unverified OCR candidates with uncertainty 
  assert.equal(page34.uncertainWords.length,34);
  assert.equal(page33.quality.flags[1],'28 mots sous 55% de confiance');
  assert.equal(page34.quality.flags[1],'34 mots sous 55% de confiance');
+ for(const page of [page33,page34]){const segments=highlightUncertainTokens(page.text,page.uncertainWords);assert.equal(segments.map(s=>s.text).join(''),page.text);assert.ok(segments.some(s=>s.uncertain),'uncertain tokens should be highlighted when occurrence counts align');}
 });
