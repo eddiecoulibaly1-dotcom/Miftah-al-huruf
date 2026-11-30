@@ -93,7 +93,13 @@ jobs:
           find www -maxdepth 2 -type f | head -50
 
       - name: Add Capacitor Android platform
-        run: npx cap add android
+        run: |
+          if [ -f android/gradlew ] && [ -d android/app ]; then
+            echo 'Android native project exists; reusing it.'
+          else
+            rm -rf android
+            npx cap add android
+          fi
 
       - name: Sync Capacitor
         run: npx cap sync android

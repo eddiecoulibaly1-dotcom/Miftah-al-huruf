@@ -76,3 +76,8 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - La qualité est un indicateur heuristique, pas une certification linguistique; les pages numériques/tableaux peuvent être signalées pour revue.
 - Tests de régression couvrent texte français/arabe propre, couche courte, chiffres, caractères de remplacement/contrôle, conservation du texte et RTL.
 - Ajout de lint ESLint et typecheck ciblé sur le module de logique PDF pur JavaScript; CI Quality et Android incluent ces checks.
+
+
+## CI Android platform idempotence — 30 novembre 2026
+- Le run PR 131 a échoué avant Gradle : le cache restaure `android/.gradle`, créant le dossier `android`, puis `npx cap add android` refuse de réajouter la plateforme.
+- Les deux workflows vérifient maintenant les marqueurs du vrai projet natif (`android/gradlew` et `android/app`). Si seuls des fichiers cache partiels existent, le dossier est nettoyé avant d'ajouter Android; sinon la plateforme est réutilisée.

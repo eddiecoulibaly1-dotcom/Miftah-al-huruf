@@ -54,7 +54,14 @@ jobs:
           cp index.html app.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
           cp -r assets data www/
           test -f www/pdf-reader.js
-      - run: npx cap add android
+      - name: Add Android platform only when native project is absent
+        run: |
+          if [ -f android/gradlew ] && [ -d android/app ]; then
+            echo 'Android native project exists; reusing it.'
+          else
+            rm -rf android
+            npx cap add android
+          fi
       - run: npx cap sync android
       - run: chmod +x android/gradlew
       - name: Build Android Debug (retry transient repository throttling)
