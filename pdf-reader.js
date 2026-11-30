@@ -74,15 +74,21 @@ export async function listCorpusOCR() {
   });
 }
 
-export async function saveCorpusOCR(book, page, result) {
+export async function saveCorpusOCR(book, page, result = {}) {
+  // Backup/import payloads are untrusted. Ignore malformed OCR records rather
+  // than aborting the entire restore or coercing objects into source text.
+  const incoming = result && typeof result === 'object' && !Array.isArray(result) ? result : {};
+  const text = typeof incoming.text === 'string' ? incoming.text : '';
   const record = {
     id: 'corpus-ocr-' + book + '-' + page, type: 'corpus-ocr', book, page,
-    text: String(result.text || ''), confidence: result.confidence,
-    quality: result.quality, uncertainWords: result.uncertainWords || [], ocrError: null,
+    text, confidence: incoming.confidence ?? null,
+    quality: incoming.quality ?? null,
+    uncertainWords: Array.isArray(incoming.uncertainWords) ? incoming.uncertainWords : [],
+    ocrError: null,
     lastOcrAttemptAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
   const existing = await getDocument(record.id);
-  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text, result));
+  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text, incoming));
   await putDoc(record);
   return record;
 }
