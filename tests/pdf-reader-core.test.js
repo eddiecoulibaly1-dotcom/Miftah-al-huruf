@@ -176,3 +176,25 @@ test('OCR backup without a correction does not erase an existing local correctio
  assert.equal(merged.correctionUpdatedAt,local.correctionUpdatedAt);
  assert.equal(merged.correctionNeedsReview,true);
 });
+
+test('empty or malformed incoming backup correction cannot replace a saved manual correction',()=>{
+ const local={text:'Old OCR',correction:'Human verified',correctionBaseText:'Old OCR',correctionUpdatedAt:'2026-11-30T01:00:00Z'};
+ for(const incoming of [{correction:''},{correction:'   '},{correction:null},{correction:42},{correction:{text:'not a string'}}]){
+  const merged=mergeCorpusCorrectionMetadata(local,'New OCR',incoming);
+  assert.equal(merged.correction,'Human verified');
+  assert.equal(merged.correctionBaseText,'Old OCR');
+  assert.equal(merged.correctionUpdatedAt,local.correctionUpdatedAt);
+  assert.equal(merged.correctionNeedsReview,true);
+ }
+});
+
+test('incoming correction accepts only a non-empty string and sanitizes invalid metadata',()=>{
+ const local={correction:{invalid:true},correctionBaseText:{invalid:true},correctionUpdatedAt:123};
+ const incoming={text:'OCR backup text',correction:'  Verified text  ',correctionBaseText:42,correctionUpdatedAt:123};
+ const merged=mergeCorpusCorrectionMetadata(local,'OCR backup text',incoming);
+ assert.equal(merged.correction,'  Verified text  ');
+ assert.equal(merged.correctionBaseText,'OCR backup text');
+ assert.equal(merged.correctionUpdatedAt,null);
+ assert.equal(merged.correctionNeedsReview,false);
+ assert.equal(mergeCorpusCorrectionMetadata({},'OCR', {correction:{invalid:true}}).correction,null);
+});
