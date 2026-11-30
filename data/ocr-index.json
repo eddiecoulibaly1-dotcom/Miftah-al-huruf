@@ -4255,8 +4255,127 @@
   {
     "book": "idrissiya",
     "page": 58,
-    "text": "",
-    "source": ""
+    "text": "ذلك فليصم لله تعالى ثلاثة أيام الخميس والجمعة والسبت ويقرأه عقب\nكل صلاة ثلائمائة 'وستين مرة فإن الله تعالى.يحبب إليه الأسماء المرجرة\nالإجابة وقد جرب فى أصور دنيوية فوجد أسرع من السيف لأن من\nخصوصيات هذا الاسم إجابة الدعاء والإسراع بقضاء النوائج.\n\nوهذا الاسم الشريف له أربعون فائدة ذكرنا منها القليل خرف الإطالة\nوالله يهدى من يشاء إلى صراط مستقيم .\n\nالاسم السادس والثلاثنون\nهيا محمود فلا تبلغ الأوهام كل ثنائه ومجده يا محمود#\n\nاعلم يا أخى أرشدنا الله وإياك لطاعته أن هذا الاسم الشريف يتعلق\nبأمور الدنيا والآخيرة . ْ\n\nبننا\n\n«فمن لحواصهة أن من كان موصوقًا بوصف ذميم وأراد أن يغيره الله\n\nتعالى بوصف حميد فليشرأه واحدا وعشرين يومًا كل يوم ألف مرة\nوإحدى وأربعين مرة فإن الله تعالى يبذل وصفه الذميم بوصف حسن\nبسركة هذا الأسم الشريف. ومن واظب عليه كان مقبولا عند العالم\nويصير صاحب القول المشار إليه ويصير فريد زمانه.\n\nالومن خواصه؛ أنه إذا دخل الإنسان فى بلدة ولا يعرفه فيها أحد وذكره\nألف مرة فى جوف الليل مدة سبعة أيام فإن الله تعالى يحبب أهل تلك\nالبلذة فيه ويعظمونه ويوقرونه ببركة هذا الاسم الشريف.\n\nومن خواصه؟ أن من أراد رؤية النبى لله فليعمد إلى ليلة السمعة\nديكوت صائمًا يوم الخميس وبعد أن ينطر ليلة الجمعة يصلى العسشاء",
+    "source": "OCR arabe brut (Tesseract 5.5.0; PDF original de la Library, page PDF 58 (page imprimée 57), rendu 300 DPI 1986×2979, crop supérieur 5%, seuil adaptatif Gaussian 71/22, PSM 4) — non vérifié; comparer à l’image source. L’image du dépôt assets/idrissiya/058.jpg reste la vue affichée dans l’app.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 83.2,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 71/22, crop supérieur 5%, rendu PDF original 300 DPI",
+    "psm": 4,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      1986,
+      2979
+    ],
+    "sourceImageSha256": "1234759416dc82242e61fb16895ef0e7dd67119c40a89f5bac5b9d5ba4cfd42d",
+    "sourcePdfName": "34832145-الروضة-السندسية-في-الاسماء-الادريسية-السهرورية(2).pdf",
+    "sourcePdfSha256": "7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def",
+    "sourcePdfPage": 58,
+    "printedPage": 57,
+    "renderDpi": 300,
+    "renderSha256": "1234759416dc82242e61fb16895ef0e7dd67119c40a89f5bac5b9d5ba4cfd42d",
+    "repositoryImagePath": "assets/idrissiya/058.jpg",
+    "ocrTextSha256": "c71dcb2d7264a97f7a176b8165055d872960bfea19cab80b7cedbd15af1607d0",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement au PDF original",
+        "Source PDF de la Library, page 58 (page imprimée 57), rendu 300 DPI; hash source enregistré",
+        "Scan à faible contraste et bruit; erreurs OCR possibles, image source prioritaire",
+        "La page commence et se termine en continuation; ne pas compléter les phrases",
+        "20 mots sous 55% de confiance",
+        "13 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 91,
+      "wordCount": 203,
+      "lowConfidence55": 20,
+      "lowConfidence40": 13
+    },
+    "uncertainWords": [
+      {
+        "text": "ذلك",
+        "confidence": 45
+      },
+      {
+        "text": "أسرع",
+        "confidence": 54
+      },
+      {
+        "text": "النوائج.",
+        "confidence": 0
+      },
+      {
+        "text": "الإطالة",
+        "confidence": 11
+      },
+      {
+        "text": "والثلاثنون",
+        "confidence": 36
+      },
+      {
+        "text": "هيا",
+        "confidence": 30
+      },
+      {
+        "text": "محمود#",
+        "confidence": 0
+      },
+      {
+        "text": "والآخيرة",
+        "confidence": 0
+      },
+      {
+        "text": "ْ",
+        "confidence": 0
+      },
+      {
+        "text": "بننا",
+        "confidence": 7
+      },
+      {
+        "text": "لحواصهة",
+        "confidence": 15
+      },
+      {
+        "text": "موصوقًا",
+        "confidence": 54
+      },
+      {
+        "text": "فليشرأه",
+        "confidence": 50
+      },
+      {
+        "text": "ألف",
+        "confidence": 49
+      },
+      {
+        "text": "الأسم",
+        "confidence": 22
+      },
+      {
+        "text": "ومن",
+        "confidence": 0
+      },
+      {
+        "text": "السمعة",
+        "confidence": 48
+      },
+      {
+        "text": "ديكوت",
+        "confidence": 38
+      },
+      {
+        "text": "صائمًا",
+        "confidence": 50
+      },
+      {
+        "text": "ينطر",
+        "confidence": 30
+      }
+    ]
   },
   {
     "book": "idrissiya",
