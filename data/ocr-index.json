@@ -3718,8 +3718,172 @@
   {
     "book": "idrissiya",
     "page": 55,
-    "text": "",
-    "source": ""
+    "text": "فوجهنى إليه مولاى إسماعيل فذهيبت إلى السلطان أحمه واجتمعت ب\nوعرضت عليه سائر العلوم من الاسماء وغيرها فما اختار إلا هذا الاسم\nلانه كان معى شرح الاسماء الإدريية لابن قرقماش فقرأه وطالعه واخثار\nمنه هذا الاسم لا رآه من ففائله وفوائده فلتنته إياه فأنعم على ورجعت\nإلى بلادى كامبًا غانًا وكل هذا يسركة هذا الاسم الشريف لاه ورد\nواستعمالى فانطر يا أخى لما حصل لى من الرفعة إلى أن جالست الملرك\nوهنا كله من حسن الية والاعتقاد الجازم ومن يتق الله يجعل له مخرجًا\nوبرزقه من حيث لا يحنسب؟ وهنا الشرح زيدة الشروح على هذه الاسماء\nفصته ولا تبده اهل ولا لمن لا يعرف قدره لان هذه الاسماءه سيافة فكل\nمن اشتغل باسم منها ثم تركه يخشى عليه الهلاك. وإذا اشتغل الإنسان\nولم تظهر له ثمرة فلا يترك الاشتغال لان الإجاية تحصل البتة. والله يهدى\nمن يشاء إلى صراط متقيم ويهدى إليه من ينيب.\n‎٠‏ الاسم الرابع والثلاثون\n\n“ياعالى الشامخ قوق كل شىء علو ارتفاعه يا عالى»\n\nخاصية هذا ا الاسم الشريف أن من داوم عليه يحصل له الرقعة ونفاذ\nالقول والفبول عند الناس. ومن أكثر من ذكره وكان مرضوعًا مقامه عند\nالناس إن الله تعالى يرفع مقامه عند الكبير والصغير. ومن كان له روجة\nوهى مخالنة يواظب على ذكر هذا الاسم يبدل الله خلقها الى بخلل\nحسن لكنه يكتبه فى ورقة ييصاء يمك وزعم ران وماء ورد ويضعه في\nالخدة التى ينام عليه هو وروجمه فيحمل له المراد. ومن كان له جار\nوهر يؤدبه ديكتب ذلك الاسم الشريف فى جام زجاح مك ورعقران",
+    "source": "OCR arabe brut (Tesseract 5.5.0, image assets/idrissiya/055.jpg 459×679, recadrage haut 5%, Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 6) — non vérifié; PDF original non disponible ce cycle; comparer à l’image. Fin de page potentiellement tronquée.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 80.3,
+    "rotationDegrees": 0,
+    "ocrMethod": "adaptive Gaussian 71/22 + Lanczos 2× upscale, crop 5%",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      459,
+      679
+    ],
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié; comparer à l’image",
+        "Source image du dépôt 459×679; PDF original non disponible ce cycle",
+        "Scan à faible contraste; erreurs possibles; image source prioritaire",
+        "Fin de page potentiellement tronquée",
+        "33 mots sous 55% de confiance",
+        "15 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 91,
+      "wordCount": 244,
+      "lowConfidence55": 33,
+      "lowConfidence40": 15
+    },
+    "uncertainWords": [
+      {
+        "text": "فذهيبت",
+        "confidence": 25
+      },
+      {
+        "text": "ب",
+        "confidence": 49
+      },
+      {
+        "text": "غانًا",
+        "confidence": 45
+      },
+      {
+        "text": "لاه",
+        "confidence": 54
+      },
+      {
+        "text": "ورد",
+        "confidence": 11
+      },
+      {
+        "text": "الية",
+        "confidence": 41
+      },
+      {
+        "text": "ومن",
+        "confidence": 42
+      },
+      {
+        "text": "يحنسب؟",
+        "confidence": 20
+      },
+      {
+        "text": "اهل",
+        "confidence": 41
+      },
+      {
+        "text": "الاسماءه",
+        "confidence": 43
+      },
+      {
+        "text": "الإنسان",
+        "confidence": 38
+      },
+      {
+        "text": "البتة.",
+        "confidence": 11
+      },
+      {
+        "text": "٠‏",
+        "confidence": 11
+      },
+      {
+        "text": "شىء",
+        "confidence": 29
+      },
+      {
+        "text": "هذا",
+        "confidence": 12
+      },
+      {
+        "text": "ا",
+        "confidence": 12
+      },
+      {
+        "text": "والفبول",
+        "confidence": 46
+      },
+      {
+        "text": "إن",
+        "confidence": 37
+      },
+      {
+        "text": "مخالنة",
+        "confidence": 54
+      },
+      {
+        "text": "الى",
+        "confidence": 0
+      },
+      {
+        "text": "بخلل",
+        "confidence": 44
+      },
+      {
+        "text": "حسن",
+        "confidence": 21
+      },
+      {
+        "text": "يمك",
+        "confidence": 18
+      },
+      {
+        "text": "وزعم",
+        "confidence": 47
+      },
+      {
+        "text": "ران",
+        "confidence": 48
+      },
+      {
+        "text": "وماء",
+        "confidence": 49
+      },
+      {
+        "text": "عليه",
+        "confidence": 46
+      },
+      {
+        "text": "وروجمه",
+        "confidence": 42
+      },
+      {
+        "text": "وهر",
+        "confidence": 40
+      },
+      {
+        "text": "يؤدبه",
+        "confidence": 52
+      },
+      {
+        "text": "الشريف",
+        "confidence": 25
+      },
+      {
+        "text": "زجاح",
+        "confidence": 24
+      },
+      {
+        "text": "ورعقران",
+        "confidence": 51
+      }
+    ],
+    "ocrTextSha256": "fed952ec7cc2d8a3488c86c3b8831a340d6cc8d2bd20f147cc35e5f752417017",
+    "sourceImageSha256": "660c47c31ba73bd8c6fbce7142c09723ef1434786eaba30135fc3e06d326f1b0"
   },
   {
     "book": "idrissiya",
