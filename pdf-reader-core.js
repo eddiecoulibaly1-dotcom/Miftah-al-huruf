@@ -42,7 +42,7 @@ export function assessOCRQuality(text='',confidence=null){
   return {arabic,latin,digits,letters,arabicRatio,latinRatio,letterRatio,confidence,needsReview:flags.length>0,flags};
 }
 
-export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.text||'').slice(0,180)}));}
+export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.correction!=null?p.correction:p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.correction!=null?p.correction:p.text||'').slice(0,180)}));}
 export function extractPageText(items=[]){let out='';for(const item of items){const text=String(item?.str||'');if(!text)continue;out+=text+(item.hasEOL?'\n':' ');}return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
 
 /** Returns OCR tokens below the review-confidence threshold. Never changes recognized text. */
@@ -80,6 +80,33 @@ export function classifyExtractedPage(text='') {
   return {text:value,source:value?'pdf-text':'none',status:value.length>=20&&!quality.needsReview?'text':'scanned',direction:detectTextDirection(value),quality};
 }
 
+
+
+/** Merge a new OCR result without discarding the original PDF layer or a saved manual correction. */
+export function mergeOCRPageResult(previousPage = {}, result = {}) {
+  const previous = previousPage || {};
+  const text = String(result.text || '').trim();
+  const hasCorrection = previous.correction != null;
+  const correction = hasCorrection ? String(previous.correction) : null;
+  const correctionBaseText = hasCorrection ? String(previous.correctionBaseText ?? previous.text ?? '') : null;
+  const confidence = result.confidence ?? null;
+  return {
+    ...previous,
+    text, source: 'ocr', status: text ? 'ocr' : 'empty', confidence,
+    direction: result.direction ?? detectTextDirection(text),
+    correction, correctionBaseText,
+    correctionNeedsReview: hasCorrection && correctionBaseText !== text,
+    correctionUpdatedAt: hasCorrection ? previous.correctionUpdatedAt ?? null : null,
+    ocrError: null,
+    quality: result.quality ?? assessOCRQuality(text, confidence),
+    uncertainWords: Array.isArray(result.uncertainWords) ? result.uncertainWords : [],
+    originalText: previous.originalText ?? previous.text ?? '',
+    originalSource: previous.originalSource ?? previous.source ?? 'none',
+    originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
+    originalConfidence: previous.originalConfidence ?? previous.confidence ?? null,
+    originalDirection: previous.originalDirection ?? previous.direction ?? 'auto'
+  };
+}
 
 /** Reports whether the required OCR/PDF runtime resources are confirmed cached for offline use. */
 export function offlineResourceReport(resources = {}) {

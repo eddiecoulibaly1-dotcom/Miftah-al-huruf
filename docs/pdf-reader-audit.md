@@ -81,3 +81,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 ## CI Android platform idempotence — 30 novembre 2026
 - Le run PR 131 a échoué avant Gradle : le cache restaure `android/.gradle`, créant le dossier `android`, puis `npx cap add android` refuse de réajouter la plateforme.
 - Les deux workflows vérifient maintenant les marqueurs du vrai projet natif (`android/gradlew` et `android/app`). Si seuls des fichiers cache partiels existent, le dossier est nettoyé avant d'ajouter Android; sinon la plateforme est réutilisée.
+
+
+## Cycle 10 — manual-correction preservation
+- OCR merge logic is centralized in the tested pure helper \`mergeOCRPageResult\`.
+- Re-OCR retains a saved correction and its timestamp/base text instead of nulling it. If the new OCR differs from the correction base, the reader displays a review warning; no automatic merge or rewriting is performed.
+- Text display, search and TXT export prefer the saved correction when present. OCR uncertainty highlights are not applied over the manual correction overlay.
+- Restoring the original PDF text layer clears correction metadata explicitly.
+- Added three regression tests for correction retention, stale-base warning state, and corrected-text search.

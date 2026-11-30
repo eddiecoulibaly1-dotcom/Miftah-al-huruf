@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -112,4 +112,30 @@ test('line breaks are whitespace, not corrupted control characters in quality fl
  assert.equal(native.flags.includes('caractères de contrôle'),false);
  const ocr=assessOCRQuality(extracted,90);
  assert.equal(ocr.flags.includes('caractères de contrôle'),false);
+});
+
+
+test('OCR merge retains manual correction and flags changed base without rewriting original PDF layer',()=>{
+ const previous={page:2,text:'Original layer text',source:'pdf-text',status:'text',direction:'ltr',confidence:null,correction:'Correction manuelle exacte',correctionBaseText:'Original layer text',correctionUpdatedAt:'2026-11-30T00:00:00Z',originalText:'Native PDF text',originalSource:'pdf-text',originalStatus:'text',originalDirection:'ltr'};
+ const result=mergeOCRPageResult(previous,{text:'New OCR text',confidence:70,uncertainWords:[{text:'New',confidence:40}]});
+ assert.equal(result.text,'New OCR text');
+ assert.equal(result.source,'ocr');
+ assert.equal(result.correction,'Correction manuelle exacte');
+ assert.equal(result.correctionBaseText,'Original layer text');
+ assert.equal(result.correctionNeedsReview,true);
+ assert.equal(result.correctionUpdatedAt,previous.correctionUpdatedAt);
+ assert.equal(result.originalText,'Native PDF text');
+ assert.equal(result.originalSource,'pdf-text');
+ assert.deepEqual(result.uncertainWords,[{text:'New',confidence:40}]);
+});
+test('OCR merge clears stale-review state when new OCR matches correction base',()=>{
+ const result=mergeOCRPageResult({text:'Source',source:'manual',correction:'Correction',correctionBaseText:'New OCR',originalText:'PDF layer'}, {text:'New OCR',confidence:88});
+ assert.equal(result.correction,'Correction');
+ assert.equal(result.correctionNeedsReview,false);
+ assert.equal(result.originalText,'PDF layer');
+});
+test('search uses saved manual correction when present',()=>{
+ const pages=[{page:4,text:'OCR source',correction:'Transcription corrigée'}];
+ assert.deepEqual(searchPages(pages,'corrigée'),[{page:4,preview:'Transcription corrigée'}]);
+ assert.deepEqual(searchPages(pages,'source'),[]);
 });

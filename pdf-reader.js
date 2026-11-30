@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -338,15 +338,12 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     const text = String(result?.data?.text || '').trim();
     const confidence = Number(result?.data?.confidence || 0);
     const previous = doc.pages[pageNo - 1] || {};
-    const updated = {
-      ...previous, page: pageNo, text, source: 'ocr', status: text ? 'ocr' : 'empty',
-      confidence, direction: detectTextDirection(text), correction: null, ocrError: null, quality: assessOCRQuality(text, confidence), uncertainWords: extractUncertainWords(result?.data?.words),
-      originalText: previous.originalText ?? previous.text ?? '',
-      originalSource: previous.originalSource ?? previous.source ?? 'none',
-      originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
-      originalConfidence: previous.originalConfidence ?? previous.confidence ?? null,
-      originalDirection: previous.originalDirection ?? previous.direction ?? 'auto'
-    };
+    const updated = mergeOCRPageResult(previous, {
+      text, confidence, direction: detectTextDirection(text),
+      quality: assessOCRQuality(text, confidence),
+      uncertainWords: extractUncertainWords(result?.data?.words)
+    });
+    updated.page = pageNo;
     doc.pages[pageNo - 1] = updated;
     await putDoc(doc);
     onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
@@ -389,14 +386,17 @@ export async function savePageText(id, pageNo, text) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé.');
   const previous = doc.pages[pageNo - 1];
+  const correction = String(text || '');
   doc.pages[pageNo - 1] = {
     ...previous, originalText: previous.originalText ?? previous.text,
     originalSource: previous.originalSource ?? previous.source,
     originalStatus: previous.originalStatus ?? previous.status,
     originalConfidence: previous.originalConfidence ?? previous.confidence,
     originalDirection: previous.originalDirection ?? previous.direction ?? 'auto',
-    text: String(text || ''), direction: detectTextDirection(text), correction: String(text || ''),
-    source: 'manual', status: String(text || '').trim() ? 'text' : 'empty'
+    text: correction, direction: detectTextDirection(correction), correction,
+    correctionBaseText: previous.text ?? '',
+    correctionNeedsReview: false, correctionUpdatedAt: new Date().toISOString(),
+    source: 'manual', status: correction.trim() ? 'text' : 'empty'
   };
   await putDoc(doc);
   return doc;
@@ -412,6 +412,9 @@ export async function restorePageSource(id, pageNo) {
   page.confidence = page.originalConfidence ?? null;
   page.direction = page.originalDirection ?? detectTextDirection(page.text);
   page.correction = null;
+  page.correctionBaseText = null;
+  page.correctionNeedsReview = false;
+  page.correctionUpdatedAt = null;
   await putDoc(doc);
   return doc;
 }
@@ -432,4 +435,4 @@ export async function savePageOCRFailure(id, pageNo, error) {
 export function searchDocument(doc, query) {
   return searchPages(doc?.pages || [], query);
 }
-export { assessOCRQuality, extractPageText, highlightUncertainTokens };
+export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult };
