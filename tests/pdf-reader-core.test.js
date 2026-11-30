@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -376,4 +376,15 @@ test('Idrissiyya pages 37-38 add unverified OCR with source metadata and uncerta
  assert.equal(page38.quality.flags[1],'17 mots sous 55% de confiance');
  assert.equal(page37.quality.flags[2],'7 mots sous 40% (surlignés)');
  assert.equal(page38.quality.flags[2],'7 mots sous 40% (surlignés)');
+});
+
+test('OCR canvas scale preserves preferred 2x for ordinary pages and caps oversized dimensions at 1800px',()=>{
+ assert.equal(computeOcrRenderScale(612,792),2);
+ assert.equal(computeOcrRenderScale(900,600,2,1800),2);
+ assert.equal(computeOcrRenderScale(1000,3000,2,1800),0.6);
+ assert.equal(Math.max(1000,3000)*computeOcrRenderScale(1000,3000,2,1800),1800);
+ assert.equal(computeOcrRenderScale(4000,2500,2,1800),0.45);
+});
+test('OCR render scale rejects invalid dimensions and limits',()=>{
+ for(const args of [[0,800],[800,-1],[NaN,800],[800,Infinity],[800,600,0],[800,600,2,0]]) assert.throws(()=>computeOcrRenderScale(...args),RangeError);
 });
