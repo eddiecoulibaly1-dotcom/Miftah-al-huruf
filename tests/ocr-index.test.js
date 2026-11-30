@@ -224,8 +224,8 @@ test('page 57 OCR uncertainty markers match exact confidence thresholds', () => 
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
 });
 
-test('unprocessed neighboring page 58 remains blank instead of receiving guessed text', () => {
-  const entry = index.find(item => item.book === 'idrissiya' && item.page === 58);
+test('unprocessed neighboring page 59 remains blank instead of receiving guessed text', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 59);
   assert.ok(entry);
   assert.equal(entry.text, '');
 });
