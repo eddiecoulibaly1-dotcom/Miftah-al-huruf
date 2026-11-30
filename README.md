@@ -158,3 +158,11 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Texte **non vérifié**, début en continuation, en-tête OCR faible et titre de section non reconnu dans la candidate; ne pas le compléter. Hashes PDF, rendu et OCR conservés, image source de l’app non modifiée.
 - CI génère et upload les candidates page 61 depuis le scan du dépôt pour comparaison reproductible.
 - Couverture actuelle : Idrīsiyya **60/66 (90,9%)**; pages 41 et 62–66 restent sans texte. Corpus **178/187 (95,2%)**, 9 pages sans texte (Bourdah 2, Idrīsiyya 6, Barhout 1).
+
+
+### Cycle 36 — audit du head courant et OCR page 62 (30 novembre 2026)
+
+- Recalcul depuis `data/ocr-index.json` : Bourdah **85/87**, Idrīsiyya **60/66**, Barhout **33/34**; total **178/187 pages (95,2%)** avec texte indexé. Pages sans texte : Bourdah 78, 87; Idrīsiyya 41, 62–66; Barhout 1. Cette indexation n’est pas une validation linguistique.
+- La CI Reader ajoute la génération et l’upload d’un artifact de candidates OCR de la page 62 (`assets/idrissiya/062.jpg`), crop configurable 2% pour les candidates agrandies. Le step d’upload page 61 est également ajouté afin de conserver les résultats et la source de cette page.
+- Dans ce cycle, le PDF source haute résolution n’a pas pu être rematérialisé depuis la Library; page 62 est évaluée uniquement à partir du scan du dépôt. N’intégrer aucun texte avant comparaison des candidates et validation des incertitudes; ne corriger ni compléter le texte OCR.
+- Commit workflow : `a80aff910442b66ba1eb7bfc73196df2803c4e60`. Quality/Android/OCR du head actuel restent à revalider; le Run 312 précédent concerne le commit Cycle 32 et n’est pas une validation du head Cycle 36.
