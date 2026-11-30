@@ -5223,8 +5223,275 @@
   {
     "book": "idrissiya",
     "page": 63,
-    "text": "",
-    "source": ""
+    "text": "3 الاسم الاريعون 53\n‎٠‏ - ياعجيب أعجب الصنائع فلا تنطق الالسن ‏ -\nبك لآلائه وثناته وتعمائه با عجيب» 1\n\nخاصية هذا الاسم الشريف أن من داوم عليه يحصل له ما أراده من أمر\nالدنيا والآخرة وينكشف له ما شاء الله عن المفسيسات وتميل الناس إلله\nويحناجون إلى صحبته وكلمته وهذا الاسم يصلح ذكرا لازياب الصنئع\nالمصورة كالقئل والجرر والفناجيل فإن من اشتغل به من أهلى الصنائع حين\nالله تعالى صنعته فى أعين العالم وصار مطلريًا فيها وأكثر من هذا لا يقال.\nوغر اسم كمالى أبزله الله تعالى على سيدنا صالح عليه السلام وعلى جملة\nعن الأنيياء ممن يعاتون الصتائع. ويصلح لجميع الاسماء من الناس.\n\nالاسم الحادى والأربعون\nفيا غيائى عند كل كرية ومجيبى عند كل دعوة ومعاذى\nعند كل شدة ورجائى حين تتقطع حيلتى يا فيائى»\n\nمخاصية هذا الاسم الشريف أن من أكثر من ذكره كان مجاب الدعرة\nمشفى الحاجة بإذن الله تمالى وهو ناقع لكلى شىء وفيه معنى الاربعين\nسما المتقدمة وهو كاختم عليهم وفيه خوراص سائر الاسماه ومن اشتفل به\nفكانها اشعغل بجميع الاسماء وهذا الاسم غنى عن الشروط فلا يحتاج\nإلى الإجلرة 9\n.- وفيه خاصية لم توجد فى غيره من الاسناه وغى أنه من جاوم عليه كل\nيوم نسعا وتسعين مرة فإنه تكثر له رؤبا النبى يت وهذء أشرف الفرائد.",
+    "source": "OCR arabe brut (Tesseract 5.3.4, scan du dépôt assets/idrissiya/063.jpg 454×666, seuil adaptatif Gaussian 51/17, crop supérieur 6,5%, PSM 6) — non vérifié; comparer intégralement à l’image source. Le PDF original haute résolution n’était pas disponible dans ce cycle. L’image fidèle reste assets/idrissiya/063.jpg.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 72.6,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 51/17, crop supérieur 6,5%, PSM 6 (scan du dépôt)",
+    "psm": 6,
+    "tesseractVersion": "5.3.4",
+    "sourceImageDimensions": [
+      454,
+      666
+    ],
+    "sourceImageSha256": "9320e4efd156306ce32a7ab4e86e099596163f20e0047bade7e99bc226d220ad",
+    "repositoryImagePath": "assets/idrissiya/063.jpg",
+    "repositoryImageGitBlobSha": "3facc8ce40fb923620a97a3a72d03d8774ee3228",
+    "repositoryImageDimensions": [
+      454,
+      666
+    ],
+    "repositoryImageBytes": 28354,
+    "ocrTextSha256": "3d72361df202b9692dc4dfc9fe72c2e6f1d8cc8d8d63f4297921da9a5fa42d8e",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement à l’image source",
+        "Scan du dépôt assets/idrissiya/063.jpg (454×666); PDF original haute résolution non disponible dans ce cycle",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "En-tête et numéro de page incertains; section 40 partiellement reconnue, ne pas compléter",
+        "52 mots sous 55% de confiance",
+        "24 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 85,
+      "wordCount": 205,
+      "lowConfidence55": 52,
+      "lowConfidence40": 24,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 71/22 + Lanczos 2×, crop supérieur 2%, PSM 4",
+          "confidence": 80.6,
+          "medianConfidence": 91,
+          "wordCount": 197,
+          "lowConfidence55": 23,
+          "lowConfidence40": 11,
+          "ocrTextSha256": ""
+        },
+        {
+          "method": "Adaptive Gaussian 71/22 + Lanczos 2×, crop supérieur 2%, PSM 6",
+          "confidence": 79.5,
+          "medianConfidence": 91,
+          "wordCount": 199,
+          "lowConfidence55": 30,
+          "lowConfidence40": 19,
+          "ocrTextSha256": ""
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "ياعجيب",
+        "confidence": 49
+      },
+      {
+        "text": "الالسن ‏",
+        "confidence": 35
+      },
+      {
+        "text": "-",
+        "confidence": 35
+      },
+      {
+        "text": "لآلائه",
+        "confidence": 51
+      },
+      {
+        "text": "وثناته",
+        "confidence": 26
+      },
+      {
+        "text": "أمر",
+        "confidence": 41
+      },
+      {
+        "text": "الدنيا",
+        "confidence": 9
+      },
+      {
+        "text": "المفسيسات",
+        "confidence": 20
+      },
+      {
+        "text": "إلله",
+        "confidence": 53
+      },
+      {
+        "text": "ويحناجون",
+        "confidence": 0
+      },
+      {
+        "text": "حين",
+        "confidence": 46
+      },
+      {
+        "text": "صنعته",
+        "confidence": 37
+      },
+      {
+        "text": "العالم",
+        "confidence": 23
+      },
+      {
+        "text": "مطلريًا",
+        "confidence": 41
+      },
+      {
+        "text": "وأكثر",
+        "confidence": 13
+      },
+      {
+        "text": "وغر",
+        "confidence": 46
+      },
+      {
+        "text": "كمالى",
+        "confidence": 36
+      },
+      {
+        "text": "أبزله",
+        "confidence": 53
+      },
+      {
+        "text": "صالح",
+        "confidence": 46
+      },
+      {
+        "text": "السلام",
+        "confidence": 52
+      },
+      {
+        "text": "وعلى",
+        "confidence": 27
+      },
+      {
+        "text": "الأنيياء",
+        "confidence": 48
+      },
+      {
+        "text": "الصتائع.",
+        "confidence": 39
+      },
+      {
+        "text": "فيا",
+        "confidence": 28
+      },
+      {
+        "text": "غيائى",
+        "confidence": 48
+      },
+      {
+        "text": "تتقطع",
+        "confidence": 53
+      },
+      {
+        "text": "فيائى»",
+        "confidence": 40
+      },
+      {
+        "text": "مخاصية",
+        "confidence": 39
+      },
+      {
+        "text": "الاسم",
+        "confidence": 37
+      },
+      {
+        "text": "مشفى",
+        "confidence": 33
+      },
+      {
+        "text": "تمالى",
+        "confidence": 42
+      },
+      {
+        "text": "شىء",
+        "confidence": 50
+      },
+      {
+        "text": "الاربعين",
+        "confidence": 43
+      },
+      {
+        "text": "سما",
+        "confidence": 17
+      },
+      {
+        "text": "وهو",
+        "confidence": 48
+      },
+      {
+        "text": "كاختم",
+        "confidence": 45
+      },
+      {
+        "text": "خوراص",
+        "confidence": 19
+      },
+      {
+        "text": "الاسماه",
+        "confidence": 46
+      },
+      {
+        "text": "فكانها",
+        "confidence": 47
+      },
+      {
+        "text": "اشعغل",
+        "confidence": 44
+      },
+      {
+        "text": "الشروط",
+        "confidence": 53
+      },
+      {
+        "text": "الإجلرة",
+        "confidence": 42
+      },
+      {
+        "text": ".-",
+        "confidence": 0
+      },
+      {
+        "text": "خاصية",
+        "confidence": 14
+      },
+      {
+        "text": "غيره",
+        "confidence": 45
+      },
+      {
+        "text": "الاسناه",
+        "confidence": 32
+      },
+      {
+        "text": "جاوم",
+        "confidence": 0
+      },
+      {
+        "text": "مرة",
+        "confidence": 35
+      },
+      {
+        "text": "رؤبا",
+        "confidence": 48
+      },
+      {
+        "text": "يت",
+        "confidence": 42
+      },
+      {
+        "text": "وهذء",
+        "confidence": 50
+      },
+      {
+        "text": "الفرائد.",
+        "confidence": 4
+      }
+    ]
   },
   {
     "book": "idrissiya",
