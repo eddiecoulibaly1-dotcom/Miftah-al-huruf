@@ -265,7 +265,8 @@ export async function isOfflineAssetResponseUsable(response, url = '') {
     const reader = response.clone().body?.getReader();
     if (!reader) return false;
     const first = await reader.read();
-    await reader.cancel().catch(() => {});
+    // A cloned Cache API response is tee'd with the original; awaiting cancel may wait for the other branch.
+    reader.cancel().catch(() => {});
     const chunk = first.value;
     if (!chunk || chunk.byteLength === 0) return false;
     if (isGzipModel && (chunk[0] !== 0x1f || chunk[1] !== 0x8b)) return false;
