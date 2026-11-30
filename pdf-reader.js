@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -222,6 +222,8 @@ export async function importPdfDocument(file, onProgress = () => {}) {
 async function loadPdfPage(id, pageNo) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé dans le stockage local.');
+  const pageCount = Number.isInteger(doc.pageCount) ? doc.pageCount : doc.pages?.length;
+  if (!isValidPdfPageNumber(pageNo, pageCount)) throw new Error('Numéro de page PDF invalide.');
   const pdfjs = await loadPdfJs();
   const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(doc.fileBytes) }).promise;
   try {
@@ -406,6 +408,7 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
 export async function savePageText(id, pageNo, text) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé.');
+  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
   const previous = doc.pages[pageNo - 1];
   const correction = String(text || '');
   doc.pages[pageNo - 1] = {
@@ -426,6 +429,7 @@ export async function savePageText(id, pageNo, text) {
 export async function restorePageSource(id, pageNo) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé.');
+  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
   const page = doc.pages[pageNo - 1];
   page.text = page.originalText ?? '';
   page.source = page.originalSource ?? 'pdf-text';
@@ -445,8 +449,8 @@ export async function restorePageSource(id, pageNo) {
 export async function savePageOCRFailure(id, pageNo, error) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé.');
+  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
   const page = doc.pages[pageNo - 1];
-  if (!page) throw new Error('Page PDF introuvable.');
   page.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);
   page.lastOcrAttemptAt = new Date().toISOString();
   await putDoc(doc);
