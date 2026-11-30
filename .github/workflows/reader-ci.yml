@@ -34,6 +34,26 @@ jobs:
           name: OCR-candidates-Idrissiyya-page-52
           path: ocr-candidates/*
           if-no-files-found: error
+      - name: Generate page 53 OCR candidates (push only)
+        if: github.event_name == 'push'
+        run: python data/ocr_candidate.py --image assets/idrissiya/053.jpg --book idrissiya --page 53 --output ocr-candidates/idrissiya-053.json
+      - name: Include page 53 source image for visual review
+        if: github.event_name == 'push'
+        run: cp assets/idrissiya/053.jpg ocr-candidates/053-source.jpg
+      - name: Upload page 53 OCR candidates and source
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-53
+          path: ocr-candidates/idrissiya-053.json
+          if-no-files-found: error
+      - name: Upload page 53 source image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-source-Idrissiyya-page-53
+          path: ocr-candidates/053-source.jpg
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
