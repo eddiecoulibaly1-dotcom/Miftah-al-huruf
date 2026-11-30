@@ -22,26 +22,26 @@ test('Idrissiyya page 52 candidate has source, RTL, and review metadata', () => 
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 52);
   assert.ok(entry);
   assert.ok(entry.text.length > 1000);
-  assert.ok(entry.text.includes('خاصية هذا الاسم الشريف'));
+  assert.ok(entry.text.includes('خاصية هذا الاسم الشريف'));\n  assert.ok(entry.text.includes('الاسم الثانى والثلاثون'));
   assert.equal(entry.extraction, 'ocr-indexed');
   assert.equal(entry.language, 'ara');
   assert.equal(entry.direction, 'rtl');
   assert.equal(entry.verificationStatus, 'non vérifié');
   assert.equal(entry.quality.needsReview, true);
-  assert.equal(entry.confidence, 81.9);
+  assert.equal(entry.confidence, 82.9);
   assert.equal(entry.quality.medianConfidence, 91);
-  assert.equal(entry.quality.wordCount, 245);
-  assert.equal(entry.quality.lowConfidence55, 27);
-  assert.equal(entry.quality.lowConfidence40, 16);
-  assert.equal(entry.uncertainWords.length, 27);
+  assert.equal(entry.quality.wordCount, 242);
+  assert.equal(entry.quality.lowConfidence55, 25);
+  assert.equal(entry.quality.lowConfidence40, 13);
+  assert.equal(entry.uncertainWords.length, 25);
   assert.ok(entry.source.includes('assets/idrissiya/052.jpg'));
   assert.ok(entry.source.includes('PDF original non disponible'));
 });
 
 test('page 52 OCR confidence counts agree with stored uncertainty markers', () => {
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 52);
-  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 27);
-  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 16);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 25);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 13);
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
 });
 
