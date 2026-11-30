@@ -160,3 +160,13 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Amélioration de la mise en évidence des incertitudes : si le nombre d’occurrences OCR ne correspond pas au texte, toutes les occurrences correspondantes sont surlignées avec la plus faible confiance connue, au lieu de supprimer le signal d’incertitude. Cela préfère les avertissements supplémentaires aux passages potentiellement non signalés.
 - Tests de régression ajoutés pour l’alignement ambigu des mots répétés, la préservation exacte du texte, les métadonnées et les marqueurs OCR des pages 43–46.
 - Prochaine priorité : OCR pages 47–48; relecture manuelle sur image reste nécessaire avant citation ou utilisation du texte.
+
+
+## Cycle 23 — OCR Idrīsiyya pages 47–48 (30 novembre 2026)
+
+- PDF original matérialisé depuis la Bibliothèque et vérifié: SHA-256 \`7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def\`, 66 pages. Les pages PDF 47 et 48 n'ont pas de couche texte native.
+- Page 47: 180 DPI, Tesseract 5.5.0 arabe, PSM 4, Otsu, recadrage 6% haut pour exclure l'en-tête; confiance 86,0, médiane 92, 221 mots, 11 sous 55%, 6 sous 40%.
+- Page 48: 180 DPI, Tesseract 5.5.0 arabe, PSM 6, adaptatif Gaussian 35/11, recadrage 7% haut; confiance 87,3, médiane 92, 205 mots, 9 sous 55%, 4 sous 40%. Le prétraitement adaptatif récupère le passage sur la المحبة qui était absent dans une variante Otsu.
+- Les deux pages sont ajoutées comme **OCR brut non vérifié**, avec méthode, confiance, direction RTL et mots incertains. Aucun texte n'a été corrigé, paraphrasé ou reconstruit. Les marqueurs demandent de comparer l'image avant toute citation.
+- Tests de corpus ajoutés: provenance, méthode, direction, compte de mots, seuils de confiance, absence de correction manuelle et conservation exacte du texte lors du surlignage.
+- Couverture Idrīsiyya: **47/66 pages (71,2%)**; pages 41 et 49–66 restent sans transcription. La prochaine cible est la page 49, en gardant la page 41 pour une tentative de prétraitement séparée.
