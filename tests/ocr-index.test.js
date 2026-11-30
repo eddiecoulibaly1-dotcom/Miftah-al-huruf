@@ -252,6 +252,8 @@ test('Idrissiyya page 58 OCR uses high-resolution original PDF render and retain
   assert.equal(entry.renderDpi, 300);
   assert.equal(entry.sourcePdfSha256, '7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def');
   assert.equal(entry.renderSha256, '1234759416dc82242e61fb16895ef0e7dd67119c40a89f5bac5b9d5ba4cfd42d');
+  assert.deepEqual(entry.repositoryImageDimensions, [447, 671]);
+  assert.equal(entry.repositoryImageSha256, 'a784fbc1cd3d3263bb5731239c2c54df3f51a3debdc155446415c78062b21ab4');
   assert.equal(entry.ocrTextSha256, 'c71dcb2d7264a97f7a176b8165055d872960bfea19cab80b7cedbd15af1607d0');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
 });
