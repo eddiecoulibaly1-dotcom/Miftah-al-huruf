@@ -183,3 +183,13 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - PDF original haute résolution indisponible; source scan dépôt uniquement. Hash OCR brut 3d72361df202b9692dc4dfc9fe72c2e6f1d8cc8d8d63f4297921da9a5fa42d8e; Git blob de l’image 3facc8ce40fb923620a97a3a72d03d8774ee3228. Tests de provenance, hash, compteurs et tokens incertains ajoutés.
 - Couverture recalculée : Idrīsiyya **62/66 (93,9%)**; pages 41 et 64–66 restent sans texte. Corpus **180/187 (96,3%)**, 7 pages sans texte (Bourdah 78/87; Idrīsiyya 41,64–66; Barhout 1).
 - Le workflow Reader CI cible maintenant la page 63 par défaut; le job OCR reste paramétrable 1–66. Quality PASS avant intégration; CI finale du commit d’intégration en cours.
+
+
+### Cycle 38 — Idrīsiyya page 64, OCR haute résolution PDF (30 novembre 2026)
+
+- Audit des trois PDF source rematerialisés: Bourdah 87 pages, 0 couche texte (87 scans); Idrīsiyya 66 pages, 0 couche texte (66 scans); Barhout 34 pages, page 1 image-only et pages 2–34 avec couche texte native. Hashes PDF vérifiés à nouveau; ils correspondent à l’audit Cycle 32.
+- Idrīsiyya p.64 (page imprimée 63): OCR local du PDF source Library, rendu 180 DPI (1247×1847), Tesseract 5.5.0 Arabic, crop haut 5%, autocontrast + Adaptive Gaussian 51/17, PSM 6. Candidate brute: moyenne **86,6%**, médiane 92%, 207 tokens; 12 sous 55%, 5 sous 40%, 1 059 caractères. Non vérifiée; fin/date possiblement en continuation/tronquée. Aucune correction, paraphrase ou complétion.
+- Comparaison CI indépendante depuis le scan dépôt 449×665, Tesseract 5.3.4: meilleure candidate 81,9%, médiane 91%, 215 tokens, 20 sous 55%, 12 sous 40%. Le PDF haute résolution donne un score moyen supérieur et moins de tokens incertains; l’image fidèle dans l’app demeure assets/idrissiya/064.jpg.
+- Hashes source PDF, rendu 180 DPI, image dépôt et texte OCR enregistrés/testés. Alternatives OCR 180 DPI et scan CI conservées en métadonnées.
+- Coverage recalculée: Bourdah 85/87; Idrīsiyya 63/66; Barhout 33/34; **181/187 (96,8%)**. 6 pages sans transcription: Bourdah 78/87; Idrīsiyya 41,65,66; Barhout 1.
+- Le workflow reader-ci cible désormais page 64 par défaut; un PR temporaire #8 a été ouvert pour validation OCR CI et APK, puis fermé sans merge. PR #1 reste Draft; main/Production non touchées.
