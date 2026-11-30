@@ -4013,8 +4013,244 @@
   {
     "book": "idrissiya",
     "page": 57,
-    "text": "",
-    "source": ""
+    "text": "1 ايا\n3\nا الخا الثلاثون\nلاسم مس والاز يون\nيا قدوس الطاهر من كل سوء\nقلا شىء يعادله من خلقه يا قدوس )»\nخاصية هذا الاسم الشريف أن من تعطلت عليه أسبابه وتجير فى أمره\nواشغاله قلبداوم على ذكر هنا الاسم الشريف فإن الله تعالى بيركة عا\n0 0 3\nالاسم يرزقه أخير.\n«ومن خواصه؛ أن من كان له أعذاء يتكلمون فيه يوه عند اخكام\nوشيرهم فايكتب هنا الاسم مك وزعقران وماه ورد فى رق غزال\nويقعه فى شمم نحام ويضعه على عمامته بحيث لا يراه أحد ويكتب تنه\nعتدت ألنة كنا وكنا قَزِنَ السنة الأعداء تتعقد بإذن الله تعالى ومن ذكره\nفى كل يوم أربعماتة مرة فإن الله تعالى يبدل أخلاقه الدميمة بأخخلاق\nحمسنة. ومن كان صاحب حانرت وهو مشهور بالقشى فى حانوته وآرلد أن\nيبدل الله حاله ويذكره الناس بالخير فليقر! هذا الاسم سبعة أيام كلى يوم\nللالة آلاف مرة فمن فعل ذلك بدل ذكرء الخسيس بالذكر الحن-. وهذا\nالاسم كمالى محصن فمن واطب عل ذكره كمل الله ظاهره وباطه بأنواغ\nالكمالات . ويصلح ذكرا لمن كات اسمه سليمان. وقد أنزله الله تعالى على\nصيدنا يوسف عليه اللام فيركته طهر الله ياطنه وظاهره وجمله بألواء\nالجمال وحماه الله تعالى من الوه والفحشاء لان الأنبياء معصومون قبل\nالبو: وبعدعا ويحنح دكرا لمن كان اسمه عبد القنوس. ومن كان معرة\nعلى الزن واللونظ أو شرب الخمر والاعمال الرديئة ولرله أن يسوب من",
+    "source": "OCR arabe brut (Tesseract 5.3.4, image assets/idrissiya/057.jpg 453×673, crop supérieur 5%, Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 6) — non vérifié; PDF original non disponible; texte de fin tronqué, erreurs possibles, comparer au scan.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 73.1,
+    "rotationDegrees": 0,
+    "ocrMethod": "adaptive Gaussian 71/22 + Lanczos 2× upscale, crop 5%",
+    "psm": 6,
+    "tesseractVersion": "5.3.4",
+    "sourceImageDimensions": [
+      453,
+      673
+    ],
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement à l’image source",
+        "Source image du dépôt 453×673; PDF original non disponible",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "Texte incomplet: fin de page tronquée",
+        "51 mots sous 55% de confiance",
+        "28 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 83,
+      "wordCount": 223,
+      "lowConfidence55": 51,
+      "lowConfidence40": 28
+    },
+    "uncertainWords": [
+      {
+        "text": "ايا",
+        "confidence": 24
+      },
+      {
+        "text": "ا",
+        "confidence": 37
+      },
+      {
+        "text": "والاز",
+        "confidence": 48
+      },
+      {
+        "text": "يا",
+        "confidence": 43
+      },
+      {
+        "text": "سوء",
+        "confidence": 48
+      },
+      {
+        "text": "قدوس",
+        "confidence": 26
+      },
+      {
+        "text": ")»",
+        "confidence": 26
+      },
+      {
+        "text": "وتجير",
+        "confidence": 23
+      },
+      {
+        "text": "قلبداوم",
+        "confidence": 21
+      },
+      {
+        "text": "عا",
+        "confidence": 35
+      },
+      {
+        "text": "أخير.",
+        "confidence": 49
+      },
+      {
+        "text": "خواصه؛",
+        "confidence": 52
+      },
+      {
+        "text": "أعذاء",
+        "confidence": 48
+      },
+      {
+        "text": "وشيرهم",
+        "confidence": 38
+      },
+      {
+        "text": "فايكتب",
+        "confidence": 40
+      },
+      {
+        "text": "مك",
+        "confidence": 0
+      },
+      {
+        "text": "وماه",
+        "confidence": 51
+      },
+      {
+        "text": "تنه",
+        "confidence": 18
+      },
+      {
+        "text": "ألنة",
+        "confidence": 43
+      },
+      {
+        "text": "قَزِنَ",
+        "confidence": 46
+      },
+      {
+        "text": "السنة",
+        "confidence": 52
+      },
+      {
+        "text": "الأعداء",
+        "confidence": 42
+      },
+      {
+        "text": "ذكره",
+        "confidence": 54
+      },
+      {
+        "text": "الله",
+        "confidence": 50
+      },
+      {
+        "text": "بأخخلاق",
+        "confidence": 36
+      },
+      {
+        "text": "حمسنة.",
+        "confidence": 54
+      },
+      {
+        "text": "حانرت",
+        "confidence": 50
+      },
+      {
+        "text": "بالقشى",
+        "confidence": 34
+      },
+      {
+        "text": "للالة",
+        "confidence": 18
+      },
+      {
+        "text": "ذكرء",
+        "confidence": 51
+      },
+      {
+        "text": "الخسيس",
+        "confidence": 36
+      },
+      {
+        "text": "الحن-.",
+        "confidence": 38
+      },
+      {
+        "text": "وهذا",
+        "confidence": 46
+      },
+      {
+        "text": "كمالى",
+        "confidence": 11
+      },
+      {
+        "text": ".",
+        "confidence": 1
+      },
+      {
+        "text": "ويصلح",
+        "confidence": 38
+      },
+      {
+        "text": "أنزله",
+        "confidence": 15
+      },
+      {
+        "text": "الله",
+        "confidence": 50
+      },
+      {
+        "text": "صيدنا",
+        "confidence": 36
+      },
+      {
+        "text": "بألواء",
+        "confidence": 34
+      },
+      {
+        "text": "الجمال",
+        "confidence": 31
+      },
+      {
+        "text": "الوه",
+        "confidence": 6
+      },
+      {
+        "text": "والفحشاء",
+        "confidence": 30
+      },
+      {
+        "text": "الأنبياء",
+        "confidence": 5
+      },
+      {
+        "text": "معصومون",
+        "confidence": 15
+      },
+      {
+        "text": "البو:",
+        "confidence": 32
+      },
+      {
+        "text": "ويحنح",
+        "confidence": 44
+      },
+      {
+        "text": "معرة",
+        "confidence": 44
+      },
+      {
+        "text": "الزن",
+        "confidence": 49
+      },
+      {
+        "text": "الخمر",
+        "confidence": 49
+      },
+      {
+        "text": "والاعمال",
+        "confidence": 37
+      }
+    ],
+    "ocrTextSha256": "0c85312e7517d02cff7eb931b440c2fbdb4c0e75699811877a045495c35eb655",
+    "sourceImageSha256": "1f881975c8b43dff5b453b476d17ec075416fddc52e8b8758bdbb4151e958921"
   },
   {
     "book": "idrissiya",

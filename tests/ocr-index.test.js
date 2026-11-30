@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 55, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 56, barhout: 33 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
@@ -188,8 +188,44 @@ test('page 56 OCR uncertainty markers match exact confidence thresholds', () => 
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
 });
 
-test('unprocessed neighboring page 57 remains blank instead of receiving guessed text', () => {
+test('Idrissiyya page 57 low-quality OCR remains raw, truncated, and integrity checked', () => {
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 57);
+  assert.ok(entry);
+  assert.equal(entry.text.length, 1141);
+  assert.ok(entry.text.startsWith('1 ايا\\n3'));
+  assert.ok(entry.text.endsWith('والاعمال الرديئة ولرله أن يسوب من'));
+  assert.equal(entry.extraction, 'ocr-indexed');
+  assert.equal(entry.language, 'ara');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.verificationStatus, 'non vérifié');
+  assert.equal(entry.rotationDegrees, 0);
+  assert.equal(entry.confidence, 73.1);
+  assert.equal(entry.quality.medianConfidence, 83);
+  assert.equal(entry.quality.wordCount, 223);
+  assert.equal(entry.quality.lowConfidence55, 51);
+  assert.equal(entry.quality.lowConfidence40, 28);
+  assert.equal(entry.uncertainWords.length, 51);
+  assert.ok(entry.quality.flags.some(flag => flag.includes('faible qualité')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('fin de page tronquée')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('51 mots sous 55%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('28 mots sous 40%')));
+  assert.ok(entry.source.includes('assets/idrissiya/057.jpg'));
+  assert.ok(entry.source.includes('PDF original non disponible'));
+  assert.deepEqual(entry.sourceImageDimensions, [453, 673]);
+  assert.equal(entry.sourceImageSha256, '1f881975c8b43dff5b453b476d17ec075416fddc52e8b8758bdbb4151e958921');
+  assert.equal(entry.ocrTextSha256, '0c85312e7517d02cff7eb931b440c2fbdb4c0e75699811877a045495c35eb655');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
+});
+
+test('page 57 OCR uncertainty markers match exact confidence thresholds', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 57);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 51);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 28);
+  assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
+});
+
+test('unprocessed neighboring page 58 remains blank instead of receiving guessed text', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 58);
   assert.ok(entry);
   assert.equal(entry.text, '');
 });

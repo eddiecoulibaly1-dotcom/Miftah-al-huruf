@@ -106,3 +106,12 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Texte **non vérifié**, aucune correction/paraphrase; 22 tokens incertains gardés et 12 particulièrement faibles. Source scan prioritaire.
 - CI génère candidates page 56 avec le crop configurable et upload l'image source. Le PDF original doit être retrouvé pour validation. Un test a été corrigé après avoir attendu un titre imprimé page 57 qui ne figure pas dans la transcription page 56; l'assertion cible maintenant la phrase de fin réellement indexée.
 - Couverture Idrīsiyya : **55/66 (83,3%)**; 11 pages restent sans texte (page 41 et 57–66). Total corpus: 173/187 pages indexées (92,5%); 14 pages sans texte.
+
+
+### Cycle 31 — Idrīsiyya page 57 (30 novembre 2026)
+
+- OCR brut évalué par CI Tesseract 5.3.4 sur 24 variantes de prétraitement. Candidate retenue: seuil adaptatif Gaussian 71/22, Lanczos 2×, crop supérieur 5%, PSM 6; moyenne **73,1%**, médiane 83%, 223 mots, 51 sous 55%, 28 sous 40%, 1 141 caractères.
+- Texte **faible qualité, non vérifié et tronqué en fin de page**. Le texte OCR brut n’a pas été corrigé, complété ni paraphrasé; les 51 tokens incertains sont conservés. Scan source prioritaire; PDF original non disponible.
+- Image source assets/idrissiya/057.jpg (453×673); hashes SHA-256 de l’image et du texte brut conservés et testés. L’intégration est une transcription candidate d’accessibilité, pas une version fiable à citer.
+- Couverture Idrīsiyya : **56/66 (84,8%)**; 10 pages restent sans texte (page 41 et 58–66). Total corpus: **174/187 pages (93,0%)**, 13 pages sans texte.
+- Le workflow CI génère et publie l’artifact OCR candidates page 57. Les déclenchements push et pull_request en double sont réduits: validation PR vers main et déclenchement manuel uniquement.

@@ -3,8 +3,6 @@ concurrency:
   group: miftah-reader-${{ github.event.pull_request.head.ref || github.ref_name }}-${{ github.event_name }}
   cancel-in-progress: true
 on:
-  push:
-    branches: [dev/pdf-text-reader]
   pull_request:
     branches: [main]
   workflow_dispatch:
