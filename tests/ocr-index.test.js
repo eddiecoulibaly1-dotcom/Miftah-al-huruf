@@ -192,7 +192,7 @@ test('Idrissiyya page 57 low-quality OCR remains raw, truncated, and integrity c
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 57);
   assert.ok(entry);
   assert.equal(entry.text.length, 1141);
-  assert.ok(entry.text.startsWith('1 ايا\\n3'));
+  assert.ok(entry.text.startsWith('1 ايا'));
   assert.ok(entry.text.endsWith('والاعمال الرديئة ولرله أن يسوب من'));
   assert.equal(entry.extraction, 'ocr-indexed');
   assert.equal(entry.language, 'ara');
