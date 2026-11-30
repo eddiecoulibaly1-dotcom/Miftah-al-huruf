@@ -121,7 +121,7 @@ test('Idrissiyya page 55 raw OCR candidate keeps source, RTL and review flags', 
   assert.ok(entry);
   assert.equal(entry.text.length, 1264);
   assert.ok(entry.text.startsWith('فوجهنى إليه مولاى إسماعيل'));
-  assert.ok(entry.text.includes('ومن كان له جار\\nوهر يؤدبه'));
+  assert.ok(entry.text.includes('ومن كان له جار\nوهر يؤدبه'));
   assert.ok(entry.text.endsWith('وهر يؤدبه ديكتب ذلك الاسم الشريف فى جام زجاح مك ورعقران'));
   assert.equal(entry.extraction, 'ocr-indexed');
   assert.equal(entry.language, 'ara');
