@@ -345,9 +345,14 @@ export function highlightUncertainTokens(text = '', words = []) {
       const occurrence = seen.get(key) || 0;
       seen.set(key, occurrence + 1);
       const values = confidenceByToken.get(key) || [];
-      // Partial/ambiguous word lists are common in OCR exports. Never project
-      // one confidence score onto repeated occurrences or an unmatched token.
+      // Exact counts allow occurrence-level alignment. When counts differ, the
+      // OCR token list is incomplete/ambiguous: flag every matching occurrence
+      // using the lowest known confidence rather than hiding possible errors.
       if (values.length === sourceCounts.get(key)) confidence = values[occurrence] ?? null;
+      else {
+        const known = values.filter(value => value != null);
+        if (known.length) confidence = Math.min(...known);
+      }
     }
     segments.push({ text: value, uncertain: confidence != null && confidence < 55, confidence: confidence ?? null });
   }

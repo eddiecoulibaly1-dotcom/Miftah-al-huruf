@@ -148,3 +148,15 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Page PDF 35 (printed 34): Arabic Tesseract 5.5.0, 180 DPI, PSM 6, adaptive Gaussian 39/7; avg 76.2, median 90, 205 tokens, 37 under 55, 24 under 40. Integrated as unverified candidate with exact output and uncertainty markers.
 - Page PDF 36 (printed 35): 180 DPI, PSM 6, Otsu; avg 77.7, median 90, 231 tokens, 33 under 55, 21 under 40. Integrated as unverified candidate with provenance.
 - No manual correction, paraphrase, or replacement of source images. Tests verify candidate metadata and that uncertainty highlighting preserves exact OCR text.
+
+
+## Cycle 22 — OCR Idrīsiyya pages 43–46 (30 novembre 2026)
+
+- Source PDF originale retrouvée dans la Bibliothèque et matérialisée pour le traitement; SHA-256 confirmé : `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def` (66 pages, scans sans couche texte).
+- Pages 43–46 rendues à 180 DPI, prétraitement contraste/netteté léger, seuil Otsu et Tesseract 5.5.0, langue arabe `ara`, PSM 6. Les recadrages sont documentés par page; page 44 conserve l’en-tête, pages 43/45/46 le retirent.
+- Pages 43–46 ajoutées comme **OCR brut non vérifié**, avec confiance, médiane, nombre de mots et liste des mots sous 55% (surlignage sous 40%). Aucun texte corrigé, paraphrasé ou reconstruit manuellement.
+- Confiances : page 43 84,2% (22 mots <55%, 7 <40%); page 44 85,7% (16 <55%, 15 <40%); page 45 81,9% (29 <55%, 23 <40%, avertissement renforcé de vérification intégrale); page 46 86,6% (14 <55%, 10 <40%).
+- Couverture OCR Idrīsiyya : **45/66 pages** (68,2%); page 41 et pages 47–66 restent sans texte OCR.
+- Amélioration de la mise en évidence des incertitudes : si le nombre d’occurrences OCR ne correspond pas au texte, toutes les occurrences correspondantes sont surlignées avec la plus faible confiance connue, au lieu de supprimer le signal d’incertitude. Cela préfère les avertissements supplémentaires aux passages potentiellement non signalés.
+- Tests de régression ajoutés pour l’alignement ambigu des mots répétés, la préservation exacte du texte, les métadonnées et les marqueurs OCR des pages 43–46.
+- Prochaine priorité : OCR pages 47–48; relecture manuelle sur image reste nécessaire avant citation ou utilisation du texte.

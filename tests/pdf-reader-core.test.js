@@ -99,22 +99,22 @@ test('Tesseract core cache matching cannot accept a different patch version',()=
 });
 
 
-test('uncertain-token highlighting preserves exact source and conservatively handles ambiguous duplicates',()=>{
+test('uncertain-token highlighting preserves exact source and warns on ambiguous duplicates',()=>{
  const source='الحمدُ لله، merci !';
  const segments=highlightUncertainTokens(source,[{text:'الحمد',confidence:22},{text:'merci',confidence:48},{text:'لله',confidence:90},{text:'merci',confidence:null}]);
  assert.equal(segments.map(s=>s.text).join(''),source);
- assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22]]);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['الحمدُ',22],['merci',48]]);
  assert.equal(segments.some(s=>s.text==='لله'&&s.uncertain),false);
  assert.equal(segments.some(s=>s.text==='merci'&&s.uncertain),false);
 });
 
-test('duplicate source words align per occurrence only when OCR token counts match',()=>{
+test('duplicate source words align exactly and warn all occurrences when counts are ambiguous',()=>{
  const source='word word';
  const segments=highlightUncertainTokens(source,[{text:'word',confidence:20},{text:'word',confidence:90}]);
  assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>s.text),['word']);
  assert.equal(segments.map(s=>s.text).join(''),source);
  const ambiguous=highlightUncertainTokens(source,[{text:'word',confidence:20}]);
- assert.equal(ambiguous.some(s=>s.uncertain),false);
+ assert.deepEqual(ambiguous.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['word',20],['word',20]]);
 });
 
 test('uncertain-token matching is punctuation and diacritic tolerant but does not change text',()=>{
@@ -439,4 +439,25 @@ test('Idrissiyya page 42 OCR candidate is unverified and page 41 stays withheld 
  const segments=highlightUncertainTokens(page42.text,page42.uncertainWords);
  assert.equal(segments.map(s=>s.text).join(''),page42.text);
  assert.ok(segments.some(s=>s.uncertain));
+});
+
+
+test('Idrissiyya pages 43-46 remain raw OCR candidates with uncertainty and source metadata',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const pages=[43,44,45,46].map(page=>index.find(x=>x.book==='idrissiya'&&x.page===page));
+ assert.ok(pages.every(Boolean));
+ assert.deepEqual(pages.map(p=>p.confidence),[84.2,85.7,81.9,86.6]);
+ assert.deepEqual(pages.map(p=>p.quality.lowConfidence55),[22,16,29,14]);
+ assert.deepEqual(pages.map(p=>p.quality.lowConfidence40),[7,15,23,10]);
+ for(const page of pages){
+  assert.ok(page.text.length>1000);assert.equal(page.language,'ara');assert.equal(page.quality.needsReview,true);
+  assert.ok(page.source.includes('180 DPI'));assert.ok(page.source.includes('PSM 6'));assert.ok(page.source.includes('seuil Otsu'));assert.ok(page.source.includes('non vérifié'));
+  assert.ok(page.quality.flags.includes('OCR incomplet possible; comparer à l’image'));
+  assert.equal(page.uncertainWords.length,page.quality.lowConfidence55);assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+  assert.equal(page.correction,undefined);
+  const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+  assert.equal(segments.map(s=>s.text).join(''),page.text);assert.ok(segments.some(s=>s.uncertain));
+ }
+ assert.ok(pages[1].quality.flags.includes('En-tête inclus dans OCR; comparer à l’image'));
+ assert.ok(pages[2].quality.flags.includes('OCR faible; vérifier intégralement avant citation'));
 });
