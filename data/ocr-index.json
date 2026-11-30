@@ -4568,8 +4568,206 @@
   {
     "book": "idrissiya",
     "page": 60,
-    "text": "",
-    "source": ""
+    "text": "لروضت السندسيج ع الأسماء الإدريسيت السهرورديت السب اش تع\n\nالبصارى والبهود كانت تعتقده ويل إليه وتهاديه وتقضى منه الصالح عند\n\nالظلمة فمر بنا على حارة الوفرنج فخرجت الإفرنج من متازلها وجعلت\n\nتقبل يديه ويطلبون منه الدعاء فيدعو لهم ويقول الله سر لكم المراد وهذا\n\nكله يبركة التقوى قال تعالى لإإن أكرمكم عند الله أتقاكم» ولا نقس على\n\nأسماء الله تعالى شما وقد أطلنا الكلام فى هذا المقام (وائله يدعو إلى دار\n\nالإسلام).\n\nالاسم السايع والثلاثون\nيا كريم العفو ذا الذى ملا كل شىء عدله يا كريم\nخاصية هذا الاسم الشريف أن من كان عليه ذنوب كثير وأراد أن الله\nتعالى يغفر ذنوبه فليواظب على تسراءة هذا الاسم ليلا وتصارًا فإن الله\nتعالى يغفر له ذنوبه ولو كانت مثل زبد البحر. ظ\n\"ومن خخواصه؛ أن من أراد مالا فليواظب على ذكر هذا الاسم\n\nالشريف يقصد الال فإن الله تعالى يعطيه المال الكثير. ومن كان خائمًا\nمن ظالم أو حاكم فليشتغل بهذا الاسم ليلة كاملة ويصبح يتابل ذلك\nالحاكم فإن الله تعالى ينجيه منه ولو كان على القتل ويتبغى أن يلقن هذا\nالاسم للمحبوس عند الظلمة فإن المحبوس إذا ذكره مدة ثلاثة أيام كل\nبوم ألف مرة فإن الله تعالى بحسن خصلاصه ولو كان على القت وهذا\nالاسم جمالى أنزله الله تعالى على سيدنا إبراهيم الخليل فيبركته كان\nسخياأ كريما ذا مال وماشية وغير ذلك وهر هن الأسماء المجاية قمن\nدلوم عليه فى حال حياته كان ملطوقا يه قى جميع أمورء فإذا مانت",
+    "source": "OCR arabe brut (Tesseract 5.5.0, PDF original de la Library, page PDF 60 (page imprimée 59), rendu 300 DPI 1982×3041, seuil adaptatif Gaussian 71/22, PSM 6, sans recadrage haut) — non vérifié; comparer intégralement à l’image source. L’image du dépôt assets/idrissiya/060.jpg reste la vue fidèle dans l’app.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 79.7,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 71/22, rendu PDF original 300 DPI, PSM 6, crop haut 0%",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      1982,
+      3041
+    ],
+    "sourceImageSha256": "81fb8f02ea465f9c29d9a5fb5205fc13946a27b9d1e957ffd097c1aea49bb020",
+    "sourcePdfName": "34832145-الروضة-السندسية-في-الاسماء-الادريسية-السهرورية(2).pdf",
+    "sourcePdfSha256": "7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def",
+    "sourcePdfPage": 60,
+    "printedPage": 59,
+    "renderDpi": 300,
+    "renderSha256": "81fb8f02ea465f9c29d9a5fb5205fc13946a27b9d1e957ffd097c1aea49bb020",
+    "repositoryImagePath": "assets/idrissiya/060.jpg",
+    "repositoryImageGitBlobSha": "0e109976cdd01da348fd984995e1fce14d98e0a0",
+    "repositoryImageDimensions": [
+      428,
+      657
+    ],
+    "repositoryImageBytes": 27240,
+    "ocrTextSha256": "64f4b13a7288db8117f9ec2203977ad24cb3fb312468bd503a998083009cfc41",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement au PDF original",
+        "Source PDF de la Library, page 60 (page imprimée 59), rendu 300 DPI; hash source et rendu enregistrés",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "En-tête courant très incertain; conserver la transcription brute et vérifier avec l’image",
+        "Début en continuation et fin tronquée (candidate se termine par « فإذا مانت »); ne pas compléter",
+        "33 mots sous 55% de confiance",
+        "22 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 90,
+      "wordCount": 231,
+      "lowConfidence55": 33,
+      "lowConfidence40": 22,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 71/22, crop supérieur 5%, PSM 6",
+          "confidence": 80,
+          "medianConfidence": 90,
+          "wordCount": 227,
+          "lowConfidence55": 31,
+          "lowConfidence40": 21,
+          "ocrTextSha256": "cfc1621e00855166e79cdc487ee362aa888cb2a07149f58d402b99d6e216365f"
+        },
+        {
+          "method": "Adaptive Gaussian 71/22, crop supérieur 4%, PSM 6",
+          "confidence": 79.6,
+          "medianConfidence": 90,
+          "wordCount": 229,
+          "lowConfidence55": 33,
+          "lowConfidence40": 23,
+          "ocrTextSha256": "4c99369dabe082dfc8e15301a0f498e86496a135c1429867f2505e28374d96be"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "لروضت",
+        "confidence": 12
+      },
+      {
+        "text": "السندسيج",
+        "confidence": 13
+      },
+      {
+        "text": "ع",
+        "confidence": 40
+      },
+      {
+        "text": "الإدريسيت",
+        "confidence": 38
+      },
+      {
+        "text": "السب",
+        "confidence": 38
+      },
+      {
+        "text": "اش",
+        "confidence": 43
+      },
+      {
+        "text": "تع",
+        "confidence": 36
+      },
+      {
+        "text": "البصارى",
+        "confidence": 11
+      },
+      {
+        "text": "ويل",
+        "confidence": 25
+      },
+      {
+        "text": "الوفرنج",
+        "confidence": 41
+      },
+      {
+        "text": "سر",
+        "confidence": 18
+      },
+      {
+        "text": "لكم",
+        "confidence": 47
+      },
+      {
+        "text": "أتقاكم»",
+        "confidence": 44
+      },
+      {
+        "text": "شما",
+        "confidence": 1
+      },
+      {
+        "text": "هذا",
+        "confidence": 32
+      },
+      {
+        "text": "كريم",
+        "confidence": 33
+      },
+      {
+        "text": "تسراءة",
+        "confidence": 53
+      },
+      {
+        "text": "ليلا",
+        "confidence": 35
+      },
+      {
+        "text": "وتصارًا",
+        "confidence": 51
+      },
+      {
+        "text": "ظ",
+        "confidence": 0
+      },
+      {
+        "text": "\"ومن",
+        "confidence": 26
+      },
+      {
+        "text": "خخواصه؛",
+        "confidence": 33
+      },
+      {
+        "text": "مالا",
+        "confidence": 40
+      },
+      {
+        "text": "خائمًا",
+        "confidence": 28
+      },
+      {
+        "text": "يلقن",
+        "confidence": 34
+      },
+      {
+        "text": "بحسن",
+        "confidence": 35
+      },
+      {
+        "text": "القت",
+        "confidence": 37
+      },
+      {
+        "text": "سخياأ",
+        "confidence": 32
+      },
+      {
+        "text": "كريما",
+        "confidence": 49
+      },
+      {
+        "text": "قمن",
+        "confidence": 33
+      },
+      {
+        "text": "دلوم",
+        "confidence": 41
+      },
+      {
+        "text": "جميع",
+        "confidence": 36
+      },
+      {
+        "text": "أمورء",
+        "confidence": 41
+      }
+    ]
   },
   {
     "book": "idrissiya",

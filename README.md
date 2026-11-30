@@ -140,3 +140,12 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Texte **non vérifié**, début en continuation, formule initiale très incertaine et fin tronquée (« حتى إن »). Le texte source est conservé avec hashes PDF, rendu et OCR; la vue fidèle reste assets/idrissiya/059.jpg. Le Git blob SHA et les dimensions de l'image embarquée sont testés.
 - Le workflow CI ajoute les candidates page 59 depuis l'image du dépôt pour une comparaison reproductible; le PDF Library n'est pas inclus dans le repo.
 - Couverture actuelle : Idrīsiyya **58/66 (87,9%)**; pages 41 et 60–66 à traiter. Corpus **176/187 (94,1%)**, 11 pages sans texte (Bourdah 2, Idrīsiyya 8, Barhout 1).
+
+
+### Cycle 34 — Idrīsiyya page 60 (30 novembre 2026)
+
+- OCR brut depuis le PDF original de la Library, page PDF 60 (page imprimée 59), rendu 300 DPI (1982×3041), Tesseract 5.5.0 Arabic, seuil adaptatif Gaussian 71/22, PSM 6, crop haut 0% (l’image entière conserve l’en-tête et le début de ligne).
+- Candidate : moyenne **79,7%**, médiane 90%, 231 mots; 33 sous 55%, 22 sous 40%, 1 224 caractères. Comparaison locale : crop 5% (80,0%, 227 mots, 21 sous 40%) et crop 4% (79,6%, 229 mots, 23 sous 40%). Candidate intégrée privilégie la couverture des tokens; le texte brut reste inchangé.
+- Transcription **non vérifiée**, début en continuation, en-tête très incertain et fin tronquée (« فإذا مانت »). Hashes PDF, rendu et OCR; Git blob SHA et dimensions de l’image du dépôt conservés et testés. La vue fidèle reste assets/idrissiya/060.jpg.
+- CI ajoute la génération et l’artifact des candidates page 60 depuis le scan du dépôt; le PDF source de la Library n’est pas embarqué.
+- Couverture actuelle : Idrīsiyya **59/66 (89,4%)**; pages 41 et 61–66 à traiter. Corpus **177/187 (94,7%)**, 10 pages sans texte (Bourdah 2, Idrīsiyya 7, Barhout 1).

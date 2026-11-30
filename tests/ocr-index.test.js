@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 58, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 59, barhout: 33 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
@@ -305,4 +305,49 @@ test('page 58 confidence and uncertain-word metadata are consistent', () => {
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
   assert.ok(entry.quality.flags.some(flag => flag.includes('20 mots sous 55%')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('13 mots sous 40%')));
+});
+
+test('Idrissiyya page 60 is raw high-resolution PDF OCR with provenance and review markers', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 60);
+  assert.ok(entry);
+  assert.equal(entry.text.length, 1224);
+  assert.ok(entry.text.startsWith('لروضت السندسيج'));
+  assert.ok(entry.text.includes('الاسم السايع والثلاثون'));
+  assert.ok(entry.text.endsWith('فإذا مانت'));
+  assert.equal(entry.extraction, 'ocr-indexed');
+  assert.equal(entry.language, 'ara');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.verificationStatus, 'non vérifié');
+  assert.equal(entry.confidence, 79.7);
+  assert.equal(entry.quality.medianConfidence, 90);
+  assert.equal(entry.quality.wordCount, 231);
+  assert.equal(entry.quality.lowConfidence55, 33);
+  assert.equal(entry.quality.lowConfidence40, 22);
+  assert.equal(entry.uncertainWords.length, 33);
+  assert.equal(entry.sourcePdfPage, 60);
+  assert.equal(entry.printedPage, 59);
+  assert.equal(entry.renderDpi, 300);
+  assert.equal(entry.sourcePdfSha256, '7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def');
+  assert.equal(entry.renderSha256, '81fb8f02ea465f9c29d9a5fb5205fc13946a27b9d1e957ffd097c1aea49bb020');
+  assert.deepEqual(entry.sourceImageDimensions, [1982, 3041]);
+  assert.equal(entry.repositoryImagePath, 'assets/idrissiya/060.jpg');
+  assert.equal(entry.repositoryImageGitBlobSha, '0e109976cdd01da348fd984995e1fce14d98e0a0');
+  assert.deepEqual(entry.repositoryImageDimensions, [428, 657]);
+  assert.equal(entry.repositoryImageBytes, 27240);
+  assert.equal(entry.ocrTextSha256, '64f4b13a7288db8117f9ec2203977ad24cb3fb312468bd503a998083009cfc41');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
+  assert.equal(entry.quality.alternativeCandidates[0].confidence, 80.0);
+  assert.equal(entry.quality.alternativeCandidates[0].wordCount, 227);
+  assert.equal(entry.quality.alternativeCandidates[0].lowConfidence40, 21);
+  assert.equal(entry.quality.alternativeCandidates[1].confidence, 79.6);
+});
+
+test('page 60 confidence counts and continuation/truncation flags match stored uncertainty', () => {
+  const entry = index.find(item => item.book === 'idrissiya' && item.page === 60);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 33);
+  assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 22);
+  assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('33 mots sous 55%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('22 mots sous 40%')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('fin tronquée')));
 });
