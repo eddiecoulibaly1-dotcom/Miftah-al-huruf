@@ -177,3 +177,14 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Page PDF 49 rendue à 180 DPI; aucune couche texte native. Tesseract 5.5.0 arabe, PSM 6, adaptatif Gaussian 35/11, recadrage 6% haut: confiance 87,2, médiane 92, 238 mots, 12 sous 55%, 9 sous 40%.
 - Candidate OCR ajoutée en brut avec provenance, RTL, liste d'incertitudes, et statut non vérifié. Les erreurs évidentes restent non corrigées; comparer à l'image source avant citation.
 - Couverture portée à **48/66 pages (72,7%)**; pages 41 et 50–66 restent sans transcription.
+
+
+## Cycle 24 — Idrīsiyya page 50 OCR candidate (30 novembre 2026)
+
+- Re-materialized the original 66-page PDF from Library and rendered page 50 at 180 DPI. Source scan visibly contains Arabic text; no text layer was used.
+- Compared Otsu and adaptive Gaussian (35/11) with Tesseract 5.5.0 Arabic, PSM 4 and 6, using a 6% top crop to exclude the running header. Best mean confidence: adaptive Gaussian 35/11, PSM 6 — 87.8% average, 92% median, 173 words, 8 words below 55%, 7 below 40%, 911 characters.
+- Added the raw OCR candidate to the index. Direction RTL, provenance, uncertainty tokens and manual-verification flags are retained. The OCR text was not manually corrected, paraphrased or reconstructed; compare it against the scan before citation.
+- Page 50 remains explicitly unverified. The visible scan's last line is truncated at the page boundary and the OCR ends at the same continuation phrase; this is not treated as an inferred completion.
+- Coverage now **49/66 pages (74.2%)**; page 41 and pages 51–66 remain without transcription.
+- Regression test verifies the raw text length, confidence, counts, provenance, RTL, flags, absence of a correction field, and exact-text-preserving uncertainty highlighting.
+- Source PDF SHA-256: `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`.
