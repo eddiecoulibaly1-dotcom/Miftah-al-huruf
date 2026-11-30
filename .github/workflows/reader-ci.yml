@@ -9,6 +9,28 @@ on:
     branches: [main]
   workflow_dispatch:
 jobs:
+  ocr-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Arabic OCR runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara
+          python -m pip install --upgrade pip
+          python -m pip install pillow pytesseract opencv-python-headless numpy
+      - name: Verify OCR candidate helper
+        run: python -m unittest tests/test_ocr_candidate.py
+      - name: Generate page 52 candidate artifact (push only)
+        if: github.event_name == 'push'
+        run: python data/ocr_candidate.py --image assets/idrissiya/052.jpg --book idrissiya --page 52 --output ocr-candidates/idrissiya-052.json
+      - name: Upload page 52 OCR candidates
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-52
+          path: ocr-candidates/idrissiya-052.json
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
