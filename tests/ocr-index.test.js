@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 61, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 62, barhout: 33 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
