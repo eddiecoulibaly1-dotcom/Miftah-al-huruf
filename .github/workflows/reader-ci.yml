@@ -27,22 +27,24 @@ jobs:
           python -m pip install pillow pytesseract opencv-python-headless numpy
       - name: Verify OCR candidate helper and workflow
         run: python -m unittest tests/test_ocr_candidate.py
-      - name: Validate target page
+      - name: Validate target page and zero-pad image path
         run: |
           if ! [[ "$OCR_PAGE" =~ ^[1-9][0-9]*$ ]] || [ "$OCR_PAGE" -gt 66 ]; then
             echo "OCR_PAGE must be an integer from 1 to 66" >&2
             exit 1
           fi
-          test -f "assets/idrissiya/${OCR_PAGE}.jpg"
+          printf -v OCR_IMAGE_PAGE '%03d' "$OCR_PAGE"
+          echo "OCR_IMAGE_PAGE=$OCR_IMAGE_PAGE" >> "$GITHUB_ENV"
+          test -f "assets/idrissiya/${OCR_IMAGE_PAGE}.jpg"
       - name: Generate Idrīsiyya OCR candidates
-        run: python data/ocr_candidate.py --image "assets/idrissiya/${OCR_PAGE}.jpg" --book idrissiya --page "${OCR_PAGE}" --upscale-crop-top 0.02 --output "ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json"
+        run: python data/ocr_candidate.py --image "assets/idrissiya/${OCR_IMAGE_PAGE}.jpg" --book idrissiya --page "${OCR_PAGE}" --upscale-crop-top 0.02 --output "ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json"
       - name: Upload Idrīsiyya OCR candidates and source
         uses: actions/upload-artifact@v4
         with:
           name: OCR-candidates-Idrissiyya-page-${{ env.OCR_PAGE }}-repository-scan
           path: |
             ocr-candidates/idrissiya-${{ env.OCR_PAGE }}-repository-scan.json
-            assets/idrissiya/${{ env.OCR_PAGE }}.jpg
+            assets/idrissiya/${{ env.OCR_IMAGE_PAGE }}.jpg
           if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
