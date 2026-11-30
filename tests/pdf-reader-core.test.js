@@ -229,3 +229,18 @@ test('correction backup map keeps only valid keys and string values including ex
  assert.deepEqual(sanitizeCorpusCorrectionMap(input),{'bourda-1':'Correction','barhout-34':'','idrissiya-3':'valid'});
  assert.deepEqual(sanitizeCorpusCorrectionMap(null),{});
 });
+
+
+test('Idrissiyya page 32 OCR candidate is marked unverified and carries uncertainty metadata',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const page=index.find(x=>x.book==='idrissiya'&&x.page===32);
+ assert.ok(page);
+ assert.ok(page.text.length>700);
+ assert.equal(page.confidence,79.9);
+ assert.equal(page.language,'ara');
+ assert.equal(page.quality.needsReview,true);
+ assert.ok(page.source.includes('non vérifié'));
+ assert.equal(page.uncertainWords.length,15);
+ assert.ok(page.uncertainWords.every(w=>w.confidence<40));
+ assert.equal(page.manualCorrection,undefined);
+});

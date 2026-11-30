@@ -118,3 +118,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - La restauration est partielle et tolérante : pages valides restaurées indépendamment; erreurs de page comptées sans interrompre le reste du backup.
 - 3 tests de régression ajoutés : limites de page/clé, filtrage OCR map hostile/malformed, corrections map string-only.
 - Vérification appareil Android et test mode avion restent manuels; aucun merge, Production ou release.
+
+
+## Cycle 14 — OCR expérimental Idrīsiyya page 32
+- Les originaux Bourdah (9,896,635 octets) et Idrīsiyya (8,616,779 octets) ont été retrouvés dans la Bibliothèque et matérialisés pour l'analyse locale. Le blocage « sources manquantes » était donc une limitation de recherche, pas une absence des fichiers.
+- OCR exploratoire Arabic-only, Tesseract 5.5.0, 180 DPI, PSM 6 sur Idrīsiyya pages 32–34 : page 32 moyenne 79.9 / médiane 91 (190 mots; 30 tokens <55, 15 <40); page 33 moyenne 73.2 (52 <55); page 34 moyenne 69.8 (60 <55). Pages 33–34 restent non intégrées car plus bruitées.
+- Page 32 ajoutée comme transcription candidate, jamais corrigée manuellement, avec provenance explicite, confidence, quality.needsReview=true, et 15 tokens très faibles surlignables (<40). Le lecteur continue d'avertir de vérifier l'image source; aucun texte natif ou correction humaine n'est remplacé.
+- Un test de corpus vérifie provenance, score, nombre de marqueurs incertains et absence de champ correction.
