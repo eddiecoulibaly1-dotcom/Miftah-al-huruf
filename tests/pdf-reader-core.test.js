@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata} from '../pdf-reader-core.js';
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
@@ -32,6 +32,23 @@ test('reopened PDF summaries retain extraction errors, OCR errors, and uncertain
 });
 
 
+test('reopened PDF projection exposes correction-review metadata and source snapshots',()=>{
+ const stored={page:5,text:'New OCR',source:'ocr',status:'ocr',correction:'Correction manuelle',correctionBaseText:'Old OCR',correctionNeedsReview:true,correctionUpdatedAt:'2026-11-30T02:00:00Z',originalText:'Native PDF layer',originalSource:'pdf-text',originalStatus:'text',originalConfidence:null,originalDirection:'ltr'};
+ const projected=projectStoredPdfPage(stored);
+ for(const key of ['correction','correctionBaseText','correctionNeedsReview','correctionUpdatedAt','originalText','originalSource','originalStatus','originalDirection']) assert.equal(projected[key],stored[key]);
+ assert.equal(projected.text,'New OCR');
+});
+test('corpus OCR refresh retains correction and marks stale base for manual review',()=>{
+ const previous={text:'Old OCR',correction:'Human verified',correctionBaseText:'Old OCR',correctionUpdatedAt:'2026-11-30T02:00:00Z'};
+ const changed=mergeCorpusCorrectionMetadata(previous,'Refreshed OCR');
+ assert.equal(changed.correction,'Human verified');
+ assert.equal(changed.correctionBaseText,'Old OCR');
+ assert.equal(changed.correctionNeedsReview,true);
+ assert.equal(changed.correctionUpdatedAt,previous.correctionUpdatedAt);
+ const same=mergeCorpusCorrectionMetadata(previous,'Old OCR');
+ assert.equal(same.correctionNeedsReview,false);
+ assert.equal(mergeCorpusCorrectionMetadata({},'Any OCR').correction,null);
+});
 test('offline Tesseract core readiness requires a matching wrapper and WASM pair',()=>{
  const prefix='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/';
  assert.equal(hasCachedTesseractCorePair([prefix+'tesseract-core-simd.wasm.js',prefix+'tesseract-core-simd.wasm'],prefix),true);

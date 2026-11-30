@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -65,6 +65,7 @@ export async function listCorpusOCR() {
       resolve((req.result || []).filter(d => d.type === 'corpus-ocr').map(d => ({
         book: d.book, page: d.page, text: d.text, confidence: d.confidence,
         quality: d.quality, uncertainWords: d.uncertainWords || [], correction: d.correction ?? null,
+        correctionBaseText: d.correctionBaseText ?? null, correctionNeedsReview: d.correctionNeedsReview === true,
         correctionUpdatedAt: d.correctionUpdatedAt ?? null, ocrError: d.ocrError ?? null,
         lastOcrAttemptAt: d.lastOcrAttemptAt ?? null, source: 'local-ocr'
       })));
@@ -81,11 +82,7 @@ export async function saveCorpusOCR(book, page, result) {
     lastOcrAttemptAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
   const existing = await getDocument(record.id);
-  if (existing?.correction != null) {
-    record.correction = existing.correction;
-    record.correctionUpdatedAt = existing.correctionUpdatedAt;
-    record.correctionBaseText = existing.correctionBaseText ?? existing.text ?? '';
-  }
+  Object.assign(record, mergeCorpusCorrectionMetadata(existing || {}, record.text));
   await putDoc(record);
   return record;
 }
@@ -98,6 +95,7 @@ export async function saveCorpusCorrection(book, page, correction, originalText 
   record.correction = String(correction ?? '');
   record.text = existing?.text || String(originalText || '');
   record.correctionBaseText = existing?.text || String(originalText || '');
+  record.correctionNeedsReview = false;
   record.correctionUpdatedAt = new Date().toISOString();
   record.updatedAt = new Date().toISOString();
   await putDoc(record);
@@ -111,6 +109,7 @@ export async function clearCorpusCorrection(book, page) {
   record.correction = null;
   delete record.correctionBaseText;
   delete record.correctionUpdatedAt;
+  record.correctionNeedsReview = false;
   record.updatedAt = new Date().toISOString();
   await putDoc(record);
   return record;

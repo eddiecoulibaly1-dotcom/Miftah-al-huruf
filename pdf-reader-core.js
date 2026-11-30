@@ -108,6 +108,20 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
   };
 }
 
+/** Preserve the corpus correction separately and flag when a refreshed OCR no longer matches its saved base. */
+export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '') {
+  if (previous?.correction == null) {
+    return { correction: null, correctionBaseText: null, correctionUpdatedAt: null, correctionNeedsReview: false };
+  }
+  const baseText = String(previous.correctionBaseText ?? previous.text ?? '');
+  return {
+    correction: String(previous.correction),
+    correctionBaseText: baseText,
+    correctionUpdatedAt: previous.correctionUpdatedAt ?? null,
+    correctionNeedsReview: baseText !== String(newOCRText ?? '')
+  };
+}
+
 /** Reports whether the required OCR/PDF runtime resources are confirmed cached for offline use. */
 export function offlineResourceReport(resources = {}) {
   const required = ['pdfjs', 'pdfWorker', 'tesseractApi', 'tesseractWorker', 'arabicData', 'frenchData', 'tesseractCore'];
@@ -126,6 +140,14 @@ export function projectStoredPdfPage(page = {}) {
     confidence: page.confidence ?? null,
     text: String(page.text ?? ''),
     correction: page.correction ?? null,
+    correctionBaseText: page.correctionBaseText ?? null,
+    correctionNeedsReview: page.correctionNeedsReview === true,
+    correctionUpdatedAt: page.correctionUpdatedAt ?? null,
+    originalText: page.originalText ?? null,
+    originalSource: page.originalSource ?? null,
+    originalStatus: page.originalStatus ?? null,
+    originalConfidence: page.originalConfidence ?? null,
+    originalDirection: page.originalDirection ?? null,
     error: page.error ?? null,
     ocrError: page.ocrError ?? null,
     quality: page.quality ?? null,
