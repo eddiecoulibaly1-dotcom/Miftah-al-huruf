@@ -129,14 +129,6 @@ jobs:
             ocr-candidates/idrissiya-061-repository-scan.json
             assets/idrissiya/061.jpg
           if-no-files-found: error
-      - name: Upload page 61 repository-scan candidates and source
-        uses: actions/upload-artifact@v4
-        with:
-          name: OCR-candidates-Idrissiyya-page-61-repository-scan
-          path: |
-            ocr-candidates/idrissiya-061-repository-scan.json
-            assets/idrissiya/061.jpg
-          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
