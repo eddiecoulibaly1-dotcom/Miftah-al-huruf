@@ -70,6 +70,8 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("inputs:", workflow)
         self.assertIn("OCR_PAGE:", workflow)
+        self.assertIn("default: '64'", workflow)
+        self.assertIn("github.event.inputs.page || '64'", workflow)
         self.assertIn("OCR_PAGE must be an integer from 1 to 66", workflow)
         generation = workflow.index("Generate Idrīsiyya OCR candidates")
         upload = workflow.index("Upload Idrīsiyya OCR candidates and source")
