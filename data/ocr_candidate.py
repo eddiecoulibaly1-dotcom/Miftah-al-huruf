@@ -80,8 +80,8 @@ def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065) -> tu
         scaled_gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 71, 22
     )
     variants.extend([
-        (f"{rotation_prefix}otsu-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_otsu)),
-        (f"{rotation_prefix}adaptive71-22-upscale-2x-crop-0.065", crop_ratio, Image.fromarray(scaled_adaptive)),
+        (f"{rotation_prefix}otsu-upscale-2x-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(scaled_otsu)),
+        (f"{rotation_prefix}adaptive71-22-upscale-2x-crop-{crop_ratio:.3f}", crop_ratio, Image.fromarray(scaled_adaptive)),
     ])
     return variants, digest, dimensions
 
