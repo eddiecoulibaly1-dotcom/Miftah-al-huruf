@@ -335,3 +335,33 @@ test('Idrissiyya pages 35-36 are unverified OCR candidates with page confidence 
  assert.equal(page35.quality.flags[1],'37 mots sous 55% de confiance');
  assert.equal(page36.quality.flags[1],'33 mots sous 55% de confiance');
 });
+
+test('Idrissiyya pages 37-38 add unverified OCR with source metadata and uncertainty flags',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const page37=index.find(x=>x.book==='idrissiya'&&x.page===37);
+ const page38=index.find(x=>x.book==='idrissiya'&&x.page===38);
+ assert.ok(page37&&page38);
+ assert.ok(page37.text.length>900);
+ assert.ok(page38.text.length>900);
+ assert.equal(page37.confidence,86.1);
+ assert.equal(page38.confidence,86.3);
+ assert.ok(page37.source.includes('180 DPI, PSM 6'));
+ assert.ok(page38.source.includes('180 DPI, PSM 4'));
+ for(const page of [page37,page38]){
+  assert.equal(page.language,'ara');
+  assert.equal(page.quality.needsReview,true);
+  assert.ok(page.source.includes('non vérifié'));
+  assert.ok(page.uncertainWords.length>10);
+  assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+  assert.equal(page.correction,undefined);
+  const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+  assert.equal(segments.map(s=>s.text).join(''),page.text);
+  assert.ok(segments.some(s=>s.uncertain),'uncertain tokens should be highlighted when source-token alignment is reliable');
+ }
+ assert.equal(page37.uncertainWords.length,20);
+ assert.equal(page38.uncertainWords.length,17);
+ assert.equal(page37.quality.flags[1],'20 mots sous 55% de confiance');
+ assert.equal(page38.quality.flags[1],'17 mots sous 55% de confiance');
+ assert.equal(page37.quality.flags[2],'7 mots sous 40% (surlignés)');
+ assert.equal(page38.quality.flags[2],'7 mots sous 40% (surlignés)');
+});
