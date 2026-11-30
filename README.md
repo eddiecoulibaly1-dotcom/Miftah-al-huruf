@@ -115,3 +115,12 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Image source assets/idrissiya/057.jpg (453×673); hashes SHA-256 de l’image et du texte brut conservés et testés. L’intégration est une transcription candidate d’accessibilité, pas une version fiable à citer.
 - Couverture Idrīsiyya : **56/66 (84,8%)**; 10 pages restent sans texte (page 41 et 58–66). Total corpus: **174/187 pages (93,0%)**, 13 pages sans texte.
 - Le workflow CI génère et publie l’artifact OCR candidates page 57. Les déclenchements push et pull_request en double sont réduits: validation PR vers main et déclenchement manuel uniquement.
+
+
+### Cycle 32 — Idrīsiyya page 58, OCR depuis PDF source (30 novembre 2026)
+
+- Le PDF original Idrīsiyya a été retrouvé dans la Library; l’OCR page 58 utilise le PDF original, page PDF 58 (page imprimée 57), rendu 300 DPI (1986×2979), Tesseract 5.5.0 Arabic, crop haut 5%, seuil adaptatif Gaussian 71/22, PSM 4.
+- Candidate brute: moyenne **83,2%**, médiane 91%, 203 tokens; 20 sous 55%, 13 sous 40%. Texte non vérifié; aucune correction/paraphrase. La page commence et se termine en continuation, ne pas compléter les phrases.
+- SHA-256 PDF source, rendu et texte OCR enregistrés et testés. La vue fidèle de l’app reste l’image du dépôt; l’OCR source est extrait du PDF Library haute résolution.
+- CI génère également des candidates OCR à partir de l’image du dépôt 058.jpg pour comparer le scan embarqué au candidat haute résolution; artifact dédié.
+- Audit recalculé directement sur `data/ocr-index.json`: Idrīsiyya **57/66 pages (86,4%)**; corpus **175/187 pages (93,6%)**, 12 pages sans texte (Bourdah 2, Idrīsiyya 9 dont page 41 et 59–66, Barhout 1). Les compteurs historiques des cycles 28–31 dans ce README ne sont pas parfaitement monotones; ce relevé de l’index actuel est la référence.
