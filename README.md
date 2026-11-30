@@ -52,6 +52,6 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 
 ### Développement OCR — état au 30 novembre 2026
 
-- Idrīsiyya : **48/66 pages (72,7%)** ont maintenant un texte indexé sur la branche de développement; les pages 47–49 sont des candidates OCR non vérifiées ajoutées au cycle 23.
-- Pages 47–48: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
-- La page 41 et les pages 50–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
+- Idrīsiyya : **49/66 pages (74,2%)** ont maintenant un texte indexé sur la branche de développement; pages 47–50 ajoutées comme candidates OCR non vérifiées.
+- Pages 47–50: Tesseract arabe 5.5.0 à 180 DPI, prétraitements/crops documentés, confiance et mots incertains conservés. La page 50 utilise le seuil adaptatif Gaussian 35/11, PSM 6, crop supérieur 6%; confiance 87,8%, 173 mots, 8 sous 55% et 7 sous 40%. Les scans restent la source fidèle; aucun OCR n'est corrigé automatiquement.
+- La page 41 et les pages 51–66 restent à traiter. La couverture et la qualité OCR sont distinctes de la validation linguistique humaine.
