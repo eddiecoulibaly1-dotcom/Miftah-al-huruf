@@ -4772,8 +4772,235 @@
   {
     "book": "idrissiya",
     "page": 61,
-    "text": "",
-    "source": ""
+    "text": "اله سس سس الروضت الستدسيت 2 الأسماء الادزيسيت السمروروي\nيحصل فى قبره لروحه: ما يؤنسها ويعينها على الوحشة: ويصلح ذكرًا لمن\nكان اسمه عبد الكريم..وهذا الاسم من تأكثر من ذكره فإنه يحمل لء.\nشهرة فى صنعته ويحصل له صيت فيها فإن كان عالما وأكثر من ذكر هذا\nالأسم اشتهر علمه فى الآفاق وإن كان شعياطا أو حدادا أو نجارا أو غير\nذلك كان له شهرة فى الآفاق فى صنعته وهلم جرا لأن كل. اسم يعملى\nذاكره م ىق فوته وهذا الاسم يعظطسى ذأكره كل مأ تئاسيب لاله 2\nليا عظيم ذا الثتاء الفاخر والمجد والكبرياء فلا يذل عره يا عظيم#\nخاصية هذا الاسم الشسريف 'أن من واظب عليه ظهرت عليه آثار\nالعظمة وعظم فى أعين الناس .\n:ومن خواصه» أن من داوم عليه حضل له المال والعز والشرف والرئاسة\n١ومن‏ خواصه؛ أن من واظب عليه كان. محبويًا ومطلوبًا بإذن الله تعالى.\n«ومن خواصه؛ أن من ذكره عند إفطارء من الصوم ثلاث مرات فإن الله\nتعالى يغفر ذنوره ويتقبل عمله وصومه يفضله ور حمحته.\n\"ومن لخواصه أن من كتبه ثلثمائة وستين مرة فى ححجاب على طول\nوححمله فإن الله تعالى يرزقه الهيبة والقبول.\n\"ومن نخواصه؛ أن من كتبه فى مثلث مع عدد سورة المن ووضعه على\nهن به القرين من الأولاد فإنه يزول عته القرين بإذن الله تعالى ,",
+    "source": "OCR arabe brut (Tesseract 5.5.0, PDF original de la Library, page PDF 61 (page imprimée 60), rendu 300 DPI 2041×3125, seuil adaptatif Gaussian 51/17, PSM 6, sans recadrage haut) — non vérifié; comparer intégralement à l’image source. L’image du dépôt assets/idrissiya/061.jpg reste la vue fidèle dans l’app.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 77.4,
+    "rotationDegrees": 0,
+    "ocrMethod": "Adaptive Gaussian 51/17, rendu PDF original 300 DPI, PSM 6, crop haut 0%",
+    "psm": 6,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      2041,
+      3125
+    ],
+    "sourceImageSha256": "1eb1042675eed9e8d86d48e6921ed37443a1473ecf653d005b68e863d33b4a54",
+    "sourcePdfName": "34832145-الروضة-السندسية-في-الاسماء-الادريسية-السهرورية(2).pdf",
+    "sourcePdfSha256": "7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def",
+    "sourcePdfPage": 61,
+    "printedPage": 60,
+    "renderDpi": 300,
+    "renderSha256": "1eb1042675eed9e8d86d48e6921ed37443a1473ecf653d005b68e863d33b4a54",
+    "repositoryImagePath": "assets/idrissiya/061.jpg",
+    "repositoryImageGitBlobSha": "44a66a3bbc76bd65b03ddd646a88837ab1e1f7ed",
+    "repositoryImageDimensions": [
+      441,
+      675
+    ],
+    "repositoryImageBytes": 27551,
+    "ocrTextSha256": "a9247d262273679cd60f73ba140ebce915c7c1fa35eb3812f1cf524011586e08",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement au PDF original",
+        "Source PDF de la Library, page 61 (page imprimée 60), rendu 300 DPI; hash source et rendu enregistrés",
+        "OCR faible qualité; erreurs possibles; image source prioritaire",
+        "En-tête courant très incertain",
+        "Début en continuation; le titre de section n’est pas reconnu dans la candidate et ne doit pas être complété automatiquement",
+        "38 mots sous 55% de confiance",
+        "19 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 90,
+      "wordCount": 208,
+      "lowConfidence55": 38,
+      "lowConfidence40": 19,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 71/22, crop supérieur 5%, PSM 6",
+          "confidence": 80.8,
+          "medianConfidence": 91,
+          "wordCount": 177,
+          "lowConfidence55": 26,
+          "lowConfidence40": 13,
+          "ocrTextSha256": "78ff913d1ff3b3f1af2fac9e06135de956494172b2fb38a958659fd7cd9f0a9d"
+        },
+        {
+          "method": "Adaptive Gaussian 71/22, crop supérieur 0%, PSM 6",
+          "confidence": 78.6,
+          "medianConfidence": 91,
+          "wordCount": 171,
+          "lowConfidence55": 27,
+          "lowConfidence40": 20,
+          "ocrTextSha256": "875a9148a82cbc512a526ba64c0058dc43dabfabd6ab0e40738d7636a1b4bce7"
+        },
+        {
+          "method": "Adaptive Gaussian 51/17, crop supérieur 3%, PSM 6",
+          "confidence": 76.7,
+          "medianConfidence": 90,
+          "wordCount": 209,
+          "lowConfidence55": 38,
+          "lowConfidence40": 22,
+          "ocrTextSha256": "53c1e7e9cb32d5e2cc254976e5190d2f8615828ec0fc4289949ad7ba1e91fd1c"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "اله",
+        "confidence": 35
+      },
+      {
+        "text": "سس",
+        "confidence": 50
+      },
+      {
+        "text": "سس",
+        "confidence": 18
+      },
+      {
+        "text": "الروضت",
+        "confidence": 28
+      },
+      {
+        "text": "الستدسيت",
+        "confidence": 44
+      },
+      {
+        "text": "2",
+        "confidence": 48
+      },
+      {
+        "text": "الادزيسيت",
+        "confidence": 53
+      },
+      {
+        "text": "السمروروي",
+        "confidence": 0
+      },
+      {
+        "text": "لروحه:",
+        "confidence": 54
+      },
+      {
+        "text": "ما",
+        "confidence": 54
+      },
+      {
+        "text": "لمن",
+        "confidence": 32
+      },
+      {
+        "text": "الكريم..وهذا",
+        "confidence": 38
+      },
+      {
+        "text": "تأكثر",
+        "confidence": 0
+      },
+      {
+        "text": "يحمل",
+        "confidence": 43
+      },
+      {
+        "text": "عالما",
+        "confidence": 49
+      },
+      {
+        "text": "الآفاق",
+        "confidence": 49
+      },
+      {
+        "text": "شعياطا",
+        "confidence": 43
+      },
+      {
+        "text": "له",
+        "confidence": 53
+      },
+      {
+        "text": "ىق",
+        "confidence": 28
+      },
+      {
+        "text": "يعظطسى",
+        "confidence": 43
+      },
+      {
+        "text": "تئاسيب",
+        "confidence": 25
+      },
+      {
+        "text": "لاله",
+        "confidence": 0
+      },
+      {
+        "text": "ليا",
+        "confidence": 31
+      },
+      {
+        "text": "عره",
+        "confidence": 47
+      },
+      {
+        "text": "يا",
+        "confidence": 47
+      },
+      {
+        "text": "عظيم#",
+        "confidence": 32
+      },
+      {
+        "text": "الشسريف",
+        "confidence": 41
+      },
+      {
+        "text": "عليه",
+        "confidence": 49
+      },
+      {
+        "text": "الناس",
+        "confidence": 25
+      },
+      {
+        "text": "١ومن‏",
+        "confidence": 44
+      },
+      {
+        "text": "حمحته.",
+        "confidence": 42
+      },
+      {
+        "text": "لخواصه",
+        "confidence": 16
+      },
+      {
+        "text": "ثلثمائة",
+        "confidence": 26
+      },
+      {
+        "text": "ححجاب",
+        "confidence": 0
+      },
+      {
+        "text": "طول",
+        "confidence": 31
+      },
+      {
+        "text": "نخواصه؛",
+        "confidence": 25
+      },
+      {
+        "text": "المن",
+        "confidence": 0
+      },
+      {
+        "text": "بإذن",
+        "confidence": 54
+      }
+    ]
   },
   {
     "book": "idrissiya",
