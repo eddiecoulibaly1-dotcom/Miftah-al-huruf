@@ -10,13 +10,13 @@ on:
       page:
         description: 'Idrīsiyya source page to OCR (1–66)'
         required: true
-        default: '63'
+        default: '64'
         type: string
 jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
     env:
-      OCR_PAGE: ${{ github.event.inputs.page || '63' }}
+      OCR_PAGE: ${{ github.event.inputs.page || '64' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Arabic OCR runtime
