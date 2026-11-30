@@ -388,3 +388,33 @@ test('OCR canvas scale preserves preferred 2x for ordinary pages and caps oversi
 test('OCR render scale rejects invalid dimensions and limits',()=>{
  for(const args of [[0,800],[800,-1],[NaN,800],[800,Infinity],[800,600,0],[800,600,2,0]]) assert.throws(()=>computeOcrRenderScale(...args),RangeError);
 });
+
+test('Idrissiyya pages 39-40 OCR candidates remain unverified with crop provenance and exact uncertainty counts',async()=>{
+ const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
+ const page39=index.find(x=>x.book==='idrissiya'&&x.page===39);
+ const page40=index.find(x=>x.book==='idrissiya'&&x.page===40);
+ assert.ok(page39&&page40);
+ assert.ok(page39.text.length>1200);
+ assert.ok(page40.text.length>1300);
+ assert.equal(page39.confidence,72.9);
+ assert.equal(page40.confidence,86.9);
+ for(const page of [page39,page40]){
+  assert.equal(page.language,'ara');
+  assert.equal(page.quality.needsReview,true);
+  assert.ok(page.source.includes('non vérifié'));
+  assert.ok(page.source.includes('recadrage sans en-tête'));
+  assert.ok(page.quality.flags.includes('En-tête exclu du recadrage OCR; comparer à l’image'));
+  assert.ok(page.uncertainWords.length>0);
+  assert.ok(page.uncertainWords.every(w=>w.confidence<55));
+  assert.equal(page.correction,undefined);
+  const segments=highlightUncertainTokens(page.text,page.uncertainWords);
+  assert.equal(segments.map(s=>s.text).join(''),page.text);
+  assert.ok(segments.some(s=>s.uncertain));
+ }
+ assert.equal(page39.uncertainWords.length,64);
+ assert.equal(page40.uncertainWords.length,14);
+ assert.equal(page39.quality.lowConfidence40,31);
+ assert.equal(page40.quality.lowConfidence40,7);
+ assert.equal(page39.quality.flags[2],'64 mots sous 55% de confiance');
+ assert.equal(page40.quality.flags[2],'14 mots sous 55% de confiance');
+});
