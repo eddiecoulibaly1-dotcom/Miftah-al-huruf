@@ -75,7 +75,8 @@ class OCRCandidateTest(unittest.TestCase):
         upload = workflow.index("Upload Idrīsiyya OCR candidates and source")
         self.assertLess(generation, upload)
         self.assertIn('ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json', workflow)
-        self.assertIn('assets/idrissiya/${{ env.OCR_PAGE }}.jpg', workflow)
+        self.assertIn("printf -v OCR_IMAGE_PAGE '%03d' \"$OCR_PAGE\"", workflow)
+        self.assertIn("assets/idrissiya/${{ env.OCR_IMAGE_PAGE }}.jpg", workflow)
 
     def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
         summary = summarize_words([{"text": "garbage", "confidence": -1}])
