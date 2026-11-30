@@ -79,6 +79,16 @@ jobs:
             ocr-candidates/idrissiya-056.json
             assets/idrissiya/056.jpg
           if-no-files-found: error
+      - name: Generate page 58 OCR candidates (repository scan)
+        run: python data/ocr_candidate.py --image assets/idrissiya/058.jpg --book idrissiya --page 58 --upscale-crop-top 0.05 --output ocr-candidates/idrissiya-058-repository-scan.json
+      - name: Upload page 58 repository-scan candidates and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-Idrissiyya-page-58-repository-scan
+          path: |
+            ocr-candidates/idrissiya-058-repository-scan.json
+            assets/idrissiya/058.jpg
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     steps:
