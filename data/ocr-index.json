@@ -3303,8 +3303,260 @@
   {
     "book": "idrissiya",
     "page": 53,
-    "text": "",
-    "source": ""
+    "text": "الروضة الستدسيم يه الأسماء لاد ريسيح السهروردي\n\n,5\nالنى يطلبه وائده مته من تعليم الصنمة أو تعليم القرآن فى أفرب رمن\nومن أكثر من ذكره فى اول الشهر يككون ذلك الشسهر مباركًا عليه بأذن الله\nتعائى ومس فرأء ثيلة الدخرل بزوجته فإن نلك الزوجة تكون مباركة عليه\nرهذا الاسم جمالى فمن أكثر من ذكيرة كمل الله له الامسور وصار من\nأكمل الناس ويصلح ذكرًا من كان اسمه أحمك وهنا الاسم أنزله الله\nتعالى على سيدنا نوح عليه اللام فبركته أهلك الله قرمه بالطوفان\nونصره الله على أعدائه ولهذا الاسم خواص كثيرة شهيرة تزيد .على آلف\nفائدة ذكرنا منها القلبل لان قصدنا الاختصار وتقدم فيما سبق بعض فوائد\nهذا الاسم فأضرينا عن ذلك لشلا ننسب إلى التكرار ويقولون هذه الغائدة\nالتى ذكرها فى هذ! الاسم سبغت فى الاسم الفلانى فلذْلك أعرضنا عن\nقرائذء كلها خرف الإطالة والله يهدى من يشاء إلى صراط مستقيم.\n\nذيا جليل التكبر على كل شلى»ء ‏ -\n\nو9\nفالعدل أمره والصدق وعده يا جليل 4\nخاصية هنا الاسم السريف: أن من واظب عليه يحصل له ما أراه من\n\nمحبة الله تعالى ومحية رجاله ويحصل له منهم الإنابة فى كل حال ثم\nتتكشف له الأصرار وانغيسات بدت اله تعالى ومن أكثر سس ذكره في كل يوم\n\nلهاو حم مرة إن الله نعالى يجله بين عبادء ببركة عدا الاسم الشريف.\n\nوم تسر مح دكرم تبسر لت له ‎٠١‏\n‏وكان ل\n\nلقليل يار\n\n5 لمطالب رهون الله عليه الامور والصعاب\nكك الله عن في حر كسائه وسكدداته . “ومن خحواههه؛ إذا للى على\nاك الله فيه يإ 8\n\nص بؤذل الله تعالى . دمن أكثر من ذكره واشتغل يه يورث",
+    "source": "OCR arabe automatique (Tesseract 5.3.4, image assets/idrissiya/053.jpg 692×519, rotation 90° antihoraire, recadrage 6,5% haut, agrandissement Lanczos 2×, seuil adaptatif Gaussian 71/22, PSM 3) — non vérifié, faible qualité; PDF original non disponible; comparer à l’image.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 71.5,
+    "rotationDegrees": 90,
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié — qualité faible",
+        "Source image du dépôt 692×519; rotation 90° antihoraire; PDF original non disponible",
+        "OCR incomplet et erreurs possibles; fin de page tronquée; comparer chaque ligne à l’image",
+        "57 mots sous 55% de confiance",
+        "37 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 84,
+      "wordCount": 259,
+      "lowConfidence55": 57,
+      "lowConfidence40": 37
+    },
+    "uncertainWords": [
+      {
+        "text": "الروضة",
+        "confidence": 2
+      },
+      {
+        "text": "الستدسيم",
+        "confidence": 15
+      },
+      {
+        "text": "يه",
+        "confidence": 44
+      },
+      {
+        "text": "لاد",
+        "confidence": 20
+      },
+      {
+        "text": "ريسيح",
+        "confidence": 37
+      },
+      {
+        "text": "السهروردي",
+        "confidence": 35
+      },
+      {
+        "text": ",5",
+        "confidence": 43
+      },
+      {
+        "text": "النى",
+        "confidence": 34
+      },
+      {
+        "text": "اول",
+        "confidence": 52
+      },
+      {
+        "text": "يككون",
+        "confidence": 45
+      },
+      {
+        "text": "الشسهر",
+        "confidence": 24
+      },
+      {
+        "text": "بأذن",
+        "confidence": 9
+      },
+      {
+        "text": "تعائى",
+        "confidence": 23
+      },
+      {
+        "text": "ثيلة",
+        "confidence": 51
+      },
+      {
+        "text": "بزوجته",
+        "confidence": 46
+      },
+      {
+        "text": "تكون",
+        "confidence": 41
+      },
+      {
+        "text": "رهذا",
+        "confidence": 40
+      },
+      {
+        "text": "ذكيرة",
+        "confidence": 31
+      },
+      {
+        "text": "ذكرًا",
+        "confidence": 30
+      },
+      {
+        "text": "قرمه",
+        "confidence": 25
+      },
+      {
+        "text": "فوائد",
+        "confidence": 44
+      },
+      {
+        "text": "لشلا",
+        "confidence": 0
+      },
+      {
+        "text": "الغائدة",
+        "confidence": 2
+      },
+      {
+        "text": "فلذْلك",
+        "confidence": 13
+      },
+      {
+        "text": "قرائذء",
+        "confidence": 51
+      },
+      {
+        "text": "مستقيم.",
+        "confidence": 36
+      },
+      {
+        "text": "جليل",
+        "confidence": 17
+      },
+      {
+        "text": "شلى»ء ‏",
+        "confidence": 27
+      },
+      {
+        "text": "4",
+        "confidence": 44
+      },
+      {
+        "text": "أراه",
+        "confidence": 41
+      },
+      {
+        "text": "الأصرار",
+        "confidence": 6
+      },
+      {
+        "text": "وانغيسات",
+        "confidence": 31
+      },
+      {
+        "text": "بدت",
+        "confidence": 5
+      },
+      {
+        "text": "اله",
+        "confidence": 49
+      },
+      {
+        "text": "سس",
+        "confidence": 25
+      },
+      {
+        "text": "ذكره",
+        "confidence": 35
+      },
+      {
+        "text": "حم",
+        "confidence": 38
+      },
+      {
+        "text": "نعالى",
+        "confidence": 36
+      },
+      {
+        "text": "عدا",
+        "confidence": 44
+      },
+      {
+        "text": "تسر",
+        "confidence": 0
+      },
+      {
+        "text": "تبسر",
+        "confidence": 0
+      },
+      {
+        "text": "لت",
+        "confidence": 51
+      },
+      {
+        "text": "٠١‏",
+        "confidence": 53
+      },
+      {
+        "text": "ل",
+        "confidence": 52
+      },
+      {
+        "text": "لقليل",
+        "confidence": 4
+      },
+      {
+        "text": "الامور",
+        "confidence": 22
+      },
+      {
+        "text": "عن",
+        "confidence": 27
+      },
+      {
+        "text": "حر",
+        "confidence": 51
+      },
+      {
+        "text": "وسكدداته",
+        "confidence": 49
+      },
+      {
+        "text": ".",
+        "confidence": 21
+      },
+      {
+        "text": "“ومن",
+        "confidence": 0
+      },
+      {
+        "text": "خحواههه؛",
+        "confidence": 13
+      },
+      {
+        "text": "اك",
+        "confidence": 13
+      },
+      {
+        "text": "يإ",
+        "confidence": 14
+      },
+      {
+        "text": "ص",
+        "confidence": 10
+      },
+      {
+        "text": "بؤذل",
+        "confidence": 10
+      },
+      {
+        "text": "تعالى",
+        "confidence": 42
+      }
+    ],
+    "ocrTextSha256": "06b9fcef109cec877ea50ec49b282c88294f6b04f754bd53c53e4b25c7ec01f5",
+    "sourceImageSha256": "667336b4ec3908993b8a8a60511e21d0856e6a55e7e0c9c9e771b1262d06dbc1"
   },
   {
     "book": "idrissiya",
