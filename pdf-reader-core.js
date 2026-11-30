@@ -110,20 +110,23 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
 
 /** Preserve the corpus correction separately and flag when a refreshed OCR no longer matches its saved base. */
 export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '', incoming = {}) {
-  // Imported backups may carry a newer correction than the local IndexedDB record.
-  // Prefer a non-null correction in the incoming record; otherwise retain the
-  // existing local correction so an OCR refresh or correction-free backup does
-  // not erase verified user work.
-  const hasIncomingCorrection = incoming?.correction != null;
-  const source = hasIncomingCorrection ? incoming : previous;
-  if (source?.correction == null) {
+  // Imported backups are untrusted: only a non-empty string is a correction.
+  // A blank editor value is not a deletion; the explicit clear action stores null.
+  const previousRecord = previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : {};
+  const incomingRecord = incoming && typeof incoming === 'object' && !Array.isArray(incoming) ? incoming : {};
+  const hasIncomingCorrection = typeof incomingRecord.correction === 'string' && incomingRecord.correction.trim().length > 0;
+  const hasPreviousCorrection = typeof previousRecord.correction === 'string' && previousRecord.correction.trim().length > 0;
+  const source = hasIncomingCorrection ? incomingRecord : hasPreviousCorrection ? previousRecord : null;
+  if (!source) {
     return { correction: null, correctionBaseText: null, correctionUpdatedAt: null, correctionNeedsReview: false };
   }
-  const baseText = String(source.correctionBaseText ?? source.text ?? (hasIncomingCorrection ? newOCRText : previous.text ?? ''));
+  const candidateBase = source.correctionBaseText ?? source.text ?? (hasIncomingCorrection ? newOCRText : previousRecord.text ?? '');
+  const baseText = typeof candidateBase === 'string' ? candidateBase : typeof source.text === 'string' ? source.text : String(newOCRText ?? '');
+  const timestamp = typeof source.correctionUpdatedAt === 'string' ? source.correctionUpdatedAt : null;
   return {
-    correction: String(source.correction),
+    correction: source.correction,
     correctionBaseText: baseText,
-    correctionUpdatedAt: source.correctionUpdatedAt ?? null,
+    correctionUpdatedAt: timestamp,
     correctionNeedsReview: baseText !== String(newOCRText ?? '')
   };
 }
