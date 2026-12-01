@@ -305,7 +305,7 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   }
   const doc = {
     id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
-    name: file.name.replace(/\\.pdf$/i, ''), fileName: file.name,
+    name: file.name.replace(/\.pdf$/i, ''), fileName: file.name,
     mime: file.type || 'application/pdf', size: file.size, pageCount: 0,
     pages: [], createdAt: new Date().toISOString(), fileBytes: bytes,
     importStatus: 'initializing', extractionProgress: 0, extractionErrors: [], importError: null
