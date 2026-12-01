@@ -5654,7 +5654,8 @@
         "Colophon; dates et chiffres OCR suspects (plusieurs chaînes numériques contradictoires); laissés tels quels, vérifier visuellement sans correction automatique",
         "PSM 11 score moyen 85,4% mais omet la première ligne du colophon et ne donne que 83 mots; PSM 4 retenu pour couverture, 96 mots",
         "8 mots sous 55% de confiance",
-        "6 mots sous 40% (surlignés)"
+        "6 mots sous 40% (surlignés)",
+        "CI scan dépôt (Tesseract 5.3.4, adaptive 71/22, upscale 2×, crop 2%, PSM 6, rotation 0°): 76,3% moyenne, médiane 88,5, 98 mots, 18 sous 55%, 13 sous 40%; candidate alternative plus faible que le rendu PDF haute résolution."
       ],
       "medianConfidence": 92,
       "wordCount": 96,
@@ -5687,6 +5688,16 @@
           "lowConfidence55": 13,
           "lowConfidence40": 9,
           "ocrTextSha256": "103ed43b6536b40952457d0fbcb02bb92e2ea7b7473193f8b7b2abccc129c513"
+        },
+        {
+          "method": "Scan dépôt 462×381, Tesseract 5.3.4, Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM 6, rotation 0°",
+          "confidence": 76.3,
+          "medianConfidence": 88.5,
+          "wordCount": 98,
+          "lowConfidence55": 18,
+          "lowConfidence40": 13,
+          "ocrTextSha256": "65c948434420ce435963a35299aae5edcff40316aac33d8cece08a4e919d8550",
+          "imageSha256": "e5c1efb889c1f03f60902e6546a6a5019ae56962182faae9d506ea9f9799ace5"
         }
       ]
     },
@@ -5723,7 +5734,8 @@
         "text": "'",
         "confidence": 32
       }
-    ]
+    ],
+    "repositoryImageSha256": "e5c1efb889c1f03f60902e6546a6a5019ae56962182faae9d506ea9f9799ace5"
   },
   {
     "book": "idrissiya",

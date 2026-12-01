@@ -559,12 +559,17 @@ test('Idrissiyya page 65 colophon OCR remains raw with source and integrity meta
   assert.equal(entry.repositoryImageGitBlobSha, '513fde52ae1343f4ca313d3a6e302793051e9bd5');
   assert.deepEqual(entry.repositoryImageDimensions, [462, 381]);
   assert.equal(entry.repositoryImageBytes, 16078);
+  assert.equal(entry.repositoryImageSha256, 'e5c1efb889c1f03f60902e6546a6a5019ae56962182faae9d506ea9f9799ace5');
   assert.equal(entry.ocrTextSha256, 'b070d02e0e1a64292e717066f83ee9aa8aab1d3c3b95c484a131be70dcba874b');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.ocrTextSha256);
   assert.equal(entry.quality.alternativeCandidates[0].confidence, 85.4);
   assert.equal(entry.quality.alternativeCandidates[0].wordCount, 83);
   assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '2beba40873fee04afd38470f3d3b0a0f8a43759c2a418b5fa4b45623a53a7fc3');
   assert.ok(entry.quality.flags.some(flag => flag.includes('dates et chiffres OCR suspects')));
+  assert.equal(entry.quality.alternativeCandidates[3].confidence, 76.3);
+  assert.equal(entry.quality.alternativeCandidates[3].wordCount, 98);
+  assert.equal(entry.quality.alternativeCandidates[3].ocrTextSha256, '65c948434420ce435963a35299aae5edcff40316aac33d8cece08a4e919d8550');
+  assert.ok(entry.quality.flags.some(flag => flag.includes('CI scan dépôt') && flag.includes('76,3%')));
   assert.ok(entry.quality.flags.some(flag => flag.includes('PSM 11') && flag.includes('première ligne')));
 });
 
