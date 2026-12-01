@@ -10,7 +10,7 @@ on:
       page:
         description: 'Idrīsiyya source page to OCR (1–66)'
         required: true
-        default: '65'
+        default: '41'
         type: string
       rotation:
         description: 'Rotation override (auto, 0, 90, 180, 270); page 65 uses 0 by default'
@@ -22,7 +22,7 @@ jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
     env:
-      OCR_PAGE: ${{ github.event.inputs.page || '65' }}
+      OCR_PAGE: ${{ github.event.inputs.page || '41' }}
       OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
     steps:
       - uses: actions/checkout@v4

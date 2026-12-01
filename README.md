@@ -205,3 +205,11 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Hash OCR `b070d02e0e1a64292e717066f83ee9aa8aab1d3c3b95c484a131be70dcba874b`; candidate non vérifiée, comparez au scan avant citation.
 - Couverture recalculée: Bourdah 85/87, Idrīsiyya 64/66, Barhout 33/34; total **182/187 (97,3%)**. Pages sans texte: Bourdah 78/87; Idrīsiyya 41 et 66; Barhout 1. Page 66 reste couverture/image-only.
 - CI Run 364 (head `155b1fe`) a validé Quality (82/82 tests JS, 8/8 tests Python), OCR page 65 (rotation 0°), Android Debug, archive APK et upload. Candidate scan CI: 76,3%, médiane 88,5, 98 mots, 18 sous 55%, 13 sous 40%, hash `65c948434420ce435963a35299aae5edcff40316aac33d8cece08a4e919d8550`; conservée comme alternative, inférieure au rendu PDF 83,1%. APK Debug 29 535 792 octets, SHA-256 `aeb45f2fe8da9521da1c75e260a6d0234260055124daefced3706aaff05b8f4a`. Corrections des échecs intermédiaires (CLI syntax, hash/texte OCR, assertions, chemin OCR dynamique) sont intégrées. Le commit README-only est à revalider.
+
+
+### Cycle 40 — Idrīsiyya page 41, OCR préflight
+
+- Scan fidèle `assets/idrissiya/041.jpg`: 444×652, 25 400 octets, Git blob `c4a08ab6062f1a66f4d9ee1ced7a6b393596bed5`. Il s’agit d’une page de texte courant (page imprimée 40), pas d’une couverture; la couche OCR manque actuellement.
+- Le PDF source haute résolution n’est pas disponible dans ce cycle; préflight depuis le scan dépôt uniquement. Page visuellement faible/contraste bas; aucun texte n’est intégré à ce commit.
+- Workflow Reader CI et test Python ciblent désormais la page 41 par défaut, avec 24 candidates (PSM/preprocessing), provenance et incertitudes; l’artifact scan+JSON sert à choisir la candidate pour l’intégration au prochain commit.
+- Le correctif rotation (page65 0°, autres pages auto) reste en place. Page66 reste image-only (couverture).
