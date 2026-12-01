@@ -35,6 +35,14 @@ function normalizeLocalStorageError(error) {
   return error instanceof Error ? error : new Error(String(error || 'Écriture locale impossible.'));
 }
 
+function releasePdfBytes(doc) {
+  if (doc) {
+    delete doc.fileBytes;
+    delete doc._pdfBytesStored;
+  }
+  return doc;
+}
+
 async function putDoc(doc) {
   const stored = { ...doc };
   const bytes = stored.fileBytes;
@@ -501,6 +509,7 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     updated.page = pageNo;
     doc.pages[pageNo - 1] = updated;
     await putDoc(doc);
+    releasePdfBytes(doc);
     onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
     return updated;
   } finally {
@@ -554,6 +563,7 @@ export async function savePageText(id, pageNo, text) {
     source: 'manual', status: correction.trim() ? 'text' : 'empty'
   };
   await putDoc(doc);
+  releasePdfBytes(doc);
   return doc;
 }
 
@@ -572,6 +582,7 @@ export async function restorePageSource(id, pageNo) {
   page.correctionNeedsReview = false;
   page.correctionUpdatedAt = null;
   await putDoc(doc);
+  releasePdfBytes(doc);
   return doc;
 }
 
@@ -585,6 +596,7 @@ export async function savePageOCRFailure(id, pageNo, error) {
   page.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);
   page.lastOcrAttemptAt = new Date().toISOString();
   await putDoc(doc);
+  releasePdfBytes(doc);
   return doc;
 }
 
