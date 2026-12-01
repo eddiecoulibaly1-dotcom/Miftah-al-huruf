@@ -351,3 +351,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Les erreurs d'extraction obsolètes ne remplacent plus une page déjà exploitable. La reprise et la finalisation mettent à jour les métadonnées sans réécrire les pages ni les octets du PDF.
 - Tests de régression ajoutés pour les conflits manuels/OCR, les erreurs périmées, les reprises et l'usage du writer atomique. Les résultats CI seront vérifiés sur le commit.
 - Aucune donnée source du corpus n'a été réécrite; main, Production, merge et APK Release restent intacts.
+
+
+### Cycle 54 — écritures atomiques du corpus OCR (1 décembre 2026)
+
+- Audit ciblé après Cycle 53 : les pages des PDF importés utilisaient bien le writer atomique, mais les enregistrements OCR des ouvrages (OCR, correction manuelle, effacement et journal d'échec) faisaient encore un `getDocument` puis un `putDoc` dans deux transactions séparées. Deux opérations simultanées pouvaient donc perdre une correction ou un texte OCR.
+- Ajout d'un writer IndexedDB commun par livre/page : lecture du dernier record et écriture dans la même transaction `readwrite`. Les quatre opérations corpus passent désormais par ce writer.
+- Les corrections manuelles, leurs bases et dates restent préservées pendant une nouvelle passe OCR; les erreurs OCR n'effacent pas le texte existant; l'effacement d'une correction n'invente pas de record si la page n'a jamais été sauvegardée.
+- Test de régression vérifiant le writer transactionnel et l'absence de lecture/écriture séparées pour les quatre opérations. Corpus, images sources et textes indexés inchangés.
+- Validation de référence avant ce cycle : commit `984c3d7e`, Quality PASS (`check`, ESLint, typecheck, 130/130 tests), Android Debug `assembleDebug` PASS et artifact disponible. Le nouvel APK sera validé sur le head de ce cycle.
+- Aucun merge, déploiement Production, release signé ou publication APK. `main` reste au commit `93cc96b9`; PR #1 demeure Draft.
