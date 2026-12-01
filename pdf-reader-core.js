@@ -55,9 +55,10 @@ export function computeOcrRenderScale(width, height, preferredScale = 2, maxDime
 
 /** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
 /** Count Unicode letters belonging to the selected script, including its extension blocks. */
+/** Count Unicode letters belonging to the selected script, including its extension blocks. */
 function countScriptLetters(text, script) {
-  const pattern = script === 'Arabic' ? /\\p{Script=Arabic}/u : /\\p{Script=Latin}/u;
-  return Array.from(text).filter(character => /\\p{L}/u.test(character) && pattern.test(character)).length;
+  const pattern = script === 'Arabic' ? /\p{Script=Arabic}/u : /\p{Script=Latin}/u;
+  return Array.from(text).filter(character => /\p{L}/u.test(character) && pattern.test(character)).length;
 }
 
 /** Dominant-letter direction for Arabic/Latin text, including Unicode script extensions. */
@@ -130,20 +131,21 @@ export function normalizeOCRConfidence(value) {
 }
 
 /** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
+/** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
 export function assessOCRQuality(text='',confidence=null){
   confidence = normalizeOCRConfidence(confidence);
   const value=String(text||'');
   const codePoints=Array.from(value);
   const arabic=countScriptLetters(value, 'Arabic');
   const latin=countScriptLetters(value, 'Latin');
-  const digits=(value.match(/[0-9\\u0660-\\u0669\\u06F0-\\u06F9]/g)||[]).length;
+  const digits=(value.match(/[0-9\u0660-\u0669\u06F0-\u06F9]/g)||[]).length;
   const letters=arabic+latin;
-  const visible=codePoints.filter(char=>!\\/\\s\\/u.test(char)).length;
+  const visible=codePoints.filter(char=>!/\s/u.test(char)).length;
   const letterRatio=visible?letters/visible:0;
   const arabicRatio=codePoints.length?arabic/codePoints.length:0;
   const latinRatio=letters?latin/letters:0;
-  const replacements=(value.match(/\\uFFFD/g)||[]).length;
-  const controls=codePoints.filter(char=>/\\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
+  const replacements=(value.match(/\uFFFD/g)||[]).length;
+  const controls=codePoints.filter(char=>/\p{Cc}/u.test(char)&&!/[\r\n\t]/u.test(char)).length;
   const flags=[];
   if(value.trim().length<20)flags.push('texte très court');
   if(visible>=20&&letterRatio<0.3)flags.push('faible densité de caractères alphabétiques');
