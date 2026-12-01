@@ -10,6 +10,16 @@ import pytesseract
 from PIL import Image, ImageOps
 from pytesseract import Output
 
+BOOK_PAGE_COUNTS = {"bourda": 87, "idrissiya": 66, "barhout": 34}
+OCR_LANGUAGES = ("ara", "ara+eng")
+
+
+def validate_book_page(book: str, page: int) -> None:
+    if book not in BOOK_PAGE_COUNTS:
+        raise ValueError(f"unknown book: {book}")
+    if not isinstance(page, int) or page < 1 or page > BOOK_PAGE_COUNTS[book]:
+        raise ValueError(f"page must be between 1 and {BOOK_PAGE_COUNTS[book]} for {book}")
+
 
 def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     valid = []
@@ -33,12 +43,12 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float, rotation_degrees: int = 0) -> dict[str, Any]:
+def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float, rotation_degrees: int = 0, language: str = "ara") -> dict[str, Any]:
     normalized_text = raw_text.strip()
     return {
         "method": method, "psm": psm, "cropTopRatio": crop_top_ratio,
         "text": normalized_text, "ocrTextSha256": hashlib.sha256(normalized_text.encode("utf-8")).hexdigest(),
-        "rotationDegrees": rotation_degrees, "direction": "rtl", "language": "ara",
+        "rotationDegrees": rotation_degrees, "direction": "rtl", "language": language,
         "needsHumanReview": True, **summarize_words(words),
     }
 
@@ -89,7 +99,10 @@ def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065, rotat
     return variants, digest, dimensions
 
 
-def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None) -> dict[str, Any]:
+def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None, language: str = "ara") -> dict[str, Any]:
+    validate_book_page(book, page)
+    if language not in OCR_LANGUAGES:
+        raise ValueError(f"unsupported OCR language: {language}")
     variants, source_sha, dimensions = preprocess_variants(path, upscale_crop_top, rotation_degrees)
     if rotation_degrees is None:
         rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
@@ -97,8 +110,8 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
     for method, crop_ratio, image in variants:
         for psm in ((3, 6, 4) if rotation_degrees else (6, 4)):
             config = f"--psm {psm}"
-            raw = pytesseract.image_to_string(image, lang="ara", config=config)
-            data = pytesseract.image_to_data(image, lang="ara", config=config, output_type=Output.DICT)
+            raw = pytesseract.image_to_string(image, lang=language, config=config)
+            data = pytesseract.image_to_data(image, lang=language, config=config, output_type=Output.DICT)
             words = []
             for index, text in enumerate(data.get("text", [])):
                 text = str(text).strip()
@@ -108,7 +121,7 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
                     confidence = -1
                 if text:
                     words.append({"text": text, "confidence": confidence})
-            candidates.append(build_candidate(raw, method, psm, words, crop_ratio, rotation_degrees))
+            candidates.append(build_candidate(raw, method, psm, words, crop_ratio, rotation_degrees, language))
     candidates.sort(key=lambda c: (c["meanConfidence"] if c["meanConfidence"] is not None else -1, c["wordCount"]), reverse=True)
     return {
         "book": book, "page": page, "image": str(path), "imageDimensions": list(dimensions),
@@ -122,18 +135,23 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--book", default="idrissiya")
+    parser.add_argument("--book", choices=tuple(BOOK_PAGE_COUNTS), default="idrissiya")
     parser.add_argument("--page", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--upscale-crop-top", type=float, default=0.065, help="Top crop ratio for 2x upscale candidates (0 to <1).")
     parser.add_argument("--rotation-degrees", choices=("auto", "0", "90", "180", "270"), default="auto", help="Image rotation override; auto rotates landscape scans 90° counter-clockwise.")
+    parser.add_argument("--language", choices=OCR_LANGUAGES, default="ara", help="Tesseract language model(s), e.g. ara or ara+eng.")
     args = parser.parse_args()
     if not 0 <= args.upscale_crop_top < 1:
         parser.error("--upscale-crop-top must be in [0, 1)")
+    try:
+        validate_book_page(args.book, args.page)
+    except ValueError as error:
+        parser.error(str(error))
     if not args.image.is_file():
         raise SystemExit(f"Image source not found: {args.image}")
     rotation_override = None if args.rotation_degrees == 'auto' else int(args.rotation_degrees)
-    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override)
+    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override, args.language)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
