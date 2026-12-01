@@ -129,7 +129,7 @@ test('Barhout offline index preserves the native Turkish PDF text layer page by 
  const pages=index.filter(entry=>entry.book==='barhout').sort((a,b)=>a.page-b.page);
  assert.equal(pages.length,34);
  assert.deepEqual(pages.map(entry=>entry.page),Array.from({length:34},(_,i)=>i+1));
- assert.equal(pages[0].text,'CELCELUTIYE DUASI\\nislamiyet.mobi');
+ assert.equal(pages[0].text,'CELCELUTIYE DUASI\nislamiyet.mobi');
  assert.equal(pages[0].extraction,'manual-cover-transcription');
  assert.equal(pages[0].language,'tr-Latn');
  assert.equal(pages[0].direction,'ltr');
