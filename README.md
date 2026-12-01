@@ -325,3 +325,10 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Pages 6, 7 and 9 had word-level confidence markers but `quality.needsReview=false`; that mismatch is corrected. All 8 flagged words per page are below 40%, and the pages now require visual review.
 - No OCR text, confidence values or word-level tokens were edited or regenerated. Only classification and review metadata were corrected.
 - Additional regression test covers exact page set, source/engine metadata, RTL and review flags. Overall corpus text availability is unchanged.
+
+
+## Cycle 51 addendum — Barhout native text direction
+
+- Added explicit `direction=ltr` and `confidence=null` metadata to the 33 Barhout pages extracted from the native PDF text layer. This is metadata normalization only: no OCR score is claimed and no native text was changed.
+- The manual cover transcription remains separately classified; the reader distinguishes it from native PDF extraction and OCR.
+- Regression test asserts the 33 native pages are Turkish/Latin, LTR, have no OCR confidence score, and retain non-empty native text.
