@@ -230,3 +230,16 @@ The development OCR candidate workflow can optionally generate supplementary col
 - These guards are conservative mobile protections, not a guarantee against device-specific memory pressure. Physical Android/offline testing remains required.
 
 - The local PDF library now exposes a per-document delete action. It validates that the record is an imported PDF (binary + page metadata) and refuses corpus OCR records; this allows freeing local space without wiping the corpus OCR store.
+
+
+### Cycle 46 — reprise sûre de l’extraction PDF interrompue
+
+- L’import crée maintenant un record durable avec des pages en attente avant de démarrer l’extraction.
+- Chaque page extrait sa couche texte puis sauvegarde son résultat, son statut et la progression avant de signaler l’avancement. Une fermeture/crash pendant l’import laisse les pages restantes identifiables.
+- Les bytes PDF sont stockés dans un record IndexedDB séparé, lié au document; les checkpoints de pages n’écrivent plus le gros fichier à chaque sauvegarde. Les anciens records avec bytes inline restent lisibles et migrent au prochain write.
+- La bibliothèque affiche le statut/progrès et une action **Reprendre / retenter** pour les imports incomplets ou les pages d’extraction en erreur. Le lecteur propose aussi de reprendre.
+- La reprise réessaie seulement les pages en attente ou en échec d’extraction; elle conserve les pages OCR, les corrections manuelles et la couche native déjà traitées.
+- Les erreurs OCR sont distinctes des erreurs d’extraction texte; elles ne sont pas relancées par le mécanisme de reprise de l’extraction.
+- Suppression d’un PDF importé efface aussi le record binaire séparé, sans toucher aux records du corpus OCR.
+- Tests de régression statiques ajoutés pour checkpoints, stockage binaire séparé, reprise, erreurs et actions UI. CI du head final à suivre.
+- Aucune modification de main, Production, merge ou Release.
