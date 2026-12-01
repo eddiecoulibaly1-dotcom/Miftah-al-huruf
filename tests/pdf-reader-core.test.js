@@ -10,6 +10,14 @@ test('empty PDF page extraction remains empty and does not invent text',()=>{ass
 
 test('OCR uncertainty list keeps only words below threshold and does not rewrite them',()=>{assert.deepEqual(extractUncertainWords([{text:'الحمد',confidence:90},{text:'؟',confidence:40},{text:'',confidence:10},{text:'unknown',confidence:null}]),[{text:'؟',confidence:40}]);assert.deepEqual(extractUncertainWords([{text:'abc',confidence:54},{text:'def',confidence:55}]),[{text:'abc',confidence:54}]);});
 
+test('OCR uncertainty extraction preserves decimal confidence around the 55% boundary',()=>{
+ const uncertain=extractUncertainWords([{text:'نص',confidence:54.6},{text:'كلمة',confidence:39.6},{text:'مقبول',confidence:55},{text:'أعلى',confidence:55.1}]);
+ assert.deepEqual(uncertain,[{text:'نص',confidence:54.6},{text:'كلمة',confidence:39.6}]);
+ const segments=highlightUncertainTokens('نص كلمة مقبول',uncertain);
+ assert.deepEqual(segments.filter(s=>s.uncertain).map(s=>[s.text,s.confidence]),[['نص',54.6],['كلمة',39.6]]);
+ assert.equal(segments.map(s=>s.text).join(''),'نص كلمة مقبول');
+});
+
 test('native text layer quality is assessed conservatively without altering extracted characters',()=>{const french='Texte natif extrait correctement de cette page et conservé.';const clean=classifyExtractedPage(french);assert.equal(clean.status,'text');assert.equal(clean.text,french);assert.equal(clean.quality.needsReview,false);const arabic='بسم الله الرحمن الرحيم الحمد لله رب العالمين';const ar=classifyExtractedPage(arabic);assert.equal(ar.status,'text');assert.equal(ar.direction,'rtl');assert.equal(ar.text,arabic);const short='Page 2';const weak=classifyExtractedPage(short);assert.equal(weak.status,'scanned');assert.equal(weak.source,'pdf-text');assert.equal(weak.text,short);assert.ok(weak.quality.flags.includes('couche texte courte'));const corrupt='\uFFFD PDF text \u0001 layer';const assessment=assessTextLayerQuality(corrupt);assert.ok(assessment.flags.includes('caractères de remplacement'));assert.ok(assessment.flags.includes('caractères de contrôle'));const numeric=classifyExtractedPage('1234567890 ١٢٣٤٥٦٧٨');assert.equal(numeric.status,'scanned');const empty=classifyExtractedPage('');assert.equal(empty.source,'none');assert.equal(empty.status,'scanned');assert.equal(empty.direction,'auto');});
 test('RTL direction follows the dominant Arabic/Latin script and falls back for neutral or tied text',()=>{assert.equal(detectTextDirection('بسم الله الرحمن الرحيم'),'rtl');assert.equal(detectTextDirection('Bonjour, texte français'),'ltr');assert.equal(detectTextDirection('123 — ?'),'auto');assert.equal(detectTextDirection('ع a'),'auto');});
 
