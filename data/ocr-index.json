@@ -5619,8 +5619,111 @@
   {
     "book": "idrissiya",
     "page": 65,
-    "text": "",
-    "source": ""
+    "text": "54\n\nالروضت السندسيت ب الأسماء الادريسية السمرور, ديق\nوألف وعملت برسم سلطان المغرب مولاى إسماعيل ونقلت هذه السضة\nمن خط مؤلفها والحمد لله فى غرة شهر ربيع الأول سنة ‎.1١95‏\n\nوالحمد لله رب العالمين تمت بحمد الله وعونه وحسن توفسيقه على يد\nولوالديه ولجميع المسلمين وذلك فى أربع وعشرين من شهر صفر الخير\nسنة 17177 والحمد لله رب العالمين.\n\n٠ ٠ ‏«نمعت)‎\n\nوقد تم نقلها من النسخة الموجودة بالكتبخانة الملكية المصرية على يد\nناقلها عبدالعزيز حسين فى 7 صفر سنة 1147 هجرية وتم طبعها الطبعة\nالأولى فى يوم الجمعة 4 ربيع الأول سنة ‎١87‏ هجرية. '",
+    "source": "OCR brut depuis le rendu haute résolution conservé du PDF original Idrīsiyya (préflight Cycle 38, page PDF 65 / page imprimée 54, 180 DPI). Le PDF source lui-même n’a pas été rematérialisé dans ce cycle; l’image fidèle de l’app reste assets/idrissiya/065.jpg. Colophon/date non vérifié.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 83.1,
+    "rotationDegrees": 0,
+    "ocrMethod": "PDF original Library, rendu 180 DPI (1283×1058), autocontrast + Adaptive Gaussian 51/17, crop 0%, PSM 4, Tesseract 5.5.0 Arabic; candidate retenue pour couverture du colophon",
+    "psm": 4,
+    "tesseractVersion": "5.5.0",
+    "sourceImageDimensions": [
+      1283,
+      1058
+    ],
+    "sourceImageSha256": "78b9bd0684774e4a9ef0f4e8367b7bafc05506e49364a966d2dea67fdd292fb3",
+    "sourcePdfSha256": "7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def",
+    "sourcePdfPage": 65,
+    "printedPage": 54,
+    "repositoryImagePath": "assets/idrissiya/065.jpg",
+    "repositoryImageGitBlobSha": "513fde52ae1343f4ca313d3a6e302793051e9bd5",
+    "repositoryImageDimensions": [
+      462,
+      381
+    ],
+    "repositoryImageBytes": 16078,
+    "ocrTextSha256": "b070d02e0e1a64292e717066f83ee9aa8aab1d3c3b95c484a131be70dcba874b",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; comparer intégralement à l’image fidèle et au rendu PDF source; ne pas citer sans vérification",
+        "Rendu haute résolution conservé du PDF original Library: SHA-256 PDF 7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def; page PDF 65 (page imprimée 54), 180 DPI 1283×1058; SHA-256 rendu 78b9bd0684774e4a9ef0f4e8367b7bafc05506e49364a966d2dea67fdd292fb3. PDF lui-même non rematérialisé dans ce cycle.",
+        "Colophon; dates et chiffres OCR suspects (plusieurs chaînes numériques contradictoires); laissés tels quels, vérifier visuellement sans correction automatique",
+        "PSM 11 score moyen 85,4% mais omet la première ligne du colophon et ne donne que 83 mots; PSM 4 retenu pour couverture, 96 mots",
+        "8 mots sous 55% de confiance",
+        "6 mots sous 40% (surlignés)"
+      ],
+      "medianConfidence": 92,
+      "wordCount": 96,
+      "lowConfidence55": 8,
+      "lowConfidence40": 6,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 51/17, crop 0%, PSM 11, PDF 180 DPI",
+          "confidence": 85.4,
+          "medianConfidence": 92,
+          "wordCount": 83,
+          "lowConfidence55": 5,
+          "lowConfidence40": 2,
+          "ocrTextSha256": "2beba40873fee04afd38470f3d3b0a0f8a43759c2a418b5fa4b45623a53a7fc3"
+        },
+        {
+          "method": "Adaptive Gaussian 51/17, crop 0%, PSM 6, PDF 180 DPI",
+          "confidence": 81.9,
+          "medianConfidence": 91,
+          "wordCount": 97,
+          "lowConfidence55": 11,
+          "lowConfidence40": 8,
+          "ocrTextSha256": "3e9582a78b11af5173265b21c1a2833e78f04deda8bc1498639d65a037b8b835"
+        },
+        {
+          "method": "Otsu, crop 0%, PSM 4, PDF 180 DPI",
+          "confidence": 81.4,
+          "medianConfidence": 91,
+          "wordCount": 106,
+          "lowConfidence55": 13,
+          "lowConfidence40": 9,
+          "ocrTextSha256": "103ed43b6536b40952457d0fbcb02bb92e2ea7b7473193f8b7b2abccc129c513"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "السضة",
+        "confidence": 13
+      },
+      {
+        "text": ".1١95‏",
+        "confidence": 48
+      },
+      {
+        "text": "٠",
+        "confidence": 16
+      },
+      {
+        "text": "٠",
+        "confidence": 0
+      },
+      {
+        "text": "«نمعت)‎",
+        "confidence": 30
+      },
+      {
+        "text": "وقد",
+        "confidence": 52
+      },
+      {
+        "text": "سنة",
+        "confidence": 30
+      },
+      {
+        "text": "'",
+        "confidence": 32
+      }
+    ]
   },
   {
     "book": "idrissiya",

@@ -70,8 +70,12 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("inputs:", workflow)
         self.assertIn("OCR_PAGE:", workflow)
-        self.assertIn("default: '64'", workflow)
-        self.assertIn("github.event.inputs.page || '64'", workflow)
+        self.assertIn("default: '65'", workflow)
+        self.assertIn("github.event.inputs.page || '65'", workflow)
+        self.assertIn('OCR_ROTATION_DEGREES', workflow)
+        self.assertIn('assets/idrissiya/065.jpg', workflow)
+        self.assertIn('--rotation-degrees "$OCR_ROTATION_DEGREES"', workflow)
+        self.assertIn('[[ "$OCR_PAGE" == "65" && "$OCR_ROTATION" == "auto" ]]', workflow)
         self.assertIn("OCR_PAGE must be an integer from 1 to 66", workflow)
         generation = workflow.index("Generate Idrīsiyya OCR candidates")
         upload = workflow.index("Upload Idrīsiyya OCR candidates and source")
@@ -89,3 +93,15 @@ class OCRCandidateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_landscape_colophon_can_override_auto_rotation(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "landscape.jpg"
+            Image.new("L", (462, 381), 245).save(image)
+            auto_variants, _, auto_dimensions = preprocess_variants(image)
+            fixed_variants, _, fixed_dimensions = preprocess_variants(image, rotation_degrees=0)
+            self.assertEqual(auto_dimensions, (462, 381))
+            self.assertEqual(fixed_dimensions, (462, 381))
+            self.assertTrue(all(method.startswith("rotate-ccw-90-") for method, _, _ in auto_variants))
+            self.assertTrue(all(not method.startswith("rotate-") for method, _, _ in fixed_variants))
+            self.assertEqual(len(fixed_variants), 12)

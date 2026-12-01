@@ -10,13 +10,20 @@ on:
       page:
         description: 'Idrīsiyya source page to OCR (1–66)'
         required: true
-        default: '64'
+        default: '65'
         type: string
+      rotation:
+        description: 'Rotation override (auto, 0, 90, 180, 270); page 65 uses 0 by default'
+        required: true
+        default: 'auto'
+        type: choice
+        options: [auto, '0', '90', '180', '270']
 jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
     env:
-      OCR_PAGE: ${{ github.event.inputs.page || '64' }}
+      OCR_PAGE: ${{ github.event.inputs.page || '65' }}
+      OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Arabic OCR runtime
@@ -35,9 +42,17 @@ jobs:
           fi
           printf -v OCR_IMAGE_PAGE '%03d' "$OCR_PAGE"
           echo "OCR_IMAGE_PAGE=$OCR_IMAGE_PAGE" >> "$GITHUB_ENV"
+          if ! [[ "$OCR_ROTATION" =~ ^(auto|0|90|180|270)$ ]]; then
+            echo 'OCR_ROTATION must be auto, 0, 90, 180, or 270' >&2
+            exit 1
+          fi
+          if [[ "$OCR_PAGE" == "65" && "$OCR_ROTATION" == "auto" ]]; then
+            OCR_ROTATION="0"
+          fi
+          echo "OCR_ROTATION_DEGREES=$OCR_ROTATION" >> "$GITHUB_ENV"
           test -f "assets/idrissiya/${OCR_IMAGE_PAGE}.jpg"
       - name: Generate Idrīsiyya OCR candidates
-        run: python data/ocr_candidate.py --image "assets/idrissiya/${OCR_IMAGE_PAGE}.jpg" --book idrissiya --page "${OCR_PAGE}" --upscale-crop-top 0.02 --output "ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json"
+        run: python data/ocr_candidate.py --image "assets/idrissiya/${OCR_IMAGE_PAGE}.jpg" --book idrissiya --page "${OCR_PAGE}" --upscale-crop-top 0.02 --rotation-degrees "$OCR_ROTATION_DEGREES" --output "ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json"
       - name: Upload Idrīsiyya OCR candidates and source
         uses: actions/upload-artifact@v4
         with:

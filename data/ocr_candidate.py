@@ -43,14 +43,17 @@ def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, 
     }
 
 
-def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
+def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
     source = Image.open(image_path).convert("L")
     dimensions = (source.width, source.height)
     digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
-    rotation_degrees = 90 if source.width > source.height else 0
-    rotation_prefix = "rotate-ccw-90-" if rotation_degrees else ""
+    if rotation_degrees is None:
+        rotation_degrees = 90 if source.width > source.height else 0
+    if rotation_degrees not in (0, 90, 180, 270):
+        raise ValueError("rotation_degrees must be 0, 90, 180, 270, or None (auto)")
+    rotation_prefix = "rotate-ccw-90-" if rotation_degrees == 90 else (f"rotate-{rotation_degrees}-" if rotation_degrees else "")
     if rotation_degrees:
-        source = source.rotate(90, expand=True)
+        source = source.rotate(rotation_degrees, expand=True)
     variants = []
     for crop_ratio in (0.0, 0.065):
         top = int(source.height * crop_ratio)
@@ -86,9 +89,10 @@ def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065) -> tu
     return variants, digest, dimensions
 
 
-def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065) -> dict[str, Any]:
-    variants, source_sha, dimensions = preprocess_variants(path, upscale_crop_top)
-    rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
+def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None) -> dict[str, Any]:
+    variants, source_sha, dimensions = preprocess_variants(path, upscale_crop_top, rotation_degrees)
+    if rotation_degrees is None:
+        rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
     candidates = []
     for method, crop_ratio, image in variants:
         for psm in ((3, 6, 4) if rotation_degrees else (6, 4)):
@@ -122,12 +126,13 @@ def main() -> None:
     parser.add_argument("--page", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--upscale-crop-top", type=float, default=0.065, help="Top crop ratio for 2x upscale candidates (0 to <1).")
+    parser.add_argument("--rotation-degrees", choices=("auto", "0", "90", "180", "270"), default="auto", help="Image rotation override; auto rotates landscape scans 90° counter-clockwise.")
     args = parser.parse_args()
     if not 0 <= args.upscale_crop_top < 1:
         parser.error("--upscale-crop-top must be in [0, 1)")
     if not args.image.is_file():
         raise SystemExit(f"Image source not found: {args.image}")
-    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top)
+    rotation_override = None if args.rotation_degrees == 'auto' else int(args.rotation_degrees)\n    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
