@@ -6041,6 +6041,32 @@
     "book": "idrissiya",
     "page": 66,
     "text": "",
-    "source": ""
+    "source": "Image de couverture arrière de l’Idrīsiyya. OCR exploratoire du scan dépôt (Tesseract 5.3.4 Arabic, 24 variantes): meilleure moyenne 43,5%, médiane 38,5%, seulement 4 mots; crops ciblés Tesseract 5.5.0 restent non fiables. Aucun texte OCR indexé; consulter l’image fidèle.",
+    "extraction": "image-only",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "image-only",
+    "confidence": 43.5,
+    "sourceImageSha256": "bd9ad64a17dc23c49c8a792b47cf6c420fedd19e7898887884b7cc8a270539f7",
+    "repositoryImagePath": "assets/idrissiya/066.jpg",
+    "repositoryImageGitBlobSha": "56cc0a9d462624b6b4932ed39f470db7f2686efa",
+    "repositoryImageDimensions": [
+      428,
+      618
+    ],
+    "repositoryImageBytes": 22832,
+    "quality": {
+      "needsReview": true,
+      "wordCount": 4,
+      "medianConfidence": 38.5,
+      "lowConfidence55": 3,
+      "lowConfidence40": 3,
+      "flags": [
+        "Image de couverture arrière; le contenu est principalement une illustration.",
+        "OCR exploratoire full-page CI Tesseract 5.3.4 Arabic: 24 variantes, meilleure moyenne 43,5%, médiane 38,5%, seulement 4 mots; aucun candidat complet exploitable.",
+        "Crops ciblés du titre avec Tesseract 5.5.0 Arabic, agrandissement 4×: résultats incohérents et confiance faible; aucun texte de couverture transcrit.",
+        "Texte visible sur l’image mais transcription OCR non indexée pour éviter une transcription trompeuse; comparer à l’image fidèle."
+      ]
+    }
   }
 ]
