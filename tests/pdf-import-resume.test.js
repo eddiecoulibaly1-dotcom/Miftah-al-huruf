@@ -29,7 +29,7 @@ test('PDF import saves the file and pending page records before extraction, then
   const helper = reader.slice(helperStart, helperEnd);
   assert.ok(helper.includes('await putDoc(doc)'), 'page result checkpoint is persisted');
   assert.ok(helper.indexOf('await putDoc(doc)') < helper.indexOf('onProgress({'), 'page checkpoint occurs before reporting progress');
-  assert.match(helper, /page\.status === 'pending' \|\| page\.status === 'error' \|\| page\.extractionError/);
+  assert.match(helper, /page\.status === 'pending' \|\| \(\(page\.status === 'error' \|\| page\.extractionError\) && page\.correction == null && page\.source !== 'manual'\)/);
   assert.match(helper, /complete-with-errors/);
 });
 
