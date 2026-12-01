@@ -63,7 +63,19 @@ export function detectTextDirection(value='') {
   return 'auto';
 }
 
-export function normalizeSearchText(value=''){return String(value).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ى]/g,'ي').replace(/[ة]/g,'ه').normalize('NFD').replace(/[\p{M}]/gu,'').replace(/[ı]/g,'i').toLocaleLowerCase();}
+export function normalizeSearchText(value = '') {
+  return String(value)
+    .normalize('NFC')
+    // Ignore Arabic elongation, joining controls and bidi formatting marks for search only.
+    .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u200C\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/[ى]/g, 'ي')
+    .replace(/[ة]/g, 'ه')
+    .normalize('NFD')
+    .replace(/[\p{M}]/gu, '')
+    .replace(/[ı]/g, 'i')
+    .toLocaleLowerCase();
+}
 /** Normalize OCR confidence to a finite percentage; unknown values stay unknown, not zero. */
 export function normalizeOCRConfidence(value) {
   if (value == null || value === '' || typeof value === 'boolean') return null;
@@ -98,7 +110,22 @@ export function assessOCRQuality(text='',confidence=null){
   return {arabic,latin,digits,letters,arabicRatio,latinRatio,letterRatio,confidence,needsReview:flags.length>0,flags};
 }
 
-export function searchPages(pages=[],query=''){const q=normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);if(!q.length)return[];return pages.map((p,i)=>({...p,page:p.page??i+1})).filter(p=>q.every(term=>normalizeSearchText(p.correction!=null?p.correction:p.text||'').includes(term))).map(p=>({page:p.page,preview:String(p.correction!=null?p.correction:p.text||'').slice(0,180)}));}
+export function searchPages(pages = [], query = '') {
+  const terms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return pages
+    .map((page, index) => ({ ...page, page: page.page ?? index + 1 }))
+    .map(page => {
+      const text = String(page.correction != null ? page.correction : page.text || '');
+      return { page: page.page, text, direction: detectTextDirection(text) };
+    })
+    .filter(page => terms.every(term => normalizeSearchText(page.text).includes(term)))
+    .map(page => ({
+      page: page.page,
+      preview: Array.from(page.text).slice(0, 180).join(''),
+      direction: page.direction
+    }));
+}
 export function extractPageText(items=[]){let out='';for(const item of items){const text=String(item?.str||'');if(!text)continue;out+=text+(item.hasEOL?'\n':' ');}return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
 
 /** Returns OCR tokens below the review-confidence threshold. Never changes recognized text. */

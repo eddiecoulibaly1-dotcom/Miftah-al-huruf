@@ -31,7 +31,22 @@ test('OCR confidence is normalized to a bounded percentage and unknown remains n
 });
 test('unknown OCR confidence requires manual verification without assuming zero',()=>{const result=assessOCRQuality('Texte reconnu assez long pour la lecture et la vérification',null);assert.equal(result.confidence,null);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR indisponible'));assert.ok(!result.flags.includes('confiance OCR basse'))});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة',95).needsReview,false)});
-test('search returns page previews and page numbering',()=>{assert.deepEqual(searchPages([{page:3,text:'هذا نص مهم'}],'مهم'),[{page:3,preview:'هذا نص مهم'}])});
+test('search returns page previews, page numbering and RTL direction',()=>{assert.deepEqual(searchPages([{page:3,text:'هذا نص مهم'}],'مهم'),[{page:3,preview:'هذا نص مهم',direction:'rtl'}])});
+
+
+test('Arabic search ignores tatweel, join controls and bidi formatting without changing source text',()=>{
+ const source='\\u200Fبِسْمِـ اللهُ\\u200F';
+ assert.equal(normalizeSearchText(source),'بسم الله');
+ assert.deepEqual(searchPages([{page:9,text:source}],'بسم الله').map(result=>result.page),[9]);
+ assert.equal(source,'\\u200Fبِسْمِـ اللهُ\\u200F','search normalization must not mutate the stored source');
+});
+test('search previews preserve RTL direction and never split a Unicode surrogate pair',()=>{
+ const source='بسم الله '+ '😀'.repeat(200);
+ const result=searchPages([{page:8,text:source}],'الله')[0];
+ assert.equal(result.direction,'rtl');
+ assert.equal([...result.preview].length,180);
+ assert.equal(result.preview.endsWith('\\uD83D'),false);
+});
 
 test('low OCR confidence is flagged for manual verification',()=>{const result=assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة والتحقق',54);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR basse'))});
 test('empty PDF page extraction remains empty and does not invent text',()=>{assert.equal(extractPageText([]),'');assert.deepEqual(searchPages([{page:1,text:''}],'العربي'),[])});
@@ -232,7 +247,7 @@ test('OCR merge clears stale-review state when new OCR matches correction base',
 });
 test('search uses saved manual correction when present',()=>{
  const pages=[{page:4,text:'OCR source',correction:'Transcription corrigée'}];
- assert.deepEqual(searchPages(pages,'corrigée'),[{page:4,preview:'Transcription corrigée'}]);
+ assert.deepEqual(searchPages(pages,'corrigée'),[{page:4,preview:'Transcription corrigée',direction:'ltr'}]);
  assert.deepEqual(searchPages(pages,'source'),[]);
 });
 

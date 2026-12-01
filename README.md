@@ -361,3 +361,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Test de régression vérifiant le writer transactionnel et l'absence de lecture/écriture séparées pour les quatre opérations. Corpus, images sources et textes indexés inchangés.
 - Validation de référence avant ce cycle : commit `984c3d7e`, Quality PASS (`check`, ESLint, typecheck, 130/130 tests), Android Debug `assembleDebug` PASS et artifact disponible. Le nouvel APK sera validé sur le head de ce cycle.
 - Aucun merge, déploiement Production, release signé ou publication APK. `main` reste au commit `93cc96b9`; PR #1 demeure Draft.
+
+
+## Cycle 55 — tests IndexedDB réels et recherche RTL (1 décembre 2026)
+
+- Ajout de `fake-indexeddb` comme dépendance de test et d'une suite d'intégration qui exerce les transactions IndexedDB réelles du lecteur : écritures OCR/correction simultanées, échec OCR concurrent, mutations de pages distinctes et effacement sans création d'enregistrement.
+- Les scénarios vérifient que le texte OCR, la correction humaine et sa base restent cohérents quel que soit l'ordre de sérialisation des transactions. Aucun texte source n'est modifié par les tests.
+- La normalisation de recherche ignore désormais le tatweel, les contrôles de jointure et les marques de formatage bidi, en plus des diacritiques déjà gérés. Cette normalisation ne s'applique qu'à l'index de recherche; les textes enregistrés restent inchangés.
+- Les résultats de recherche exposent leur direction dominante et les aperçus arabes sont rendus avec `dir=rtl`; les aperçus sont tronqués par points de code pour éviter de couper une paire de substitution Unicode.
+- Ajout de libellés accessibles au champ de recherche PDF, à l'éditeur de correction et à la zone de transcription.
+- Validation CI du nouveau head requise après push. Aucun changement au corpus, aux images ou aux PDF source. Main, Production, fusion et release restent interdits.

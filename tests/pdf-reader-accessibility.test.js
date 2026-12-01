@@ -47,3 +47,10 @@ test('OCR pages with missing confidence visibly require source comparison in bot
   assert.match(app,/txt&&isOCRSource&&confidence==null/);
   assert.match(app,/p\.quality\?\.flags\?\.length/);
 });
+
+test('PDF search previews use detected text direction and controls have accessible labels',()=>{
+  assert.ok(app.includes('aria-label="Rechercher dans le texte du PDF"'));
+  assert.ok(app.includes('aria-label="Correction manuelle de la page courante"'));
+  assert.ok(app.includes('role="document" aria-label="Transcription de la page '));
+  assert.ok(app.includes("r.direction==='rtl'?'rtl':r.direction==='ltr'?'ltr':'auto'"));
+});
