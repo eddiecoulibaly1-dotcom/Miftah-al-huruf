@@ -93,7 +93,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("language:", workflow)
         self.assertIn("options: [ara, ara+eng]", workflow)
         self.assertIn("tesseract-ocr-eng", workflow)
-        self.assertIn('targets=("bourda:78:ara" "bourda:87:ara" "barhout:1:ara+eng")', workflow)
+        self.assertIn('targets=("bourda:78:ara" "barhout:1:ara+eng")', workflow)
         self.assertIn("assets/${book}/${image_page}.jpg", workflow)
         self.assertIn("--language \"${language}\"", workflow)
         self.assertIn("OCR_SOURCE_PATHS", workflow)
