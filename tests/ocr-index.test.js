@@ -19,6 +19,23 @@ test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(new Set(keys).size, keys.length, 'book/page key duplicate');
 });
 
+test('Bourdah page 87 cover stays image-only with repository provenance', () => {
+  const cover = index.find(entry => entry.book === 'bourda' && entry.page === 87);
+  assert.ok(cover);
+  assert.equal(cover.text, '');
+  assert.equal(cover.extraction, 'image-only');
+  assert.equal(cover.verificationStatus, 'image-only');
+  assert.equal(cover.direction, 'rtl');
+  assert.equal(cover.confidence, null);
+  assert.equal(cover.quality.needsReview, false);
+  assert.equal(cover.quality.wordCount, 0);
+  assert.deepEqual(cover.repositoryImageDimensions, [536, 758]);
+  assert.equal(cover.repositoryImageBytes, 34444);
+  assert.equal(cover.sourceImageGitBlobSha, '3a55d6c4dfcd76989d35309e762b325eb9a8ad8f');
+  assert.ok(cover.source.includes('Couverture arrière'));
+  assert.ok(cover.quality.flags.some(flag => flag.includes('image fidèle conservée')));
+});
+
 test('Idrissiyya page 52 candidate has source, RTL, and review metadata', () => {
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 52);
   assert.ok(entry);
