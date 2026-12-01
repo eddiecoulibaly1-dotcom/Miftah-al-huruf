@@ -545,6 +545,16 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
   }
 }
 
+function updatePdfExtractionStatus(doc) {
+  const pending = doc.pages.filter(page => page.status === 'pending');
+  const errors = doc.pages.filter(page => page.extractionError || page.status === 'error');
+  doc.extractionErrors = errors.map(page => ({ page: page.page, message: page.extractionError || page.error || 'Extraction échouée' }));
+  doc.extractionProgress = Math.min(1, (doc.pageCount - pending.length) / Math.max(doc.pageCount, 1));
+  doc.importStatus = pending.length ? 'interrupted' : errors.length ? 'complete-with-errors' : 'complete';
+  if (doc.importStatus === 'complete') doc.importCompletedAt = new Date().toISOString();
+  doc.updatedAt = new Date().toISOString();
+}
+
 export async function savePageText(id, pageNo, text) {
   const doc = await getDocument(id);
   if (!doc) throw new Error('PDF non trouvé.');
@@ -557,11 +567,14 @@ export async function savePageText(id, pageNo, text) {
     originalStatus: previous.originalStatus ?? previous.status,
     originalConfidence: previous.originalConfidence ?? previous.confidence,
     originalDirection: previous.originalDirection ?? previous.direction ?? 'auto',
+    originalExtractionError: previous.originalExtractionError ?? previous.extractionError ?? null,
     text: correction, direction: detectTextDirection(correction), correction,
     correctionBaseText: previous.text ?? '',
     correctionNeedsReview: false, correctionUpdatedAt: new Date().toISOString(),
+    extractionError: null, error: null,
     source: 'manual', status: correction.trim() ? 'text' : 'empty'
   };
+  updatePdfExtractionStatus(doc);
   await putDoc(doc);
   releasePdfBytes(doc);
   return doc;
@@ -581,6 +594,10 @@ export async function restorePageSource(id, pageNo) {
   page.correctionBaseText = null;
   page.correctionNeedsReview = false;
   page.correctionUpdatedAt = null;
+  page.extractionError = page.originalExtractionError ?? null;
+  page.error = page.extractionError;
+  delete page.originalExtractionError;
+  updatePdfExtractionStatus(doc);
   await putDoc(doc);
   releasePdfBytes(doc);
   return doc;
