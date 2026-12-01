@@ -215,3 +215,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - La normalisation de recherche prend désormais en charge ces deux variantes, uniquement pour la clé de recherche. Le texte affiché, indexé et sauvegardé reste inchangé.
 - Test de régression : requête en variantes persanes ↔ texte arabe, diacritiques, page retrouvée, texte source inchangé.
 - Validation à attendre sur GitHub Actions; aucune transcription du corpus n'est modifiée.
+
+
+## Cycle 64 — recherche des ligatures arabes de présentation (1 décembre 2026)
+
+- L'audit a relevé que la normalisation de recherche en NFC ne développait pas les formes de présentation Unicode arabes, notamment la ligature Allah (U+FDF2) et lam-alef (U+FEFB/U+FEFC). La recherche pouvait donc manquer ces glyphes OCR malgré un texte visuellement lisible.
+- La clé de recherche passe maintenant en NFKC avant les normalisations arabes existantes. Cela développe les formes de présentation/compatibilité pour la recherche seulement; la transcription source, l'affichage, les corrections et les exports ne sont pas réécrits.
+- Test de régression ajouté pour les ligatures Allah et lam-alef, la recherche multi-termes, la direction RTL et la conservation exacte des caractères source.
+- Modifications : `pdf-reader-core.js`, `tests/pdf-reader-core.test.js`. CI GitHub Actions attendue après le push; aucun OCR du corpus n'est modifié.
