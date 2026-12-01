@@ -19,6 +19,28 @@ test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(new Set(keys).size, keys.length, 'book/page key duplicate');
 });
 
+test('legacy Idrissiyya pages disclose unknown provenance and never claim confidence',()=>{
+  const expectedPages=[1,2,3,4,5,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31];
+  const legacy=index.filter(entry=>entry.book==='idrissiya'&&entry.extraction==='legacy-indexed-text');
+  assert.equal(legacy.length,28);
+  assert.deepEqual(legacy.map(entry=>entry.page),expectedPages);
+  for(const entry of legacy){
+    assert.ok(entry.text.trim().length>0);
+    assert.equal(entry.language,'ara');
+    assert.equal(entry.direction,'rtl');
+    assert.equal(entry.confidence,null);
+    assert.equal(entry.verificationStatus,'transcription historique non vérifiée — provenance technique indisponible');
+    assert.equal(entry.quality.needsReview,true);
+    assert.equal(entry.quality.medianConfidence,null);
+    assert.equal(entry.quality.lowConfidence55,null);
+    assert.equal(entry.quality.lowConfidence40,null);
+    assert.ok(entry.source.includes('provenance technique'));
+    assert.ok(entry.source.includes('Comparer intégralement à l’image fidèle'));
+    assert.ok(entry.quality.flags.some(flag=>flag.includes('Provenance technique et confiance non documentées')));
+    assert.equal(entry.uncertainWords,undefined,'no fabricated per-word confidence markers');
+  }
+});
+
 test('OCR index integrity hashes and rounded confidence metadata remain consistent', () => {
   let hashCoverage = 0;
   for (const entry of index) {
