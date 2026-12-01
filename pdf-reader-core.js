@@ -54,10 +54,17 @@ export function computeOcrRenderScale(width, height, preferredScale = 2, maxDime
 }
 
 /** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
+/** Count Unicode letters belonging to the selected script, including its extension blocks. */
+function countScriptLetters(text, script) {
+  const pattern = script === 'Arabic' ? /\\p{Script=Arabic}/u : /\\p{Script=Latin}/u;
+  return Array.from(text).filter(character => /\\p{L}/u.test(character) && pattern.test(character)).length;
+}
+
+/** Dominant-letter direction for Arabic/Latin text, including Unicode script extensions. */
 export function detectTextDirection(value='') {
   const text=String(value||'');
-  const arabic=(text.match(/[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]/g)||[]).length;
-  const latin=(text.match(/[\p{Script=Latin}]/gu)||[]).length;
+  const arabic=countScriptLetters(text, 'Arabic');
+  const latin=countScriptLetters(text, 'Latin');
   if(arabic>latin)return 'rtl';
   if(latin>arabic)return 'ltr';
   return 'auto';
@@ -122,23 +129,25 @@ export function normalizeOCRConfidence(value) {
   return Math.round(Math.max(0, Math.min(100, numeric)) * 10) / 10;
 }
 
+/** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
 export function assessOCRQuality(text='',confidence=null){
   confidence = normalizeOCRConfidence(confidence);
   const value=String(text||'');
-  const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;
-  const latin=(value.match(/[\p{Script=Latin}]/gu)||[]).length;
-  const digits=(value.match(/[0-9٠-٩]/g)||[]).length;
+  const codePoints=Array.from(value);
+  const arabic=countScriptLetters(value, 'Arabic');
+  const latin=countScriptLetters(value, 'Latin');
+  const digits=(value.match(/[0-9\\u0660-\\u0669\\u06F0-\\u06F9]/g)||[]).length;
   const letters=arabic+latin;
-  const visible=[...value].filter(char=>!/\s/u.test(char)).length;
+  const visible=codePoints.filter(char=>!\\/\\s\\/u.test(char)).length;
   const letterRatio=visible?letters/visible:0;
-  const arabicRatio=value.length?arabic/value.length:0;
+  const arabicRatio=codePoints.length?arabic/codePoints.length:0;
   const latinRatio=letters?latin/letters:0;
-  const replacements=(value.match(/\uFFFD/g)||[]).length;
-  const controls=[...value].filter(char=>/\p{Cc}/u.test(char)&&!/[\r\n\t]/u.test(char)).length;
+  const replacements=(value.match(/\\uFFFD/g)||[]).length;
+  const controls=codePoints.filter(char=>/\\p{Cc}/u.test(char)&&!/[\\r\\n\\t]/u.test(char)).length;
   const flags=[];
   if(value.trim().length<20)flags.push('texte très court');
   if(visible>=20&&letterRatio<0.3)flags.push('faible densité de caractères alphabétiques');
-  // French/Latin pages are valid output from ara+fra; don't mislabel them as Arabic OCR failure.
+  // French/Latin pages are valid output from ara+fra; Arabic-script extension letters are counted too.
   if(letters>=12&&arabicRatio<0.25&&latinRatio<0.5)flags.push('faible présence de scripts linguistiques attendus');
   if(digits>=5&&digits>letters*.35)flags.push('beaucoup de chiffres parasites');
   if(replacements)flags.push('caractères de remplacement');
