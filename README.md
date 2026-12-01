@@ -241,5 +241,6 @@ The development OCR candidate workflow can optionally generate supplementary col
 - La reprise réessaie seulement les pages en attente ou en échec d’extraction; elle conserve les pages OCR, les corrections manuelles et la couche native déjà traitées.
 - Les erreurs OCR sont distinctes des erreurs d’extraction texte; elles ne sont pas relancées par le mécanisme de reprise de l’extraction.
 - Suppression d’un PDF importé efface aussi le record binaire séparé, sans toucher aux records du corpus OCR.
-- Tests de régression statiques ajoutés pour checkpoints, stockage binaire séparé, reprise, erreurs et actions UI. CI du head final à suivre.
+- Le fichier binaire est retiré de l’objet en mémoire après persistance; les checkpoints et reprises ne gardent que les métadonnées/pages. Une correction manuelle empêche la reprise de remplacer cette page; « Restaurer source » réactive la page en erreur pour un nouvel essai.
+- Tests de régression statiques ajoutés pour checkpoints, stockage binaire séparé, reprise, erreurs, corrections protégées et actions UI. CI du head final à suivre.
 - Aucune modification de main, Production, merge ou Release.
