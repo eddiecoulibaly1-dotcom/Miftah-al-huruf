@@ -585,7 +585,7 @@ test('Idrissiyya page 41 raw OCR preserves source scan, RTL and truncation with 
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 41);
   assert.ok(entry);
   assert.equal(entry.text.length, 1331);
-  assert.ok(entry.text.startsWith('00\\n\\nالروضسع'));
+  assert.ok(entry.text.startsWith('00' + String.fromCharCode(10, 10) + 'الروضسع'));
   assert.ok(entry.text.includes('الاسم الرابع والعشرون'));
   assert.ok(entry.text.includes('يا حليم'));
   assert.ok(entry.text.endsWith('حتى أنه لو تنفس على'));
