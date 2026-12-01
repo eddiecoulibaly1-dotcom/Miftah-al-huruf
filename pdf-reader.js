@@ -45,12 +45,14 @@ async function putDoc(doc) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
     const objectStore = tx.objectStore(STORE);
-    if (bytes?.byteLength && !alreadyStored) {
-      objectStore.put({ id: stored.id + PDF_FILE_SUFFIX, type: 'pdf-file', bytes });
-      doc._pdfBytesStored = true;
-    }
+    const shouldStoreFile = Boolean(bytes?.byteLength && !alreadyStored);
+    if (shouldStoreFile) objectStore.put({ id: stored.id + PDF_FILE_SUFFIX, type: 'pdf-file', bytes });
     objectStore.put(stored);
-    tx.oncomplete = () => { db.close(); resolve(doc); };
+    tx.oncomplete = () => {
+      db.close();
+      if (shouldStoreFile) doc._pdfBytesStored = true;
+      resolve(doc);
+    };
     tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
     tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Écriture locale annulée.'))); };
   });
