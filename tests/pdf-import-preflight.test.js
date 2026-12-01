@@ -12,13 +12,13 @@ test('PDF import runs the size and storage preflight before reading file bytes',
   const body = reader.slice(start, end);
   assert.ok(body.includes('preflightPdfImport(Number(file.size), storageEstimate)'));
   assert.ok(body.indexOf('preflightPdfImport') < body.indexOf('file.arrayBuffer()'), 'reject before allocating the file buffer');
-  assert.ok(body.includes('navigator.storage.estimate'), 'storage estimate is optional and guarded');
+  assert.ok(body.includes('navigator.storage?.estimate'), 'storage estimate is optional and guarded');
 });
 
 test('IndexedDB quota errors are converted into a recovery message', () => {
   assert.match(reader, /QuotaExceededError/);
   assert.match(reader, /Stockage local insuffisant/);
-  assert.match(reader, /exportez\/supprimez un PDF importé/);
+  assert.match(reader, /supprimez\/exportez un PDF importé/);
 });
 
 test('import UI shows the 32 MiB cap and the actual failure cause', () => {
