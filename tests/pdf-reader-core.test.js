@@ -38,7 +38,7 @@ test('Arabic search ignores tatweel, join controls and bidi formatting without c
  const source=String.fromCodePoint(0x200F)+'بِسْمِـ اللهُ'+String.fromCodePoint(0x200F);
  assert.equal(normalizeSearchText(source),'بسم الله');
  assert.deepEqual(searchPages([{page:9,text:source}],'بسم الله').map(result=>result.page),[9]);
- assert.equal(source,'\\u200Fبِسْمِـ اللهُ\\u200F','search normalization must not mutate the stored source');
+ assert.equal(source,String.fromCodePoint(0x200F)+'بِسْمِـ اللهُ'+String.fromCodePoint(0x200F),'search normalization must not mutate the stored source');
 });
 test('search previews preserve RTL direction and never split a Unicode surrogate pair',()=>{
  const source='بسم الله '+ '😀'.repeat(200);
