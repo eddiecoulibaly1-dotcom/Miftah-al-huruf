@@ -36,7 +36,7 @@ test('Bourdah page 78 remains image-only after low-quality color OCR review', ()
   assert.deepEqual(entry.repositoryImageDimensions, [536, 758]);
   assert.equal(entry.repositoryImageBytes, 67093);
   assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '2d2d92e6149cfe689a127829a66561176c5a7f7c770c3ff3c914fd3ca02b6f5a');
-  assert.ok(entry.quality.flags.some(flag => flag.includes('aucun texte OCR indexé')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('Aucune transcription indexée')));
 });
 
 test('Barhout page 1 uses only manually reviewed cover text and keeps source hashes', () => {
@@ -54,7 +54,7 @@ test('Barhout page 1 uses only manually reviewed cover text and keeps source has
   assert.equal(entry.repositoryImageBytes, 46512);
   assert.equal(entry.textSha256, '09e3fb0f26c5da5ea99f711b90cbce22b8b83e12d80cfca3a523ae52f1e00655');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.textSha256);
-  assert.ok(entry.quality.flags.some(flag => flag.includes('logo arabe n’est pas transcrit')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('logo n’est transcrit')));
 });
 
 test('Bourdah page 87 cover stays image-only with repository provenance', () => {
