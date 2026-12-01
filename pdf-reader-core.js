@@ -164,6 +164,22 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
 }
 
 /** Preserve the corpus correction separately and flag when a refreshed OCR no longer matches its saved base. */
+/**
+ * Merge a page checkpoint against the latest IndexedDB page.
+ * Text extraction must never overwrite a concurrent manual correction or OCR result.
+ * A new OCR result may refresh its raw text, but keeps the latest correction for review.
+ */
+export function mergePdfPageCheckpoint(currentPage = {}, incomingPage = {}) {
+  const current = isPlainRecord(currentPage) ? currentPage : {};
+  const incoming = isPlainRecord(incomingPage) ? incomingPage : {};
+  if (!Object.keys(current).length) return { ...incoming };
+  if (incoming.source === 'ocr') return mergeOCRPageResult(current, incoming);
+  if (current.source === 'manual' || current.correction != null || current.source === 'ocr') return { ...current };
+  if (incoming.status === 'error' && current.status !== 'pending' && current.status !== 'error') return { ...current };
+  if (current.status === 'text' && incoming.source !== 'ocr') return { ...current };
+  return { ...incoming };
+}
+
 export function mergeCorpusCorrectionMetadata(previous = {}, newOCRText = '', incoming = {}) {
   // Imported backups are untrusted: only a non-empty string is a correction.
   // A blank editor value is not a deletion; the explicit clear action stores null.

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -634,4 +634,15 @@ test('Idrissiyya page 51 adds a raw unverified Otsu OCR candidate with RTL and e
  const segments=highlightUncertainTokens(page.text,page.uncertainWords);
  assert.equal(segments.map(s=>s.text).join(''),page.text);
  assert.ok(segments.some(s=>s.uncertain));
+});
+
+test('page checkpoint merge protects manual corrections and successful OCR from stale extraction', () => {
+ const manual={page:2,text:'Correction',source:'manual',status:'text',correction:'Correction',correctionBaseText:'Old OCR'};
+ const stale={page:2,text:'Native text',source:'pdf-text',status:'text'};
+ assert.deepEqual(mergePdfPageCheckpoint(manual,stale),manual);
+ const ocr={page:2,text:'Fresh OCR',source:'ocr',status:'ocr',confidence:80,direction:'rtl',quality:{needsReview:false},uncertainWords:[]};
+ const merged=mergePdfPageCheckpoint(manual,ocr);
+ assert.equal(merged.text,'Fresh OCR');
+ assert.equal(merged.correction,'Correction');
+ assert.equal(merged.correctionNeedsReview,true);
 });

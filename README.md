@@ -341,3 +341,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Cache versionné `miftah-reader-1.1.5`. Le cache OCR `miftah-offline-ocr-v1` reste préservé lors de l'activation.
 - Tests de régression dédiés au scénario offline/quota pour le PDF optionnel et à l'échec d'un asset essentiel. Vérification CI requise après commit.
 - Aucun contenu du corpus ni PDF source n'a été modifié. Main, Production, merge et APK release restent intacts.
+
+
+### Cycle 53 — checkpoints PDF atomiques et protection des corrections (1 décembre 2026)
+
+- Les checkpoints d'extraction et les écritures OCR/corrections mettaient auparavant à jour l'enregistrement complet à partir d'un instantané mémoire. Deux onglets ou opérations simultanées pouvaient donc écraser une correction plus récente ou le résultat d'une autre page.
+- Les mises à jour de page lisent désormais le document le plus récent et écrivent uniquement la page cible dans une transaction IndexedDB read/write.
+- Les checkpoints d'extraction préservent une correction manuelle ou un OCR plus récent; un OCR frais peut actualiser le texte brut tout en conservant la correction et en déclenchant le drapeau de relecture si la base a changé.
+- Les erreurs d'extraction obsolètes ne remplacent plus une page déjà exploitable. La reprise et la finalisation mettent à jour les métadonnées sans réécrire les pages ni les octets du PDF.
+- Tests de régression ajoutés pour les conflits manuels/OCR, les erreurs périmées, les reprises et l'usage du writer atomique. Les résultats CI seront vérifiés sur le commit.
+- Aucune donnée source du corpus n'a été réécrite; main, Production, merge et APK Release restent intacts.

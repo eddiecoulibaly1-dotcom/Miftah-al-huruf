@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -63,6 +63,62 @@ async function putDoc(doc) {
     };
     tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
     tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Écriture locale annulée.'))); };
+  });
+}
+
+/**
+ * Mutate the latest persisted PDF metadata in a single IndexedDB read/write transaction.
+ * The binary PDF is stored under a separate key and is never rewritten by page checkpoints.
+ */
+async function updatePdfDocumentAtomically(id, update) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const request = store.get(id);
+    let updated = null;
+    let failure = null;
+    request.onsuccess = () => {
+      const current = request.result;
+      if (!current || current.type === 'corpus-ocr') {
+        failure = new Error('PDF importé introuvable dans le stockage local.');
+        try { tx.abort(); } catch {}
+        return;
+      }
+      try {
+        updated = update(current);
+        if (!updated || typeof updated !== 'object') throw new Error('Mise à jour PDF invalide.');
+        store.put(updated);
+      } catch (error) {
+        failure = error;
+        try { tx.abort(); } catch {}
+      }
+    };
+    request.onerror = () => {
+      failure = request.error || new Error('Lecture du PDF local impossible.');
+      try { tx.abort(); } catch {}
+    };
+    tx.oncomplete = () => { db.close(); resolve(updated); };
+    tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(failure || tx.error)); };
+    tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(failure || tx.error || new Error('Mise à jour PDF annulée.'))); };
+  });
+}
+
+async function updatePdfPageAtomically(id, pageNo, updatePage, { markExtracting = false } = {}) {
+  return updatePdfDocumentAtomically(id, current => {
+    const pageCount = Number.isInteger(current.pageCount) ? current.pageCount : current.pages?.length;
+    if (!Array.isArray(current.pages) || !isValidPdfPageNumber(pageNo, pageCount) || !current.pages[pageNo - 1]) {
+      throw new Error('Numéro de page PDF invalide ou page non initialisée.');
+    }
+    const wasExtracting = current.importStatus === 'extracting';
+    const pages = current.pages.slice();
+    pages[pageNo - 1] = updatePage(pages[pageNo - 1], current);
+    current.pages = pages;
+    updatePdfExtractionStatus(current);
+    if ((markExtracting || wasExtracting) && pages.some(page => page.status === 'pending')) {
+      current.importStatus = 'extracting';
+    }
+    return current;
   });
 }
 
@@ -241,7 +297,6 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
   const todo = doc.pages.map((page, index) =>
     page.status === 'pending' || ((page.status === 'error' || page.extractionError) && page.correction == null && page.source !== 'manual') ? index + 1 : null
   ).filter(Boolean);
-  const successfulBefore = doc.pages.filter(page => page.status !== 'pending' && page.status !== 'error' && !page.extractionError).length;
   for (let index = 0; index < todo.length; index++) {
     const pageNo = todo[index];
     let page = null;
@@ -256,20 +311,23 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
     } finally {
       page?.cleanup?.();
     }
-    if (extractionError) {
-      doc.pages[pageNo - 1] = {
-        page: pageNo, text: '', source: 'none', status: 'error',
-        error: extractionError, extractionError, confidence: null, correction: null
-      };
-    } else {
-      doc.pages[pageNo - 1] = { page: pageNo, ...classifyExtractedPage(text), confidence: null, correction: null, extractionError: null };
-    }
-    doc.extractionProgress = Math.min(1, (successfulBefore + index + 1) / Math.max(doc.pageCount, 1));
-    doc.extractionErrors = doc.pages.filter(item => item.extractionError).map(item => ({ page: item.page, message: item.extractionError }));
-    doc.importStatus = 'extracting';
-    doc.updatedAt = new Date().toISOString();
-    // Durable checkpoint after each page; file bytes are stored separately and not rewritten.
-    await putDoc(doc);
+    const extractedPage = extractionError
+      ? {
+          page: pageNo, text: '', source: 'none', status: 'error',
+          error: extractionError, extractionError, confidence: null, correction: null
+        }
+      : {
+          page: pageNo, ...classifyExtractedPage(text),
+          confidence: null, correction: null, extractionError: null
+        };
+    // Read/merge/write the latest page atomically: another tab may have corrected or OCR'd it.
+    const checkpoint = await updatePdfPageAtomically(
+      doc.id,
+      pageNo,
+      currentPage => mergePdfPageCheckpoint(currentPage, extractedPage),
+      { markExtracting: true }
+    );
+    Object.assign(doc, checkpoint);
     onProgress({
       percent: Math.round(doc.extractionProgress * 100),
       message: extractionError
@@ -277,12 +335,27 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
         : 'Extraction du texte · page ' + pageNo + '/' + doc.pageCount
     });
   }
-  doc.importStatus = doc.extractionErrors.length ? 'complete-with-errors' : 'complete';
-  doc.importError = null;
-  doc.importCompletedAt = new Date().toISOString();
-  doc.updatedAt = doc.importCompletedAt;
-  await putDoc(doc);
-  onProgress({ percent: 100, message: doc.extractionErrors.length ? 'Extraction terminée avec des erreurs de page; vous pouvez relancer les pages en échec.' : 'Document sauvegardé localement.' });
+  const completed = await updatePdfDocumentAtomically(doc.id, current => {
+    updatePdfExtractionStatus(current);
+    if (current.pages.some(page => page.status === 'pending')) {
+      current.importStatus = 'interrupted';
+    } else {
+      current.importStatus = current.extractionErrors.length ? 'complete-with-errors' : 'complete';
+      current.importCompletedAt = new Date().toISOString();
+    }
+    current.importError = null;
+    current.updatedAt = new Date().toISOString();
+    return current;
+  });
+  Object.assign(doc, completed);
+  onProgress({
+    percent: Math.round(doc.extractionProgress * 100),
+    message: doc.importStatus === 'interrupted'
+      ? 'Extraction incomplète; les pages restantes peuvent être reprises.'
+      : doc.extractionErrors.length
+        ? 'Extraction terminée avec des erreurs de page; vous pouvez relancer les pages en échec.'
+        : 'Document sauvegardé localement.'
+  });
   return doc;
 }
 
@@ -335,7 +408,14 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     doc.importError = String(error?.message || error || 'Import interrompu').slice(0, 240);
     doc.updatedAt = new Date().toISOString();
     if (persisted) {
-      try { await putDoc(doc); } catch {}
+      try {
+        const saved = await updatePdfDocumentAtomically(doc.id, current => ({
+          ...current, importStatus: 'interrupted',
+          importError: String(error?.message || error || 'Import interrompu').slice(0, 240),
+          updatedAt: new Date().toISOString()
+        }));
+        Object.assign(doc, saved);
+      } catch {}
       if (error && typeof error === 'object') error.documentId = doc.id;
     }
     throw error;
@@ -355,26 +435,35 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     const pdfjs = await loadPdfJs();
     pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
     if (!Number.isInteger(pdf.numPages) || pdf.numPages < 1) throw new Error('Le PDF ne contient aucune page exploitable.');
-    const existingPages = Array.isArray(doc.pages) ? doc.pages : [];
-    if (existingPages.length !== pdf.numPages) {
-      const byPage = new Map(existingPages.filter(page => Number.isInteger(page?.page) && page.page >= 1 && page.page <= pdf.numPages).map(page => [page.page, page]));
-      doc.pages = Array.from({ length: pdf.numPages }, (_, index) => byPage.get(index + 1) || ({
-        page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null
-      }));
-    }
-    doc.pageCount = pdf.numPages;
-    doc.importStatus = 'extracting';
-    doc.importError = null;
-    doc.updatedAt = new Date().toISOString();
-    await putDoc(doc);
+    const refreshed = await updatePdfDocumentAtomically(id, current => {
+      const existingPages = Array.isArray(current.pages) ? current.pages : [];
+      if (existingPages.length !== pdf.numPages) {
+        const byPage = new Map(existingPages
+          .filter(page => Number.isInteger(page?.page) && page.page >= 1 && page.page <= pdf.numPages)
+          .map(page => [page.page, page]));
+        current.pages = Array.from({ length: pdf.numPages }, (_, index) => byPage.get(index + 1) || ({
+          page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null
+        }));
+      }
+      current.pageCount = pdf.numPages;
+      current.importStatus = 'extracting';
+      current.importError = null;
+      current.updatedAt = new Date().toISOString();
+      return current;
+    });
+    Object.assign(doc, refreshed);
     releasePdfBytes(doc);
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     if (doc) {
-      doc.importStatus = 'interrupted';
-      doc.importError = String(error?.message || error || 'Reprise interrompue').slice(0, 240);
-      doc.updatedAt = new Date().toISOString();
-      try { await putDoc(doc); } catch {}
+      try {
+        const saved = await updatePdfDocumentAtomically(doc.id, current => ({
+          ...current, importStatus: 'interrupted',
+          importError: String(error?.message || error || 'Reprise interrompue').slice(0, 240),
+          updatedAt: new Date().toISOString()
+        }));
+        Object.assign(doc, saved);
+      } catch {}
       if (error && typeof error === 'object') error.documentId = doc.id;
     }
     throw error;
@@ -534,11 +623,14 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
       uncertainWords: extractUncertainWords(result?.data?.words)
     });
     updated.page = pageNo;
-    doc.pages[pageNo - 1] = updated;
-    await putDoc(doc);
+    const persisted = await updatePdfPageAtomically(
+      doc.id,
+      pageNo,
+      currentPage => mergePdfPageCheckpoint(currentPage, updated)
+    );
     releasePdfBytes(doc);
     onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
-    return updated;
+    return persisted.pages[pageNo - 1];
   } finally {
     if (canvas) { canvas.width = 0; canvas.height = 0; }
     page.cleanup?.();
@@ -583,13 +675,10 @@ function updatePdfExtractionStatus(doc) {
 }
 
 export async function savePageText(id, pageNo, text) {
-  const doc = await getDocument(id);
-  if (!doc) throw new Error('PDF non trouvé.');
-  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
-  const previous = doc.pages[pageNo - 1];
-  const correction = String(text || '');
-  doc.pages[pageNo - 1] = {
-    ...previous, originalText: previous.originalText ?? previous.text,
+  const correction = String(text ?? '');
+  return updatePdfPageAtomically(id, pageNo, previous => ({
+    ...previous,
+    originalText: previous.originalText ?? previous.text,
     originalSource: previous.originalSource ?? previous.source,
     originalStatus: previous.originalStatus ?? previous.status,
     originalConfidence: previous.originalConfidence ?? previous.confidence,
@@ -600,48 +689,36 @@ export async function savePageText(id, pageNo, text) {
     correctionNeedsReview: false, correctionUpdatedAt: new Date().toISOString(),
     extractionError: null, error: null,
     source: 'manual', status: correction.trim() ? 'text' : 'empty'
-  };
-  updatePdfExtractionStatus(doc);
-  await putDoc(doc);
-  releasePdfBytes(doc);
-  return doc;
+  }));
 }
 
 export async function restorePageSource(id, pageNo) {
-  const doc = await getDocument(id);
-  if (!doc) throw new Error('PDF non trouvé.');
-  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
-  const page = doc.pages[pageNo - 1];
-  page.text = page.originalText ?? '';
-  page.source = page.originalSource ?? 'pdf-text';
-  page.status = page.originalStatus ?? (page.text ? 'text' : 'empty');
-  page.confidence = page.originalConfidence ?? null;
-  page.direction = page.originalDirection ?? detectTextDirection(page.text);
-  page.correction = null;
-  page.correctionBaseText = null;
-  page.correctionNeedsReview = false;
-  page.correctionUpdatedAt = null;
-  page.extractionError = page.originalExtractionError ?? null;
-  page.error = page.extractionError;
-  delete page.originalExtractionError;
-  updatePdfExtractionStatus(doc);
-  await putDoc(doc);
-  releasePdfBytes(doc);
-  return doc;
+  return updatePdfPageAtomically(id, pageNo, previous => {
+    const page = { ...previous };
+    page.text = page.originalText ?? '';
+    page.source = page.originalSource ?? 'pdf-text';
+    page.status = page.originalStatus ?? (page.text ? 'text' : 'empty');
+    page.confidence = page.originalConfidence ?? null;
+    page.direction = page.originalDirection ?? detectTextDirection(page.text);
+    page.correction = null;
+    page.correctionBaseText = null;
+    page.correctionNeedsReview = false;
+    page.correctionUpdatedAt = null;
+    page.extractionError = page.originalExtractionError ?? null;
+    page.error = page.extractionError;
+    delete page.originalExtractionError;
+    return page;
+  });
 }
 
 
 /** Persist a failed OCR attempt without replacing any existing page text. */
 export async function savePageOCRFailure(id, pageNo, error) {
-  const doc = await getDocument(id);
-  if (!doc) throw new Error('PDF non trouvé.');
-  if (!isValidPdfPageNumber(pageNo, doc.pages?.length) || !doc.pages[pageNo - 1]) throw new Error('Numéro de page PDF invalide.');
-  const page = doc.pages[pageNo - 1];
-  page.ocrError = String(error?.message || error || 'Échec OCR').slice(0, 240);
-  page.lastOcrAttemptAt = new Date().toISOString();
-  await putDoc(doc);
-  releasePdfBytes(doc);
-  return doc;
+  return updatePdfPageAtomically(id, pageNo, previous => ({
+    ...previous,
+    ocrError: String(error?.message || error || 'Échec OCR').slice(0, 240),
+    lastOcrAttemptAt: new Date().toISOString()
+  }));
 }
 
 export function searchDocument(doc, query) {

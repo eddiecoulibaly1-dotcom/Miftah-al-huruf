@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { mergePdfPageCheckpoint } from '../pdf-reader-core.js';
+
+const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+
+test('a stale text extraction checkpoint cannot overwrite a concurrent manual correction', () => {
+  const current = {
+    page: 3, text: 'Transcription validée', source: 'manual', status: 'text',
+    correction: 'Transcription validée', correctionBaseText: 'Ancien OCR'
+  };
+  const stale = { page: 3, text: 'Texte natif ancien', source: 'pdf-text', status: 'text' };
+  assert.deepEqual(mergePdfPageCheckpoint(current, stale), current);
+});
+
+test('a fresh OCR result refreshes raw text but preserves a concurrent correction for review', () => {
+  const current = {
+    page: 4, text: 'Ancien OCR', source: 'manual', status: 'text',
+    correction: 'Correction humaine', correctionBaseText: 'Ancien OCR',
+    correctionUpdatedAt: '2026-12-01T12:00:00.000Z'
+  };
+  const fresh = {
+    page: 4, text: 'Nouvel OCR', source: 'ocr', status: 'ocr', confidence: 72,
+    direction: 'rtl', quality: { needsReview: true }, uncertainWords: []
+  };
+  const merged = mergePdfPageCheckpoint(current, fresh);
+  assert.equal(merged.text, 'Nouvel OCR');
+  assert.equal(merged.correction, 'Correction humaine');
+  assert.equal(merged.correctionBaseText, 'Ancien OCR');
+  assert.equal(merged.correctionNeedsReview, true);
+  assert.equal(merged.correctionUpdatedAt, current.correctionUpdatedAt);
+});
+
+test('a stale extraction error cannot replace a page that already has usable text', () => {
+  const current = { page: 5, text: 'Texte déjà extrait', source: 'pdf-text', status: 'text' };
+  const staleError = { page: 5, text: '', source: 'none', status: 'error', extractionError: 'temporary failure' };
+  assert.deepEqual(mergePdfPageCheckpoint(current, staleError), current);
+});
+
+test('an extraction retry replaces an earlier failed page with the new source result', () => {
+  const current = { page: 6, text: '', source: 'none', status: 'error', extractionError: 'previous failure' };
+  const retry = { page: 6, text: 'Nouvelle extraction', source: 'pdf-text', status: 'text' };
+  assert.deepEqual(mergePdfPageCheckpoint(current, retry), retry);
+});
+
+test('page mutations use a single IndexedDB read/write transaction and update only the target page', () => {
+  assert.match(reader, /async function updatePdfDocumentAtomically\(id, update\)/);
+  assert.match(reader, /db\.transaction\(STORE, 'readwrite'\)/);
+  assert.match(reader, /const request = store\.get\(id\)/);
+  assert.match(reader, /async function updatePdfPageAtomically\(id, pageNo, updatePage/);
+  for (const name of ['extractPdfTextPages', 'ocrPage', 'savePageText', 'restorePageSource', 'savePageOCRFailure']) {
+    const start = reader.indexOf(name === 'extractPdfTextPages' ? 'async function ' + name : 'export async function ' + name);
+    assert.ok(start >= 0, name + ' exists');
+    const next = reader.indexOf('\nexport async function ', start + 10);
+    const section = reader.slice(start, next > start ? next : reader.length);
+    assert.match(section, /updatePdfPageAtomically\(/, name + ' uses the atomic page writer');
+  }
+});

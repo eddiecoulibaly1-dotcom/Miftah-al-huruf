@@ -21,19 +21,21 @@ test('PDF binary is persisted separately from extraction metadata to avoid rewri
   assert.match(reader, /d\.type !== 'pdf-file'/);
 });
 
-test('PDF import saves the file and pending page records before extraction, then checkpoints every page', () => {
+test('PDF import saves the original before parsing and atomically checkpoints each extracted page', () => {
   const start = reader.indexOf('export async function importPdfDocument');
-  const end = reader.indexOf('async function loadPdfPage', start);
+  const end = reader.indexOf('export async function resumePdfTextExtraction', start);
   assert.ok(start >= 0 && end > start);
   const body = reader.slice(start, end);
   const firstSave = body.indexOf('await putDoc(doc);');
   const extract = body.indexOf('return await extractPdfTextPages(doc, pdf, onProgress)');
-  assert.ok(firstSave >= 0 && extract > firstSave, 'initial durable record precedes page extraction');
+  assert.ok(firstSave >= 0 && extract > firstSave, 'original PDF is persisted before extraction');
   const helperStart = reader.indexOf('async function extractPdfTextPages');
   const helperEnd = reader.indexOf('export async function importPdfDocument', helperStart);
   const helper = reader.slice(helperStart, helperEnd);
-  assert.ok(helper.includes('await putDoc(doc)'), 'page result checkpoint is persisted');
-  assert.ok(helper.indexOf('await putDoc(doc)') < helper.indexOf('onProgress({'), 'page checkpoint occurs before reporting progress');
+  const checkpoint = helper.indexOf('await updatePdfPageAtomically(');
+  assert.ok(checkpoint >= 0, 'each page is persisted through an atomic IndexedDB update');
+  assert.ok(checkpoint < helper.indexOf('onProgress({'), 'page checkpoint occurs before reporting progress');
+  assert.match(helper, /mergePdfPageCheckpoint/);
   assert.match(helper, /page\.status === 'pending' \|\| \(\(page\.status === 'error' \|\| page\.extractionError\) && page\.correction == null && page\.source !== 'manual'\)/);
   assert.match(helper, /complete-with-errors/);
 });
@@ -109,17 +111,17 @@ test('PDF original is durably stored before PDF.js parsing; parse failures retai
   assert.match(body, /error\.documentId = doc\.id/);
 });
 
-test('resume catches PDF parse errors and saves recovery metadata instead of leaving a stale status', () => {
+test('resume catches PDF parse errors and saves recovery metadata without replacing newer page records', () => {
   const start = reader.indexOf('export async function resumePdfTextExtraction');
   const end = reader.indexOf('async function loadPdfPage', start);
   const body = reader.slice(start, end);
   assert.ok(start >= 0 && end > start);
   assert.match(body, /try \{[\s\S]*await loadPdfJs\(\)[\s\S]*\} catch \(error\)/);
-  assert.match(body, /doc\.importStatus = 'interrupted'/);
-  assert.match(body, /doc\.importError = String/);
-  assert.match(body, /await putDoc\(doc\)/);
+  assert.match(body, /importStatus: 'interrupted'/);
+  assert.match(body, /importError: String/);
+  assert.match(body, /await updatePdfDocumentAtomically\(doc\.id/);
   assert.match(body, /pdf\?\.destroy\?\.\(\)/);
-});
+});;
 
 test('zero extraction progress is displayed as zero, not coerced to complete', () => {
   assert.match(reader, /importProgress: Number\.isFinite\(Number\(d\.extractionProgress\)\) \? Number\(d\.extractionProgress\) : 1/);
