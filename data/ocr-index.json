@@ -333,463 +333,1618 @@
     "book": "bourda",
     "page": 1,
     "text": "مو و 2 وا 1 ل",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/001.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 6,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 2,
     "text": "١| 42 0 0 | ١ | ‏يي‎",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/002.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 8,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 3,
     "text": "ل عه مل د 0 8/6 5205 56 جرث لدج 2 2 م 6 0 مرح حبرابرية 2 وَيبَ 6 1 رع ]11 4471 ر املك اباك 40 “جود مير المصركة وََ الفَكيَدة ألحُمَرْي 2 2 كا صعب بن اهران 0 5 5 ع 3 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/003.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 46,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 4,
     "text": "مولاى صل ونه ااانا 10م اا ١ا/‏ د 0 امف يي 001",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/004.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 12,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 5,
     "text": "8 كوك ا انر » 0 مكب إومم من بَاوكايلقٍ 7 وَأَومض امهم 0 1 :0 مهملعت نْفكَافنذاههنا 00 17 أتغيب لمأن لمكم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/005.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 6,
     "text": "ل :سس ولا لهوواة زندنارقل ‎١ ١‏ وَفتَلدِقْبَانِةَالَْلّم 0 وادلوطاظفوعرؤوف ‎١‏ ‏مل لتقارعاء حليكوالهنم ‎0١‏",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/006.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 7,
     "text": "ا كا 0 َعَم سَرَى طبن من اوفقي وَالْبابَعتري لا ِبالالم 30 3 00 عت :1 كالزشىق الهز الف مغر 0 7 1 كاي :8 + 5 مالكو لوأنضطهلم تلم ا ل",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/007.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 32,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 8,
     "text": "عضي الت اجن لنت أنقفا 3 إنَالتِتِعن لفالؤهمم 11 إن اتهنك تمع لشب ؤهال 0 الت بو نضي عن التق 0 مواد مونط شاي ‎00١‏ ‏ك0 5 0 وم ع",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/008.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 30,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 9,
     "text": "جين النصلانان ف اقزر نهم وو 96 0 1 0-7 و 5 و 20 0 0 َِنَّأمَارَق السو مأك ل 5 ع ه] 07م 1 50 هن جار رسيب الهم 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/009.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 31,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 10,
     "text": "وَحْدََعاأَلَمااوفن 0 ) تن الماكتم ‎١‏ ‏الو 0 0 22008 0 ولاك 2 ا م ‎١‏ 3 رم بالمقامى كدشنا 1 م يفوك شهؤة اللمه 5",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/010.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 26,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 11,
     "text": "ال لسرت 0 2 3 »5 2000 و 007 ب وَالْفركاطإن ةسل لووول قطانابنلطم 30 م8 ل د 0 فَاصرك مَوَاهَاوَحَاوْرْان نويه 50 3 اه 3 54 و ور 0 نَ الوك ماتولى يضم أَوْيْصِم 1 وراعقاوفى ف الأشإمافة 23 ونه اق مهفا ّنم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/011.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 44,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 12,
     "text": "حّ اك 01 منْحَيث لم برا : 0 واخال / 1",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/012.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 11,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 13,
     "text": "‎١‏ وَحَلفِالَنَ ايها :0 ولشطؤينفتاخضواهكا ا ا ل ده 59 2 3 انايد الي وام ‎١‏ غلبمل ‎370000 5 0 ‏95 للد سكب شلا لؤه عنم بت ْ",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/013.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 28,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 14,
     "text": "ميك اْيَرَلَح'ْ مالكب 0 وَمما ّمت ضْناقََْكَ اسنَقِم 0 اا ل لاطة .11 وَلم صل سؤى فرْضِي وم أصْم 00 توآو أو ,افأبدا ‏ 17",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/014.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 25,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 15,
     "text": "م كال 1 سن 0 طلفَتُ نسة كن خا الظلاة إلى 2 2 “7ن نه )ون ناير 0100 15 أن اسك هرما الصْرَّمنُ ورم 6 2 0 20",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/015.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 28,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 16,
     "text": "وَأَكَدَت رُهدَهُفِقَاصْرُورت 3 إِنَّ لصم 3 وَعَيدتذغوالك اراق 1 آنل انان لقنم د",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/016.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 13,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 17,
     "text": "هُمُدُمد ينول 0 سن وَ الي زو ووم 0 الى ذلا أحد ل أبرَّذ هَل مِنْهُوَا نعم مج دس 0 حولي نوتيك اه حل مَوِنَ الاغوال مُفاحَمٍ",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/017.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 27,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 18,
     "text": "تغرلرائو نيطو ‎١‏ . 20000000 5200 3 ناشين عووؤطق 1 اوم ‎١ 5 ٠١‏ 7 ا ا - وَكلم موشخ 1 يراليه اه 485 ر لام يه امنب أوسا وناليم 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/018.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 31,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 19,
     "text": "َم -_- م بن أومنْ 0 0 : و00 2 0 0 3-5 0 31 ْ ين 0 0 0 : 0 قر كس ‎١ 1‏",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/019.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 26,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 20,
     "text": "- ا ماك ماك 0 وَاخْهَ بماك ماهو امع 0 واب إلى اندماشوئز 6 َا شب إلى فور مَا تون يعظم 0 | لا 21 0 فإِنَ دْمْلْرَسُولٍ اللولينق له 00",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/020.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 31,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 21,
     "text": "6 52 ا 2 2 لديم وْنَاسبَْ قَوْره أبالةعكما 0 0 1 حجن 2 ب 0 اف ا ي” 1 لَميفَيمَانعي الغقول به 2 حِرْصا غَلِنَاذ نرب وم نِم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/021.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 29,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 22,
     "text": "ٍ 1 200 أ يد 5 شت رتَظ ليون يقب 0 ص ذه 5 الطزفون امح بوم 05 ده 4 520000 2 وَمِتَبك لذ يوون 0 ‎١ 0‏ 5 00000 0 “0 يرَحَلق اللّ كلهم 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/022.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 36,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 23,
     "text": "2 22 4ع > 1 فاضت من نوروبهم 5 2 04 5 ووم سرهم اها 0 و يه .0 0000 و يُظهزنَ أنوارها للتإبرفالظام 0 1 ا",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/023.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 27,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 24,
     "text": "افر مروالْذرؤشف ‏ 21 عام ع 01501 5 وَالعِرةٍ كم وَالدَْرفٍ همع 0 اللونوط مزاوع ١د‏ :222 00000 1 عسحنَ وتم 0 تاو لمكن صف 0 7 و و ل( لم2 0 هن معني مَنْطِقٍ هِنهوَممم 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/024.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 37,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 25,
     "text": "اني! أطبَيفرْتناهم أغظها 0 م 000 فد دأية 0 21 م 00 ووس ثم أبدا عَلببكجَراَ كلدم ود كس سمهو <3 لنقاردمرطيا :*",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/025.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 26,
     "text": "7 5 و0 ا دهؤلذمعن ل طني 000 نان مواد 4 عع وب حلاصو 00 5 ا 0 20 0 1 بال مكترايئة و تحتكم 117 - ا 03 0 قذائزو كلل الوارواتم ردي 0 0 لق",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/026.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 37,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 27,
     "text": "0 ةنون أن 0 000 رض + غَيو ةزمه لمزمزسم 0 و ف ل ‎١‏ ‏0 ملعاف منرئها 3 وَوَدوار8 بالغ حجن لبي 0 أبارملناسزيل 0 دكا 10111000",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/027.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 28,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 28,
     "text": "وَلْْتقِْوالة اق (.) 5 قور فير 7 0 وَل مظيمزمن مع ونم 0 5 2 مت 1 وهم ق5 7 / م عواوصفواؤف لزنو | ةرد تخفتت اق 0 تفع ور لارام تسو 3 ل 2 رم سا بأمستم المتوم تبثم 1 5 كك",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/028.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 44,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 29,
     "text": "3 وتنوف هد 2 مض 1 مْقَضوفْوَمَاؤلرْف موْضم 0 ا اا نر ب هقد يارب اوت شسهزم 5 ايد ركه ركه الاين يشواز هرم 0-0-0 7 7 5 انلقو مزاعتة زى",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/029.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 31,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 30,
     "text": "د إبونقة مسبج فليا 0 سكالا 2 0-0 0 ا 2 4 0 و 30 عوتب ك راق كلهم ا ' حت لقنا هقط ب",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/030.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 25,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 31,
     "text": "5 جَاسوْي أرما 1 فى لباقم كَاممطل نم41\" السعن 1 دو هنويع اليلبالائم 21 20 40 / 0 مثل الْعْمَاَةٍ أن ماإسارنا 0 37 م2 ‎١‏ 1 2 ييه روطي اللي رحبى",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/031.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 32,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 32,
     "text": "ك2 شم لواش 00 ْله نج امزورة اشم 0 وتلعو از جرورم 0 اعون لعفي رب التفوالوهرةينا 01 وَممَبقونَمَابالِنْ أزم .",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/032.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 21,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 33,
     "text": "0 نوأ ايرام ولو الفنكزاكا ب وفلة الداعت عنفاعيا 2 1ر1 هك ول مِلاونوَعْعليِنَ (أظم 0 ا 0 ماسفو نووني 207 الوك جوَارمسة لم يُضَدٍ َُ وَنجِوَرِسة لم يضم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/033.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 29,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 34,
     "text": "ا ل ولتستهزل ايوز 0 لاد انام القان لم يسم 0 والح ن زه 001",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/034.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 35,
     "text": "م 010 ب كَلماوحْوبمطسبٍ 7 وَابْوكَوَطسفممٍ 0 كم ولا وصالواهة. م وَأظلك انق لمم 0 211011111",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/035.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 16,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 36,
     "text": "6م د م ع ار بكارضكا وض البطاميها 1 1 00 اا 0 يون الع أؤسئمز هرم 1+ مولاى مؤوسطرو اناد ...ايبيل نجي راان كلهم 5 1 مه ا م 0 0 7 1-0 4",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/036.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 35,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 37,
     "text": "0 وى ينف ددرأ حرطم وك ات 0 مد ىاد اقم 9 7 5 هََاظوْلقال لف 0 : 3 0 ين مَافِدِمِنَكرم اااؤوالنيم 31 17 7اشكؤمن تافو\" 00 هيَدصَِ داوف فاليم 5 ب",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/037.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 33,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 38,
     "text": "4 ا 000 7 م ا 12 مكو إل يه اد 5 عَن لمَعَاروَعَرْعاوِوَعَنْنم 0 :1 اد 200 5 اشعبا فا ‎١‏ ‏حكن هائونف ‎00١‏ ‏لذى وبموك 5 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/038.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 29,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 39,
     "text": "0 كاخورث لمزم 0 537 0000 3 رَذَالْضوريةإلإزعن الخرم 0 انكو امَو 3 ََ كص",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/039.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 40,
     "text": "تكبماهزويكاظة 1‏ 0 ا 0 إنكقاجتاوجزاراظ ‏ )ا خوك 0ك 0238 ‎١‏ ٌ 0 تَحَرَظومِنَورْدِ ا النهم 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/040.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 18,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 41,
     "text": "0 هالو تل جوم :1 مالقاو شتاو الهم 0 كلمن مفولة 6 2 و نل وم_ 6 ل فلفسمزْجرةالرعيتع 101 تتفي فنووراح بتعزها 0 د دراك 1 امل هعاق الهم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/041.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 30,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 42,
     "text": ". : كرتن العئضو؟ الدممنهل 0 فاناواغزةوالتدوة ‎١‏ ‏ولتم لف العامزضتم ‎١‏ ل 0 ا انما بدا 0 غللبدزالوكم ‎١‏ ‏3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/042.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 21,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 43,
     "text": "ا ارد ؟ يلقم 0 0 يوون يق ارم 0 لوي كو غير 0 : 3ه اقيق 0 وَكَن وُوَ اي 0 م",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/043.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 44,
     "text": "0 0 1 مِنَْاب هوت نِلم ثذرك ووم 0 رود 2 2 وَشََمسدَجم الأبيَاوبهًا 0 وَا كيل نَقْدمَ توووم 19د م 3 ترف له الهاقهم ‏ 11 ف مَوْ كك ودصَابَ القلم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/044.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 32,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 45,
     "text": "0 نَ البووَلمرم لمْنَيِم 0 ال الذرواق/ ماي لمسرا-م 1 خَدَدْت كُأمَدَام بالاضافة اذ 0 نودبتربارع مثللمترد العام 17 كَعَاتَوروَضل أوفتتير 5 2-4 0 / 0 1 0 عن الْونِويوَقَ كت ِ ََ مدع 7",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/045.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 35,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 46,
     "text": "تفرد 0 وَجَرْتَكرمَقَام حيوخزاحم 0 وَكل ينايك وار 00 يكوا #أوبشياقه ‎١‏ , 0 م ا 2-7 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/046.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 18,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 47,
     "text": "0 َمَادَعَا اللهُاعا اع 0 ره 0 000 0 بأكزم اسل كنا أكرم الأهم 0 ا علوم <# هديو 4 َ امت",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/047.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 22,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 48,
     "text": "لقن قو الهدرانايغته 1 َأ جك عْدْلامِنَ لعَنَمِ 0 إعنة داكا د و ةوه 5 مااليلاه ولإنفوه ‏ 1 حَوْحَكوأ بلقنا فْماعل وَضُم 0 وَذواالوارقانوا ونب 11 ل قا لماه 0 أشْلَءَسَنْمَعَ الَِا نو الرّخم 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/048.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 36,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 49,
     "text": "0 تنتواليى ول 5 ا 57 1 ون عدبأ 0 7 سم 30 ال 0 مرو اقبت 6 6 ‎١‏ يكؤج مِنَ الأنل|ام 2",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/049.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 50,
     "text": "مكل فلئوب لل تختييب 0 رامل ريض | ل د 00 موون. كيروه ]اد فيك ااه 08 مغر غزييهامؤضلةازجم ,0 مقو دنر يول 111 أ ج27 ا لاه 000 30 وَحِفة بوم تع 2",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/050.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 34,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 51,
     "text": "١ب‏ هُمإِب عم مضابهم ‎١ ١‏ امهم وَإريْصْظم 0 وَمرْحُتْوَمَِيدْروأخدأ ‎١‏ مي ف أنومن لانم 8 3 3 7 0 ‎١‏ لقيو هونن من الهى كُلَمْسوَؤيَ الم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/051.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 27,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 52,
     "text": "00-1 5 ركذ 00 0 00 5 د رد 50 0 0 يزيا ا 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/052.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 53,
     "text": "211117 066 3 1 0 0 ‎1١‏ طلا قل نأمط 5 ان ار اد 0 هَمَائْيَقْييْنَ الهم وَالِنِهَم وعزككيرضول اللونمرثة انتقة لشن ؤتعيقاتجم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/053.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 54,
     "text": "رخا © ودس ةف 3 06 حَل أمتفؤجززمليه ‏ | هه كر حَعَمَ ْم 3 1",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/054.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 16,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 55,
     "text": "ا ف م كابلعمولاتونجز 1 لاماي واب ؤ اليثم «لوعزويةشأن) ا ار واه عَلصيك حرق كلهم 0 ر حق لقبااو انو 0 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/055.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 56,
     "text": "تتام أقدَاماترعواقة 0 حَصَاكُ إلاعَلى الآثاع وَاللام 8",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/056.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 8,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 57,
     "text": "0 جاضَاش ؤ ازا : ‎١‏ يذه نيع وها 0 0 و ابره يض 17 نآ اهام ميد 3 مِنَ البو يي متضيرم 5",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/057.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 58,
     "text": "500 د 0 ] َتام فِتَسِضي ‏ 00 لولدم 0 نيل ومقارولفبي 0 َمْاَوَإَقمْلّبَارَة الْقَدمِ 3 حلة دنع لإوفاكة ‏ 011 وبح 4ازمنة حي كوم 0 راكع",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/058.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 27,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 59,
     "text": "9 وَمِندَاإزَفث هماه م 0 3000 ‎٠.‏ ‏0 وَحَدْنْه فلاو جْرَمْائِزم 0 ونيد لفؤمةوائن 5 0002 46 71101 315 إِنَالََايئتالأرَارَفالأكَم 8 : << 7 1 ع اشوبة 3 2 07 ورغ ءبا شلك",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/059.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 33,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 60,
     "text": "ؤم افق دالمل لوبو 0 ذامل بام ملقم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/060.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 8,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 61,
     "text": "‎١‏ ةليوطو 55 ووثخ اللوج وَالفة ‏بافشر رمن رج ‏2 0 كر 3 2 مر ره 26 27 ‏0 لل رَحْمَة وحن بد 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/061.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 62,
     "text": "بارت اخك زرحا حيرفنكييٍ 0 ل 0ه لعل وَالشْفعَندِلَؤْلرْوِانَاه 2 ا َبرَامَتَدْعْد هنهم 3 وَالْدَنَإسئٍ صلؤٍوئْ ةاكز 00 1 يي ةم 1ك 2 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/062.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 63,
     "text": "0 مارت عبات برضا 3 3 01 0 2 10 0 ماعن بجروعن عير 00 0 / ا 2 ل ا 7 َمل وى وام واكم",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/063.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 26,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 64,
     "text": "مناه 400 وَاغَْْامَامَض ويم 0 وَاغرَافِى لع[المشلييما 0 يدون لعافو وؤالكهم 3 ةطيحم 1 و 2000 0 وَسْفَةُ فم مِنْ أَغْظع القدم 2",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/064.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 65,
     "text": "4 0 0 داع 0 00 وال ا حى ار ريه \"ور 5 أنايافزافك سب رمعيائز رحد سد 5 / 0 1 اوم 11 دو > 0 المنزلء ترا ‎١ 0‏",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/065.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 31,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 66,
     "text": "لقي اله فلضلة ‎١‏ ' >\" ماسم 0 3 0 [أفتاونضر !ا كبرت كلَالَْادِى وو 0 010 حسمن لطن اشوا",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/066.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 20,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 67,
     "text": "لم ع اعرف لمر ؟ 001 ف وَجَامَرُ مَك لله وَاجْتهَذوأ 00 وَبَوألوْط ولصسوروافاموا 0 ب كانت ده للاطلقيية تله دانتضروا 2 6",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/067.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 23,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 68,
     "text": "وعدوزدمافل لخن 7 ليه مَطرْمع الما وَالْمْطَرٌ 0 2",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/068.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 9,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 69,
     "text": "20 وَعَدَمَاحوَت لازم ورف 0 و 1ن وار 0 وَوَخيزةالقبروانم لي امم ا ال 2",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/069.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 70,
     "text": "1 1 لاما 7 ْ 0 3 ْ َك 0 5 : ْ خخ أ ‎١‏ ا م م لي شد 3 به اللي",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/070.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 71,
     "text": "م 0 نل الأكدان كاسئدِ 8 وَعَدَمَاءانةْ الأهوان يِاسَنْدِى ‎٠‏ وتاك إلى أنه الضور 0 م عرو تش م 0 زف يريا 0 أل السَّمَاواب وَالْارْضنَأؤيذره 33 مِلّءَالتمَوادولضنَمطيلٍ وَل واوا",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/071.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 30,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 72,
     "text": "ماعو الوخد وَوْحدَمَهْ 0 مضا ةعوام لس تحَصِرْ 0 2 2070 24 3 نيزن لفنيزسولافرة 1 7 5 0 500 ا 4< 2 بوهيم نه ‎0١‏ ‏وام هْبتطى وَبِعْتَسَر ع",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/072.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 30,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 73,
     "text": "ف وَعَدَأَصْعَافِمَافْومَوونَ عَددٍ 52 1 0 500 0 مغ ضِعْفٍ أطْعَاؤِدِيَامَنةالقدز 0 ابن وض مبدى وما 8665 5 رج 0000 2 0 موا أن نْصَل أن مَقْتَدِرِ م وه # مهرم 44 يا",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/073.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 33,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 74,
     "text": "3 0 5 دار 1 0 د 000 َو 00 5 ا 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/074.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 13,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 75,
     "text": "0 وَفَدَأبَدْهاعَالَهَا 0 لَحيَعَوولَدَيتَفِى وَلابَدرُ 0 وَالهم عوْوما نأش 55 وقدمطاضفاواقفتكيز 0 00 0 ا 07 أَنَخو ديرب رما 0 ا ف اع 2 0 0 دعن يده سبج اجر",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/075.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 30,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 76,
     "text": "0 0 أعظِع لا روف 0 لَ ريسب ا 3 يلما 0 : أو عَنَاأَ ققد 1 رح الع 0 ْ 5",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/076.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 22,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 77,
     "text": "1 جَآلدعرْك مجه الشوز ‎٠‏ #الضلذم[تراطلقت 0 5 5 ا م ا مهم 2 شْمْس الهارومافرْشقْمَ المر 50 0 7 ع1 ره ير 2 00 ماعن لىبْحَلِيئَنه َ",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/077.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 28,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
@@ -861,49 +2016,169 @@
     "book": "bourda",
     "page": 79,
     "text": "0 سَعدُسَي د إزلعؤفي لل ة وأو 0 رو 2 1 ل دروده ر 0 3 0 دور سادة عور 45 وَحَْرَةوكالزْسَيذنا 5 - 2 0 ً 0002 1 1 بل الََرْمَنْرَالكْبوالهسز 03 ولالولكيبو ا وكرية 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/079.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 37,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 80,
     "text": "١ ‏لؤافقة‎ د مف بولقم 0 قد حون يفوكو ق1م 30 بابك المقروفجايقة 0 قرعا لحان وَالْكَرَم 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/080.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 18,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 81,
     "text": "ان شل الله 1 : 3 ل ا 3 دص 0 َال 0 0 0 و 0 0 2 5 0 1 0 0",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/081.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 24,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 82,
     "text": "7 ا 5 5 2 06 مت 0 م 0 ٠ 0 ل 2 0 0 2 3 0 7 0 1",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/082.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 22,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 83,
     "text": "9 000 رَوْحْ لأْنفسنا 1 نوس الدياوتضنا :1 فزن الفادِوَاشَي 9 ش 855 ماقف",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/083.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 14,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 84,
     "text": "قَُدصَاحِكَلِلمَيِْ مه 0 جره 5 الله لم يضوم 1 3",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/084.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 10,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 85,
     "text": "0 2 م 1 2 0 ىر 0 0 كمد قكملله ذوههع ا 0000",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/085.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 14,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
     "page": 86,
     "text": "ا 1 1 0 0 لل --. 1 :. 0 0 9 2 0 ©",
-    "source": "OCR arabe — uniquement pour La Bourdah"
+    "source": "OCR arabe — uniquement pour La Bourdah; moteur, paramètres et score de confiance non documentés. Comparer intégralement à l’image fidèle assets/bourda/086.jpg; aucune correction ou complétion automatique.",
+    "extraction": "legacy-indexed-text",
+    "language": "ara",
+    "direction": "rtl",
+    "confidence": null,
+    "verificationStatus": "OCR arabe historique non vérifié — moteur et confiance non documentés",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 15,
+      "medianConfidence": null,
+      "lowConfidence55": null,
+      "lowConfidence40": null,
+      "flags": [
+        "OCR arabe historique; moteur, paramètres et confiance non documentés. Transcription non vérifiée, comparer à l’image source."
+      ]
+    }
   },
   {
     "book": "bourda",
