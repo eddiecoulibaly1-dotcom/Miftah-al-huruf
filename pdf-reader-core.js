@@ -67,7 +67,7 @@ export function extractUncertainWords(words = [], threshold = 55) {
     const confidence = rawConfidence == null || rawConfidence === '' ? NaN : Number(rawConfidence);
     return { text, confidence };
   }).filter(word => word.text && Number.isFinite(word.confidence) && word.confidence < threshold)
-    .map(word => ({ text: word.text, confidence: Math.round(word.confidence) }));
+    .map(word => ({ text: word.text, confidence: Math.round(word.confidence * 10) / 10 }));
 }
 
 /** Evaluate the extracted text layer conservatively. Flags are diagnostic only and never alter text. */
