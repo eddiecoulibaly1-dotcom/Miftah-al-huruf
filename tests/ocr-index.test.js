@@ -573,12 +573,28 @@ test('Idrissiyya page 65 colophon OCR remains raw with source and integrity meta
   assert.ok(entry.quality.flags.some(flag => flag.includes('PSM 11') && flag.includes('première ligne')));
 });
 
-test('page 65 uncertainty counts are consistent and page 66 remains image-only', () => {
+test('page 65 uncertainty counts are consistent and page 66 stays image-only after low OCR quality', () => {
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 65);
   assert.equal(entry.uncertainWords.filter(word => word.confidence < 55).length, 8);
   assert.equal(entry.uncertainWords.filter(word => word.confidence < 40).length, 6);
   assert.ok(entry.uncertainWords.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence)));
-  assert.equal(index.find(item => item.book === 'idrissiya' && item.page === 66).text, '');
+
+  const cover = index.find(item => item.book === 'idrissiya' && item.page === 66);
+  assert.equal(cover.text, '');
+  assert.equal(cover.extraction, 'image-only');
+  assert.equal(cover.verificationStatus, 'image-only');
+  assert.equal(cover.direction, 'rtl');
+  assert.equal(cover.confidence, 43.5);
+  assert.equal(cover.quality.medianConfidence, 38.5);
+  assert.equal(cover.quality.wordCount, 4);
+  assert.equal(cover.quality.lowConfidence55, 3);
+  assert.equal(cover.quality.lowConfidence40, 3);
+  assert.ok(cover.source.includes('aucun texte OCR indexé'));
+  assert.ok(cover.quality.flags.some(flag => flag.includes('aucun candidat complet exploitable')));
+  assert.equal(cover.sourceImageSha256, 'bd9ad64a17dc23c49c8a792b47cf6c420fedd19e7898887884b7cc8a270539f7');
+  assert.equal(cover.repositoryImageGitBlobSha, '56cc0a9d462624b6b4932ed39f470db7f2686efa');
+  assert.equal(cover.repositoryImageBytes, 22832);
+  assert.deepEqual(cover.repositoryImageDimensions, [428, 618]);
 });
 
 test('Idrissiyya page 41 raw OCR preserves source scan, RTL and truncation with review warnings', () => {
