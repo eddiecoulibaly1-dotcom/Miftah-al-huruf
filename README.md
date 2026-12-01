@@ -393,3 +393,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Commits : `724a1228` (fonction) et `5e212d3c` (tests). Validation Quality/OCR/Android attendue sur le nouveau head.
 - Le build Android Debug précédent (`8d8dc8b1`) a réussi : artifact 28 500 246 octets, digest ZIP SHA-256 `16cc5638ffcdfa0e8acfd7f725c5e726dc3bf574718f68ad99a778538ba52230`. Il est expiré le 1 mars 2027. Les artifacts OCR précédents sont également disponibles.
 - Aucun corpus, PDF source, scan ou transcription religieuse/technique n'a été modifié. Pas de merge, déploiement Production, release/signature APK.
+
+
+### Cycle 58 — cohérence OCR français/arabe dans la CI (1 décembre 2026)
+
+- Audit du pipeline de candidats OCR : le lecteur mobile utilisait déjà Tesseract `ara+fra`, et le préchargement offline incluait les modèles arabe et français, mais l'outil d'expérimentation/CI n'acceptait que `ara` ou `ara+eng` et n'installait pas le modèle français.
+- `data/ocr_candidate.py` accepte maintenant `ara+fra` tout en conservant `ara` et `ara+eng` pour les autres scans.
+- `reader-ci.yml` installe `tesseract-ocr-fra`, propose `ara+fra` comme défaut, valide les trois combinaisons et utilise `ara+fra` pour les candidats Idrīsiyya p.41 et Bourdah p.78. Barhout couverture garde `ara+eng` pour comparer les éléments latins.
+- Tests Python étendus : choix de langues, package français installé, défaut et cibles PR. Le texte source, OCR index et images n'ont pas été modifiés.
+- Commits : `145b02e4` (outil), `f02aa462` (workflow), `af46e83e` (tests). Validation CI en attente sur le nouveau head.
+- Aucun merge, Production, APK release ou signature.
