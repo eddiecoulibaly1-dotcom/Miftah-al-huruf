@@ -170,7 +170,7 @@ def main() -> None:
     parser.add_argument("--color-variants", action="store_true", help="Generate supplemental color-channel and hue-mask OCR candidates for colored scans.")
     parser.add_argument("--color-crop-top", type=float, default=0.065)
     parser.add_argument("--color-crop-left", type=float, default=0.0)
-    parser.add_argument("--color-crop-right", type=float, default=0.0
+    parser.add_argument("--color-crop-right", type=float, default=0.0)
     args = parser.parse_args()
     if not 0 <= args.upscale_crop_top < 1:
         parser.error("--upscale-crop-top must be in [0, 1)")
