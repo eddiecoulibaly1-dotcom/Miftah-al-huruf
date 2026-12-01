@@ -23,9 +23,9 @@ on:
       language:
         description: 'Tesseract language model(s)'
         required: true
-        default: 'ara'
+        default: 'ara+fra'
         type: choice
-        options: [ara, ara+eng]
+        options: [ara, ara+eng, ara+fra]
       rotation:
         description: 'Rotation override (auto, 0, 90, 180, 270); Idrīsiyya page 65 defaults to 0'
         required: true
@@ -58,7 +58,7 @@ jobs:
     env:
       OCR_BOOK: ${{ github.event.inputs.book || 'idrissiya' }}
       OCR_PAGE: ${{ github.event.inputs.page || '41' }}
-      OCR_LANGUAGE: ${{ github.event.inputs.language || 'ara' }}
+      OCR_LANGUAGE: ${{ github.event.inputs.language || 'ara+fra' }}
       OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
       OCR_COLOR_VARIANTS: ${{ github.event.inputs.color_variants || 'false' }}
       OCR_COLOR_CROP_TOP: ${{ github.event.inputs.color_crop_top || '0.065' }}
@@ -69,7 +69,7 @@ jobs:
       - name: Install OCR runtimes
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng tesseract-ocr-fra
           python -m pip install --upgrade pip
           python -m pip install pillow pytesseract opencv-python-headless numpy
       - name: Verify OCR candidate helper and workflow
@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            targets=("idrissiya:41:ara:plain" "bourda:78:ara:color" "barhout:1:ara+eng:plain")
+            targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain")
           else
             targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}:${OCR_COLOR_VARIANTS}")
           fi
@@ -97,7 +97,7 @@ jobs:
               echo "Page ${page} is invalid for ${book}; allowed range is 1-${max_page}" >&2
               exit 1
             fi
-            if ! [[ "${language}" =~ ^(ara|ara\+eng)$ ]]; then
+            if ! [[ "${language}" =~ ^(ara|ara\+eng|ara\+fra)$ ]]; then
               echo "Unsupported OCR language: ${language}" >&2
               exit 1
             fi
