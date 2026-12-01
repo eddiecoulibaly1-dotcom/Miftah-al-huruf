@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 from pytesseract import Output
 
 BOOK_PAGE_COUNTS = {"bourda": 87, "idrissiya": 66, "barhout": 34}
-OCR_LANGUAGES = ("ara", "ara+eng")
+OCR_LANGUAGES = ("ara", "ara+eng", "ara+fra")
 
 
 def validate_book_page(book: str, page: int) -> None:
@@ -166,7 +166,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--upscale-crop-top", type=float, default=0.065, help="Top crop ratio for 2x upscale candidates (0 to <1).")
     parser.add_argument("--rotation-degrees", choices=("auto", "0", "90", "180", "270"), default="auto", help="Image rotation override; auto rotates landscape scans 90° counter-clockwise.")
-    parser.add_argument("--language", choices=OCR_LANGUAGES, default="ara", help="Tesseract language model(s), e.g. ara or ara+eng.")
+    parser.add_argument("--language", choices=OCR_LANGUAGES, default="ara", help="Tesseract language model(s), e.g. ara, ara+eng, or ara+fra.")
     parser.add_argument("--color-variants", action="store_true", help="Generate supplemental color-channel and hue-mask OCR candidates for colored scans.")
     parser.add_argument("--color-crop-top", type=float, default=0.065)
     parser.add_argument("--color-crop-left", type=float, default=0.0)
