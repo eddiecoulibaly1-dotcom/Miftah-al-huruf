@@ -1,5 +1,9 @@
 name: Build Android APK
 
+concurrency:
+  group: miftah-android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [dev/pdf-text-reader]
@@ -7,6 +11,7 @@ on:
 
 jobs:
   quality:
+    if: github.ref != 'refs/heads/main'
     name: Reader quality
     runs-on: ubuntu-24.04
     steps:
@@ -28,6 +33,7 @@ jobs:
         run: npm test
 
   build:
+    if: github.ref != 'refs/heads/main'
     name: Build Miftah al-Huruf APK
     needs: quality
     runs-on: ubuntu-24.04
@@ -116,6 +122,7 @@ jobs:
       - name: Verify APK
         run: |
           test -f android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -tq android/app/build/outputs/apk/debug/app-debug.apk
           ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Prepare APK
@@ -123,10 +130,17 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk \
             release/Miftah-al-Huruf-1.0.0-debug.apk
+          (
+            cd release
+            sha256sum Miftah-al-Huruf-1.0.0-debug.apk > Miftah-al-Huruf-1.0.0-debug.apk.sha256
+            sha256sum --check Miftah-al-Huruf-1.0.0-debug.apk.sha256
+          )
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Miftah-al-Huruf-1.0.0-APK
-          path: release/Miftah-al-Huruf-1.0.0-debug.apk
+          path: |
+            release/Miftah-al-Huruf-1.0.0-debug.apk
+            release/Miftah-al-Huruf-1.0.0-debug.apk.sha256
           if-no-files-found: error
