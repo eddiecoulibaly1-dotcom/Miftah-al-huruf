@@ -31,6 +31,28 @@ test('OCR confidence is normalized to a bounded percentage and unknown remains n
 });
 test('unknown OCR confidence requires manual verification without assuming zero',()=>{const result=assessOCRQuality('Texte reconnu assez long pour la lecture et la vérification',null);assert.equal(result.confidence,null);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR indisponible'));assert.ok(!result.flags.includes('confiance OCR basse'))});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة',95).needsReview,false)});
+test('search preview centers a distant Arabic hit and preserves emoji code points', () => {
+  const before = 'بداية ' + '😀'.repeat(40) + ' نص قبل '.repeat(30);
+  const hit = 'مِفْتَاح';
+  const source = before + hit + ' نص بعد '.repeat(30);
+  const result = searchPages([{ page: 12, text: source }], 'مفتاح')[0];
+  assert.ok(result.preview.includes(hit), 'the preview includes the matched source token');
+  assert.ok(result.preview.startsWith('…'), 'the preview marks omitted leading context');
+  assert.ok(result.preview.endsWith('…'), 'the preview marks omitted trailing context');
+  assert.ok(Array.from(result.preview).length <= 180, 'preview stays within 180 code points');
+  assert.equal(result.direction, 'rtl');
+  assert.equal(source, before + hit + ' نص بعد '.repeat(30), 'preview generation never mutates source text');
+});
+
+test('search preview shifts context for a hit near the end of a long page', () => {
+  const source = 'بداية '.repeat(45) + 'المفتاح ' + 'نهاية '.repeat(45);
+  const result = searchPages([{ page: 13, text: source }], 'المفتاح')[0];
+  assert.ok(result.preview.includes('المفتاح'));
+  assert.ok(result.preview.startsWith('…'));
+  assert.ok(result.preview.endsWith('…'));
+  assert.ok(Array.from(result.preview).length <= 180);
+});
+
 test('search returns page previews, page numbering and RTL direction',()=>{assert.deepEqual(searchPages([{page:3,text:'هذا نص مهم'}],'مهم'),[{page:3,preview:'هذا نص مهم',direction:'rtl'}])});
 
 
