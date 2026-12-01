@@ -25,8 +25,11 @@ test('OCR confidence is normalized to a bounded percentage and unknown remains n
  const quality=assessOCRQuality('Texte OCR assez long pour une vérification fiable',null);
  assert.equal(quality.confidence,null);
  assert.ok(!quality.flags.includes('confiance OCR basse'));
+ assert.ok(quality.flags.includes('confiance OCR indisponible'));
+ assert.equal(quality.needsReview,true);
  assert.deepEqual(extractUncertainWords([{text:'bad',confidence:-3},{text:'high',confidence:120},{text:'unknown',confidence:'NaN'}]),[{text:'bad',confidence:0}]);
 });
+test('unknown OCR confidence requires manual verification without assuming zero',()=>{const result=assessOCRQuality('Texte reconnu assez long pour la lecture et la vérification',null);assert.equal(result.confidence,null);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR indisponible'));assert.ok(!result.flags.includes('confiance OCR basse'))});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
 test('search returns page previews and page numbering',()=>{assert.deepEqual(searchPages([{page:3,text:'هذا نص مهم'}],'مهم'),[{page:3,preview:'هذا نص مهم'}])});
 
