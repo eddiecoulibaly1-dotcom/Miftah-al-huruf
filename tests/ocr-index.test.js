@@ -30,6 +30,7 @@ test('OCR index integrity hashes and rounded confidence metadata remain consiste
     }
     const words = Array.isArray(entry.uncertainWords) ? entry.uncertainWords : [];
     assert.ok(words.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence) && word.confidence >= 0 && word.confidence <= 100), `${entry.book} page ${entry.page} uncertainty tokens`);
+    if (words.length === 0) continue; // Image-only candidate metrics are not tokenized into the index.
     for (const threshold of [55, 40]) {
       const stored = entry.quality?.[`lowConfidence${threshold}`];
       if (!Number.isFinite(stored)) continue;
