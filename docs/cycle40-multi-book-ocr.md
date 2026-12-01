@@ -59,3 +59,14 @@
 ## Gouvernance
 
 PR #1 reste Draft, base `main`; branche de développement seule modifiée. Main, Production, merge et release APK restent protégés.
+
+
+## Cycle 41 — OCR couleur ciblé Bourdah 78 (1 décembre 2026)
+
+- Audit initial : PR #1 Draft ouverte, branche `dev/pdf-text-reader` à `d834300a4382f7da516235d897178a7114457300`; Run 390 entièrement réussi (Quality, OCR candidates, Android Debug/APK). Main `93cc96b9ee65f8d6fcd57d9076ce34607fd9365b` intact; 260 commits ahead/0 behind; aucun merge/Production/release.
+- Scan Bourdah 78 récupéré depuis l’artifact CI précédent : 536×758 px, 67 093 octets, SHA-256 `7e0caa5e4b84505eba6b854965fc59d032ae8844513411d36f3de8f186d6172d`. Revue visuelle confirme une page de poème en lignes colorées (bleu/vert/magenta) et une bordure décorative à gauche.
+- Tesseract local 5.5.0 comparé sur canaux couleur et masques HSV. Meilleure candidate channel-red Otsu PSM 6 : moyenne 38,9%, médiane 40%, 37 tokens, 26 sous 55%, 18 sous 40%. Green hue-mask PSM 6 : moyenne 38,8%, 101 tokens mais 76 sous 55%/57 sous 40% et beaucoup de bruit. Aucun résultat suffisamment fiable; **aucune transcription n’est ajoutée**.
+- Implémentation : OCR candidat optionnel `--color-variants`, 3 canaux R/G/B Otsu, masque saturation et masques hue bleu/vert/rouge-magenta; crops top/left/right paramétrables et conservés dans les métadonnées candidates. La page source n’est jamais modifiée; résultats restent bruts et human-review.
+- Workflow `reader-ci.yml` : nouveaux inputs color mode et ratios; PR batch page 78 active color variants avec crop haut 6,5% et gauche 12% (retirer bordure), Barhout 1 reste grayscale/plain. Le mode manual dispatch permet d’activer les variantes/crops pour un autre scan.
+- Tests : 2 régressions Python ajoutées (opt-in + 7 méthodes/crops/hash, ratios invalides). Python total attendu **12 tests**; JS inchangé. Validation finale-head en attente du déclenchement/fin GitHub Actions.
+- Couverture OCR reste **184/187 (98,4%)**. Bourdah 78 demeure image-only jusqu’à une transcription vérifiable. Prochaine priorité après résultats color : Idrīsiyya page 41, puis revue des corrections manuelles et test Android hors ligne.

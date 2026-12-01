@@ -55,6 +55,43 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertEqual(candidate[1], 0.05)
             self.assertEqual(candidate[2].size, (240, 304))
 
+    def test_color_variants_are_opt_in_and_record_crop_provenance(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "colored.jpg"
+            from PIL import ImageDraw
+            source = Image.new("RGB", (120, 160), "white")
+            draw = ImageDraw.Draw(source)
+            draw.line((10, 35, 100, 35), fill=(30, 80, 220), width=4)
+            draw.line((10, 65, 100, 65), fill=(30, 180, 60), width=4)
+            draw.line((10, 95, 100, 95), fill=(230, 30, 120), width=4)
+            source.save(image)
+            default_variants, _, _ = preprocess_variants(image)
+            color_variants, digest, dimensions = preprocess_variants(
+                image, color_variants=True, color_crop_top=0.10, color_crop_left=0.15, color_crop_right=0.05
+            )
+            methods = [method for method, _, _ in color_variants]
+            self.assertEqual(len(default_variants), 12)
+            self.assertEqual(len(color_variants), 19)
+            for method in ("color-red-channel-otsu", "color-green-channel-otsu", "color-blue-channel-otsu",
+                           "color-saturation-mask", "color-blue-mask", "color-green-mask", "color-red-magenta-mask"):
+                self.assertIn(method, methods)
+            candidate = build_candidate("raw", "color-red-channel-otsu", 6, [{"text": "raw", "confidence": 40}], 0.10, 0, "ara", 0.15, 0.05)
+            self.assertEqual(candidate["colorCropLeftRatio"], 0.15)
+            self.assertEqual(candidate["colorCropRightRatio"], 0.05)
+            color_image = next(image for method, _, image in color_variants if method == "color-red-channel-otsu")
+            self.assertEqual(color_image.size, (96, 144))
+            self.assertEqual(dimensions, (120, 160))
+            self.assertEqual(len(digest), 64)
+
+    def test_color_crop_ratios_reject_invalid_values(self):
+        with TemporaryDirectory() as tmp:
+            image = Path(tmp) / "sample.jpg"
+            Image.new("RGB", (120, 160), "white").save(image)
+            with self.assertRaises(ValueError):
+                preprocess_variants(image, color_variants=True, color_crop_left=0.45)
+            with self.assertRaises(ValueError):
+                preprocess_variants(image, color_variants=True, color_crop_left=0.4, color_crop_right=0.4)
+
     def test_landscape_scan_generates_counterclockwise_rotation_variants(self):
         with TemporaryDirectory() as tmp:
             image = Path(tmp) / "landscape.jpg"
@@ -93,7 +130,11 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("language:", workflow)
         self.assertIn("options: [ara, ara+eng]", workflow)
         self.assertIn("tesseract-ocr-eng", workflow)
-        self.assertIn('targets=("bourda:78:ara" "barhout:1:ara+eng")', workflow)
+        self.assertIn('targets=("bourda:78:ara:color" "barhout:1:ara+eng:plain")', workflow)
+        self.assertIn("color_variants:", workflow)
+        self.assertIn("color_crop_left:", workflow)
+        self.assertIn("--color-variants", workflow)
+        self.assertIn("--color-crop-left", workflow)
         self.assertIn("assets/${book}/${image_page}.jpg", workflow)
         self.assertIn("--language \"${language}\"", workflow)
         self.assertIn("OCR_SOURCE_PATHS", workflow)

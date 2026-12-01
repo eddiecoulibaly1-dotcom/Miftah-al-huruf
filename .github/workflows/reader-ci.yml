@@ -30,6 +30,26 @@ on:
         default: 'auto'
         type: choice
         options: [auto, '0', '90', '180', '270']
+      color_variants:
+        description: 'Generate supplementary color channel/hue OCR variants'
+        required: true
+        default: false
+        type: boolean
+      color_crop_top:
+        description: 'Top crop ratio for color variants'
+        required: true
+        default: '0.065'
+        type: string
+      color_crop_left:
+        description: 'Left crop ratio for color variants (e.g. remove ornament margin)'
+        required: true
+        default: '0.0'
+        type: string
+      color_crop_right:
+        description: 'Right crop ratio for color variants'
+        required: true
+        default: '0.0'
+        type: string
 jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
@@ -38,6 +58,10 @@ jobs:
       OCR_PAGE: ${{ github.event.inputs.page || '78' }}
       OCR_LANGUAGE: ${{ github.event.inputs.language || 'ara' }}
       OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
+      OCR_COLOR_VARIANTS: ${{ github.event.inputs.color_variants || 'false' }}
+      OCR_COLOR_CROP_TOP: ${{ github.event.inputs.color_crop_top || '0.065' }}
+      OCR_COLOR_CROP_LEFT: ${{ github.event.inputs.color_crop_left || '0.0' }}
+      OCR_COLOR_CROP_RIGHT: ${{ github.event.inputs.color_crop_right || '0.0' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install OCR runtimes
@@ -53,14 +77,14 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            targets=("bourda:78:ara" "barhout:1:ara+eng")
+            targets=("bourda:78:ara:color" "barhout:1:ara+eng:plain")
           else
-            targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}")
+            targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}:${OCR_COLOR_VARIANTS}")
           fi
           mkdir -p ocr-candidates
           source_paths=()
           for target in "${targets[@]}"; do
-            IFS=':' read -r book page language <<< "${target}"
+            IFS=':' read -r book page language color_mode <<< "${target}"
             case "${book}" in
               bourda) max_page=87 ;;
               idrissiya) max_page=66 ;;
@@ -79,11 +103,30 @@ jobs:
             image_path="assets/${book}/${image_page}.jpg"
             test -f "${image_path}"
             rotation="${OCR_ROTATION}"
-            if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then rotation=auto; fi
+            color_enabled="${OCR_COLOR_VARIANTS}"
+            color_crop_top="${OCR_COLOR_CROP_TOP}"
+            color_crop_left="${OCR_COLOR_CROP_LEFT}"
+            color_crop_right="${OCR_COLOR_CROP_RIGHT}"
+            if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+              rotation=auto
+              if [[ "${color_mode}" == "color" ]]; then
+                color_enabled=true
+                color_crop_top=0.065
+                color_crop_left=0.12
+                color_crop_right=0.0
+              else
+                color_enabled=false
+                color_crop_top=0.065
+                color_crop_left=0.0
+                color_crop_right=0.0
+              fi
+            fi
             if [[ "${book}" == "idrissiya" && "${page}" == "65" && "${rotation}" == "auto" ]]; then rotation=0; fi
             output="ocr-candidates/${book}-${page}-repository-scan.json"
-            echo "Generating raw candidates: ${book} page ${page}, lang ${language}, rotation ${rotation}"
-            python data/ocr_candidate.py --image "${image_path}" --book "${book}" --page "${page}" --language "${language}" --upscale-crop-top 0.02 --rotation-degrees "${rotation}" --output "${output}"
+            color_args=()
+            if [[ "${color_enabled}" == "true" ]]; then color_args+=(--color-variants); fi
+            echo "Generating raw candidates: ${book} page ${page}, lang ${language}, rotation ${rotation}, color ${color_enabled}"
+            python data/ocr_candidate.py --image "${image_path}" --book "${book}" --page "${page}" --language "${language}" --upscale-crop-top 0.02 --rotation-degrees "${rotation}" --color-crop-top "${color_crop_top}" --color-crop-left "${color_crop_left}" --color-crop-right "${color_crop_right}" "${color_args[@]}" --output "${output}"
             source_paths+=("${image_path}")
           done
           {

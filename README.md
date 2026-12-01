@@ -213,3 +213,8 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - PDF haute résolution non disponible; OCR depuis scan dépôt uniquement. Candidate retenue pour couverture: Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM4, Tesseract 5.3.4 Arabic: moyenne 72,3%, médiane 85%, 263 mots, 1 331 caractères; 59 sous 55%, 32 sous 40%. PSM6 alternative 71,9%, 260 mots, moins complète.
 - Transcription brute intégrée avec avertissements: page imprimée 40 reconnue «00», en-tête/titre très bruités, fin tronquée («حتى أنه لو تنفس على»), continuation page42. Aucune correction/paraphrase/complétion. Comparez au scan et corrigez manuellement avant citation.
 - Hash image `d859020d02f4ea03dbe09b65ab9149e89f73d9e78ef8b5c86ea5cd6365d2624a`, Git blob `c4a08ab6062f1a66f4d9ee1ced7a6b393596bed5`; hash OCR `eced03337c92cc98398b96e6ac26890ab1158d73f3e3c92e6c664e53f28e5d9e`. Run 366 a validé préflight OCR CI page41 et Quality; Run367 (commit d’intégration) à confirmer. Couverture: Bourdah 85/87, Idrīsiyya 65/66, Barhout33/34, total **183/187 (97,9%)**; pages sans texte: Bourdah78,87; Idrīsiyya66 (cover); Barhout1. Page66 reste image-only.
+
+
+### Color-aware OCR candidate review (development)
+
+The development OCR candidate workflow can optionally generate supplementary color-channel (red/green/blue Otsu) and hue/saturation-mask candidates for colored scans. It records crop ratios and source/text hashes; these variants are never merged automatically and must be reviewed against the unchanged page image. The PR validation applies the color-aware mode to Bourdah page 78 with a conservative left-margin crop to reduce ornamental border noise. Low-confidence religious text remains image-only.
