@@ -94,6 +94,7 @@ export function assessOCRQuality(text='',confidence=null){
   if(replacements)flags.push('caractères de remplacement');
   if(controls)flags.push('caractères de contrôle');
   if(confidence!=null&&Number.isFinite(Number(confidence))&&Number(confidence)<55)flags.push('confiance OCR basse');
+  if(confidence==null)flags.push('confiance OCR indisponible');
   return {arabic,latin,digits,letters,arabicRatio,latinRatio,letterRatio,confidence,needsReview:flags.length>0,flags};
 }
 
