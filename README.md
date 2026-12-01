@@ -424,3 +424,12 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Regression tests cover Arabic Extended-A direction/quality, French-only and mixed Arabic-French text, and Arabic/Persian digits. The text is never altered by quality assessment.
 - Reader Quality CI run 581 (46739964907) on code commit a80e008: check, lint, typecheck and 154/154 tests PASS. OCR candidate generation is still running; the PR workflow skips Android Debug. The separate push-triggered Android workflow is not enumerable through the available GitHub Actions connector, so its APK status/artifact cannot be confirmed in this cycle.
 - No corpus OCR/index, scan, or source PDF was changed. Main, Production, merge and release remain untouched.
+
+
+## Cycle 62 — Search preview for multi-term queries (1 December 2026)
+
+- Audit found the preview helper used an over-escaped whitespace regex, so a multi-term search with non-adjacent hits was treated as one phrase when selecting the snippet anchor. The search page matching itself was unaffected.
+- Corrected the split to whitespace terms and removed a duplicate JSDoc line.
+- Added a regression test with separated Arabic context and non-adjacent Latin terms; it asserts the preview is anchored on the first search term, retains the RTL direction, and indicates omitted context.
+- Changes are isolated to search-preview logic/tests; no OCR corpus, scans, PDF sources, manual corrections, or production assets were changed.
+- Quality/OCR/Android CI will validate the final development head. Main and Production remain untouched; PR #1 stays Draft and unmerged.
