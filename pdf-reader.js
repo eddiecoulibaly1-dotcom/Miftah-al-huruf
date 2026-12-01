@@ -155,6 +155,24 @@ export async function clearDocuments() {
   });
 }
 
+/** Delete one imported PDF only; corpus OCR records are protected from this action. */
+export async function deletePdfDocument(id) {
+  if (typeof id !== 'string' || !id || id.startsWith('corpus-ocr-')) throw new Error('Identifiant de PDF importé invalide.');
+  const doc = await getDocument(id);
+  if (!doc) return false;
+  if (doc.type === 'corpus-ocr' || !doc.fileBytes?.byteLength || !Array.isArray(doc.pages)) {
+    throw new Error('Ce record n’est pas un PDF importé. Le corpus OCR est protégé.');
+  }
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete(id);
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
+    tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Suppression annulée.'))); };
+  });
+}
+
 export async function getDocument(id) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
