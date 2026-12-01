@@ -64,22 +64,23 @@ test('atomic page updates do not return legacy PDF binary bytes into UI state', 
 
 test('corpus OCR, correction, clear and failure writes share one latest-record transaction', () => {
   const helperStart = reader.indexOf('async function updateCorpusOCRAtomically(');
-  const helperEnd = reader.indexOf('/**\\n * Mutate the latest persisted PDF metadata', helperStart);
+  const helperEnd = reader.indexOf('async function updatePdfDocumentAtomically(', helperStart);
   assert.ok(helperStart >= 0, 'atomic corpus writer exists');
+  assert.ok(helperEnd > helperStart, 'atomic corpus writer is bounded');
   const helper = reader.slice(helperStart, helperEnd);
-  assert.match(helper, /db\\.transaction\\(STORE, 'readwrite'\\)/);
-  assert.match(helper, /const request = store\\.get\\(id\\)/);
-  assert.match(helper, /store\\.put\\(updated\\)/);
-  assert.match(helper, /request\\.onsuccess/);
-  assert.match(helper, /createIfMissing = true/);
+  assert.ok(helper.includes("db.transaction(STORE, 'readwrite')"));
+  assert.ok(helper.includes('store.get(id)'));
+  assert.ok(helper.includes('store.put(updated)'));
+  assert.ok(helper.includes('request.onsuccess'));
+  assert.ok(helper.includes('createIfMissing = true'));
 
   for (const name of ['saveCorpusOCR', 'saveCorpusCorrection', 'clearCorpusCorrection', 'saveCorpusOCRFailure']) {
     const start = reader.indexOf('export async function ' + name + '(');
     assert.ok(start >= 0, name + ' exists');
-    const next = reader.indexOf('\\nexport async function ', start + 10);
+    const next = reader.indexOf('\nexport async function ', start + 10);
     const section = reader.slice(start, next > start ? next : reader.length);
-    assert.match(section, /updateCorpusOCRAtomically\\(/, name + ' uses the atomic corpus writer');
-    assert.doesNotMatch(section, /await getDocument\\(/, name + ' does not use a stale read-before-write');
-    assert.doesNotMatch(section, /await putDoc\\(/, name + ' does not use a separate write transaction');
+    assert.ok(section.includes('updateCorpusOCRAtomically('), name + ' uses the atomic corpus writer');
+    assert.equal(section.includes('await getDocument('), false, name + ' does not use a stale read-before-write');
+    assert.equal(section.includes('await putDoc('), false, name + ' does not use a separate write transaction');
   }
 });
