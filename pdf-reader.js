@@ -105,7 +105,7 @@ async function updatePdfDocumentAtomically(id, update) {
 }
 
 async function updatePdfPageAtomically(id, pageNo, updatePage, { markExtracting = false } = {}) {
-  return updatePdfDocumentAtomically(id, current => {
+  const updated = await updatePdfDocumentAtomically(id, current => {
     const pageCount = Number.isInteger(current.pageCount) ? current.pageCount : current.pages?.length;
     if (!Array.isArray(current.pages) || !isValidPdfPageNumber(pageNo, pageCount) || !current.pages[pageNo - 1]) {
       throw new Error('Numéro de page PDF invalide ou page non initialisée.');
@@ -120,6 +120,9 @@ async function updatePdfPageAtomically(id, pageNo, updatePage, { markExtracting 
     }
     return current;
   });
+  // Legacy records may still carry PDF bytes in the metadata row; never return them to UI state.
+  releasePdfBytes(updated);
+  return updated;
 }
 
 export async function listDocuments() {

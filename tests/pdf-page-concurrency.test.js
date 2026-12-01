@@ -57,3 +57,7 @@ test('page mutations use a single IndexedDB read/write transaction and update on
     assert.match(section, /updatePdfPageAtomically\(/, name + ' uses the atomic page writer');
   }
 });
+
+test('atomic page updates do not return legacy PDF binary bytes into UI state', () => {
+  assert.match(reader, /releasePdfBytes\(updated\);\s*return updated;/);
+});
