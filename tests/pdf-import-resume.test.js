@@ -61,3 +61,12 @@ test('PDF library and reader provide a resume action for incomplete or failed te
   assert.match(app, /Reprendre l’extraction sauvegardée/);
   assert.match(app, /importStatus&&d\.importStatus!=='complete'/);
 });
+
+test('resume extraction does not overwrite manually corrected pages even when the old extraction error remains', () => {
+  const helperStart = reader.indexOf('async function extractPdfTextPages');
+  const helperEnd = reader.indexOf('export async function importPdfDocument', helperStart);
+  const helper = reader.slice(helperStart, helperEnd);
+  assert.match(helper, /page\.correction == null && page\.source !== 'manual'/);
+  assert.match(reader, /delete doc\.fileBytes; \/\/ The original file is now in its own IndexedDB record/);
+  assert.match(reader, /delete doc\.fileBytes; \/\/ Keep the binary out of the extraction checkpoint loop/);
+});
