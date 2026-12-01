@@ -21,7 +21,7 @@ test('PDF import saves the file and pending page records before extraction, then
   const end = reader.indexOf('async function loadPdfPage', start);
   assert.ok(start >= 0 && end > start);
   const body = reader.slice(start, end);
-  const firstSave = body.indexOf('await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.');
+  const firstSave = body.indexOf('await putDoc(doc);');
   const extract = body.indexOf('return await extractPdfTextPages(doc, pdf, onProgress)');
   assert.ok(firstSave >= 0 && extract > firstSave, 'initial durable record precedes page extraction');
   const helperStart = reader.indexOf('async function extractPdfTextPages');
