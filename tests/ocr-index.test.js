@@ -538,7 +538,7 @@ test('Idrissiyya page 65 colophon OCR remains raw with source and integrity meta
   const entry = index.find(item => item.book === 'idrissiya' && item.page === 65);
   assert.ok(entry);
   assert.equal(entry.text.length, 526);
-  assert.ok(entry.text.startsWith('54\\n\\nالروضت السندسيت'));
+  assert.ok(entry.text.startsWith('54\n\nالروضت السندسيت'));
   assert.ok(entry.text.includes('وألف وعملت برسم سلطان المغرب'));
   assert.ok(entry.text.includes('سنة 17177'));
   assert.ok(entry.text.includes('عبدالعزيز حسين'));
