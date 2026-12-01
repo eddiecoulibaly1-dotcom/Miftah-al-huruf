@@ -1,6 +1,6 @@
 name: Reader quality and Android debug APK
 concurrency:
-  group: miftah-reader-${{ github.event.pull_request.head.ref || github.ref_name }}-${{ github.event_name }}
+  group: miftah-reader-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 on:
   pull_request:
