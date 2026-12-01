@@ -7,6 +7,38 @@ export function clonePdfBytesForWorker(value) {
   throw new TypeError('Données PDF invalides : octets attendus.');
 }
 
+/** Conservative import guard for mobile memory and local-storage capacity. */
+export const MAX_PDF_IMPORT_BYTES = 32 * 1024 * 1024;
+export const PDF_IMPORT_STORAGE_RESERVE_BYTES = 8 * 1024 * 1024;
+
+export function preflightPdfImport(fileSize, storageEstimate = null) {
+  if (!Number.isFinite(fileSize) || fileSize <= 0) {
+    return { ok: false, code: 'invalid-size', message: 'Le fichier PDF est vide ou sa taille est invalide.' };
+  }
+  if (fileSize > MAX_PDF_IMPORT_BYTES) {
+    return {
+      ok: false, code: 'size-limit',
+      message: 'PDF trop volumineux pour un import fiable sur mobile (limite 32 Mio). Compressez le fichier ou importez-le en plusieurs parties.'
+    };
+  }
+  const quota = Number(storageEstimate?.quota);
+  const usage = Number(storageEstimate?.usage);
+  if (Number.isFinite(quota) && quota > 0 && Number.isFinite(usage) && usage >= 0 && usage <= quota) {
+    const available = quota - usage;
+    const required = fileSize + PDF_IMPORT_STORAGE_RESERVE_BYTES;
+    if (available < required) {
+      return {
+        ok: false, code: 'storage-low', available, required,
+        message: 'Espace local estimé insuffisant pour ce PDF et la marge de sécurité de 8 Mio. Libérez de l’espace ou exportez/supprimez un PDF importé avant de réessayer.'
+      };
+    }
+  }
+  return {
+    ok: true, code: null, maxBytes: MAX_PDF_IMPORT_BYTES,
+    estimatedRequiredBytes: fileSize + PDF_IMPORT_STORAGE_RESERVE_BYTES
+  };
+}
+
 /** Strict 1-based page bounds for PDF operations and persisted edits. */
 export function isValidPdfPageNumber(pageNo, pageCount) {
   return Number.isInteger(pageNo) && Number.isInteger(pageCount) && pageCount > 0 && pageNo >= 1 && pageNo <= pageCount;
