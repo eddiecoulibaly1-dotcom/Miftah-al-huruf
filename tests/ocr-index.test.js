@@ -34,7 +34,7 @@ test('legacy Idrissiyya pages disclose unknown provenance and never claim confid
     assert.equal(entry.quality.medianConfidence,null);
     assert.equal(entry.quality.lowConfidence55,null);
     assert.equal(entry.quality.lowConfidence40,null);
-    assert.ok(entry.source.includes('provenance technique'));
+    assert.ok(entry.source.includes('origine technique'));
     assert.ok(entry.source.includes('Comparer intégralement à l’image fidèle'));
     assert.ok(entry.quality.flags.some(flag=>flag.includes('Provenance technique et confiance non documentées')));
     assert.equal(entry.uncertainWords,undefined,'no fabricated per-word confidence markers');
