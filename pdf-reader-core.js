@@ -71,7 +71,8 @@ export function detectTextDirection(value='') {
 
 export function normalizeSearchText(value = '') {
   return String(value)
-    .normalize('NFC')
+    .normalize('NFKC')
+    // Compatibility normalization also expands Arabic presentation-form ligatures for lookup only.
     // Ignore Arabic elongation, joining controls and bidi formatting marks for search only.
     .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u200C\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
