@@ -85,3 +85,33 @@ test('manual transcription resolves the extraction error, while restoring source
   assert.match(reader, /updatePdfExtractionStatus\(doc\)/);
   assert.match(reader, /complete-with-errors/);
 });
+
+
+test('PDF original is durably stored before PDF.js parsing; parse failures retain a recoverable document record', () => {
+  const start = reader.indexOf('export async function importPdfDocument');
+  const end = reader.indexOf('export async function resumePdfTextExtraction', start);
+  const body = reader.slice(start, end);
+  const save = body.indexOf('await putDoc(doc)');
+  const parse = body.indexOf('await loadPdfJs()');
+  assert.ok(save >= 0 && parse > save, 'original bytes are persisted before PDF parsing');
+  assert.match(body, /importStatus: 'initializing'/);
+  assert.match(body, /pageCount: 0/);
+  assert.match(body, /importStatus = 'interrupted'/);
+  assert.match(body, /error\.documentId = doc\.id/);
+});
+
+test('resume catches PDF parse errors and saves recovery metadata instead of leaving a stale status', () => {
+  const start = reader.indexOf('export async function resumePdfTextExtraction');
+  const end = reader.indexOf('async function loadPdfPage', start);
+  const body = reader.slice(start, end);
+  assert.ok(start >= 0 && end > start);
+  assert.match(body, /try \{[\s\S]*await loadPdfJs\(\)[\s\S]*\} catch \(error\)/);
+  assert.match(body, /doc\.importStatus = 'interrupted'/);
+  assert.match(body, /doc\.importError = String/);
+  assert.match(body, /await putDoc\(doc\)/);
+  assert.match(body, /pdf\?\.destroy\?\.\(\)/);
+});
+
+test('zero extraction progress is displayed as zero, not coerced to complete', () => {
+  assert.match(reader, /importProgress: Number\.isFinite\(Number\(d\.extractionProgress\)\) \? Number\(d\.extractionProgress\) : 1/);
+});
