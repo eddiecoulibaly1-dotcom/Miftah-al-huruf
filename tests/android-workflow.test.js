@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const workflow = await readFile(new URL('../.github/workflows/android.yml', import.meta.url), 'utf8');
 
 test('Android debug workflow serializes branch builds and cancels stale runs', () => {
-  assert.match(workflow, /concurrency:\s*\\n\\s*group:\\s*miftah-android-debug-\\$\\{\\{ github\\.ref \\}\\}\\s*\\n\\s*cancel-in-progress:\\s*true/);
+  assert.match(workflow, /concurrency:\\s*group:\\s*miftah-android-debug-\\$\\{\\{\\s*github\\.ref\\s*\\}\\}\\s*cancel-in-progress:\\s*true/);
 });
 
 test('Android workflow skips main and verifies APK archive plus checksum', () => {
