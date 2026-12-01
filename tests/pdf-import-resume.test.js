@@ -119,3 +119,9 @@ test('resume catches PDF parse errors and saves recovery metadata instead of lea
 test('zero extraction progress is displayed as zero, not coerced to complete', () => {
   assert.match(reader, /importProgress: Number\.isFinite\(Number\(d\.extractionProgress\)\) \? Number\(d\.extractionProgress\) : 1/);
 });
+
+
+test('reader refuses to open a PDF whose parsing has not created page records', () => {
+  assert.match(app, /doc\.pageCount<1\|\|!Array\.isArray\(doc\.pages\)\|\|!doc\.pages\.length/);
+  assert.match(app, /pages are not yet analyzed|pages ne sont pas encore analysées/);
+});
