@@ -736,3 +736,12 @@ test('page checkpoint merge protects manual corrections and successful OCR from 
  assert.equal(merged.correction,'Correction');
  assert.equal(merged.correctionNeedsReview,true);
 });
+
+test('multi-term search preview centers on the first term when matches are separated',()=>{
+ const source='بداية '.repeat(40)+'alpha'+' وسط '.repeat(45)+'beta'+' نهاية '.repeat(40);
+ const result=searchPages([{page:7,text:source}],'alpha beta')[0];
+ assert.ok(result,'page containing all query terms should be returned');
+ assert.ok(result.preview.includes('alpha'),'preview should center around first query term even when terms are non-adjacent');
+ assert.ok(result.preview.startsWith('…'),'preview should mark omitted leading text');
+ assert.equal(result.direction,'rtl');
+});
