@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -526,7 +526,7 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     onProgress({ status: 'Reconnaissance arabe + français', progress: 0.4 });
     const result = await worker.recognize(canvas);
     const text = String(result?.data?.text || '').trim();
-    const confidence = Number(result?.data?.confidence || 0);
+    const confidence = normalizeOCRConfidence(result?.data?.confidence);
     const previous = doc.pages[pageNo - 1] || {};
     const updated = mergeOCRPageResult(previous, {
       text, confidence, direction: detectTextDirection(text),
@@ -564,7 +564,7 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
     onProgress({ status: 'Reconnaissance de la page', progress: 0.35 });
     const result = await worker.recognize(canvas);
     const text = String(result?.data?.text || '').trim();
-    const confidence = Number(result?.data?.confidence || 0);
+    const confidence = normalizeOCRConfidence(result?.data?.confidence);
     const quality = assessOCRQuality(text, confidence);
     return { text, confidence, direction: detectTextDirection(text), quality, uncertainWords: extractUncertainWords(result?.data?.words), source: 'local-ocr' };
   } finally {
