@@ -76,3 +76,12 @@ test('PDF bytes are released from the reader state after local writes and reopen
   assert.match(reader, /releasePdfBytes\(doc\);/);
   assert.match(app, /delete doc\.fileBytes;delete doc\._pdfBytesStored;state\.pdfDocMeta=doc/);
 });
+
+test('manual transcription resolves the extraction error, while restoring source reinstates it for retry', () => {
+  assert.match(reader, /function updatePdfExtractionStatus\(doc\)/);
+  assert.match(reader, /originalExtractionError: previous\.originalExtractionError \?\? previous\.extractionError \?\? null/);
+  assert.match(reader, /extractionError: null, error: null/);
+  assert.match(reader, /page\.extractionError = page\.originalExtractionError \?\? null/);
+  assert.match(reader, /updatePdfExtractionStatus\(doc\)/);
+  assert.match(reader, /complete-with-errors/);
+});
