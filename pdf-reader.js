@@ -231,9 +231,9 @@ async function loadPdfJs() {
 
 async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
   const todo = doc.pages.map((page, index) =>
-    page.status === 'pending' || page.status === 'error' || page.extractionError ? index + 1 : null
+    page.status === 'pending' || ((page.status === 'error' || page.extractionError) && page.correction == null && page.source !== 'manual') ? index + 1 : null
   ).filter(Boolean);
-  const successfulBefore = doc.pages.filter(page => page.status !== 'pending' && !page.extractionError).length;
+  const successfulBefore = doc.pages.filter(page => page.status !== 'pending' && page.status !== 'error' && !page.extractionError).length;
   for (let index = 0; index < todo.length; index++) {
     const pageNo = todo[index];
     let page = null;
@@ -309,6 +309,7 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   try {
     await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.
     persisted = true;
+    delete doc.fileBytes; // The original file is now in its own IndexedDB record.
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     doc.importStatus = 'interrupted';
@@ -334,6 +335,7 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     doc.importError = null;
     doc.updatedAt = new Date().toISOString();
     await putDoc(doc);
+    delete doc.fileBytes; // Keep the binary out of the extraction checkpoint loop.
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     doc.importStatus = 'interrupted';
