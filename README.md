@@ -270,3 +270,8 @@ The development OCR candidate workflow can optionally generate supplementary col
 
 ### Cycle 50 targeted-test correction
 - The first local harness run exposed that the test evaluated the coverage formatter in a separate VM context from its helper, so the formatter could not resolve the helper function. The test now evaluates both extracted functions in one shared context. This is a test-harness fix, not an application defect.
+
+
+### Cycle 50 unit-test fixes
+- Shared VM helper setup now joins extracted functions with a real newline (not a literal backslash-n).
+- The existing accessibility regression was updated to the new explicit OCR-source classification, which avoids showing an OCR confidence warning on manual cover transcriptions.

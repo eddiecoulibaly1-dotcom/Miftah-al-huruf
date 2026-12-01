@@ -29,7 +29,7 @@ function extractFunction(source,name){
   throw new Error('Unclosed function '+name);
 }
 const helperContext=vm.createContext({});
-vm.runInContext(extractFunction(app,'getBookOCRCoverage')+'\\n'+extractFunction(app,'formatBookOCRCoverage'),helperContext);
+vm.runInContext(extractFunction(app,'getBookOCRCoverage')+'\n'+extractFunction(app,'formatBookOCRCoverage'),helperContext);
 const getCoverage=helperContext.getBookOCRCoverage;
 const formatCoverage=helperContext.formatBookOCRCoverage;
 const books={bourda:{pages:87},idrissiya:{pages:66},barhout:{pages:34}};
