@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -27,14 +27,21 @@ function openDb() {
   });
 }
 
+function normalizeLocalStorageError(error) {
+  if (error?.name === 'QuotaExceededError' || error?.code === 22 || error?.code === 1014 || /quota|storage full/i.test(String(error?.message || ''))) {
+    return new Error('Stockage local insuffisant. Le document n’a pas été sauvegardé. Libérez de l’espace ou supprimez/exportez un PDF importé, puis réessayez.');
+  }
+  return error instanceof Error ? error : new Error(String(error || 'Écriture locale impossible.'));
+}
+
 async function putDoc(doc) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
     tx.objectStore(STORE).put(doc);
     tx.oncomplete = () => { db.close(); resolve(doc); };
-    tx.onerror = () => { db.close(); reject(tx.error); };
-    tx.onabort = () => { db.close(); reject(tx.error || new Error('Écriture locale annulée.')); };
+    tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
+    tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Écriture locale annulée.'))); };
   });
 }
 
@@ -174,7 +181,19 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
     throw new Error('Sélectionnez un fichier PDF.');
   }
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  let storageEstimate = null;
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage?.estimate) storageEstimate = await navigator.storage.estimate();
+  } catch {}
+  const preflight = preflightPdfImport(Number(file.size), storageEstimate);
+  if (!preflight.ok) throw new Error(preflight.message);
+  onProgress({ percent: 0, message: 'Vérification de la taille et du stockage local…' });
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch (error) {
+    throw new Error('Lecture du PDF impossible (mémoire ou accès fichier). Essayez un PDF plus petit. ' + String(error?.message || error));
+  }
   const pdfjs = await loadPdfJs();
   const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
   const pages = [];
