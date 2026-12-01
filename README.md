@@ -414,3 +414,12 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Fiabilisation workflow Android : builds sérialisés par ref et cancellation des builds obsolètes; exécution manuelle sur `main` refusée; APK contrôlé comme ZIP et checksum SHA-256 généré/vérifié, livré avec l'APK. Trois tests statiques de workflow ajoutés.
 - Commits Cycle 59 : `d3f9b34f` (concurrence/checksum), `b7a2f359` (tests), `50182326` (assertion regex corrigée). Validation CI du head final requise.
 - Aucun OCR candidat n'a été fusionné dans le corpus. Aucun changement Production, aucun merge, release ou signature APK.
+
+
+### Cycle 55 — Unicode Arabic-script OCR quality (1 December 2026)
+
+- Audit confirms the tracked development README ends at Cycle 54; later cycle claims from conversation history were not corroborated by the repository and are treated as unverified until commits/workflows can be confirmed.
+- OCR quality and direction heuristics previously counted Arabic letters using a narrow BMP range (U+0600–U+06FF), missing valid Arabic-script extension letters (for example U+08A0–U+08B3). This could falsely flag valid extended-script OCR as noise and leave direction as auto.
+- Both metrics now count Unicode letters by Script=Arabic/Latin, including extension blocks; ratios use code points rather than UTF-16 units. Digit-noise detection now includes Arabic-Indic and Persian digit forms.
+- Regression tests cover Arabic Extended-A direction/quality, French-only and mixed Arabic-French text, and Arabic/Persian digits. The text is never altered by quality assessment.
+- Changes are on `dev/pdf-text-reader`; CI is required before this cycle is considered validated. No corpus OCR/index, scan, or source PDF was changed. Main, Production, merge and release remain untouched.
