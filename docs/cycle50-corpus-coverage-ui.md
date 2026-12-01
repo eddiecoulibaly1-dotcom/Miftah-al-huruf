@@ -17,3 +17,12 @@
 - Local full repository checkout unavailable: DNS/network access to GitHub is blocked in this runtime. Targeted helper behavior will be checked locally; GitHub Actions is the authoritative full check after push.
 - No OCR candidate was integrated this cycle because the remaining cover/decorative OCR experiments were unreliable.
 - Main, Production and release/signing untouched.
+
+
+## Cycle 50 final source/CI addendum (1 December 2026)
+
+- Independent source extraction with `pdftotext -layout`: Barhout 10,827 raw characters and 10,758 characters after trimming each page; 33 pages have a native text layer (pages 2–34), page 1 is image-only. The OCR index contains those 10,758 native characters plus 32 manually transcribed cover characters, total 10,790. The Cycle 32 PyMuPDF counts (10,611 raw / 10,577 trimmed) are retained as method-specific historical values, not treated as interchangeable.
+- OCR CI candidate review: Barhout p.1 24 variants; best full-page result is 92% on only the website (1 word), while the title candidate is 61.7% mean / 59 median, 17 words, 7 below 55% and 4 below 40%. No candidate replaces the current manual cover transcription.
+- Idrīsiyya p.41: 24 candidates; best mean 72.3%, median 85%, 263 words, 59 below 55%, 32 below 40%; not integrated/replaced. Bourdah p.78: 38 color-aware candidates; best mean 42.5%, median 47%, 45 words, 29 below 55%, 19 below 40%; remains image-only.
+- Final-head CI on `39708ece5c1da97a2c9a210ec0405977f9fd350d`: push Run 46638085913 PASS (check/lint/typecheck, 117/117 tests, Android Debug build, artifact); PR Run 46638094447 PASS (Quality 117/117 + OCR candidates). PR Android job intentionally skipped; the push workflow produced the APK.
+- Debug APK downloaded and verified: 29,548,928 bytes; SHA-256 `eebfc62d53d672034134ba42166358d5f1c4f324b09bcb040ddf95403a018548`. Artifact ZIP digest `sha256:52281298ced1011632bd185d74ddf543eb36fd72cef22095e15bf15fa28f63e`. OCR candidate ZIP digest `sha256:2a1760957ed6582f97d53c1430fc27cbb1b01c1caaaa3c9fd0e7f3ea2327b7dc`. No OCR candidate was merged into the index.
