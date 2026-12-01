@@ -207,3 +207,11 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Raw OCR SHA-256: `06b9fcef109cec877ea50ec49b282c88294f6b04f754bd53c53e4b25c7ec01f5`. Source-image SHA-256 is preserved in the index. Regression tests verify both hashes, rotation, RTL, confidence/count metadata, and uncertainty counts.
 - Coverage: **52/66 (78.8%)**. Page 41 and pages 54–66 remain blank/not indexed.
 - CI Run 268 (temporary validation PR #4) Quality: **57/57 tests PASS**, OCR candidate tests PASS, Android Debug build PASS. APK artifact verified: 29,512,376 bytes, SHA-256 `42a9e01135c8f33b8935fed69554b4e0d647ec61fe15491973ddc09f0ef1fd10`. The temporary PR was closed without merging; no Production/release action.
+
+
+## Cycle 63 — normalisation des variantes persanes en recherche (1 décembre 2026)
+
+- L'audit du lecteur a relevé que les formes clavier persanes `ک` (keheh) et `ی` (yeh) n'étaient pas normalisées vers les lettres arabes `ك` et `ي` lors de la recherche. Les OCR peuvent produire ces variantes, même dans un corpus arabe.
+- La normalisation de recherche prend désormais en charge ces deux variantes, uniquement pour la clé de recherche. Le texte affiché, indexé et sauvegardé reste inchangé.
+- Test de régression : requête en variantes persanes ↔ texte arabe, diacritiques, page retrouvée, texte source inchangé.
+- Validation à attendre sur GitHub Actions; aucune transcription du corpus n'est modifiée.

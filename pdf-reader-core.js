@@ -76,6 +76,9 @@ export function normalizeSearchText(value = '') {
     .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u200C\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/[ى]/g, 'ي')
+    // Normalize Persian keyboard variants for Arabic search only; stored/displayed text is untouched.
+    .replace(/[ک]/g, 'ك')
+    .replace(/[ی]/g, 'ي')
     .replace(/[ة]/g, 'ه')
     .normalize('NFD')
     .replace(/[\p{M}]/gu, '')

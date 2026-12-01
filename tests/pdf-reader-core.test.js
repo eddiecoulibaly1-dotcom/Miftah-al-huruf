@@ -16,6 +16,13 @@ test('mobile PDF import preflight requires a storage reserve when quota is known
 });
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
+test('search normalizes Persian keyboard yeh and keheh for Arabic lookup without rewriting source',()=>{
+ const source='هذا کِی نصٌّ عربي';
+ assert.equal(normalizeSearchText('کِی'),'كي');
+ assert.deepEqual(searchPages([{page:14,text:source}],'كي').map(page=>page.page),[14]);
+ assert.deepEqual(searchPages([{page:15,text:'هذا كي نص عربي'}],'کِی').map(page=>page.page),[15]);
+ assert.equal(source,'هذا کِی نصٌّ عربي','lookup normalization must not rewrite the original transcription');
+});
 test('OCR confidence is normalized to a bounded percentage and unknown remains null',()=>{
  assert.equal(normalizeOCRConfidence(86.26),86.3);
  assert.equal(normalizeOCRConfidence('54.5'),54.5);
