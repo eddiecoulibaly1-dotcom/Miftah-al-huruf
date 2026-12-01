@@ -2326,8 +2326,11 @@
       "letters": 570,
       "arabicRatio": 0.7596685082872928,
       "confidence": 80.3,
-      "needsReview": false,
-      "flags": []
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "8 mots sous 55% de confiance; 8 sous 40% (surlignés)"
+      ]
     },
     "uncertainWords": [
       {
@@ -2362,7 +2365,11 @@
         "text": "ثقض",
         "confidence": 36
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -2378,8 +2385,11 @@
       "letters": 788,
       "arabicRatio": 0.7783350050150452,
       "confidence": 86.3,
-      "needsReview": false,
-      "flags": []
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "8 mots sous 55% de confiance; 8 sous 40% (surlignés)"
+      ]
     },
     "uncertainWords": [
       {
@@ -2414,7 +2424,11 @@
         "text": "Pat",
         "confidence": 35
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -2451,8 +2465,11 @@
       "letters": 776,
       "arabicRatio": 0.7449799196787149,
       "confidence": 76.8,
-      "needsReview": false,
-      "flags": []
+      "needsReview": true,
+      "flags": [
+        "OCR automatique non vérifié",
+        "8 mots sous 55% de confiance; 8 sous 40% (surlignés)"
+      ]
     },
     "uncertainWords": [
       {
@@ -2487,7 +2504,11 @@
         "text": "السهروردي",
         "confidence": 23
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3027,7 +3048,10 @@
         "text": "ثلثماثة",
         "confidence": 16
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3157,7 +3181,10 @@
         "text": "ولد",
         "confidence": 0
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3311,7 +3338,10 @@
         "text": "رآء",
         "confidence": 44
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3477,7 +3507,10 @@
         "text": "فإنه",
         "confidence": 32
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3627,7 +3660,10 @@
         "text": "مسوسى",
         "confidence": 0
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3725,7 +3761,10 @@
         "text": "ليلتى",
         "confidence": 54
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -3811,7 +3850,10 @@
         "text": "أعلم»",
         "confidence": 22
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4090,7 +4132,10 @@
         "text": "ءومكي",
         "confidence": 8
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4169,7 +4214,10 @@
         "text": "صالخحًا",
         "confidence": 38
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4537,7 +4585,10 @@
         "text": "ايا",
         "confidence": 45
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4649,7 +4700,10 @@
         "text": "لحسيدات",
         "confidence": 7.9
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4737,7 +4791,10 @@
         "text": "وق",
         "confidence": 39.2
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4878,7 +4935,10 @@
         "text": "يلي",
         "confidence": 0
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -4958,7 +5018,10 @@
         "text": "المستعمل.",
         "confidence": 2.4
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -5027,7 +5090,9 @@
         "text": "ذكرا",
         "confidence": 25
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -5088,7 +5153,9 @@
         "text": "بئية",
         "confidence": 27
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -5161,7 +5228,9 @@
         "text": "*",
         "confidence": 50
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -5218,7 +5287,9 @@
         "text": "تنتبى",
         "confidence": 12
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
@@ -5303,7 +5374,9 @@
         "text": "نور",
         "confidence": 49
       }
-    ]
+    ],
+    "extraction": "ocr-indexed",
+    "verificationStatus": "non vérifié"
   },
   {
     "book": "idrissiya",
