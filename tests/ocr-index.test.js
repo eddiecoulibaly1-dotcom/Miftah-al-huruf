@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const index = JSON.parse(await readFile(new URL('../data/ocr-index.json', import.meta.url), 'utf8'));
 const expectedPages = { bourda: 87, idrissiya: 66, barhout: 34 };
-const expectedTextPages = { bourda: 85, idrissiya: 65, barhout: 33 };
+const expectedTextPages = { bourda: 85, idrissiya: 65, barhout: 34 };
 
 test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(index.length, 187);
@@ -17,6 +17,44 @@ test('OCR corpus inventory is complete and page records are unique', () => {
   }
   const keys = index.map(entry => `${entry.book}:${entry.page}`);
   assert.equal(new Set(keys).size, keys.length, 'book/page key duplicate');
+});
+
+test('Bourdah page 78 remains image-only after low-quality color OCR review', () => {
+  const entry = index.find(item => item.book === 'bourda' && item.page === 78);
+  assert.ok(entry);
+  assert.equal(entry.text, '');
+  assert.equal(entry.extraction, 'image-only');
+  assert.equal(entry.verificationStatus, 'image-only');
+  assert.equal(entry.direction, 'rtl');
+  assert.equal(entry.confidence, 42.5);
+  assert.equal(entry.quality.medianConfidence, 47);
+  assert.equal(entry.quality.wordCount, 45);
+  assert.equal(entry.quality.lowConfidence55, 29);
+  assert.equal(entry.quality.lowConfidence40, 19);
+  assert.equal(entry.sourceImageSha256, '7e0caa5e4b84505eba6b854965fc59d032ae8844513411d36f3de8f186d6172d');
+  assert.equal(entry.sourceImageGitBlobSha, 'fbb9d3ef275484d38e70454d074c3304330a4049');
+  assert.deepEqual(entry.repositoryImageDimensions, [536, 758]);
+  assert.equal(entry.repositoryImageBytes, 67093);
+  assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '2d2d92e6149cfe689a127829a66561176c5a7f7c770c3ff3c914fd3ca02b6f5a');
+  assert.ok(entry.quality.flags.some(flag => flag.includes('aucun texte OCR indexé')));
+});
+
+test('Barhout page 1 uses only manually reviewed cover text and keeps source hashes', () => {
+  const entry = index.find(item => item.book === 'barhout' && item.page === 1);
+  assert.ok(entry);
+  assert.equal(entry.text, 'CELCELUTIYE DUASI\nislamiyet.mobi');
+  assert.equal(entry.extraction, 'manual-cover-transcription');
+  assert.equal(entry.language, 'tr-Latn');
+  assert.equal(entry.direction, 'ltr');
+  assert.equal(entry.verificationStatus, 'transcription manuelle de couverture — non confirmée par utilisateur');
+  assert.equal(entry.confidence, null);
+  assert.equal(entry.sourceImageSha256, '973b50558dd8f227ee1c01a2fbe060d84c6d3c0ba0e915630344cae0ab4ddb6a');
+  assert.equal(entry.sourceImageGitBlobSha, 'a5387c195e0d5ddb8a4acd581ce87753afde63a7');
+  assert.deepEqual(entry.repositoryImageDimensions, [495, 755]);
+  assert.equal(entry.repositoryImageBytes, 46512);
+  assert.equal(entry.textSha256, '09e3fb0f26c5da5ea99f711b90cbce22b8b83e12d80cfca3a523ae52f1e00655');
+  assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.textSha256);
+  assert.ok(entry.quality.flags.some(flag => flag.includes('logo arabe n’est pas transcrit')));
 });
 
 test('Bourdah page 87 cover stays image-only with repository provenance', () => {
