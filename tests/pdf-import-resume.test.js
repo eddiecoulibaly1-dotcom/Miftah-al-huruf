@@ -6,6 +6,11 @@ const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf
 const core = await readFile(new URL('../pdf-reader-core.js', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 
+test('both OCR paths normalize confidence instead of coercing missing values to zero',()=>{
+  assert.match(reader,/normalizeOCRConfidence/);
+  assert.equal([...reader.matchAll(/const confidence = normalizeOCRConfidence\(result\?\.data\?\.confidence\);/g)].length,2);
+  assert.doesNotMatch(reader,/const confidence = Number\(result\?\.data\?\.confidence \|\| 0\);/);
+});
 test('PDF binary is persisted separately from extraction metadata to avoid rewriting it at every checkpoint', () => {
   assert.match(reader, /const PDF_FILE_SUFFIX = '::pdf-file-bytes'/);
   assert.match(reader, /type: 'pdf-file', bytes/);
