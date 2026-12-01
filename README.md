@@ -317,3 +317,11 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Le lecteur Cycle 51 affiche l'avertissement provenance inconnue pour Bourdah et Idrīsiyya legacy, tandis que les OCR récents, la couche PDF native et la transcription manuelle restent classés distinctement.
 - Tests additionnels: liste exacte des 85 pages Bourdah legacy, métadonnées, confiance nulle, source et absence de tokens incertains fabriqués.
 - Coverage availability stays 184/187 (98.4%); this is not a human-verification percentage.
+
+
+## Cycle 51 addendum — Idrīsiyya OCR metadata completion
+
+- Standardized 22 text-bearing Idrīsiyya entries that lacked an extraction classification (pages 6–7, 9 and 32–40, 42–51): `ocr-indexed`, Arabic/RTL, `verificationStatus=non vérifié`.
+- Pages 6, 7 and 9 had word-level confidence markers but `quality.needsReview=false`; that mismatch is corrected. All 8 flagged words per page are below 40%, and the pages now require visual review.
+- No OCR text, confidence values or word-level tokens were edited or regenerated. Only classification and review metadata were corrected.
+- Additional regression test covers exact page set, source/engine metadata, RTL and review flags. Overall corpus text availability is unchanged.
