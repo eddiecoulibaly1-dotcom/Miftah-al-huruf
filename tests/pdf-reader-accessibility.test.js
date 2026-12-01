@@ -32,6 +32,14 @@ test('all OCR and PDF progress bars have accessible localized labels', () => {
     }
   }
 });
+test('legacy indexed transcriptions expose provenance-unknown warning and review label',()=>{
+  assert.match(app,/meta\?\.extraction==='legacy-indexed-text'\?'Transcription historique · provenance inconnue'/);
+  assert.match(app,/meta\?\.extraction==='legacy-indexed-text'\?'Transcription historique non documentée'/);
+  assert.match(app,/Transcription historique sans provenance technique ni score de confiance : comparez intégralement à l’image originale/);
+  assert.match(app,/Transcription historique conservée sans modification; moteur, méthode et confiance inconnus/);
+  assert.match(app,/meta\?\.extraction==='legacy-indexed-text'/);
+});
+
 test('OCR pages with missing confidence visibly require source comparison in both readers',()=>{
   assert.match(app,/confiance indisponible · à vérifier/);
   assert.match(app,/Score de confiance indisponible : vérification manuelle requise/);
