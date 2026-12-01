@@ -53,7 +53,6 @@ export function computeOcrRenderScale(width, height, preferredScale = 2, maxDime
   return Math.min(preferredScale, maxDimension / Math.max(width, height));
 }
 
-/** Dominant-script direction for Arabic/Latin pages; neutral text stays auto. */
 /** Count Unicode letters belonging to the selected script, including its extension blocks. */
 /** Count Unicode letters belonging to the selected script, including its extension blocks. */
 function countScriptLetters(text, script) {
@@ -130,7 +129,6 @@ export function normalizeOCRConfidence(value) {
   return Math.round(Math.max(0, Math.min(100, numeric)) * 10) / 10;
 }
 
-/** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
 /** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
 export function assessOCRQuality(text='',confidence=null){
   confidence = normalizeOCRConfidence(confidence);
