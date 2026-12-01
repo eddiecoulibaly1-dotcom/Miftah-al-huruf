@@ -3,6 +3,7 @@ import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDir
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
 const STORE = 'documents';
+const PDF_FILE_SUFFIX = '::pdf-file-bytes';
 const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
 const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm';
@@ -35,10 +36,20 @@ function normalizeLocalStorageError(error) {
 }
 
 async function putDoc(doc) {
+  const stored = { ...doc };
+  const bytes = stored.fileBytes;
+  const alreadyStored = stored._pdfBytesStored === true;
+  delete stored.fileBytes;
+  delete stored._pdfBytesStored;
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(doc);
+    const objectStore = tx.objectStore(STORE);
+    if (bytes?.byteLength && !alreadyStored) {
+      objectStore.put({ id: stored.id + PDF_FILE_SUFFIX, type: 'pdf-file', bytes });
+      doc._pdfBytesStored = true;
+    }
+    objectStore.put(stored);
     tx.oncomplete = () => { db.close(); resolve(doc); };
     tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
     tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Écriture locale annulée.'))); };
@@ -51,11 +62,13 @@ export async function listDocuments() {
     const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
     req.onsuccess = () => {
       db.close();
-      const docs = (req.result || []).filter(d => d.type !== 'corpus-ocr');
+      const docs = (req.result || []).filter(d => d.type !== 'corpus-ocr' && d.type !== 'pdf-file');
       docs.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
       resolve(docs.map(d => ({
         id: d.id, name: d.name, fileName: d.fileName, pageCount: d.pageCount,
         size: d.size, createdAt: d.createdAt,
+        importStatus: d.importStatus || 'complete', importProgress: Number(d.extractionProgress || 1),
+        importError: d.importError || null, extractionErrors: Array.isArray(d.extractionErrors) ? d.extractionErrors.slice() : [],
         pages: (d.pages || []).map(projectStoredPdfPage)
       })));
     };
@@ -167,6 +180,7 @@ export async function deletePdfDocument(id) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
     tx.objectStore(STORE).delete(id);
+    tx.objectStore(STORE).delete(id + PDF_FILE_SUFFIX);
     tx.oncomplete = () => { db.close(); resolve(true); };
     tx.onerror = () => { db.close(); reject(normalizeLocalStorageError(tx.error)); };
     tx.onabort = () => { db.close(); reject(normalizeLocalStorageError(tx.error || new Error('Suppression annulée.'))); };
@@ -176,9 +190,27 @@ export async function deletePdfDocument(id) {
 export async function getDocument(id) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
-    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(id);
-    req.onsuccess = () => { db.close(); resolve(req.result || null); };
-    req.onerror = () => { db.close(); reject(req.error); };
+    const tx = db.transaction(STORE, 'readonly');
+    const store = tx.objectStore(STORE);
+    const req = store.get(id);
+    const fileReq = store.get(id + PDF_FILE_SUFFIX);
+    tx.oncomplete = () => {
+      db.close();
+      const doc = req.result || null;
+      if (!doc || doc.type === 'corpus-ocr') return resolve(doc);
+      if (doc.fileBytes?.byteLength) {
+        doc._pdfBytesStored = false; // legacy record; migrate lazily on its next write
+        return resolve(doc);
+      }
+      const file = fileReq.result;
+      if (file?.bytes?.byteLength) {
+        doc.fileBytes = file.bytes;
+        doc._pdfBytesStored = true;
+      }
+      resolve(doc);
+    };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('Lecture locale annulée.')); };
   });
 }
 
@@ -193,6 +225,55 @@ async function loadPdfJs() {
     });
   }
   return pdfjsPromise;
+}
+
+async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
+  const todo = doc.pages.map((page, index) =>
+    page.status === 'pending' || page.extractionError ? index + 1 : null
+  ).filter(Boolean);
+  const processedBefore = doc.pages.filter(page => page.status !== 'pending').length;
+  for (let index = 0; index < todo.length; index++) {
+    const pageNo = todo[index];
+    let page = null;
+    let extractionError = null;
+    let text = '';
+    try {
+      page = await pdf.getPage(pageNo);
+      const content = await page.getTextContent();
+      text = extractPageText(content.items || []);
+    } catch (error) {
+      extractionError = String(error?.message || error || 'Erreur inconnue').slice(0, 240);
+    } finally {
+      page?.cleanup?.();
+    }
+    if (extractionError) {
+      doc.pages[pageNo - 1] = {
+        page: pageNo, text: '', source: 'none', status: 'error',
+        error: extractionError, extractionError, confidence: null, correction: null
+      };
+    } else {
+      doc.pages[pageNo - 1] = { page: pageNo, ...classifyExtractedPage(text), confidence: null, correction: null, extractionError: null };
+    }
+    doc.extractionProgress = Math.min(1, (processedBefore + index + 1) / Math.max(doc.pageCount, 1));
+    doc.extractionErrors = doc.pages.filter(item => item.extractionError).map(item => ({ page: item.page, message: item.extractionError }));
+    doc.importStatus = 'extracting';
+    doc.updatedAt = new Date().toISOString();
+    // Durable checkpoint after each page; file bytes are stored separately and not rewritten.
+    await putDoc(doc);
+    onProgress({
+      percent: Math.round(doc.extractionProgress * 100),
+      message: extractionError
+        ? 'Extraction échouée · page ' + pageNo + '/' + doc.pageCount + ' (import poursuivi)'
+        : 'Extraction du texte · page ' + pageNo + '/' + doc.pageCount
+    });
+  }
+  doc.importStatus = doc.extractionErrors.length ? 'complete-with-errors' : 'complete';
+  doc.importError = null;
+  doc.importCompletedAt = new Date().toISOString();
+  doc.updatedAt = doc.importCompletedAt;
+  await putDoc(doc);
+  onProgress({ percent: 100, message: doc.extractionErrors.length ? 'Extraction terminée avec des erreurs de page; vous pouvez relancer les pages en échec.' : 'Document sauvegardé localement.' });
+  return doc;
 }
 
 export async function importPdfDocument(file, onProgress = () => {}) {
@@ -214,43 +295,47 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   }
   const pdfjs = await loadPdfJs();
   const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
-  const pages = [];
+  const doc = {
+    id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
+    name: file.name.replace(/\.pdf$/i, ''), fileName: file.name,
+    mime: file.type || 'application/pdf', size: file.size, pageCount: pdf.numPages,
+    pages: Array.from({ length: pdf.numPages }, (_, index) => ({ page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null })),
+    createdAt: new Date().toISOString(), fileBytes: bytes,
+    importStatus: 'extracting', extractionProgress: 0, extractionErrors: [], importError: null
+  };
   try {
-    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
-      let page = null;
-      let extractionError = null;
-      let text = '';
-      try {
-        page = await pdf.getPage(pageNo);
-        const content = await page.getTextContent();
-        text = extractPageText(content.items || []);
-      } catch (error) {
-        extractionError = String(error?.message || error || 'Erreur inconnue').slice(0, 240);
-      } finally {
-        page?.cleanup?.();
-      }
-      if (extractionError) {
-        // A single damaged page must not abort the whole document import.
-        pages.push({ page: pageNo, text: '', source: 'none', status: 'error', error: extractionError, confidence: null, correction: null });
-      } else {
-        pages.push({ page: pageNo, ...classifyExtractedPage(text), confidence: null, correction: null });
-      }
-      onProgress({
-        percent: Math.round(pageNo / pdf.numPages * 100),
-        message: extractionError
-          ? 'Extraction échouée · page ' + pageNo + '/' + pdf.numPages + ' (import poursuivi)'
-          : 'Extraction du texte · page ' + pageNo + '/' + pdf.numPages
-      });
-    }
-    const doc = {
-      id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
-      name: file.name.replace(/\.pdf$/i, ''), fileName: file.name,
-      mime: file.type || 'application/pdf', size: file.size, pageCount: pdf.numPages,
-      pages, createdAt: new Date().toISOString(), fileBytes: bytes
-    };
+    await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.
+    return await extractPdfTextPages(doc, pdf, onProgress);
+  } catch (error) {
+    doc.importStatus = 'interrupted';
+    doc.importError = String(error?.message || error || 'Import interrompu').slice(0, 240);
+    doc.updatedAt = new Date().toISOString();
+    try { await putDoc(doc); } catch {}
+    if (error && typeof error === 'object') error.documentId = doc.id;
+    throw error;
+  } finally {
+    pdf.destroy?.();
+  }
+}
+
+export async function resumePdfTextExtraction(id, onProgress = () => {}) {
+  const doc = await getDocument(id);
+  if (!doc?.fileBytes?.byteLength) throw new Error('PDF incomplet ou fichier original absent du stockage local.');
+  const pdfjs = await loadPdfJs();
+  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(doc.fileBytes) }).promise;
+  try {
+    doc.importStatus = 'extracting';
+    doc.importError = null;
+    doc.updatedAt = new Date().toISOString();
     await putDoc(doc);
-    onProgress({ percent: 100, message: 'Document sauvegardé localement.' });
-    return doc;
+    return await extractPdfTextPages(doc, pdf, onProgress);
+  } catch (error) {
+    doc.importStatus = 'interrupted';
+    doc.importError = String(error?.message || error || 'Reprise interrompue').slice(0, 240);
+    doc.updatedAt = new Date().toISOString();
+    try { await putDoc(doc); } catch {}
+    if (error && typeof error === 'object') error.documentId = doc.id;
+    throw error;
   } finally {
     pdf.destroy?.();
   }
