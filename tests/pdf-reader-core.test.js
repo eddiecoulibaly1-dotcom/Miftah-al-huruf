@@ -31,6 +31,33 @@ test('OCR confidence is normalized to a bounded percentage and unknown remains n
 });
 test('unknown OCR confidence requires manual verification without assuming zero',()=>{const result=assessOCRQuality('Texte reconnu assez long pour la lecture et la vérification',null);assert.equal(result.confidence,null);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR indisponible'));assert.ok(!result.flags.includes('confiance OCR basse'))});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة',95).needsReview,false)});
+
+test('Arabic Extended-A letters are counted for OCR quality and RTL direction',()=>{
+ const extendedArabic=String.fromCodePoint(...Array.from({length:20},(_,index)=>0x08A0+index));
+ const result=assessOCRQuality(extendedArabic,95);
+ assert.equal(result.arabic,20);
+ assert.equal(result.latin,0);
+ assert.equal(result.letterRatio,1);
+ assert.equal(result.needsReview,false,'valid Arabic extension letters must not be treated as OCR noise');
+ assert.equal(detectTextDirection(extendedArabic),'rtl');
+});
+
+test('French and mixed Arabic-French OCR are not falsely flagged for script coverage',()=>{
+ const french='Texte français reconnu correctement, avec accents et une phrase suffisamment longue.';
+ const frenchQuality=assessOCRQuality(french,96);
+ assert.equal(frenchQuality.needsReview,false);
+ assert.ok(!frenchQuality.flags.includes('faible présence de scripts linguistiques attendus'));
+ const mixed='بسم الله الرحمن الرحيم الحمد لله — texte français reconnu correctement.';
+ const mixedQuality=assessOCRQuality(mixed,95);
+ assert.equal(mixedQuality.needsReview,false);
+ assert.equal(detectTextDirection(mixed),'rtl');
+});
+
+test('OCR noise metric counts Arabic and Persian digit forms',()=>{
+ const quality=assessOCRQuality('12345 ١٢٣٤٥ ۱۲۳۴۵',20);
+ assert.equal(quality.digits,15);
+ assert.ok(quality.flags.includes('beaucoup de chiffres parasites'));
+});
 test('search preview centers a distant Arabic hit and preserves emoji code points', () => {
   const before = 'بداية ' + '😀'.repeat(40) + ' نص قبل '.repeat(30);
   const hit = 'مِفْتَاح';
