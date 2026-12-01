@@ -44,11 +44,17 @@
 4. `data/ocr-index.json` : Bourdah 78 image-only (OCR faible), Bourdah 87 image-only (cover), Barhout 1 transcription manuelle limitée aux éléments de couverture.
 5. `tests/ocr-index.test.js` : tests des deux pages image-only et de la transcription manuelle/provenance/hash.
 
-## CI
+## CI finale — Run 389
 
-- Run 382 / 46554805803 sur le head de workflow/scripts/doc avant les dernières modifications d’index/tests : Quality `check`, lint, typecheck, **85/85 tests JS** PASS; OCR multi-corpus/helper/candidates/upload PASS; Android Debug build, archive/hash/artifact PASS.
-- Les dernières modifications index/tests ont déclenché une validation final-head distincte; ne pas déclarer son résultat avant la fin des jobs.
-- Tests locaux non exécutés (repo distant via GitHub connector, pas de checkout local). Tests CI sont la source de validation.
+- Commit validé : `5d85c08d252d3b9e9f5d4bfaa413cb3e7595163a`.
+- Quality : check, lint, typecheck, **87/87 tests JavaScript** — PASS.
+- OCR : validation helper/workflow, candidats Bourdah 78 + Barhout 1, sources uploadées — PASS.
+- Android : `assembleDebug`, ZIP APK, SHA-256, artifact upload — PASS.
+- APK Debug : 29 542 752 octets; SHA-256 `ae63b6dfc87374ac35dd603a0ca95150d1e31adad119909fc02ee0d3626715ae`.
+- APK ZIP artifact : 28 485 135 octets; digest `sha256:f9468095b2ee477d12dc875b3c37ac1908eeca49cf4e27715c487ec54dc1c9bd`.
+- OCR artifact : 126 682 octets; digest `sha256:a13779c6c71d62069d4c4532465fd81986bcdfd41edce0d5d887c63050b7e07`.
+- APK artifact téléchargé/extrait : archive valide; hash du binaire identique au `.sha256`. Index embarqué : 187 entrées, 184 avec texte; pages 78/87/Idrīsiyya66 image-only; Barhout1 transcription manuelle de couverture et hash de texte validé.
+- Tests locaux non exécutés (repo distant via GitHub connector, pas de checkout local); CI GitHub est la source de validation.
 
 ## Gouvernance
 
