@@ -97,7 +97,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("assets/${book}/${image_page}.jpg", workflow)
         self.assertIn("--language \"${language}\"", workflow)
         self.assertIn("OCR_SOURCE_PATHS", workflow)
-        generation = workflow.index("Generate candidates")
+        generation = workflow.index("Validate target(s), generate candidates")
         upload = workflow.index("Upload OCR candidates and source images")
         self.assertLess(generation, upload)
         self.assertIn("ocr-candidates/*.json", workflow)
