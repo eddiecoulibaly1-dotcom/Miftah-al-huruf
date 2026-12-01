@@ -282,6 +282,7 @@ export function projectStoredPdfPage(page = {}) {
     originalConfidence: page.originalConfidence ?? null,
     originalDirection: page.originalDirection ?? null,
     error: page.error ?? null,
+    extractionError: page.extractionError ?? null,
     ocrError: page.ocrError ?? null,
     quality: page.quality ?? null,
     uncertainWords: Array.isArray(page.uncertainWords) ? page.uncertainWords.slice() : [],
