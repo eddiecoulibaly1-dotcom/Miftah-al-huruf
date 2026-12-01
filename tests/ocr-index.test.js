@@ -64,6 +64,28 @@ test('legacy Bourdah OCR pages disclose missing engine and confidence metadata',
   }
 });
 
+test('Idrissiyya OCR records missing extraction metadata are classified and low-confidence words require review',()=>{
+  const expectedPages=[6,7,9,32,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50,51];
+  const pages=index.filter(entry=>entry.book==='idrissiya'&&expectedPages.includes(entry.page));
+  assert.equal(pages.length,22);
+  assert.deepEqual(pages.map(entry=>entry.page),expectedPages);
+  for(const entry of pages){
+    assert.equal(entry.extraction,'ocr-indexed');
+    assert.equal(entry.language,'ara');
+    assert.equal(entry.direction,'rtl');
+    assert.equal(entry.verificationStatus,'non vérifié');
+    assert.ok(Number.isFinite(entry.confidence));
+    assert.ok(entry.source.includes('Tesseract'));
+  }
+  for(const pageNo of [6,7,9]){
+    const entry=pages.find(page=>page.page===pageNo);
+    assert.equal(entry.quality.needsReview,true);
+    assert.ok(entry.quality.flags.some(flag=>flag.includes('OCR automatique non vérifié')));
+    assert.ok(entry.quality.flags.some(flag=>flag.includes('sous 40%')));
+    assert.ok(entry.uncertainWords.length>0);
+  }
+});
+
 test('OCR index integrity hashes and rounded confidence metadata remain consistent', () => {
   let hashCoverage = 0;
   for (const entry of index) {
