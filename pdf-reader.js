@@ -231,7 +231,7 @@ async function loadPdfJs() {
 
 async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
   const todo = doc.pages.map((page, index) =>
-    page.status === 'pending' || page.extractionError ? index + 1 : null
+    page.status === 'pending' || page.status === 'error' || page.extractionError ? index + 1 : null
   ).filter(Boolean);
   const successfulBefore = doc.pages.filter(page => page.status !== 'pending' && !page.extractionError).length;
   for (let index = 0; index < todo.length; index++) {
@@ -305,15 +305,19 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     createdAt: new Date().toISOString(), fileBytes: bytes,
     importStatus: 'extracting', extractionProgress: 0, extractionErrors: [], importError: null
   };
+  let persisted = false;
   try {
     await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.
+    persisted = true;
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     doc.importStatus = 'interrupted';
     doc.importError = String(error?.message || error || 'Import interrompu').slice(0, 240);
     doc.updatedAt = new Date().toISOString();
-    try { await putDoc(doc); } catch {}
-    if (error && typeof error === 'object') error.documentId = doc.id;
+    if (persisted) {
+      try { await putDoc(doc); } catch {}
+      if (error && typeof error === 'object') error.documentId = doc.id;
+    }
     throw error;
   } finally {
     pdf.destroy?.();
