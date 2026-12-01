@@ -382,3 +382,14 @@ The development OCR candidate workflow can optionally generate supplementary col
 - La provenance n’altère ni le texte extrait ni les corrections enregistrées.
 
 - CI correction: the provenance helper now has an explicit JSDoc record type after TypeScript checkJs reported property access on an inferred `object`.
+
+
+### Cycle 57 — extraits de recherche centrés sur la correspondance (1 décembre 2026)
+
+- Audit du head de développement, de `main`, de la Draft PR #1, des workflows Quality/OCR et de l'artifact Android Debug. `main` reste `93cc96b9` et le head de développement était `8d8dc8b1` avant ce cycle.
+- Les résultats PDF affichaient toujours le début du texte (180 caractères) même lorsque le terme recherché apparaissait plus loin dans la page. L'extrait est désormais centré sur la première correspondance normalisée, avec contexte avant/après et ellipses si nécessaire.
+- Le mapping normalisé vers offsets de source utilise les points de code Unicode pour éviter les coupures de paires de substitution et inclure les termes arabes diacrités sans modifier le texte original.
+- Deux tests couvrent les correspondances éloignées, le contexte vers la fin d'une page, les diacritiques arabes, les emoji et la limite de 180 points de code.
+- Commits : `724a1228` (fonction) et `5e212d3c` (tests). Validation Quality/OCR/Android attendue sur le nouveau head.
+- Le build Android Debug précédent (`8d8dc8b1`) a réussi : artifact 28 500 246 octets, digest ZIP SHA-256 `16cc5638ffcdfa0e8acfd7f725c5e726dc3bf574718f68ad99a778538ba52230`. Il est expiré le 1 mars 2027. Les artifacts OCR précédents sont également disponibles.
+- Aucun corpus, PDF source, scan ou transcription religieuse/technique n'a été modifié. Pas de merge, déploiement Production, release/signature APK.
