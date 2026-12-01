@@ -64,7 +64,16 @@ export function detectTextDirection(value='') {
 }
 
 export function normalizeSearchText(value=''){return String(value).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ى]/g,'ي').replace(/[ة]/g,'ه').normalize('NFD').replace(/[\p{M}]/gu,'').replace(/[ı]/g,'i').toLocaleLowerCase();}
+/** Normalize OCR confidence to a finite percentage; unknown values stay unknown, not zero. */
+export function normalizeOCRConfidence(value) {
+  if (value == null || value === '' || typeof value === 'boolean') return null;
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return null;
+  return Math.round(Math.max(0, Math.min(100, numeric)) * 10) / 10;
+}
+
 export function assessOCRQuality(text='',confidence=null){
+  confidence = normalizeOCRConfidence(confidence);
   const value=String(text||'');
   const arabic=(value.match(/[\u0600-\u06FF]/g)||[]).length;
   const latin=(value.match(/[\p{Script=Latin}]/gu)||[]).length;
@@ -95,10 +104,9 @@ export function extractPageText(items=[]){let out='';for(const item of items){co
 export function extractUncertainWords(words = [], threshold = 55) {
   return (Array.isArray(words) ? words : []).map(word => {
     const text = String(word?.text || '').trim();
-    const rawConfidence = word?.confidence;
-    const confidence = rawConfidence == null || rawConfidence === '' ? NaN : Number(rawConfidence);
+    const confidence = normalizeOCRConfidence(word?.confidence);
     return { text, confidence };
-  }).filter(word => word.text && Number.isFinite(word.confidence) && word.confidence < threshold)
+  }).filter(word => word.text && word.confidence != null && word.confidence < threshold)
     .map(word => ({ text: word.text, confidence: Math.round(word.confidence * 10) / 10 }));
 }
 
