@@ -155,7 +155,9 @@ export function assessTextLayerQuality(text='') {
   return {needsReview:flags.length>0,flags,length:value.length,letterCount:letters,alphaRatio:Number(alphaRatio.toFixed(3))};
 }
 
-/** Human-readable source/status for PDF search results. Labels are diagnostic and never alter text. */
+/** Human-readable source/status for PDF search results. Labels are diagnostic and never alter text.
+ * @param {Record<string, any>} page
+ */
 export function getPdfPageProvenance(page = {}) {
   const record = page && typeof page === 'object' && !Array.isArray(page) ? page : {};
   const hasText = typeof record.text === 'string' && record.text.trim().length > 0;

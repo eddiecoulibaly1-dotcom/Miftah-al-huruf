@@ -380,3 +380,5 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Les libellés sont accessibles dans le nom du bouton de résultat et le passage arabe/français conserve sa direction de texte.
 - Tests de régression ajoutés pour les sources natives, faibles, OCR, corrections et erreurs, ainsi que l’intégration des résultats dans l’interface.
 - La provenance n’altère ni le texte extrait ni les corrections enregistrées.
+
+- CI correction: the provenance helper now has an explicit JSDoc record type after TypeScript checkJs reported property access on an inferred `object`.
