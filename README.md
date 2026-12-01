@@ -228,3 +228,5 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Import UI explains the limits and displays the actual failure reason rather than a generic PDF.js message.
 - Added regression tests for size boundaries, quota reserve, preflight-before-buffering, and UI/error messaging.
 - These guards are conservative mobile protections, not a guarantee against device-specific memory pressure. Physical Android/offline testing remains required.
+
+- The local PDF library now exposes a per-document delete action. It validates that the record is an imported PDF (binary + page metadata) and refuses corpus OCR records; this allows freeing local space without wiping the corpus OCR store.
