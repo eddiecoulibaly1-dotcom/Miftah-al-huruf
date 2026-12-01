@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -672,6 +672,7 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
     const previous = doc.pages[pageNo - 1] || {};
     const updated = mergeOCRPageResult(previous, {
       text, confidence, direction: detectTextDirection(text),
+      lastOcrAttemptAt: new Date().toISOString(),
       quality: assessOCRQuality(text, confidence),
       uncertainWords: extractUncertainWords(result?.data?.words)
     });
@@ -777,4 +778,4 @@ export async function savePageOCRFailure(id, pageNo, error) {
 export function searchDocument(doc, query) {
   return searchPages(doc?.pages || [], query);
 }
-export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult };
+export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets };
