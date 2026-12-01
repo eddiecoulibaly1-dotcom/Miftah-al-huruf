@@ -54,3 +54,11 @@ test('PDF search previews use detected text direction and controls have accessib
   assert.ok(app.includes('role="document" aria-label="Transcription de la page '));
   assert.ok(app.includes("r.direction==='rtl'?'rtl':r.direction==='ltr'?'ltr':'auto'"));
 });
+
+test('batch PDF OCR uses resumable ordered targets and explains empty OCR results',()=>{
+  assert.match(app,/mod\\.getPdfOCRBatchTargets\\(state\\.pdfDocMeta\\.pages\\)/);
+  assert.match(app,/const failures=\\[\\],emptyResults=\\[\\]/);
+  assert.match(app,/if\\(!String\\(p\\?\\.text\\|\\|''\\)\\.trim\\(\\)\\)emptyResults\\.push\\(pageNo\\)/);
+  assert.match(app,/ne seront pas relancées automatiquement/);
+  assert.match(app,/OCR pages à traiter/);
+});
