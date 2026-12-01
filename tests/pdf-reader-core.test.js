@@ -1,5 +1,19 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES} from '../pdf-reader-core.js';
+test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
+ assert.equal(preflightPdfImport(0).code,'invalid-size');
+ assert.equal(preflightPdfImport(NaN).code,'invalid-size');
+ assert.equal(preflightPdfImport(MAX_PDF_IMPORT_BYTES+1).code,'size-limit');
+ assert.equal(preflightPdfImport(MAX_PDF_IMPORT_BYTES+1).ok,false);
+});
+test('mobile PDF import preflight requires a storage reserve when quota is known',()=>{
+ const fileSize=5*1024*1024;
+ const required=fileSize+PDF_IMPORT_STORAGE_RESERVE_BYTES;
+ assert.equal(preflightPdfImport(fileSize,{quota:100*1024*1024,usage:100*1024*1024-required+1}).code,'storage-low');
+ assert.equal(preflightPdfImport(fileSize,{quota:100*1024*1024,usage:100*1024*1024-required}).ok,true);
+ assert.equal(preflightPdfImport(fileSize,null).ok,true,'unknown quota is allowed but the mobile size cap remains');
+ assert.equal(preflightPdfImport(fileSize,{quota:10,usage:20}).ok,true,'invalid estimate is ignored rather than blocking');
+});
 test('extraction joins items while respecting line breaks',()=>{assert.equal(extractPageText([{str:'بسم',hasEOL:false},{str:'الله',hasEOL:true},{str:'الرحمن',hasEOL:true}]),'بسم الله\nالرحمن')});
 test('search normalizes Arabic diacritics and alef variants',()=>{assert.deepEqual(searchPages([{page:1,text:'إِنَّ اللهَ'}],'ان الله').map(x=>x.page),[1]);assert.equal(normalizeSearchText('ى ة'),'ي ه')});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة').needsReview,false)});
