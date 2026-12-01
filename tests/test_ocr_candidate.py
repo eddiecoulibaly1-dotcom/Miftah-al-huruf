@@ -1,6 +1,6 @@
 import unittest
 import hashlib
-from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS
+from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS, OCR_LANGUAGES
 from PIL import Image
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -114,6 +114,15 @@ class OCRCandidateTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_book_page("bourda", 0)
 
+    def test_french_arabic_ocr_language_is_available_in_candidate_tooling(self):
+        self.assertIn("ara+fra", OCR_LANGUAGES)
+        candidate = build_candidate(
+            "نص فرنسي/arabe", "autocontrast", 6,
+            [{"text": "نص", "confidence": 91}], 0.065, 0, "ara+fra"
+        )
+        self.assertEqual(candidate["language"], "ara+fra")
+        self.assertTrue(candidate["needsHumanReview"])
+
     def test_candidate_metadata_preserves_mixed_language_setting(self):
         candidate = build_candidate("الله", "autocontrast", 6, [{"text": "الله", "confidence": 90}], 0, 0, "ara+eng")
         self.assertEqual(candidate["language"], "ara+eng")
@@ -130,9 +139,11 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("github.event.inputs.book || 'idrissiya'", workflow)
         self.assertIn("github.event.inputs.page || '41'", workflow)
         self.assertIn("language:", workflow)
-        self.assertIn("options: [ara, ara+eng]", workflow)
+        self.assertIn("default: 'ara+fra'", workflow)
+        self.assertIn("options: [ara, ara+eng, ara+fra]", workflow)
         self.assertIn("tesseract-ocr-eng", workflow)
-        self.assertIn('targets=("idrissiya:41:ara:plain" "bourda:78:ara:color" "barhout:1:ara+eng:plain")', workflow)
+        self.assertIn("tesseract-ocr-fra", workflow)
+        self.assertIn('targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain")', workflow)
         self.assertIn("color_variants:", workflow)
         self.assertIn("color_crop_left:", workflow)
         self.assertIn("--color-variants", workflow)
