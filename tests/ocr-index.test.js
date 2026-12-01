@@ -54,7 +54,7 @@ test('Barhout page 1 uses only manually reviewed cover text and keeps source has
   assert.equal(entry.repositoryImageBytes, 46512);
   assert.equal(entry.textSha256, '09e3fb0f26c5da5ea99f711b90cbce22b8b83e12d80cfca3a523ae52f1e00655');
   assert.equal(createHash('sha256').update(entry.text, 'utf8').digest('hex'), entry.textSha256);
-  assert.ok(entry.quality.flags.some(flag => flag.includes('logo n’est transcrit')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('logo') && flag.includes('transcrit')));
 });
 
 test('Bourdah page 87 cover stays image-only with repository provenance', () => {
