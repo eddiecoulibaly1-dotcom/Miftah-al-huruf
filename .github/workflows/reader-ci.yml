@@ -10,13 +10,13 @@ on:
       book:
         description: 'Book corpus to OCR'
         required: true
-        default: 'bourda'
+        default: 'idrissiya'
         type: choice
         options: [bourda, idrissiya, barhout]
       page:
         description: 'Page number (range depends on selected book)'
         required: true
-        default: '78'
+        default: '41'
         type: string
       language:
         description: 'Tesseract language model(s)'
@@ -54,8 +54,8 @@ jobs:
   ocr-validation:
     runs-on: ubuntu-24.04
     env:
-      OCR_BOOK: ${{ github.event.inputs.book || 'bourda' }}
-      OCR_PAGE: ${{ github.event.inputs.page || '78' }}
+      OCR_BOOK: ${{ github.event.inputs.book || 'idrissiya' }}
+      OCR_PAGE: ${{ github.event.inputs.page || '41' }}
       OCR_LANGUAGE: ${{ github.event.inputs.language || 'ara' }}
       OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
       OCR_COLOR_VARIANTS: ${{ github.event.inputs.color_variants || 'false' }}
@@ -77,7 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            targets=("bourda:78:ara:color" "barhout:1:ara+eng:plain")
+            targets=("idrissiya:41:ara:plain" "bourda:78:ara:color" "barhout:1:ara+eng:plain")
           else
             targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}:${OCR_COLOR_VARIANTS}")
           fi
