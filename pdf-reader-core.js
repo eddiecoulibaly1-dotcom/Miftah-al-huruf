@@ -162,6 +162,25 @@ export function classifyExtractedPage(text='') {
   return {text:value,source:value?'pdf-text':'none',status:value.length>=20&&!quality.needsReview?'text':'scanned',direction:detectTextDirection(value),quality};
 }
 
+/**
+ * Return the 1-based pages that still need a batch OCR pass.
+ * A successful empty OCR result is not retried forever; failed attempts remain retryable.
+ * Page order is preserved and manual-only pages are never overwritten by a batch.
+ */
+export function getPdfOCRBatchTargets(pages = []) {
+  if (!Array.isArray(pages)) return [];
+  const targets = [];
+  pages.forEach((page, index) => {
+    const record = page && typeof page === 'object' ? page : {};
+    if (record.source === 'manual') return;
+    const failed = Boolean(record.ocrError) || record.status === 'error';
+    const notYetRecognized = record.status === 'scanned' ||
+      (record.status === 'empty' && !record.lastOcrAttemptAt);
+    if (failed || notYetRecognized) targets.push(index + 1);
+  });
+  return targets;
+}
+
 
 
 /** Merge a new OCR result without discarding the original PDF layer or a saved manual correction. */
@@ -179,6 +198,7 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
     correction, correctionBaseText,
     correctionNeedsReview: hasCorrection && correctionBaseText !== text,
     correctionUpdatedAt: hasCorrection ? previous.correctionUpdatedAt ?? null : null,
+    lastOcrAttemptAt: typeof result.lastOcrAttemptAt === 'string' ? result.lastOcrAttemptAt : previous.lastOcrAttemptAt ?? null,
     ocrError: null,
     quality: result.quality ?? assessOCRQuality(text, confidence),
     uncertainWords: Array.isArray(result.uncertainWords) ? result.uncertainWords : [],
