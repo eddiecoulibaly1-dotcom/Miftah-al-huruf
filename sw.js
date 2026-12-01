@@ -1,8 +1,18 @@
-const CACHE='miftah-reader-1.1.4';
+const CACHE='miftah-reader-1.1.5';
 const OCR_CACHE='miftah-offline-ocr-v1';
-const CORE=['./','./index.html','./app.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/technical-text.txt','./assets/technique.pdf'];
+// The shell must be complete before activation; the large source PDF is opportunistic.
+const CORE_REQUIRED=['./','./index.html','./app.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/technical-text.txt'];
+const CORE_OPTIONAL=['./assets/technique.pdf'];
 const EXTERNAL_HOSTS=new Set(['cdn.jsdelivr.net','cdnjs.cloudflare.com','tessdata.projectnaptha.com']);
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  const required=await Promise.allSettled(CORE_REQUIRED.map(url=>cache.add(url)));
+  const failures=required.map((result,index)=>result.status==='rejected'?CORE_REQUIRED[index]:null).filter(Boolean);
+  if(failures.length)throw new Error('Service worker install failed: required offline shell assets unavailable: '+failures.join(', '));
+  const optional=await Promise.allSettled(CORE_OPTIONAL.map(url=>cache.add(url)));
+  optional.forEach((result,index)=>{if(result.status==='rejected')console.warn('Optional offline asset not cached; it can be fetched on demand:',CORE_OPTIONAL[index]);});
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&key!==OCR_CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;

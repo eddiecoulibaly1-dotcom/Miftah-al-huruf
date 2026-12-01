@@ -332,3 +332,12 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Added explicit `direction=ltr` and `confidence=null` metadata to the 33 Barhout pages extracted from the native PDF text layer. This is metadata normalization only: no OCR score is claimed and no native text was changed.
 - The manual cover transcription remains separately classified; the reader distinguishes it from native PDF extraction and OCR.
 - Regression test asserts the 33 native pages are Turkish/Latin, LTR, have no OCR confidence score, and retain non-empty native text.
+
+
+## Cycle 52 — Installation PWA résiliente (1 décembre 2026)
+
+- Le cache Service Worker distinguait auparavant un ensemble d'assets obligatoires via `cache.addAll`; le PDF technique de 12,9 Mo était inclus dans le même lot. Une erreur réseau ou de quota sur ce PDF pouvait empêcher l'installation complète du worker, même lorsque l'app et l'index OCR étaient disponibles.
+- L'installation cache maintenant séparément les assets essentiels du shell. Chaque asset requis est essayé, et toute défaillance empêche l'activation du nouveau worker (l'ancien reste en place). Le PDF technique est facultatif au pré-cache; son échec n'empêche pas l'installation et il pourra être récupéré à la demande.
+- Cache versionné `miftah-reader-1.1.5`. Le cache OCR `miftah-offline-ocr-v1` reste préservé lors de l'activation.
+- Tests de régression dédiés au scénario offline/quota pour le PDF optionnel et à l'échec d'un asset essentiel. Vérification CI requise après commit.
+- Aucun contenu du corpus ni PDF source n'a été modifié. Main, Production, merge et APK release restent intacts.
