@@ -565,7 +565,7 @@ test('Idrissiyya page 65 colophon OCR remains raw with source and integrity meta
   assert.equal(entry.quality.alternativeCandidates[0].wordCount, 83);
   assert.equal(entry.quality.alternativeCandidates[0].ocrTextSha256, '2beba40873fee04afd38470f3d3b0a0f8a43759c2a418b5fa4b45623a53a7fc3');
   assert.ok(entry.quality.flags.some(flag => flag.includes('dates et chiffres OCR suspects')));
-  assert.ok(entry.quality.flags.some(flag => flag.includes('omets la première ligne')));
+  assert.ok(entry.quality.flags.some(flag => flag.includes('PSM 11') && flag.includes('première ligne')));
 });
 
 test('page 65 uncertainty counts are consistent and page 66 remains image-only', () => {
