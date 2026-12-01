@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+const core = await readFile(new URL('../pdf-reader-core.js', import.meta.url), 'utf8');
+const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+
+test('PDF binary is persisted separately from extraction metadata to avoid rewriting it at every checkpoint', () => {
+  assert.match(reader, /const PDF_FILE_SUFFIX = '::pdf-file-bytes'/);
+  assert.match(reader, /type: 'pdf-file', bytes/);
+  assert.match(reader, /delete stored\.fileBytes/);
+  assert.match(reader, /doc\._pdfBytesStored = true/);
+  assert.match(reader, /store\.get\(id \+ PDF_FILE_SUFFIX\)/);
+  assert.match(reader, /tx\.objectStore\(STORE\)\.delete\(id \+ PDF_FILE_SUFFIX\)/);
+  assert.match(reader, /d\.type !== 'pdf-file'/);
+});
+
+test('PDF import saves the file and pending page records before extraction, then checkpoints every page', () => {
+  const start = reader.indexOf('export async function importPdfDocument');
+  const end = reader.indexOf('async function loadPdfPage', start);
+  assert.ok(start >= 0 && end > start);
+  const body = reader.slice(start, end);
+  const firstSave = body.indexOf('await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.');
+  const extract = body.indexOf('return await extractPdfTextPages(doc, pdf, onProgress)');
+  assert.ok(firstSave >= 0 && extract > firstSave, 'initial durable record precedes page extraction');
+  const helperStart = reader.indexOf('async function extractPdfTextPages');
+  const helperEnd = reader.indexOf('export async function importPdfDocument', helperStart);
+  const helper = reader.slice(helperStart, helperEnd);
+  assert.ok(helper.includes('await putDoc(doc)'), 'page result checkpoint is persisted');
+  assert.ok(helper.indexOf('await putDoc(doc)') < helper.indexOf('onProgress({'), 'page checkpoint occurs before reporting progress');
+  assert.match(helper, /page\.status === 'pending' \|\| page\.status === 'error' \|\| page\.extractionError/);
+  assert.match(helper, /complete-with-errors/);
+});
+
+test('interrupted PDF text extraction can resume and retries only pending or failed extraction pages', () => {
+  assert.match(reader, /export async function resumePdfTextExtraction\(id, onProgress = \(\) => \{\}\)/);
+  assert.match(reader, /doc\.importStatus = 'interrupted'/);
+  assert.match(reader, /doc\.importStatus = 'extracting'/);
+  assert.match(reader, /doc\.importError = null/);
+  assert.match(reader, /doc\.extractionProgress/);
+  assert.match(reader, /doc\.extractionErrors/);
+  assert.match(reader, /error\.documentId = doc\.id/);
+});
+
+test('reopened page summary exposes extraction failure detail without losing OCR failure metadata', () => {
+  const start = core.indexOf('export function projectStoredPdfPage');
+  const end = core.indexOf('/** Validates a cached/fetched offline asset', start);
+  assert.ok(start >= 0 && end > start);
+  const projection = core.slice(start, end);
+  assert.match(projection, /extractionError: page\.extractionError \?\? null/);
+  assert.match(projection, /error: page\.error \?\? null/);
+  assert.match(projection, /ocrError: page\.ocrError \?\? null/);
+});
+
+test('PDF library and reader provide a resume action for incomplete or failed text extraction', () => {
+  assert.match(app, /async function resumeImportedPdfExtraction\(id\)/);
+  assert.match(app, /resumePdfTextExtraction\(id/);
+  assert.match(app, /Reprendre \/ retenter/);
+  assert.match(app, /Reprendre extraction texte/);
+  assert.match(app, /Reprendre l’extraction sauvegardée/);
+  assert.match(app, /importStatus&&d\.importStatus!=='complete'/);
+});
