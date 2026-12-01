@@ -791,7 +791,28 @@
     "book": "bourda",
     "page": 87,
     "text": "",
-    "source": ""
+    "source": "Couverture arrière/illustration de La Bourdah; aucune page de contenu textuel à transcrire. Conserver l’image fidèle.",
+    "extraction": "image-only",
+    "language": null,
+    "direction": "rtl",
+    "verificationStatus": "image-only",
+    "confidence": null,
+    "sourceImageGitBlobSha": "3a55d6c4dfcd76989d35309e762b325eb9a8ad8f",
+    "repositoryImageBytes": 34444,
+    "repositoryImageDimensions": [
+      536,
+      758
+    ],
+    "quality": {
+      "needsReview": false,
+      "wordCount": 0,
+      "medianConfidence": null,
+      "lowConfidence55": 0,
+      "lowConfidence40": 0,
+      "flags": [
+        "Couverture/illustration décorative sans texte de contenu; OCR non nécessaire, image fidèle conservée."
+      ]
+    }
   },
   {
     "book": "idrissiya",
