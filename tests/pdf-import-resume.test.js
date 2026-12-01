@@ -94,6 +94,7 @@ test('PDF original is durably stored before PDF.js parsing; parse failures retai
   const save = body.indexOf('await putDoc(doc)');
   const parse = body.indexOf('await loadPdfJs()');
   assert.ok(save >= 0 && parse > save, 'original bytes are persisted before PDF parsing');
+  assert.ok(body.includes("name: file.name.replace(/\\.pdf$/i, '')"), 'PDF extension is stripped using a correctly escaped regex');
   assert.match(body, /importStatus: 'initializing'/);
   assert.match(body, /pageCount: 0/);
   assert.match(body, /importStatus = 'interrupted'/);
