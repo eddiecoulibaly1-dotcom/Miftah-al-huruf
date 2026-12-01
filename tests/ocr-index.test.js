@@ -19,6 +19,30 @@ test('OCR corpus inventory is complete and page records are unique', () => {
   assert.equal(new Set(keys).size, keys.length, 'book/page key duplicate');
 });
 
+test('OCR index integrity hashes and rounded confidence metadata remain consistent', () => {
+  let hashCoverage = 0;
+  for (const entry of index) {
+    const text = typeof entry.text === 'string' ? entry.text : '';
+    const textHash = entry.ocrTextSha256 || entry.textSha256;
+    if (textHash && text.length) {
+      hashCoverage += 1;
+      assert.equal(createHash('sha256').update(text, 'utf8').digest('hex'), textHash, `${entry.book} page ${entry.page} text hash`);
+    }
+    const words = Array.isArray(entry.uncertainWords) ? entry.uncertainWords : [];
+    assert.ok(words.every(word => typeof word.text === 'string' && Number.isFinite(word.confidence) && word.confidence >= 0 && word.confidence <= 100), `${entry.book} page ${entry.page} uncertainty tokens`);
+    for (const threshold of [55, 40]) {
+      const stored = entry.quality?.[`lowConfidence${threshold}`];
+      if (!Number.isFinite(stored)) continue;
+      const below = words.filter(word => word.confidence < threshold).length;
+      const roundedBoundary = words.filter(word => word.confidence === threshold).length;
+      // Token confidences are rounded in historical index records. A raw count
+      // can differ only by tokens rounded exactly onto the threshold.
+      assert.ok(below <= stored && stored <= below + roundedBoundary, `${entry.book} page ${entry.page} confidence <${threshold} count`);
+    }
+  }
+  assert.ok(hashCoverage >= 16, 'hash coverage for reviewed OCR/manual text records');
+});
+
 test('Bourdah page 78 remains image-only after low-quality color OCR review', () => {
   const entry = index.find(item => item.book === 'bourda' && item.page === 78);
   assert.ok(entry);
