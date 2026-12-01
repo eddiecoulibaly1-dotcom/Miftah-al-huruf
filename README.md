@@ -193,3 +193,15 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 - Hashes source PDF, rendu 180 DPI, image dépôt et texte OCR enregistrés/testés. Alternatives OCR 180 DPI et scan CI conservées en métadonnées. Le premier run Quality a révélé deux assertions obsolètes (page 63 supposait p.64 vide et les hashes source/rendu étaient recherchés dans le champ source au lieu des flags); elles ont été corrigées avant la validation finale.
 - Coverage recalculée: Bourdah 85/87; Idrīsiyya 63/66; Barhout 33/34; **181/187 (96,8%)**. 6 pages sans transcription: Bourdah 78/87; Idrīsiyya 41,65,66; Barhout 1.
 - Le workflow reader-ci cible désormais page 64 par défaut; un PR temporaire #8 a été ouvert pour validation OCR CI et APK, puis fermé sans merge. PR #1 reste Draft; main/Production non touchées.
+
+
+
+### Cycle 39 — Idrīsiyya page 65, colophon OCR et orientation
+
+- Audit du head précédent `9abfd02`: PR #1 Draft toujours ouverte, Run 356 complet PASS; main `93cc96b9ee65f8d6fcd57d9076ce34607fd9365b` inchangée.
+- Page 65 (page imprimée 54, colophon): candidate brute issue du rendu PDF haute résolution conservé dans le preflight Cycle 38 (180 DPI, 1283×1058; PDF SHA-256 `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`, rendu SHA-256 `78b9bd0684774e4a9ef0f4e8367b7bafc05506e49364a966d2dea67fdd292fb3`). Le PDF source n’a pas été rematérialisé dans ce cycle; le rendu preflight reste disponible.
+- OCR Tesseract 5.5.0 Arabic: Adaptive Gaussian 51/17, crop 0%, PSM 4. Candidate 83,1% moyenne, médiane 92%, 96 mots, 8 sous 55%, 6 sous 40%, 526 caractères. PSM 11 obtient 85,4% mais omet la première ligne et ne donne que 83 mots; PSM 4 choisi pour la couverture. Les chiffres/dates de colophon sont suspects, laissés bruts, aucune correction automatique.
+- Scan embarqué `assets/idrissiya/065.jpg`: 462×381, 16 078 octets, Git blob `513fde52ae1343f4ca313d3a6e302793051e9bd5`. Image paysage mais texte déjà horizontal: OCR CI force 0° pour page 65. Le pipeline Python et le workflow ajoutent un override rotation (auto/0/90/180/270) et un test de régression; les autres pages gardent l’orientation auto.
+- Hash OCR `b070d02e0e1a64292e717066f83ee9aa8aab1d3c3b95c484a131be70dcba874b`; candidate non vérifiée, comparez au scan avant citation.
+- Couverture recalculée: Bourdah 85/87, Idrīsiyya 64/66, Barhout 33/34; total **182/187 (97,3%)**. Pages sans texte: Bourdah 78/87; Idrīsiyya 41 et 66; Barhout 1. Page 66 reste couverture/image-only.
+- Workflow Reader CI cible page 65 par défaut; run PR valide Quality, OCR scan dépôt (rotation 0° page65), et Android Debug. CI du nouveau head à confirmer.

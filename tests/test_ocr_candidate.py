@@ -91,9 +91,6 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIsNone(summary["medianConfidence"])
         self.assertEqual(summary["uncertainWords"], [])
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_landscape_colophon_can_override_auto_rotation(self):
         with TemporaryDirectory() as tmp:
             image = Path(tmp) / "landscape.jpg"
@@ -105,3 +102,7 @@ if __name__ == "__main__":
             self.assertTrue(all(method.startswith("rotate-ccw-90-") for method, _, _ in auto_variants))
             self.assertTrue(all(not method.startswith("rotate-") for method, _, _ in fixed_variants))
             self.assertEqual(len(fixed_variants), 12)
+
+
+if __name__ == "__main__":
+    unittest.main()

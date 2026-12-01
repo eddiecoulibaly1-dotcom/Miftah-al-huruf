@@ -132,7 +132,8 @@ def main() -> None:
         parser.error("--upscale-crop-top must be in [0, 1)")
     if not args.image.is_file():
         raise SystemExit(f"Image source not found: {args.image}")
-    rotation_override = None if args.rotation_degrees == 'auto' else int(args.rotation_degrees)\n    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override)
+    rotation_override = None if args.rotation_degrees == 'auto' else int(args.rotation_degrees)
+    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
