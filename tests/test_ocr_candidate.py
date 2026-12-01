@@ -1,6 +1,6 @@
 import unittest
 import hashlib
-from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words
+from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS
 from PIL import Image
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -65,24 +65,42 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertTrue(all(method.startswith("rotate-ccw-90-") for method, _, _ in variants))
             self.assertEqual(len(digest), 64)
 
-    def test_reader_ci_targets_one_page_and_uploads_generated_candidate(self):
+    def test_book_page_validation_accepts_valid_pages_and_rejects_out_of_range(self):
+        self.assertEqual(BOOK_PAGE_COUNTS, {"bourda": 87, "idrissiya": 66, "barhout": 34})
+        for book, count in BOOK_PAGE_COUNTS.items():
+            validate_book_page(book, 1)
+            validate_book_page(book, count)
+            with self.assertRaises(ValueError):
+                validate_book_page(book, count + 1)
+        with self.assertRaises(ValueError):
+            validate_book_page("unknown", 1)
+        with self.assertRaises(ValueError):
+            validate_book_page("bourda", 0)
+
+    def test_candidate_metadata_preserves_mixed_language_setting(self):
+        candidate = build_candidate("الله", "autocontrast", 6, [{"text": "الله", "confidence": 90}], 0, 0, "ara+eng")
+        self.assertEqual(candidate["language"], "ara+eng")
+        self.assertEqual(candidate["direction"], "rtl")
+        self.assertTrue(candidate["needsHumanReview"])
+
+    def test_reader_ci_supports_all_books_and_reviews_remaining_pages(self):
         workflow = Path(".github/workflows/reader-ci.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
-        self.assertIn("inputs:", workflow)
-        self.assertIn("OCR_PAGE:", workflow)
-        self.assertIn("default: '66'", workflow)
-        self.assertIn("github.event.inputs.page || '66'", workflow)
-        self.assertIn('OCR_ROTATION_DEGREES', workflow)
-        self.assertIn('assets/idrissiya/${OCR_IMAGE_PAGE}.jpg', workflow)
-        self.assertIn('--rotation-degrees "$OCR_ROTATION_DEGREES"', workflow)
-        self.assertIn('[[ "$OCR_PAGE" == "65" && "$OCR_ROTATION" == "auto" ]]', workflow)
-        self.assertIn("OCR_PAGE must be an integer from 1 to 66", workflow)
-        generation = workflow.index("Generate Idrīsiyya OCR candidates")
-        upload = workflow.index("Upload Idrīsiyya OCR candidates and source")
+        self.assertIn("book:", workflow)
+        self.assertIn("options: [bourda, idrissiya, barhout]", workflow)
+        self.assertIn("default: '78'", workflow)
+        self.assertIn("github.event.inputs.page || '78'", workflow)
+        self.assertIn("language:", workflow)
+        self.assertIn("options: [ara, ara+eng]", workflow)
+        self.assertIn("tesseract-ocr-eng", workflow)
+        self.assertIn('targets=("bourda:78:ara" "bourda:87:ara" "barhout:1:ara+eng")', workflow)
+        self.assertIn("assets/${book}/${image_page}.jpg", workflow)
+        self.assertIn("--language \"${language}\"", workflow)
+        self.assertIn("OCR_SOURCE_PATHS", workflow)
+        generation = workflow.index("Generate candidates")
+        upload = workflow.index("Upload OCR candidates and source images")
         self.assertLess(generation, upload)
-        self.assertIn('ocr-candidates/idrissiya-${OCR_PAGE}-repository-scan.json', workflow)
-        self.assertIn("printf -v OCR_IMAGE_PAGE '%03d' \"$OCR_PAGE\"", workflow)
-        self.assertIn("assets/idrissiya/${{ env.OCR_IMAGE_PAGE }}.jpg", workflow)
+        self.assertIn("ocr-candidates/*.json", workflow)
 
     def test_empty_confidence_data_is_safe_and_does_not_invent_score(self):
         summary = summarize_words([{"text": "garbage", "confidence": -1}])
