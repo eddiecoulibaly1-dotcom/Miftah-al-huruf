@@ -12,7 +12,7 @@ Prototype mobile-first/offline reader for La Bourdah, Sirr Idrissiya, Barhout/Ce
 - PWA manifest/service worker.
 
 ## Android/APK
-This package is web/PWA source prepared for Capacitor. The development CI builds a **Debug APK artifact** on pull-request validation and verifies the archive plus SHA-256. This is a test build only; no release signing, publication, or production deployment is performed.
+This package is web/PWA source prepared for Capacitor. The development-branch push workflow builds and verifies a **Debug APK artifact** (archive plus SHA-256); pull-request validation runs quality/OCR checks, and a manual workflow dispatch can also request a Debug build. This is a test build only; no release signing, publication, or production deployment is performed.
 
 Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.pdf` est présent comme PDF. Les trois corpus principaux sont embarqués sous forme d’images de pages; leur index OCR contient 85/87 pages de La Bourdah, 31/66 pages des Noms Idrīsiyya et 0/34 pages de Barhout. Les 71 pages sans texte OCR sont signalées comme nécessitant une transcription/OCR.
 

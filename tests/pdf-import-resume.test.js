@@ -42,9 +42,9 @@ test('PDF import saves the original before parsing and atomically checkpoints ea
 
 test('interrupted PDF text extraction can resume and retries only pending or failed extraction pages', () => {
   assert.match(reader, /export async function resumePdfTextExtraction\(id, onProgress = \(\) => \{\}\)/);
-  assert.match(reader, /doc\.importStatus = 'interrupted'/);
-  assert.match(reader, /doc\.importStatus = 'extracting'/);
-  assert.match(reader, /doc\.importError = null/);
+  assert.match(reader, /importStatus: 'interrupted'/);
+  assert.match(reader, /current\.importStatus = 'extracting'/);
+  assert.match(reader, /current\.importError = null/);
   assert.match(reader, /doc\.extractionProgress/);
   assert.match(reader, /doc\.extractionErrors/);
   assert.match(reader, /error\.documentId = doc\.id/);
@@ -107,7 +107,7 @@ test('PDF original is durably stored before PDF.js parsing; parse failures retai
   assert.ok(body.includes("name: file.name.replace(/\\.pdf$/i, '')"), 'PDF extension is stripped using a correctly escaped regex');
   assert.match(body, /importStatus: 'initializing'/);
   assert.match(body, /pageCount: 0/);
-  assert.match(body, /importStatus = 'interrupted'/);
+  assert.match(body, /importStatus: 'interrupted'/);
   assert.match(body, /error\.documentId = doc\.id/);
 });
 
@@ -121,7 +121,7 @@ test('resume catches PDF parse errors and saves recovery metadata without replac
   assert.match(body, /importError: String/);
   assert.match(body, /await updatePdfDocumentAtomically\(doc\.id/);
   assert.match(body, /pdf\?\.destroy\?\.\(\)/);
-});;
+});
 
 test('zero extraction progress is displayed as zero, not coerced to complete', () => {
   assert.match(reader, /importProgress: Number\.isFinite\(Number\(d\.extractionProgress\)\) \? Number\(d\.extractionProgress\) : 1/);

@@ -170,8 +170,8 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
  * A new OCR result may refresh its raw text, but keeps the latest correction for review.
  */
 export function mergePdfPageCheckpoint(currentPage = {}, incomingPage = {}) {
-  const current = isPlainRecord(currentPage) ? currentPage : {};
-  const incoming = isPlainRecord(incomingPage) ? incomingPage : {};
+  const current = /** @type {Record<string, any>} */ (isPlainRecord(currentPage) ? currentPage : {});
+  const incoming = /** @type {Record<string, any>} */ (isPlainRecord(incomingPage) ? incomingPage : {});
   if (!Object.keys(current).length) return { ...incoming };
   if (incoming.source === 'ocr') return mergeOCRPageResult(current, incoming);
   if (current.source === 'manual' || current.correction != null || current.source === 'ocr') return { ...current };
