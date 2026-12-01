@@ -23,6 +23,18 @@ test('search normalizes Persian keyboard yeh and keheh for Arabic lookup without
  assert.deepEqual(searchPages([{page:15,text:'هذا كي نص عربي'}],'کِی').map(page=>page.page),[15]);
  assert.equal(source,'هذا کِی نصٌّ عربي','lookup normalization must not rewrite the original transcription');
 });
+
+test('search expands Arabic presentation-form ligatures for lookup without changing the source',()=>{
+ const allahLigature='\uFDF2';
+ const lamAlefLigature='\uFEFB';
+ const source='ذكر '+allahLigature+' ثم '+lamAlefLigature+' نص عربي';
+ assert.equal(normalizeSearchText(allahLigature),'الله');
+ assert.equal(normalizeSearchText(lamAlefLigature),'لا');
+ const result=searchPages([{page:16,text:source}], 'الله لا');
+ assert.deepEqual(result.map(page=>page.page),[16]);
+ assert.equal(result[0].direction,'rtl');
+ assert.equal(source,'ذكر '+allahLigature+' ثم '+lamAlefLigature+' نص عربي','search compatibility normalization must not rewrite stored OCR');
+});
 test('OCR confidence is normalized to a bounded percentage and unknown remains null',()=>{
  assert.equal(normalizeOCRConfidence(86.26),86.3);
  assert.equal(normalizeOCRConfidence('54.5'),54.5);
