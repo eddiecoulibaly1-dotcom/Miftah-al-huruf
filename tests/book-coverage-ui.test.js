@@ -19,7 +19,7 @@ function extractFunction(source,name){
       else if(ch===quote)quote=null;
       continue;
     }
-    if(ch==='\\''||ch==='"')quote=ch;
+    if(ch==="'"||ch==='"')quote=ch;
     else if(ch==='{')depth++;
     else if(ch==='}'){
       depth--;
