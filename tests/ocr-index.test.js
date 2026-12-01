@@ -589,7 +589,7 @@ test('page 65 uncertainty counts are consistent and page 66 stays image-only aft
   assert.equal(cover.quality.wordCount, 4);
   assert.equal(cover.quality.lowConfidence55, 3);
   assert.equal(cover.quality.lowConfidence40, 3);
-  assert.ok(cover.source.includes('aucun texte OCR indexé'));
+  assert.ok(cover.source.includes('Aucun texte OCR indexé'));
   assert.ok(cover.quality.flags.some(flag => flag.includes('aucun candidat complet exploitable')));
   assert.equal(cover.sourceImageSha256, 'bd9ad64a17dc23c49c8a792b47cf6c420fedd19e7898887884b7cc8a270539f7');
   assert.equal(cover.repositoryImageGitBlobSha, '56cc0a9d462624b6b4932ed39f470db7f2686efa');
