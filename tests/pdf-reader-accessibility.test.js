@@ -36,5 +36,6 @@ test('OCR pages with missing confidence visibly require source comparison in bot
   assert.match(app,/confiance indisponible · à vérifier/);
   assert.match(app,/Score de confiance indisponible : vérification manuelle requise/);
   assert.match(app,/Confiance OCR indisponible : comparez la transcription à l’image originale/);
+  assert.match(app,/txt&&\(localOCR\|\|meta\?\.extraction!==\'pdf-text-layer\'\)&&confidence==null/);
   assert.match(app,/p\.quality\?\.flags\?\.length/);
 });
