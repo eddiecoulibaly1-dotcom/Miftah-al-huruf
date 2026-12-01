@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -776,6 +776,10 @@ export async function savePageOCRFailure(id, pageNo, error) {
 }
 
 export function searchDocument(doc, query) {
-  return searchPages(doc?.pages || [], query);
+  const pages = Array.isArray(doc?.pages) ? doc.pages : [];
+  return searchPages(pages, query).map(result => {
+    const page = pages.find((record, index) => (record?.page ?? index + 1) === result.page) || {};
+    return { ...result, provenance: getPdfPageProvenance(page) };
+  });
 }
 export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets };

@@ -371,3 +371,12 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Les résultats de recherche exposent leur direction dominante et les aperçus arabes sont rendus avec `dir=rtl`; les aperçus sont tronqués par points de code pour éviter de couper une paire de substitution Unicode.
 - Ajout de libellés accessibles au champ de recherche PDF, à l'éditeur de correction et à la zone de transcription.
 - Validation CI du nouveau head requise après push. Aucun changement au corpus, aux images ou aux PDF source. Main, Production, fusion et release restent interdits.
+
+
+## Cycle 56 — provenance affichée dans les résultats de recherche
+
+- Les résultats de recherche des PDF importés indiquent maintenant l’origine de la page : couche PDF native, couche textuelle faible, OCR avec score ou confiance inconnue, correction manuelle, ou erreur d’extraction.
+- Les résultats OCR restent explicitement marqués « à vérifier »; les corrections dont la base OCR a changé portent un avertissement.
+- Les libellés sont accessibles dans le nom du bouton de résultat et le passage arabe/français conserve sa direction de texte.
+- Tests de régression ajoutés pour les sources natives, faibles, OCR, corrections et erreurs, ainsi que l’intégration des résultats dans l’interface.
+- La provenance n’altère ni le texte extrait ni les corrections enregistrées.

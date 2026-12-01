@@ -155,6 +155,64 @@ export function assessTextLayerQuality(text='') {
   return {needsReview:flags.length>0,flags,length:value.length,letterCount:letters,alphaRatio:Number(alphaRatio.toFixed(3))};
 }
 
+/** Human-readable source/status for PDF search results. Labels are diagnostic and never alter text. */
+export function getPdfPageProvenance(page = {}) {
+  const record = page && typeof page === 'object' && !Array.isArray(page) ? page : {};
+  const hasText = typeof record.text === 'string' && record.text.trim().length > 0;
+  if (record.correction != null) {
+    const needsReview = Boolean(record.correctionNeedsReview);
+    return {
+      kind: 'manual-correction',
+      label: needsReview ? 'Correction manuelle · base à vérifier' : 'Correction manuelle',
+      needsReview
+    };
+  }
+  if (record.status === 'error' || record.extractionError) {
+    return {
+      kind: 'error',
+      label: hasText ? 'Extraction en échec · texte conservé' : 'Extraction en échec · OCR possible',
+      needsReview: true
+    };
+  }
+  if (record.ocrError) {
+    return {
+      kind: 'ocr-error',
+      label: hasText ? 'OCR en échec · texte conservé' : 'OCR en échec · réessayer',
+      needsReview: true
+    };
+  }
+  if (record.source === 'ocr') {
+    const confidence = normalizeOCRConfidence(record.confidence);
+    return {
+      kind: 'ocr',
+      confidence,
+      label: confidence == null ? 'OCR · confiance inconnue · à vérifier' : 'OCR · ' + confidence + '% · à vérifier',
+      needsReview: true
+    };
+  }
+  if (record.source === 'pdf-text') {
+    const quality = record.quality && typeof record.quality.needsReview === 'boolean'
+      ? record.quality
+      : assessTextLayerQuality(record.text);
+    const needsReview = Boolean(quality.needsReview || record.status === 'scanned');
+    return {
+      kind: 'pdf-text',
+      label: needsReview ? 'Couche PDF faible · OCR conseillé' : 'Texte natif PDF',
+      needsReview
+    };
+  }
+  if (record.source === 'manual') {
+    return { kind: 'manual', label: 'Transcription manuelle', needsReview: false };
+  }
+  if (record.status === 'scanned') {
+    return { kind: 'scanned', label: 'Scan · OCR requis', needsReview: true };
+  }
+  if (!hasText) {
+    return { kind: 'empty', label: 'Aucun texte', needsReview: true };
+  }
+  return { kind: 'unknown', label: 'Provenance inconnue · à vérifier', needsReview: true };
+}
+
 /** Classify extracted text without rewriting it; weak layers remain visible and can be OCR-reviewed. */
 export function classifyExtractedPage(text='') {
   const value=String(text||'').trim();
