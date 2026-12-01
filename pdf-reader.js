@@ -77,7 +77,7 @@ export async function listDocuments() {
       resolve(docs.map(d => ({
         id: d.id, name: d.name, fileName: d.fileName, pageCount: d.pageCount,
         size: d.size, createdAt: d.createdAt,
-        importStatus: d.importStatus || 'complete', importProgress: Number(d.extractionProgress || 1),
+        importStatus: d.importStatus || 'complete', importProgress: Number.isFinite(Number(d.extractionProgress)) ? Number(d.extractionProgress) : 1,
         importError: d.importError || null, extractionErrors: Array.isArray(d.extractionErrors) ? d.extractionErrors.slice() : [],
         pages: (d.pages || []).map(projectStoredPdfPage)
       })));
@@ -303,21 +303,32 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   } catch (error) {
     throw new Error('Lecture du PDF impossible (mémoire ou accès fichier). Essayez un PDF plus petit. ' + String(error?.message || error));
   }
-  const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
   const doc = {
     id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
-    name: file.name.replace(/\.pdf$/i, ''), fileName: file.name,
-    mime: file.type || 'application/pdf', size: file.size, pageCount: pdf.numPages,
-    pages: Array.from({ length: pdf.numPages }, (_, index) => ({ page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null })),
-    createdAt: new Date().toISOString(), fileBytes: bytes,
-    importStatus: 'extracting', extractionProgress: 0, extractionErrors: [], importError: null
+    name: file.name.replace(/\\.pdf$/i, ''), fileName: file.name,
+    mime: file.type || 'application/pdf', size: file.size, pageCount: 0,
+    pages: [], createdAt: new Date().toISOString(), fileBytes: bytes,
+    importStatus: 'initializing', extractionProgress: 0, extractionErrors: [], importError: null
   };
   let persisted = false;
+  let pdf = null;
   try {
-    await putDoc(doc); // Persist the PDF and page placeholders before extraction starts.
+    // Save the original file before PDF.js parsing so parse/network failures are recoverable.
+    await putDoc(doc);
     persisted = true;
-    delete doc.fileBytes; // The original file is now in its own IndexedDB record.
+    releasePdfBytes(doc);
+    onProgress({ percent: 0, message: 'PDF sauvegardé · analyse du document…' });
+    const pdfjs = await loadPdfJs();
+    pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
+    if (!Number.isInteger(pdf.numPages) || pdf.numPages < 1) throw new Error('Le PDF ne contient aucune page exploitable.');
+    doc.pageCount = pdf.numPages;
+    doc.pages = Array.from({ length: pdf.numPages }, (_, index) => ({
+      page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null
+    }));
+    doc.importStatus = 'extracting';
+    doc.importError = null;
+    doc.updatedAt = new Date().toISOString();
+    await putDoc(doc);
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     doc.importStatus = 'interrupted';
@@ -329,31 +340,47 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     }
     throw error;
   } finally {
-    pdf.destroy?.();
+    bytes = null;
+    pdf?.destroy?.();
   }
 }
 
 export async function resumePdfTextExtraction(id, onProgress = () => {}) {
-  const doc = await getDocument(id);
-  if (!doc?.fileBytes?.byteLength) throw new Error('PDF incomplet ou fichier original absent du stockage local.');
-  const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(doc.fileBytes) }).promise;
+  let doc = null;
+  let pdf = null;
   try {
+    doc = await getDocument(id);
+    if (!doc?.fileBytes?.byteLength) throw new Error('PDF incomplet ou fichier original absent du stockage local.');
+    const bytes = doc.fileBytes;
+    const pdfjs = await loadPdfJs();
+    pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
+    if (!Number.isInteger(pdf.numPages) || pdf.numPages < 1) throw new Error('Le PDF ne contient aucune page exploitable.');
+    const existingPages = Array.isArray(doc.pages) ? doc.pages : [];
+    if (existingPages.length !== pdf.numPages) {
+      const byPage = new Map(existingPages.filter(page => Number.isInteger(page?.page) && page.page >= 1 && page.page <= pdf.numPages).map(page => [page.page, page]));
+      doc.pages = Array.from({ length: pdf.numPages }, (_, index) => byPage.get(index + 1) || ({
+        page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null
+      }));
+    }
+    doc.pageCount = pdf.numPages;
     doc.importStatus = 'extracting';
     doc.importError = null;
     doc.updatedAt = new Date().toISOString();
     await putDoc(doc);
-    delete doc.fileBytes; // Keep the binary out of the extraction checkpoint loop.
+    releasePdfBytes(doc);
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
-    doc.importStatus = 'interrupted';
-    doc.importError = String(error?.message || error || 'Reprise interrompue').slice(0, 240);
-    doc.updatedAt = new Date().toISOString();
-    try { await putDoc(doc); } catch {}
-    if (error && typeof error === 'object') error.documentId = doc.id;
+    if (doc) {
+      doc.importStatus = 'interrupted';
+      doc.importError = String(error?.message || error || 'Reprise interrompue').slice(0, 240);
+      doc.updatedAt = new Date().toISOString();
+      try { await putDoc(doc); } catch {}
+      if (error && typeof error === 'object') error.documentId = doc.id;
+    }
     throw error;
   } finally {
-    pdf.destroy?.();
+    releasePdfBytes(doc);
+    pdf?.destroy?.();
   }
 }
 
