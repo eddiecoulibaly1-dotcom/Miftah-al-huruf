@@ -41,6 +41,29 @@ test('legacy Idrissiyya pages disclose unknown provenance and never claim confid
   }
 });
 
+test('legacy Bourdah OCR pages disclose missing engine and confidence metadata',()=>{
+  const expectedPages=[...Array.from({length:77},(_,i)=>i+1),...Array.from({length:8},(_,i)=>i+79)];
+  const legacy=index.filter(entry=>entry.book==='bourda'&&entry.extraction==='legacy-indexed-text');
+  assert.equal(legacy.length,85);
+  assert.deepEqual(legacy.map(entry=>entry.page),expectedPages);
+  for(const entry of legacy){
+    assert.ok(entry.text.trim().length>0);
+    assert.equal(entry.language,'ara');
+    assert.equal(entry.direction,'rtl');
+    assert.equal(entry.confidence,null);
+    assert.equal(entry.verificationStatus,'OCR arabe historique non vérifié — moteur et confiance non documentés');
+    assert.equal(entry.quality.needsReview,true);
+    assert.equal(entry.quality.medianConfidence,null);
+    assert.equal(entry.quality.lowConfidence55,null);
+    assert.equal(entry.quality.lowConfidence40,null);
+    assert.ok(entry.source.startsWith('OCR arabe — uniquement pour La Bourdah'));
+    assert.ok(entry.source.includes('moteur, paramètres et score de confiance non documentés'));
+    assert.ok(entry.source.includes('assets/bourda/'+String(entry.page).padStart(3,'0')+'.jpg'));
+    assert.ok(entry.quality.flags.some(flag=>flag.includes('moteur, paramètres et confiance non documentés')));
+    assert.equal(entry.uncertainWords,undefined,'no fabricated per-word confidence markers');
+  }
+});
+
 test('OCR index integrity hashes and rounded confidence metadata remain consistent', () => {
   let hashCoverage = 0;
   for (const entry of index) {
