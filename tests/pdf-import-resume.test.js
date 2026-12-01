@@ -67,8 +67,11 @@ test('resume extraction does not overwrite manually corrected pages even when th
   const helperEnd = reader.indexOf('export async function importPdfDocument', helperStart);
   const helper = reader.slice(helperStart, helperEnd);
   assert.match(helper, /page\.correction == null && page\.source !== 'manual'/);
-  assert.match(reader, /delete doc\.fileBytes; \/\/ The original file is now in its own IndexedDB record/);
-  assert.match(reader, /delete doc\.fileBytes; \/\/ Keep the binary out of the extraction checkpoint loop/);
+  const importStart = reader.indexOf('export async function importPdfDocument');
+  const resumeStart = reader.indexOf('export async function resumePdfTextExtraction');
+  const loadPageStart = reader.indexOf('async function loadPdfPage', resumeStart);
+  assert.match(reader.slice(importStart, resumeStart), /releasePdfBytes\(doc\)/);
+  assert.match(reader.slice(resumeStart, loadPageStart), /releasePdfBytes\(doc\)/);
 });
 
 test('PDF bytes are released from the reader state after local writes and reopening', () => {
