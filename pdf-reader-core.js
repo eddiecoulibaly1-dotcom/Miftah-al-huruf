@@ -54,7 +54,6 @@ export function computeOcrRenderScale(width, height, preferredScale = 2, maxDime
 }
 
 /** Count Unicode letters belonging to the selected script, including its extension blocks. */
-/** Count Unicode letters belonging to the selected script, including its extension blocks. */
 function countScriptLetters(text, script) {
   const pattern = script === 'Arabic' ? /\p{Script=Arabic}/u : /\p{Script=Latin}/u;
   return Array.from(text).filter(character => /\p{L}/u.test(character) && pattern.test(character)).length;
@@ -95,7 +94,7 @@ function createSearchPreview(text = '', query = '', maxLength = 180) {
   const limit = Math.max(1, Math.floor(maxLength));
   if (characters.length <= limit) return source;
 
-  const term = normalizeSearchText(query).trim().split(/\\s+/).filter(Boolean)[0] || '';
+  const term = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean)[0] || '';
   let normalizedSource = '';
   const sourceOffsets = [];
   let sourceOffset = 0;
