@@ -2340,8 +2340,308 @@
   {
     "book": "idrissiya",
     "page": 41,
-    "text": "",
-    "source": ""
+    "text": "00\n\nالروضسع السندسيا: ب الأسماء اله ريسيت السهرورديز\nكان لوحا مكتوبًا فيه عجبت لمن أيغن بالموت كيف يفر ولمن أيقن بالورق\nكيف يحزن ومن ايقن بالقدر كيف يهرب وغير ذلك من للواعظ وهذه\nقصة مسوسى مع الخُضر عليهما اللام على سيل الاختصسار قمن لراد\nالتطويل فليراجم التفاسير فى مورة الكهف فى محل هذه الآية. والدى\nحمل للحضسر عليه اللام بركة هذا الاشم الشريف\nالاسم الرابع والعشرون\nيا حليم ذا الأناة فلا شىء يعادله من خلقه يا حليم»\n\nخاصية هذا الاسم الشربف أن من ذكره عند من عضب ثمانية ولماين\nمرة مكن غفه وإذا آكثر الرجل اخحبار من دذكره رال تجبره وصار حليما.\n\n؛ومن عخواصه؛ أن من ككتيه فى كاغد أصفر فى خاتم على قثر حروفه\n\n8 300000 لولاء 7 '\nبوط يوم اخصعة أول جمعة فى الشهر أى شهر كان حمله شحعصس بيع\n\nويشترى وبتجر كان ذلك الحائم صاركًا عليه ويزيد ورقه وزبوته لكن بشرط لن\nتكون الكنابة فى يوم الجمعة بعد العصر ويكود الكاتب من الصلحاء وإن كان\nأسمة محمد بن محمد كان أحوه ويلترط أن يمزْج امم صاحب اخامرت\n2 الحائم المذكور ويككت دلك احاتم فى جام رحاج مك ورعفرالن وماء\nورة وبمصحيه بماه عسين لم ثرها الشمس ولا القمر ويرش فى الحالوت\nوالضاعة من ذلك اماه إن ائله صححائه وتعالى يارك لممن فعل ذلك فى\nثقه وماله وتجارته وعباله بركة هنا الاسم لآله فيل ينه الاسم الاعظم وقد\nجرب مرارا «صح وقد فعتنه أنا على الوصف المتقدم فوجدت بركة ذلك فى\nتعسى ومالى وعيالى وكل ما أنا فيه ببركة هذا الاسم الشريف وإن كانث لية\nالأنان خالصة من كل سوه ضح عمله فى كل شىء حتى أنه لو تنفس على",
+    "source": "OCR brut depuis assets/idrissiya/041.jpg (scan dépôt uniquement; PDF haute résolution non disponible). CI Tesseract 5.3.4 Arabic, Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM 4; page imprimée 40, transcription non vérifiée, fin tronquée.",
+    "extraction": "ocr-indexed",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "non vérifié",
+    "confidence": 72.3,
+    "rotationDegrees": 0,
+    "ocrMethod": "Scan dépôt 444×652, Tesseract 5.3.4 Arabic, Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM 4",
+    "psm": 4,
+    "tesseractVersion": "5.3.4",
+    "sourceImageDimensions": [
+      444,
+      652
+    ],
+    "sourceImageSha256": "d859020d02f4ea03dbe09b65ab9149e89f73d9e78ef8b5c86ea5cd6365d2624a",
+    "repositoryImagePath": "assets/idrissiya/041.jpg",
+    "repositoryImageGitBlobSha": "c4a08ab6062f1a66f4d9ee1ced7a6b393596bed5",
+    "repositoryImageBytes": 25400,
+    "ocrTextSha256": "eced03337c92cc98398b96e6ac26890ab1158d73f3e3c92e6c664e53f28e5d9e",
+    "quality": {
+      "needsReview": true,
+      "flags": [
+        "OCR brut non vérifié; scan dépôt uniquement, PDF original haute résolution non disponible; comparer à l’image fidèle, ne pas citer sans correction manuelle",
+        "Candidate CI Tesseract 5.3.4 Arabic: Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM 4; moyenne 72,3%, médiane 85%, 263 mots, 1331 caractères",
+        "59 mots sous 55% de confiance; 32 mots sous 40% (signalés)",
+        "Numéro de page imprimée 40 reconnu comme «00»; en-tête/titre très incertains, laissés bruts",
+        "Fin de page tronquée («حتى أنه لو تنفس على»); continuation à la page 42, ne pas compléter",
+        "PSM 6 alternative: 71,9%, médiane 84%, 260 mots; PSM 4 retenu pour complétude"
+      ],
+      "medianConfidence": 85,
+      "wordCount": 263,
+      "lowConfidence55": 59,
+      "lowConfidence40": 32,
+      "alternativeCandidates": [
+        {
+          "method": "Adaptive Gaussian 71/22, upscale 2×, crop 2%, PSM 6, scan dépôt",
+          "confidence": 71.9,
+          "medianConfidence": 84,
+          "wordCount": 260,
+          "lowConfidence55": 61,
+          "lowConfidence40": 35,
+          "ocrTextSha256": "6bd777d735fba1313e0de04f6312bfdca30e50079ca96819b9364e1114caf822"
+        },
+        {
+          "method": "Autocontrast, crop 6.5%, PSM 4, scan dépôt",
+          "confidence": 66.1,
+          "medianConfidence": 76.5,
+          "wordCount": 230,
+          "lowConfidence55": 73,
+          "lowConfidence40": 45,
+          "ocrTextSha256": "c631498afc7e432a6b25b34679b60764207c6c6eb2395e26e80d95c598591623"
+        },
+        {
+          "method": "Autocontrast, crop 0%, PSM 4, scan dépôt",
+          "confidence": 65.8,
+          "medianConfidence": 77,
+          "wordCount": 233,
+          "lowConfidence55": 76,
+          "lowConfidence40": 48,
+          "ocrTextSha256": "5b5bdd5295e586c84017e5fe100f74cd20540fb4906154bcabb1b57c9f0f2a30"
+        }
+      ]
+    },
+    "uncertainWords": [
+      {
+        "text": "الروضسع",
+        "confidence": 0
+      },
+      {
+        "text": "السندسيا:",
+        "confidence": 28
+      },
+      {
+        "text": "اله",
+        "confidence": 0
+      },
+      {
+        "text": "السهرورديز",
+        "confidence": 7
+      },
+      {
+        "text": "مكتوبًا",
+        "confidence": 19
+      },
+      {
+        "text": "أيغن",
+        "confidence": 52
+      },
+      {
+        "text": "مسوسى",
+        "confidence": 22
+      },
+      {
+        "text": "الخُضر",
+        "confidence": 23
+      },
+      {
+        "text": "اللام",
+        "confidence": 52
+      },
+      {
+        "text": "الاختصسار",
+        "confidence": 54
+      },
+      {
+        "text": "للحضسر",
+        "confidence": 21
+      },
+      {
+        "text": "بركة",
+        "confidence": 44
+      },
+      {
+        "text": "آكثر",
+        "confidence": 53
+      },
+      {
+        "text": "اخحبار",
+        "confidence": 45
+      },
+      {
+        "text": "دذكره",
+        "confidence": 43
+      },
+      {
+        "text": "؛ومن",
+        "confidence": 0
+      },
+      {
+        "text": "عخواصه؛",
+        "confidence": 6
+      },
+      {
+        "text": "أصفر",
+        "confidence": 39
+      },
+      {
+        "text": "قثر",
+        "confidence": 29
+      },
+      {
+        "text": "حروفه",
+        "confidence": 51
+      },
+      {
+        "text": "300000",
+        "confidence": 46
+      },
+      {
+        "text": "لولاء",
+        "confidence": 0
+      },
+      {
+        "text": "'",
+        "confidence": 2
+      },
+      {
+        "text": "بوط",
+        "confidence": 37
+      },
+      {
+        "text": "اخصعة",
+        "confidence": 50
+      },
+      {
+        "text": "جمعة",
+        "confidence": 39
+      },
+      {
+        "text": "شحعصس",
+        "confidence": 2
+      },
+      {
+        "text": "وبتجر",
+        "confidence": 54
+      },
+      {
+        "text": "الحائم",
+        "confidence": 4
+      },
+      {
+        "text": "لن",
+        "confidence": 49
+      },
+      {
+        "text": "تكون",
+        "confidence": 43
+      },
+      {
+        "text": "العصر",
+        "confidence": 40
+      },
+      {
+        "text": "الكاتب",
+        "confidence": 42
+      },
+      {
+        "text": "محمد",
+        "confidence": 0
+      },
+      {
+        "text": "ويلترط",
+        "confidence": 40
+      },
+      {
+        "text": "يمزْج",
+        "confidence": 14
+      },
+      {
+        "text": "امم",
+        "confidence": 0
+      },
+      {
+        "text": "اخامرت",
+        "confidence": 46
+      },
+      {
+        "text": "الحائم",
+        "confidence": 25
+      },
+      {
+        "text": "احاتم",
+        "confidence": 13
+      },
+      {
+        "text": "ورعفرالن",
+        "confidence": 6
+      },
+      {
+        "text": "وبمصحيه",
+        "confidence": 25
+      },
+      {
+        "text": "ثرها",
+        "confidence": 49
+      },
+      {
+        "text": "الحالوت",
+        "confidence": 22
+      },
+      {
+        "text": "اماه",
+        "confidence": 41
+      },
+      {
+        "text": "ائله",
+        "confidence": 52
+      },
+      {
+        "text": "صححائه",
+        "confidence": 16
+      },
+      {
+        "text": "وتجارته",
+        "confidence": 0
+      },
+      {
+        "text": "بركة",
+        "confidence": 38
+      },
+      {
+        "text": "لآله",
+        "confidence": 44
+      },
+      {
+        "text": "فيل",
+        "confidence": 43
+      },
+      {
+        "text": "ينه",
+        "confidence": 39
+      },
+      {
+        "text": "«صح",
+        "confidence": 54
+      },
+      {
+        "text": "وقد",
+        "confidence": 43
+      },
+      {
+        "text": "فعتنه",
+        "confidence": 46
+      },
+      {
+        "text": "تعسى",
+        "confidence": 0
+      },
+      {
+        "text": "لية",
+        "confidence": 51
+      },
+      {
+        "text": "الأنان",
+        "confidence": 24
+      },
+      {
+        "text": "شىء",
+        "confidence": 48
+      }
+    ]
   },
   {
     "book": "idrissiya",
