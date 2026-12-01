@@ -73,7 +73,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("default: '65'", workflow)
         self.assertIn("github.event.inputs.page || '65'", workflow)
         self.assertIn('OCR_ROTATION_DEGREES', workflow)
-        self.assertIn('assets/idrissiya/065.jpg', workflow)
+        self.assertIn('assets/idrissiya/${OCR_IMAGE_PAGE}.jpg', workflow)
         self.assertIn('--rotation-degrees "$OCR_ROTATION_DEGREES"', workflow)
         self.assertIn('[[ "$OCR_PAGE" == "65" && "$OCR_ROTATION" == "auto" ]]', workflow)
         self.assertIn("OCR_PAGE must be an integer from 1 to 66", workflow)
