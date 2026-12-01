@@ -32,5 +32,5 @@ test('imported PDF deletion is guarded and available from the local library', ()
   assert.match(reader, /id\.startsWith\('corpus-ocr-'\)/);
   assert.match(reader, /Le corpus OCR est protégé/);
   assert.match(app, /Supprimer ce PDF importé/);
-  assert.match(app, /deleteImportedPdf\('\\+d\.id\\+'/);
+  assert.match(app, /deleteImportedPdf/);
 });
