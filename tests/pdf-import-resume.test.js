@@ -70,3 +70,9 @@ test('resume extraction does not overwrite manually corrected pages even when th
   assert.match(reader, /delete doc\.fileBytes; \/\/ The original file is now in its own IndexedDB record/);
   assert.match(reader, /delete doc\.fileBytes; \/\/ Keep the binary out of the extraction checkpoint loop/);
 });
+
+test('PDF bytes are released from the reader state after local writes and reopening', () => {
+  assert.match(reader, /function releasePdfBytes\(doc\)/);
+  assert.match(reader, /releasePdfBytes\(doc\);/);
+  assert.match(app, /delete doc\.fileBytes;delete doc\._pdfBytesStored;state\.pdfDocMeta=doc/);
+});
