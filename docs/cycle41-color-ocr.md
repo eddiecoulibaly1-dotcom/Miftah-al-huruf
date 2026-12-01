@@ -16,6 +16,11 @@ Date : 1 décembre 2026. Branche `dev/pdf-text-reader`. Ce cycle améliore l'exp
 - Workflow CI PR active les variantes page 78 et retire 12% du bord gauche décoratif; Barhout 1 garde le pipeline standard.
 - 2 tests Python couvrent activation, méthodes, provenance/crops, et validation de ratios.
 
-## État validation
+## Validation finale — Run 392
 
-Le code est commit sur `dev/pdf-text-reader`; la validation Quality/OCR/Android de final-head doit être vérifiée avant de déclarer le cycle clos. Main, Production, merge et releases restent intacts.
+- Run 391 a échoué au Python import sur une parenthèse fermante manquante dans l’option CLI `--color-crop-right`. Correction commit `ddc707d321b2fbba10c49a98e111ddcd7c2667d1`; Run 391 annulé par concurrency après correction.
+- Run 392 / `46562411381` : **tous les jobs PASS**. Quality (check/lint/typecheck, 87/87 tests JS), OCR helper/workflow + **12/12 tests Python**, candidates OCR (Bourdah78 color variants + Barhout1), Android Debug `assembleDebug`, checksum/ZIP et artifact upload.
+- OCR page 78 : 38 candidates. Meilleur gray Otsu crop 6,5%, PSM4 : 42,5%/47%/45 tokens, 29 <55%, 19 <40%. Color blue-mask PSM6 : 41,3%/51%/11 tokens, 6 <55%, 5 <40%. Les variantes couleur n’améliorent pas la couverture; page 78 reste image-only.
+- Barhout1 : 24 candidates, meilleure confiance 92% pour un seul token; candidate plus complète 61,7%, 17 tokens. La transcription de couverture déjà indexée reste inchangée.
+- Artifact OCR ZIP 131 080 octets; SHA-256 `9e5a0b55cdb82e2c8d…` (digest exact à vérifier depuis le fichier téléchargé). APK Debug 29 543 616 octets; SHA-256 `5513bffd4003d5c212639a18d7b6693a17564f068849c1d10a47a7c4675eb351`. APK ZIP 28 485 902 octets; SHA-256 `32e64880894721c3ea99d1053358c32f89b8f6a157111c67f47de17fc59523da`.
+- Branche head après le code : `ddc707d321b2fbba10c49a98e111ddcd7c2667d1`. Main/Production intactes; PR #1 Draft, aucun merge/release.
