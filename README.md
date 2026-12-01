@@ -218,3 +218,13 @@ Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.
 ### Color-aware OCR candidate review (development)
 
 The development OCR candidate workflow can optionally generate supplementary color-channel (red/green/blue Otsu) and hue/saturation-mask candidates for colored scans. It records crop ratios and source/text hashes; these variants are never merged automatically and must be reviewed against the unchanged page image. The PR validation applies the color-aware mode to Bourdah page 78 with a conservative left-margin crop to reduce ornamental border noise. Low-confidence religious text remains image-only.
+
+
+### Cycle 45 — Mobile PDF import preflight and quota recovery
+
+- Import guard runs before reading the PDF into memory: hard cap **32 MiB**; PDFs above the limit are rejected with guidance to compress/split.
+- If the browser exposes storage quota, preflight requires the estimated free space to cover the file plus an **8 MiB safety reserve**. Unknown quota is not a blocker, but the size cap still applies.
+- IndexedDB quota failures now return an actionable recovery message; the failed import does not replace existing stored documents.
+- Import UI explains the limits and displays the actual failure reason rather than a generic PDF.js message.
+- Added regression tests for size boundaries, quota reserve, preflight-before-buffering, and UI/error messaging.
+- These guards are conservative mobile protections, not a guarantee against device-specific memory pressure. Physical Android/offline testing remains required.
