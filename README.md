@@ -403,3 +403,14 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Tests Python étendus : choix de langues, package français installé, défaut et cibles PR. Le texte source, OCR index et images n'ont pas été modifiés.
 - Commits : `145b02e4` (outil), `f02aa462` (workflow), `af46e83e` (tests). Validation CI en attente sur le nouveau head.
 - Aucun merge, Production, APK release ou signature.
+
+
+### Cycle 59 — build APK checksum and OCR candidate review (1 décembre 2026)
+
+- Audit des derniers workflows sur head `a639cc22`: Push et Pull Request Quality + OCR candidats PASS; Android Debug PASS. Les deux jobs Android et OCR PR étaient volontairement skipped côté PR pour éviter double build; l'artifact APK vient du workflow push.
+- APK Debug artifact vérifié par extraction : archive ZIP et APK interne passent `unzip -t`; l'APK contient `assets/public/pdf-reader.js`, `pdf-reader-core.js` et l'index OCR. Taille APK 29 557 347 octets; SHA-256 APK `dd50854e8f8ab1bb68678a7c23fc810f52e311d9cfd40a668a1193f4fdb40612`. Digest archive artifact `5238bb2883f5ba2dedf736b1f37e2257027f2c077e51b89731e814dc95abe1b3`. Artifact expire le 1 mars 2027. La signature n'a pas pu être vérifiée indépendamment car `apksigner` n'est pas installé dans l'environnement d'audit.
+- OCR candidates PR (raw, non acceptés) : Idrīsiyya p.41 24 variantes; meilleur candidat moyen 71,9 / médiane 84,0, 264 mots, 63 mots sous 55 et 37 sous 40. Bourdah p.78 38 variantes; meilleur moyen 52,6 / médiane 56,0, 41 mots, 20 sous 55, 12 sous 40. Barhout couverture 24 variantes; résultat plein-page 17 mots, moyenne 61,7, 7 mots sous 55; les variantes de détection du seul filigrane donnent 90+ mais ne transcrivent pas le contenu. Aucun candidat n'est suffisamment fiable pour intégrer sans revue humaine.
+- Artifact OCR candidat SHA-256 `c9609b2375f2c4d0fbaa868cf409483ee7a6d09fa3403c1f96119945ce841d50`; scans originaux embarqués dans l'artifact. Expire le 1 mars 2027.
+- Fiabilisation workflow Android : builds sérialisés par ref et cancellation des builds obsolètes; exécution manuelle sur `main` refusée; APK contrôlé comme ZIP et checksum SHA-256 généré/vérifié, livré avec l'APK. Trois tests statiques de workflow ajoutés.
+- Commits Cycle 59 : `d3f9b34f` (concurrence/checksum), `b7a2f359` (tests), `50182326` (assertion regex corrigée). Validation CI du head final requise.
+- Aucun OCR candidat n'a été fusionné dans le corpus. Aucun changement Production, aucun merge, release ou signature APK.
