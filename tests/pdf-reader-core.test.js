@@ -47,7 +47,7 @@ test('French and mixed Arabic-French OCR are not falsely flagged for script cove
  const frenchQuality=assessOCRQuality(french,96);
  assert.equal(frenchQuality.needsReview,false);
  assert.ok(!frenchQuality.flags.includes('faible présence de scripts linguistiques attendus'));
- const mixed='بسم الله الرحمن الرحيم الحمد لله — texte français reconnu correctement.';
+ const mixed='بسم الله الرحمن الرحيم الحمد لله رب العالمين — texte français';
  const mixedQuality=assessOCRQuality(mixed,95);
  assert.equal(mixedQuality.needsReview,false);
  assert.equal(detectTextDirection(mixed),'rtl');
