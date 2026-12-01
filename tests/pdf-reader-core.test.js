@@ -420,12 +420,25 @@ test('Idrissiyya pages 39-40 OCR candidates remain unverified with crop provenan
  assert.equal(page40.quality.flags[2],'14 mots sous 55% de confiance');
 });
 
-test('Idrissiyya page 42 OCR candidate is unverified and page 41 stays withheld after quality evaluation',async()=>{
+test('Idrissiyya page 41 raw OCR highlights uncertainty; page 42 remains an unverified candidate',async()=>{
  const index=JSON.parse(await readFile(new URL('../data/ocr-index.json',import.meta.url),'utf8'));
  const page41=index.find(x=>x.book==='idrissiya'&&x.page===41);
  const page42=index.find(x=>x.book==='idrissiya'&&x.page===42);
  assert.ok(page41&&page42);
- assert.equal(page41.text,'');
+ assert.ok(page41.text.length>1200);
+ assert.equal(page41.confidence,72.3);
+ assert.equal(page41.language,'ara');
+ assert.equal(page41.direction,'rtl');
+ assert.equal(page41.verificationStatus,'non vérifié');
+ assert.equal(page41.quality.needsReview,true);
+ assert.equal(page41.quality.lowConfidence55,59);
+ assert.equal(page41.quality.lowConfidence40,32);
+ assert.equal(page41.uncertainWords.length,59);
+ assert.ok(page41.source.includes('non vérifié'));
+ assert.equal(page41.correction,undefined);
+ const page41Segments=highlightUncertainTokens(page41.text,page41.uncertainWords);
+ assert.equal(page41Segments.map(s=>s.text).join(''),page41.text);
+ assert.ok(page41Segments.some(s=>s.uncertain));
  assert.ok(page42.text.length>1200);
  assert.equal(page42.confidence,87.7);
  assert.equal(page42.language,'ara');
