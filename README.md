@@ -266,3 +266,7 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Local full repository checkout unavailable: DNS/network access to GitHub is blocked in this runtime. Targeted helper behavior will be checked locally; GitHub Actions is the authoritative full check after push.
 - No OCR candidate was integrated this cycle because the remaining cover/decorative OCR experiments were unreliable.
 - Main, Production and release/signing untouched.
+
+
+### Cycle 50 targeted-test correction
+- The first local harness run exposed that the test evaluated the coverage formatter in a separate VM context from its helper, so the formatter could not resolve the helper function. The test now evaluates both extracted functions in one shared context. This is a test-harness fix, not an application defect.
