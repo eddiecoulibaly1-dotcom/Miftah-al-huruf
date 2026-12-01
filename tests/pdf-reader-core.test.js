@@ -35,7 +35,7 @@ test('search returns page previews, page numbering and RTL direction',()=>{asser
 
 
 test('Arabic search ignores tatweel, join controls and bidi formatting without changing source text',()=>{
- const source='\\u200Fبِسْمِـ اللهُ\\u200F';
+ const source=String.fromCodePoint(0x200F)+'بِسْمِـ اللهُ'+String.fromCodePoint(0x200F);
  assert.equal(normalizeSearchText(source),'بسم الله');
  assert.deepEqual(searchPages([{page:9,text:source}],'بسم الله').map(result=>result.page),[9]);
  assert.equal(source,'\\u200Fبِسْمِـ اللهُ\\u200F','search normalization must not mutate the stored source');
@@ -45,7 +45,8 @@ test('search previews preserve RTL direction and never split a Unicode surrogate
  const result=searchPages([{page:8,text:source}],'الله')[0];
  assert.equal(result.direction,'rtl');
  assert.equal([...result.preview].length,180);
- assert.equal(result.preview.endsWith('\\uD83D'),false);
+ const lastCodeUnit=result.preview.charCodeAt(result.preview.length-1);
+ assert.ok(lastCodeUnit<0xD800||lastCodeUnit>0xDBFF);
 });
 
 test('low OCR confidence is flagged for manual verification',()=>{const result=assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة والتحقق',54);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR basse'))});
