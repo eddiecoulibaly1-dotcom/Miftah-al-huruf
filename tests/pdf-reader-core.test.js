@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -51,6 +51,31 @@ test('search previews preserve RTL direction and never split a Unicode surrogate
 
 test('low OCR confidence is flagged for manual verification',()=>{const result=assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة والتحقق',54);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR basse'))});
 test('empty PDF page extraction remains empty and does not invent text',()=>{assert.equal(extractPageText([]),'');assert.deepEqual(searchPages([{page:1,text:''}],'العربي'),[])});
+
+test('batch OCR targets preserve page order and skip successful empty OCR and manual pages',()=>{
+ const pages=[
+  {status:'scanned',source:'pdf-text'},
+  {status:'text',source:'pdf-text'},
+  {status:'empty',source:'none'},
+  {status:'empty',source:'ocr',lastOcrAttemptAt:'2026-12-01T16:00:00.000Z'},
+  {status:'ocr',source:'ocr',ocrError:'worker failed',lastOcrAttemptAt:'2026-12-01T16:01:00.000Z'},
+  {status:'error',source:'none'},
+  {status:'empty',source:'manual'},
+  {status:'pending',source:'none'}
+ ];
+ const before=JSON.stringify(pages);
+ assert.deepEqual(getPdfOCRBatchTargets(pages),[1,3,5,6]);
+ assert.equal(JSON.stringify(pages),before,'planning a batch must not mutate stored page records');
+ assert.deepEqual(getPdfOCRBatchTargets(null),[]);
+});
+test('successful OCR with no recognized text records its attempt and is not automatically looped',()=>{
+ const attemptedAt='2026-12-01T16:02:00.000Z';
+ const page=mergeOCRPageResult({page:4,text:'',source:'none',status:'scanned'},{text:'',confidence:0,lastOcrAttemptAt:attemptedAt});
+ assert.equal(page.status,'empty');
+ assert.equal(page.source,'ocr');
+ assert.equal(page.lastOcrAttemptAt,attemptedAt);
+ assert.deepEqual(getPdfOCRBatchTargets([page]),[]);
+});
 
 test('OCR uncertainty list keeps only words below threshold and does not rewrite them',()=>{assert.deepEqual(extractUncertainWords([{text:'الحمد',confidence:90},{text:'؟',confidence:40},{text:'',confidence:10},{text:'unknown',confidence:null}]),[{text:'؟',confidence:40}]);assert.deepEqual(extractUncertainWords([{text:'abc',confidence:54},{text:'def',confidence:55}]),[{text:'abc',confidence:54}]);});
 
