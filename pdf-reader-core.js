@@ -76,6 +76,44 @@ export function normalizeSearchText(value = '') {
     .replace(/[ı]/g, 'i')
     .toLocaleLowerCase();
 }
+/**
+ * Build a search snippet around the first normalized query term while mapping
+ * normalized positions back to the original code-point offsets. Source text is
+ * never rewritten; diacritics, bidi controls, and variant letters are ignored
+ * only when locating the hit for the preview.
+ */
+function createSearchPreview(text = '', query = '', maxLength = 180) {
+  const source = String(text ?? '');
+  const characters = Array.from(source);
+  const limit = Math.max(1, Math.floor(maxLength));
+  if (characters.length <= limit) return source;
+
+  const term = normalizeSearchText(query).trim().split(/\\s+/).filter(Boolean)[0] || '';
+  let normalizedSource = '';
+  const sourceOffsets = [];
+  let sourceOffset = 0;
+  for (const character of source) {
+    const normalized = normalizeSearchText(character);
+    for (const normalizedCharacter of normalized) {
+      normalizedSource += normalizedCharacter;
+      sourceOffsets.push(sourceOffset);
+    }
+    sourceOffset += 1;
+  }
+  const normalizedMatch = term ? normalizedSource.indexOf(term) : -1;
+  const matchOffset = normalizedMatch >= 0 ? sourceOffsets[normalizedMatch] ?? 0 : 0;
+  let start = Math.max(0, Math.min(characters.length - limit, matchOffset - Math.floor(limit / 3)));
+  const prefix = start > 0;
+  let end = Math.min(characters.length, start + limit - (prefix ? 1 : 0) - 1);
+  if (end >= characters.length) {
+    const payload = limit - (prefix ? 1 : 0);
+    start = Math.max(0, characters.length - payload);
+    end = characters.length;
+    return (start > 0 ? '…' : '') + characters.slice(start, end).join('');
+  }
+  return (prefix ? '…' : '') + characters.slice(start, end).join('') + '…';
+}
+
 /** Normalize OCR confidence to a finite percentage; unknown values stay unknown, not zero. */
 export function normalizeOCRConfidence(value) {
   if (value == null || value === '' || typeof value === 'boolean') return null;
@@ -122,7 +160,7 @@ export function searchPages(pages = [], query = '') {
     .filter(page => terms.every(term => normalizeSearchText(page.text).includes(term)))
     .map(page => ({
       page: page.page,
-      preview: Array.from(page.text).slice(0, 180).join(''),
+      preview: createSearchPreview(page.text, query, 180),
       direction: page.direction
     }));
 }
