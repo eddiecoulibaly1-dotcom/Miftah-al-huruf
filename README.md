@@ -308,3 +308,12 @@ The development OCR candidate workflow can optionally generate supplementary col
 ## Gouvernance
 - Branche `dev/pdf-text-reader`, PR #1 draft; aucune fusion, main/Production intactes; pas de release signée.
 - Priorité suivante: finir l'audit de provenance des anciennes entrées Bourdah et Barhout, puis vérifier la robustesse de l'import PDF et de la sauvegarde des corrections en mode hors ligne.
+
+
+## Cycle 51 addendum — Bourdah legacy OCR audit
+
+- Extension de l'audit aux 85 pages textuelles de La Bourdah (pages 1–77 et 79–86): les anciennes entrées indiquaient « OCR arabe — uniquement pour La Bourdah », mais ne documentaient ni moteur, paramètres, score, direction ou statut de vérification.
+- Les 85 transcriptions sont maintenant marquées `legacy-indexed-text`, arabe/RTL, confiance inconnue (`null`), revue obligatoire. Les notes de source indiquent les fichiers image exacts `assets/bourda/NNN.jpg` à comparer. Le texte n'a pas été corrigé, complété ou réécrit; aucun score ou token de confiance n'a été inventé.
+- Le lecteur Cycle 51 affiche l'avertissement provenance inconnue pour Bourdah et Idrīsiyya legacy, tandis que les OCR récents, la couche PDF native et la transcription manuelle restent classés distinctement.
+- Tests additionnels: liste exacte des 85 pages Bourdah legacy, métadonnées, confiance nulle, source et absence de tokens incertains fabriqués.
+- Coverage availability stays 184/187 (98.4%); this is not a human-verification percentage.
