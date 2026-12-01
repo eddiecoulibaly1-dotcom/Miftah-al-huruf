@@ -284,3 +284,27 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Idrīsiyya p.41: 24 candidates; best mean 72.3%, median 85%, 263 words, 59 below 55%, 32 below 40%; not integrated/replaced. Bourdah p.78: 38 color-aware candidates; best mean 42.5%, median 47%, 45 words, 29 below 55%, 19 below 40%; remains image-only.
 - Final-head CI on `39708ece5c1da97a2c9a210ec0405977f9fd350d`: push Run 46638085913 PASS (check/lint/typecheck, 117/117 tests, Android Debug build, artifact); PR Run 46638094447 PASS (Quality 117/117 + OCR candidates). PR Android job intentionally skipped; the push workflow produced the APK.
 - Debug APK downloaded and verified: 29,548,928 bytes; SHA-256 `eebfc62d53d672034134ba42166358d5f1c4f324b09bcb040ddf95403a018548`. Artifact ZIP digest `sha256:52281298ced1011632bd185d74ddf543eb36fd72cef22095e15bf15fa28f63e`. OCR candidate ZIP digest `sha256:2a1760957ed6582f97d53c1430fc27cbb1b01c1caaaa3c9fd0e7f3ea2327b7dc`. No OCR candidate was merged into the index.
+
+
+# Cycle 51 — Transparence de provenance des transcriptions historiques
+
+## Audit
+- Vérification du head Cycle 50 40264a64, PR #1 draft et des runs CI associés; aucune modification de main ou Production.
+- L'index OCR contient 28 anciennes entrées Idrīsiyya (pages 1–5, 8 et 10–31) avec texte, mais sans moteur, méthode, direction, statut de vérification ni score documentés. Le lecteur les présentait comme « OCR/index disponible », sans avertissement de provenance explicite.
+- Aucun score ou provenance n'a été inventé. Les textes existants ont été conservés byte-for-byte au niveau de leur valeur JSON; seuls les métadonnées ont été ajoutés.
+
+## Implémentation
+- Ces 28 entrées sont maintenant `legacy-indexed-text`, langue `ara`, direction `rtl`, confidence `null`, statut non vérifié et `quality.needsReview=true`.
+- Source note précise que l'origine technique est inconnue et indique le scan `assets/idrissiya/NNN.jpg` à comparer.
+- Le lecteur affiche « Transcription historique · provenance inconnue », un avertissement explicite et une note demandant une comparaison complète avec l'image.
+- Les passages legacy ne sont pas faussement présentés comme OCR mesuré; aucun marqueur de confiance par mot n'est fabriqué.
+
+## Tests
+- Test de schéma: 28 pages legacy, liste exacte des pages, RTL/ara, confiance null, revue obligatoire, source/flags explicites et absence de tokens incertains fabriqués.
+- Test d'accessibilité/UI: label de provenance et avertissement visibles pour les legacy transcriptions.
+- Couverture textuelle du corpus reste 184/187 (98,4% de disponibilité). Cela n'augmente pas le taux de validation linguistique humaine.
+- Tests complets, lint, typecheck, OCR CI et Android Debug à valider sur le head final après push.
+
+## Gouvernance
+- Branche `dev/pdf-text-reader`, PR #1 draft; aucune fusion, main/Production intactes; pas de release signée.
+- Priorité suivante: finir l'audit de provenance des anciennes entrées Bourdah et Barhout, puis vérifier la robustesse de l'import PDF et de la sauvegarde des corrections en mode hors ligne.
