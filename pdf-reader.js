@@ -233,7 +233,7 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
   const todo = doc.pages.map((page, index) =>
     page.status === 'pending' || page.extractionError ? index + 1 : null
   ).filter(Boolean);
-  const processedBefore = doc.pages.filter(page => page.status !== 'pending').length;
+  const successfulBefore = doc.pages.filter(page => page.status !== 'pending' && !page.extractionError).length;
   for (let index = 0; index < todo.length; index++) {
     const pageNo = todo[index];
     let page = null;
@@ -256,7 +256,7 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
     } else {
       doc.pages[pageNo - 1] = { page: pageNo, ...classifyExtractedPage(text), confidence: null, correction: null, extractionError: null };
     }
-    doc.extractionProgress = Math.min(1, (processedBefore + index + 1) / Math.max(doc.pageCount, 1));
+    doc.extractionProgress = Math.min(1, (successfulBefore + index + 1) / Math.max(doc.pageCount, 1));
     doc.extractionErrors = doc.pages.filter(item => item.extractionError).map(item => ({ page: item.page, message: item.extractionError }));
     doc.importStatus = 'extracting';
     doc.updatedAt = new Date().toISOString();
