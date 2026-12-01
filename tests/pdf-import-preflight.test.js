@@ -26,3 +26,11 @@ test('import UI shows the 32 MiB cap and the actual failure cause', () => {
   assert.match(app, /esc\(p.status\)/);
   assert.match(app, /Les documents déjà sauvegardés restent conservés/);
 });
+
+test('imported PDF deletion is guarded and available from the local library', () => {
+  assert.match(reader, /export async function deletePdfDocument\(id\)/);
+  assert.match(reader, /id\.startsWith\('corpus-ocr-'\)/);
+  assert.match(reader, /Le corpus OCR est protégé/);
+  assert.match(app, /Supprimer ce PDF importé/);
+  assert.match(app, /deleteImportedPdf\('\\+d\.id\\+'/);
+});
