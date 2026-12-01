@@ -2,10 +2,68 @@
   {
     "book": "barhout",
     "page": 1,
-    "text": "",
-    "source": "Couche texte PDF absente — OCR image requis",
-    "extraction": "none",
-    "language": null
+    "text": "CELCELUTIYE DUASI\\nislamiyet.mobi",
+    "source": "Transcription visuelle manuelle de la couverture : titre latin « CELCELUTIYE DUASI » et site « islamiyet.mobi » uniquement. Ce n’est pas une transcription OCR du corps du texte; le logo arabe n’est pas transcrit. Image fidèle conservée.",
+    "extraction": "manual-cover-transcription",
+    "language": "tr-Latn",
+    "direction": "ltr",
+    "verificationStatus": "transcription manuelle de couverture — non confirmée par utilisateur",
+    "confidence": null,
+    "sourceImageSha256": "973b50558dd8f227ee1c01a2fbe060d84c6d3c0ba0e915630344cae0ab4ddb6a",
+    "sourceImageGitBlobSha": "a5387c195e0d5ddb8a4acd581ce87753afde63a7",
+    "repositoryImageBytes": 46512,
+    "repositoryImageDimensions": [
+      495,
+      755
+    ],
+    "textSha256": "09e3fb0f26c5da5ea99f711b90cbce22b8b83e12d80cfca3a523ae52f1e00655",
+    "quality": {
+      "needsReview": true,
+      "wordCount": 3,
+      "medianConfidence": null,
+      "lowConfidence55": 0,
+      "lowConfidence40": 0,
+      "flags": [
+        "Transcription manuelle des deux éléments latins lisibles de la couverture; confirmation utilisateur requise.",
+        "OCR CI arabe+anglais : le meilleur score full-page (92%) ne reconnaît que le site; la candidate PSM 6 reconnaît partiellement le titre mais reste bruitée.",
+        "Aucun texte arabe du logo ni contenu de la prière transcrit; couverture, pas page de texte courant."
+      ],
+      "alternativeCandidates": [
+        {
+          "method": "clahe-otsu-crop-0.000",
+          "psm": 4,
+          "confidence": 92,
+          "medianConfidence": 92,
+          "wordCount": 1,
+          "lowConfidence55": 0,
+          "lowConfidence40": 0,
+          "charCount": 14,
+          "ocrTextSha256": "867c2f1e21249aa3a4f7838159adbd3cfdb384703fb2fbac4ea14e0f2242bde1"
+        },
+        {
+          "method": "adaptive51-17-crop-0.000",
+          "psm": 6,
+          "confidence": 61.7,
+          "medianConfidence": 59,
+          "wordCount": 17,
+          "lowConfidence55": 7,
+          "lowConfidence40": 4,
+          "charCount": 73,
+          "ocrTextSha256": "07fa3d6765b47011f48c6b891d753973c3ec266d7822667c6f8f2d80201a954e"
+        },
+        {
+          "method": "autocontrast-crop-0.000",
+          "psm": 6,
+          "confidence": 52.6,
+          "medianConfidence": 54,
+          "wordCount": 21,
+          "lowConfidence55": 11,
+          "lowConfidence40": 5,
+          "charCount": 63,
+          "ocrTextSha256": "6d5785cee49bbbd133ccbfa4e3316cec6993006bfed456f8de96c46d5845dd21"
+        }
+      ]
+    }
   },
   {
     "book": "barhout",
@@ -737,7 +795,67 @@
     "book": "bourda",
     "page": 78,
     "text": "",
-    "source": ""
+    "source": "Scan couleur de la page de contenu (page imprimée 75). OCR CI Tesseract 5.3.4 Arabic: 24 variantes, meilleure candidate Otsu/crop 6,5% PSM 4 = 42,5% moyenne, 47% médiane, 45 tokens, 29 sous 55%, 19 sous 40%. Tests locaux Tesseract 5.5.0 (masques couleur et crops ligne par ligne) restent fragmentaires/noisy; meilleur score 68,8% ne donne que 8 tokens, autre 60,8%/100 tokens reste bruité. Aucun texte OCR indexé; consulter l’image fidèle. PDF source Bourdah non retrouvé dans la Library.",
+    "extraction": "image-only",
+    "language": "ara",
+    "direction": "rtl",
+    "verificationStatus": "image-only",
+    "confidence": 42.5,
+    "sourceImageSha256": "7e0caa5e4b84505eba6b854965fc59d032ae8844513411d36f3de8f186d6172d",
+    "sourceImageGitBlobSha": "fbb9d3ef275484d38e70454d074c3304330a4049",
+    "repositoryImageBytes": 67093,
+    "repositoryImageDimensions": [
+      536,
+      758
+    ],
+    "quality": {
+      "needsReview": true,
+      "wordCount": 45,
+      "medianConfidence": 47,
+      "lowConfidence55": 29,
+      "lowConfidence40": 19,
+      "flags": [
+        "Page de contenu arabe en calligraphie colorée; scan basse résolution, OCR full-page très faible.",
+        "24 candidates CI Tesseract 5.3.4 Arabic; meilleure moyenne 42,5%, médiane 47%, 45 tokens; 29 sous 55% et 19 sous 40%.",
+        "Essais locaux Tesseract 5.5.0 : masks couleur et crops par ligne; candidats fragmentaires, score élevé associé à très peu de mots, aucun texte complet exploitable.",
+        "Aucune transcription indexée afin d’éviter un texte religieux trompeur; image fidèle conservée."
+      ],
+      "alternativeCandidates": [
+        {
+          "method": "otsu-crop-0.065",
+          "psm": 4,
+          "confidence": 42.5,
+          "medianConfidence": 47,
+          "wordCount": 45,
+          "lowConfidence55": 29,
+          "lowConfidence40": 19,
+          "charCount": 156,
+          "ocrTextSha256": "2d2d92e6149cfe689a127829a66561176c5a7f7c770c3ff3c914fd3ca02b6f5a"
+        },
+        {
+          "method": "autocontrast-crop-0.065",
+          "psm": 4,
+          "confidence": 38.1,
+          "medianConfidence": 38,
+          "wordCount": 47,
+          "lowConfidence55": 32,
+          "lowConfidence40": 25,
+          "charCount": 154,
+          "ocrTextSha256": "c57419e93946932bf7d863ff55360ef1c2a13a0deef0b8e73c3fab851f09cd9e"
+        },
+        {
+          "method": "adaptive71-22-upscale-2x-crop-0.020",
+          "psm": 4,
+          "confidence": 36.8,
+          "medianConfidence": 37,
+          "wordCount": 42,
+          "lowConfidence55": 30,
+          "lowConfidence40": 22,
+          "charCount": 165,
+          "ocrTextSha256": "b2d613d1503de0f3e73c990349093c0420dda1b69437916448052e212e0f9bff"
+        }
+      ]
+    }
   },
   {
     "book": "bourda",
