@@ -28,7 +28,7 @@ function extractFunction(source,name){
   }
   throw new Error('Unclosed function '+name);
 }
-const helperContext=vm.createContext({});
+const helperContext=vm.createContext({MANUAL_IDRISSIYA:[],MANUAL_DJALDJALOUTIYA:[]});
 vm.runInContext(extractFunction(app,'getBookOCRCoverage')+'\n'+extractFunction(app,'formatBookOCRCoverage'),helperContext);
 const getCoverage=helperContext.getBookOCRCoverage;
 const formatCoverage=helperContext.formatBookOCRCoverage;
