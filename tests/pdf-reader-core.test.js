@@ -1071,8 +1071,8 @@ test('uncertain OCR word boxes are accessible controls that open and search the 
   const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(app, /document\.createElement\('button'\)/);
-  assert.match(app, /marker\.addEventListener\('click', \(\) => openOcrWordInText\(word\.text, occurrenceIndex\)\)/);
-  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0\)/);
+  assert.match(app, /marker\.addEventListener\('click', \(\) => openOcrWordInText\(word\.text, occurrenceIndex, wordIndex\)\)/);
+  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0, geometryIndex = null\)/);
   assert.match(app, /search\.value = token/);
   assert.match(app, /selectedOcrTextMarkup\(/);
   assert.match(app, /state\.pdfSelectedOcrWord = token/);
@@ -1081,11 +1081,8 @@ test('uncertain OCR word boxes are accessible controls that open and search the 
   assert.match(app, /mapOcrGeometryToTextRanges/);
   assert.match(app, /pdfSelectedOcrGeometryIndex/);
   assert.match(app, /Localiser la sélection sur le scan/);
-  assert.match(app, /function locateSelectedOcrTextOnScan\(\)/);
-  assert.match(app, /window\.getSelection\(\)/);
-  assert.match(app, /mapOcrGeometryToTextRanges/);
-  assert.match(app, /pdfSelectedOcrGeometryIndex/);
-  assert.match(app, /Localiser la sélection sur le scan/);
+  assert.match(app, /selectedMarker\.focus\(\)/);
+  assert.match(app, /marker\.dataset\.ocrWordIndex/);
   assert.match(html, /\.pdf-word-overlay\{[^}]*pointer-events:none/);
   assert.match(html, /\.pdf-word-uncertain\{[^}]*pointer-events:auto;cursor:pointer/);
   assert.match(html, /\.pdf-word-uncertain:focus-visible/);

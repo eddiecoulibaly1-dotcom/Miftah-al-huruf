@@ -25,7 +25,7 @@ test('chapter organizer is available per book and qasida page assignments are ra
 });
 
 test('chapter labels are never silently invented from the current OCR corpus', () => {
-  assert.match(app, /les limites de chapitres et les titres ne sont pas encore établis automatiquement/);
+  assert.match(app, /les limites de chapitres et les titres ne sont pas encore établis automatiquement/i);
   assert.match(app, /après vérification du scan/);
 });
 

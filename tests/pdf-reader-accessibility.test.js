@@ -90,8 +90,8 @@ test('unsupported oversized PDFs explain the limit and do not offer endless resu
 
 test('OCR overlay maps repeated tokens to distinct text occurrences and scrolls to the selected match', () => {
   assert.match(app, /const occurrenceByToken = new Map\(\)/);
-  assert.match(app, /openOcrWordInText\(word\.text, occurrenceIndex\)/);
-  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0\)/);
+  assert.match(app, /openOcrWordInText\(word\.text, occurrenceIndex, wordIndex\)/);
+  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0, geometryIndex = null\)/);
   assert.match(app, /findExactOCRTokenRange\(source,selectedWord,selectedOccurrence\)/);
   assert.match(app, /function scrollToSelectedOcrMatch\(/);
   assert.match(app, /match\.scrollIntoView\(\{block:'center',behavior:'smooth'\}\)/);

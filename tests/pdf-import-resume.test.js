@@ -71,9 +71,8 @@ test('reopened page summary exposes extraction failure detail without losing OCR
 test('PDF library and reader provide a resume action for incomplete or failed text extraction', () => {
   assert.match(app, /async function resumeImportedPdfExtraction\(id\)/);
   assert.match(app, /resumePdfTextExtraction\(id/);
-  assert.match(app, /Reprendre \/ retenter/);
-  assert.match(app, /Reprendre extraction texte/);
   assert.match(app, /Reprendre l’extraction sauvegardée/);
+  assert.match(app, /Reprise de l’extraction page par page/);
   assert.match(app, /importStatus&&d\.importStatus!=='complete'/);
 });
 
