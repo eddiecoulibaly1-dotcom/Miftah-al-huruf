@@ -464,3 +464,4 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Le texte brut, l'ordre Tesseract, les scores et les corrections restent inchangés; aucun réordonnancement RTL ni reconstruction de tableau n'est effectué.
 - Tests Python ajoutés pour l'agrandissement, le recadrage, les quatre rotations, les coordonnées normalisées et les transformations invalides.
 - Aucun PDF source, index OCR ou texte religieux/technique n'a été modifié.
+- Le workflow Pull Request génère aussi automatiquement un candidat OCR de la page 50 du Kashkūl (216 pages), en arabe/français; le rendu reste limité à cette page et le candidat demeure non intégré.
