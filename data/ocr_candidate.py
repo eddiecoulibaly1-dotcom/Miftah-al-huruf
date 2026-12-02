@@ -91,6 +91,81 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def build_variant_to_source_matrix(
+    source_dimensions: tuple[int, int],
+    rotation_degrees: int,
+    crop_left_px: int = 0,
+    crop_top_px: int = 0,
+    scale_x: float = 1.0,
+    scale_y: float | None = None,
+) -> tuple[float, float, float, float, float, float]:
+    """Map continuous pixel-edge coordinates from a processed variant to the source image."""
+    source_width, source_height = (int(source_dimensions[0]), int(source_dimensions[1]))
+    if source_width <= 0 or source_height <= 0:
+        raise ValueError("source image dimensions must be positive")
+    if rotation_degrees not in (0, 90, 180, 270):
+        raise ValueError("rotation_degrees must be 0, 90, 180, or 270")
+    if crop_left_px < 0 or crop_top_px < 0:
+        raise ValueError("crop offsets must be non-negative")
+    sx = float(scale_x)
+    sy = sx if scale_y is None else float(scale_y)
+    if not np.isfinite(sx) or not np.isfinite(sy) or sx <= 0 or sy <= 0:
+        raise ValueError("variant scale must be finite and positive")
+
+    # Matrix convention: x_source = a*x_variant + c*y_variant + e;
+    # y_source = b*x_variant + d*y_variant + f.
+    if rotation_degrees == 0:
+        return (1 / sx, 0.0, 0.0, 1 / sy, float(crop_left_px), float(crop_top_px))
+    if rotation_degrees == 90:
+        return (0.0, 1 / sx, -1 / sy, 0.0, float(source_width - crop_top_px), float(crop_left_px))
+    if rotation_degrees == 180:
+        return (-1 / sx, 0.0, 0.0, -1 / sy, float(source_width - crop_left_px), float(source_height - crop_top_px))
+    return (0.0, -1 / sx, 1 / sy, 0.0, float(crop_top_px), float(source_height - crop_left_px))
+
+
+def transform_bbox_to_source(
+    bbox: dict[str, Any],
+    matrix: tuple[float, float, float, float, float, float],
+    source_dimensions: tuple[int, int],
+) -> dict[str, Any] | None:
+    """Map a variant-space box to a clipped source-image box and normalized percentages."""
+    try:
+        left = float(bbox["left"])
+        top = float(bbox["top"])
+        width = float(bbox["width"])
+        height = float(bbox["height"])
+        a, b, c, d, e, f = (float(value) for value in matrix)
+        source_width, source_height = (int(source_dimensions[0]), int(source_dimensions[1]))
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    if (
+        len(matrix) != 6
+        or not all(np.isfinite(value) for value in (left, top, width, height, a, b, c, d, e, f))
+        or width <= 0 or height <= 0 or source_width <= 0 or source_height <= 0
+    ):
+        return None
+
+    corners = (
+        (left, top), (left + width, top),
+        (left, top + height), (left + width, top + height),
+    )
+    mapped = [(a * x + c * y + e, b * x + d * y + f) for x, y in corners]
+    min_x = max(0, min(source_width, int(np.floor(min(point[0] for point in mapped)))))
+    min_y = max(0, min(source_height, int(np.floor(min(point[1] for point in mapped)))))
+    max_x = max(0, min(source_width, int(np.ceil(max(point[0] for point in mapped)))))
+    max_y = max(0, min(source_height, int(np.ceil(max(point[1] for point in mapped)))))
+    if max_x <= min_x or max_y <= min_y:
+        return None
+    source_box = {"left": min_x, "top": min_y, "width": max_x - min_x, "height": max_y - min_y}
+    normalized = {
+        "left": round(min_x / source_width, 6),
+        "top": round(min_y / source_height, 6),
+        "width": round((max_x - min_x) / source_width, 6),
+        "height": round((max_y - min_y) / source_height, 6),
+    }
+    return {"bbox": source_box, "normalized": normalized}
+
+
 def build_candidate(
     raw_text: str,
     method: str,
@@ -103,6 +178,8 @@ def build_candidate(
     color_crop_right_ratio: float = 0.0,
     recognition_image_dimensions: tuple[int, int] | None = None,
     recognition_image_sha256: str | None = None,
+    source_image_dimensions: tuple[int, int] | None = None,
+    variant_to_source_matrix: tuple[float, float, float, float, float, float] | None = None,
 ) -> dict[str, Any]:
     normalized_text = raw_text.strip()
     candidate = {
@@ -120,6 +197,19 @@ def build_candidate(
             candidate["layoutCoordinateSpace"] = "preprocessed-variant-pixels"
     if recognition_image_sha256:
         candidate["recognitionImageSha256"] = recognition_image_sha256
+    if source_image_dimensions is not None and variant_to_source_matrix is not None:
+        source_width, source_height = (int(source_image_dimensions[0]), int(source_image_dimensions[1]))
+        if source_width > 0 and source_height > 0 and len(variant_to_source_matrix) == 6:
+            candidate["sourceImageDimensions"] = [source_width, source_height]
+            candidate["sourceImageCoordinateSpace"] = "source-image-pixels"
+            candidate["variantToSourceMatrix"] = [round(float(value), 10) for value in variant_to_source_matrix]
+            for word in candidate["words"]:
+                if "bbox" not in word:
+                    continue
+                mapped = transform_bbox_to_source(word["bbox"], variant_to_source_matrix, (source_width, source_height))
+                if mapped is not None:
+                    word["sourceBbox"] = mapped["bbox"]
+                    word["sourceBboxNormalized"] = mapped["normalized"]
     return candidate
 
 
@@ -223,12 +313,26 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
             image_digest = hashlib.sha256()
             image_digest.update(f"{image.mode}:{image.width}x{image.height}\\0".encode("utf-8"))
             image_digest.update(image.tobytes())
+            rotated_width, rotated_height = (dimensions[1], dimensions[0]) if rotation_degrees in (90, 270) else dimensions
+            if is_color:
+                crop_left_px = int(rotated_width * color_crop_left)
+                crop_top_px = int(rotated_height * color_crop_top)
+                variant_scale = 1.0
+            else:
+                crop_left_px = 0
+                crop_top_px = int(rotated_height * crop_ratio)
+                variant_scale = 2.0 if "-upscale-2x-" in method else 1.0
+            variant_to_source = build_variant_to_source_matrix(
+                dimensions, rotation_degrees, crop_left_px, crop_top_px, variant_scale
+            )
             candidates.append(build_candidate(
                 raw, method, psm, words, crop_ratio, rotation_degrees, language,
                 color_crop_left if is_color else 0.0,
                 color_crop_right if is_color else 0.0,
                 recognition_image_dimensions=image.size,
                 recognition_image_sha256=image_digest.hexdigest(),
+                source_image_dimensions=dimensions,
+                variant_to_source_matrix=variant_to_source,
             ))
     candidates.sort(key=lambda c: (c["meanConfidence"] if c["meanConfidence"] is not None else -1, c["wordCount"]), reverse=True)
     return {
