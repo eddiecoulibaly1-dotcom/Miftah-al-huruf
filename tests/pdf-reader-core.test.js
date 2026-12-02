@@ -1023,6 +1023,16 @@ test('exact OCR token lookup returns a source range without normalization or tex
   assert.equal(findExactOCRTokenRange(source, '   '), null);
 });
 
+test('exact OCR lookup selects a requested repeated occurrence without normalizing or matching inside another word', () => {
+  const source = 'بسم الله — Bismillah — بسم — بسمه';
+  assert.deepEqual(findExactOCRTokenRange(source, 'بسم', 0), { start: 0, end: 3 });
+  assert.deepEqual(findExactOCRTokenRange(source, 'بسم', 1), { start: 24, end: 27 });
+  assert.equal(findExactOCRTokenRange(source, 'بسم', 2), null, 'embedded substring in بسمه is not a separate token');
+  assert.deepEqual(findExactOCRTokenRange('one one one', 'one', 2), { start: 8, end: 11 });
+  assert.equal(findExactOCRTokenRange(source, 'Bismillah', 1), null);
+  assert.deepEqual(findExactOCRTokenRange('Á — Á', 'Á', 1), { start: 5, end: 7 });
+});
+
 test('uncertain OCR word boxes are accessible controls that open and search the exact text token', async () => {
   const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
