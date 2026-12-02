@@ -1,6 +1,6 @@
 import unittest
 import hashlib
-from data.ocr_candidate import build_candidate, build_source_pdf_provenance, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS, OCR_LANGUAGES
+from data.ocr_candidate import build_candidate, build_source_pdf_provenance, build_variant_to_source_matrix, transform_bbox_to_source, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS, OCR_LANGUAGES
 from PIL import Image
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -60,6 +60,68 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertEqual(candidate["recognitionImageSha256"], "a" * 64)
         self.assertEqual(candidate["words"][0]["bbox"], {"left": 4, "top": 8, "width": 20, "height": 12})
         self.assertTrue(candidate["needsHumanReview"])
+
+    def test_variant_to_source_maps_upscaled_cropped_boxes_and_normalizes_them(self):
+        matrix = build_variant_to_source_matrix((100, 200), 0, crop_top_px=20, scale_x=2)
+        mapped = transform_bbox_to_source(
+            {"left": 20, "top": 10, "width": 40, "height": 20},
+            matrix,
+            (100, 200),
+        )
+        self.assertEqual(mapped["bbox"], {"left": 10, "top": 25, "width": 20, "height": 10})
+        self.assertEqual(mapped["normalized"], {"left": 0.1, "top": 0.125, "width": 0.2, "height": 0.05})
+
+    def test_variant_to_source_handles_all_right_angle_rotations(self):
+        cases = (
+            ((160, 120), 0, 0, 0, {"left": 0, "top": 0, "width": 20, "height": 30},
+             {"left": 0, "top": 0, "width": 20, "height": 30}),
+            ((160, 120), 90, 0, 10, {"left": 0, "top": 0, "width": 20, "height": 30},
+             {"left": 120, "top": 0, "width": 30, "height": 20}),
+            ((160, 120), 180, 5, 10, {"left": 0, "top": 0, "width": 20, "height": 30},
+             {"left": 135, "top": 80, "width": 20, "height": 30}),
+            ((160, 120), 270, 12, 16, {"left": 0, "top": 0, "width": 20, "height": 30},
+             {"left": 16, "top": 88, "width": 30, "height": 20}),
+        )
+        for dimensions, rotation, crop_left, crop_top, box, expected in cases:
+            with self.subTest(rotation=rotation):
+                matrix = build_variant_to_source_matrix(dimensions, rotation, crop_left, crop_top)
+                mapped = transform_bbox_to_source(box, matrix, dimensions)
+                self.assertEqual(mapped["bbox"], expected)
+
+    def test_candidate_attaches_source_image_boxes_only_when_transform_is_known(self):
+        matrix = build_variant_to_source_matrix((100, 200), 0, crop_top_px=20, scale_x=2)
+        candidate = build_candidate(
+            "نص عربي", "otsu-upscale-2x", 6,
+            [{"text": "نص", "confidence": 90, "left": 20, "top": 10, "width": 40, "height": 20}],
+            0.1, 0, "ara+fra",
+            recognition_image_dimensions=(200, 360),
+            recognition_image_sha256="b" * 64,
+            source_image_dimensions=(100, 200),
+            variant_to_source_matrix=matrix,
+        )
+        word = candidate["words"][0]
+        self.assertEqual(candidate["sourceImageDimensions"], [100, 200])
+        self.assertEqual(candidate["sourceImageCoordinateSpace"], "source-image-pixels")
+        self.assertEqual(candidate["variantToSourceMatrix"], [0.5, 0.0, 0.0, 0.5, 0.0, 20.0])
+        self.assertEqual(word["sourceBbox"], {"left": 10, "top": 25, "width": 20, "height": 10})
+        self.assertEqual(word["sourceBboxNormalized"], {"left": 0.1, "top": 0.125, "width": 0.2, "height": 0.05})
+        self.assertEqual(candidate["uncertainWords"], [])
+
+    def test_invalid_source_transform_is_rejected_without_inventing_geometry(self):
+        with self.assertRaises(ValueError):
+            build_variant_to_source_matrix((100, 200), 45)
+        with self.assertRaises(ValueError):
+            build_variant_to_source_matrix((100, 200), 0, scale_x=0)
+        self.assertIsNone(transform_bbox_to_source(
+            {"left": 1, "top": 1, "width": 10, "height": 10},
+            (float("nan"), 0, 0, 1, 0, 0),
+            (100, 200),
+        ))
+        self.assertIsNone(transform_bbox_to_source(
+            {"left": 500, "top": 500, "width": 10, "height": 10},
+            (1, 0, 0, 1, 0, 0),
+            (100, 200),
+        ))
 
     def test_candidate_keeps_raw_text_and_requires_manual_review(self):
         raw = "بسم الله\\n الرحمن الرحيم  "
