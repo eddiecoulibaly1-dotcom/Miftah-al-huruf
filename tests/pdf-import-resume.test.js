@@ -213,3 +213,15 @@ test('PDF.js loading tasks are cleaned on parse failure and page/document cleanu
   assert.doesNotMatch(reader, /pdf\??\.destroy\?\.\(\)/);
   assert.doesNotMatch(reader, /page\??\.cleanup\?\.\(\)/);
 });
+
+
+test('mobile PDF OCR persists normalized word geometry and the original-page viewer overlays uncertain boxes', () => {
+  assert.match(reader, /normalizeOcrWordGeometry\(result\?\.data\?\.words, canvas\.width, canvas\.height\)/);
+  assert.match(core, /wordGeometry: Array\.isArray\(result\.wordGeometry\) \? sanitizeOcrWordGeometry/);
+  assert.match(core, /wordGeometry: sanitizeOcrWordGeometry\(page\.wordGeometry\)/);
+  assert.match(app, /function renderPdfWordOverlay\(pageNo\)/);
+  assert.match(app, /renderPdfWordOverlay\(pageNo\)/);
+  assert.match(app, /pdfWordOverlay/);
+  assert.match(app, /pdf-word-uncertain/);
+  assert.match(app, /word\.confidence == null \|\| word\.confidence < 55/);
+});
