@@ -20,6 +20,47 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertEqual(summary["lowConfidence40"], 1)
         self.assertEqual([w["text"] for w in summary["uncertainWords"]], ["الله", "؟"])
 
+    def test_word_summary_preserves_bounding_boxes_line_ids_and_output_order(self):
+        summary = summarize_words([
+            {
+                "text": "بسم", "confidence": 91,
+                "left": "12", "top": "24", "width": "40", "height": "18",
+                "block_num": "1", "par_num": "1", "line_num": "2", "word_num": "1",
+            },
+            {
+                "text": "الله", "confidence": 48,
+                "left": "58", "top": "24", "width": "31", "height": "18",
+                "block_num": "1", "par_num": "1", "line_num": "2", "word_num": "2",
+            },
+        ])
+        self.assertEqual([word["text"] for word in summary["words"]], ["بسم", "الله"])
+        self.assertEqual(summary["words"][0]["bbox"], {"left": 12, "top": 24, "width": 40, "height": 18})
+        self.assertEqual(summary["words"][0]["layout"], {"block": 1, "paragraph": 1, "line": 2, "word": 1})
+        self.assertEqual(summary["uncertainWords"][0]["bbox"]["left"], 58)
+        self.assertEqual(summary["lowConfidence55"], 1)
+
+    def test_invalid_or_incomplete_word_geometry_is_not_fabricated(self):
+        summary = summarize_words([
+            {"text": "نص", "confidence": 80, "left": "0", "top": "0", "width": "0", "height": "12"},
+            {"text": "آخر", "confidence": 70, "left": "5", "top": "8", "width": "20"},
+        ])
+        self.assertTrue(all("bbox" not in word for word in summary["words"]))
+
+    def test_candidate_binds_word_geometry_to_exact_preprocessed_variant(self):
+        candidate = build_candidate(
+            "نص عربي", "otsu", 6,
+            [{"text": "نص", "confidence": 90, "left": 4, "top": 8, "width": 20, "height": 12}],
+            0.065, 0, "ara+fra",
+            recognition_image_dimensions=(640, 480),
+            recognition_image_sha256="a" * 64,
+        )
+        self.assertEqual(candidate["readingOrder"], "tesseract-output-order")
+        self.assertEqual(candidate["recognitionImageDimensions"], [640, 480])
+        self.assertEqual(candidate["layoutCoordinateSpace"], "preprocessed-variant-pixels")
+        self.assertEqual(candidate["recognitionImageSha256"], "a" * 64)
+        self.assertEqual(candidate["words"][0]["bbox"], {"left": 4, "top": 8, "width": 20, "height": 12})
+        self.assertTrue(candidate["needsHumanReview"])
+
     def test_candidate_keeps_raw_text_and_requires_manual_review(self):
         raw = "بسم الله\\n الرحمن الرحيم  "
         candidate = build_candidate(raw, "rotate-ccw-90-otsu", 6, [{"text": "بسم", "confidence": 88}], 0.065, 90)
