@@ -50,7 +50,7 @@ test('PDF magic-header validation accepts valid headers at the start or within t
 test('PDF magic-header validation rejects non-PDF, truncated, and out-of-window signatures', () => {
   assert.equal(hasPdfMagicHeader(new TextEncoder().encode('not a PDF document')), false);
   assert.equal(hasPdfMagicHeader(new Uint8Array([0x25, 0x50, 0x44, 0x46])), false);
-  const late = new Uint8Array(1030);
+  const late = new Uint8Array(1033);
   late.set(new TextEncoder().encode('%PDF-1.7'), 1025);
   assert.equal(hasPdfMagicHeader(late), false);
 });
