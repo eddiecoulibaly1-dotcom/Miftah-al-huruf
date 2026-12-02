@@ -251,3 +251,5 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Deux tests de régression couvrent l'annonce de la position, l'ordre d'exécution et la résistance aux exceptions des callbacks.
 - Audit recalculé sur `data/ocr-index.json` : 187 entrées de page, dont 184 avec texte non vide (Bourdah 85/87, Idrīsiyya 65/66, Barhout 34/34). Les 3 pages sans texte exploitable restent Bourdah 78/87 et Idrīsiyya 66. La présence de texte ne vaut pas validation humaine; les transcriptions incertaines restent signalées.
 - Aucun scan, PDF source, texte OCR, correction manuelle ou donnée du corpus n'a été modifié. Aucun merge, déploiement Production, signature ou publication Release.
+
+- Validation corrective : le premier run du Cycle 67 a détecté une ligne d'import de test mal reconstruite (le contrôle syntaxique passait, ESLint signalait une chaîne non terminée). Les imports du fichier `tests/pdf-page-concurrency.test.js` ont été reconstruits explicitement dans le commit `0880b3fe`; une nouvelle CI valide le head corrigé.
