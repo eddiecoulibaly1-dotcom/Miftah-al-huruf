@@ -85,6 +85,27 @@ export function clonePdfBytesForWorker(value) {
   throw new TypeError('Données PDF invalides : octets attendus.');
 }
 
+/**
+ * Check the PDF magic header in the first 1,024 bytes without parsing or rewriting the file.
+ * Leading bytes are tolerated for compatibility with readers that accept producer preambles.
+ * @param {Uint8Array|ArrayBuffer|ArrayBufferView|number[]} value
+ */
+export function hasPdfMagicHeader(value) {
+  let bytes = null;
+  if (value instanceof Uint8Array) bytes = value;
+  else if (value instanceof ArrayBuffer) bytes = new Uint8Array(value);
+  else if (ArrayBuffer.isView(value)) bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  else if (Array.isArray(value)) bytes = Uint8Array.from(value);
+  if (!bytes || bytes.length < 5) return false;
+  const limit = Math.min(bytes.length, 1024);
+  for (let offset = 0; offset <= limit - 5; offset++) {
+    if (bytes[offset] === 0x25 && bytes[offset + 1] === 0x50 &&
+        bytes[offset + 2] === 0x44 && bytes[offset + 3] === 0x46 &&
+        bytes[offset + 4] === 0x2D) return true;
+  }
+  return false;
+}
+
 /** Conservative import guard for mobile memory and local-storage capacity. */
 export const MAX_PDF_IMPORT_BYTES = 32 * 1024 * 1024;
 export const PDF_IMPORT_STORAGE_RESERVE_BYTES = 8 * 1024 * 1024;

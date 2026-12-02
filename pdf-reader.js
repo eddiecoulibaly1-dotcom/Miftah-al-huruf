@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -459,8 +459,22 @@ export async function importPdfDocument(file, onProgress = () => {}) {
   reportOcrProgress(onProgress, { percent: 0, message: 'Vérification de la taille et du stockage local…' });
   let bytes;
   try {
-    bytes = new Uint8Array(await file.arrayBuffer());
+    let headerBytes;
+    if (typeof file.slice === 'function') {
+      headerBytes = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+    } else {
+      bytes = new Uint8Array(await file.arrayBuffer());
+      headerBytes = bytes.subarray(0, 1024);
+    }
+    if (!hasPdfMagicHeader(headerBytes)) {
+      const error = new Error('Le fichier ne contient pas une signature PDF valide (%PDF- dans les 1 024 premiers octets). Sélectionnez le document PDF original.');
+      error.code = 'invalid-pdf-header';
+      throw error;
+    }
+    if (!bytes) bytes = new Uint8Array(await file.arrayBuffer());
   } catch (error) {
+    bytes = null;
+    if (error?.code === 'invalid-pdf-header') throw error;
     throw new Error('Lecture du PDF impossible (mémoire ou accès fichier). Essayez un PDF plus petit. ' + String(error?.message || error));
   }
   const doc = {

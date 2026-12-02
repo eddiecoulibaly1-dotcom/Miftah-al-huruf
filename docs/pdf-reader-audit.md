@@ -315,3 +315,13 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - `main`, Production, Preview et Release ne sont pas modifiés.
 
 - Le premier run Quality a montré trois tests structurels encore attachés à l'ancien littéral `importStatus: 'interrupted'`. Ils vérifient maintenant le nouvel état conditionnel `unsupported`/`interrupted`; aucune régression fonctionnelle n'a été détectée dans les autres 172 tests.
+
+
+## Cycle 73 — validation légère de la signature PDF avant stockage (2 décembre 2026)
+
+- L'audit du head `70c08216` a confirmé les gardes de taille (32 Mio), quota local et nombre de pages (500), mais l'import persistait les octets d'un fichier portant simplement l'extension `.pdf` avant que PDF.js ne puisse rejeter un fichier non-PDF.
+- Ajout de `hasPdfMagicHeader`, qui vérifie la signature ASCII `%PDF-` dans les 1 024 premiers octets et accepte un préambule court toléré par certains lecteurs. Le contrôle ne modifie ni ne parse le document.
+- L'import lit d'abord uniquement le préfixe via `File.slice(0, 1024)`, puis alloue le fichier complet seulement si la signature est présente. Les environnements sans `slice` utilisent le buffer déjà lu pour éviter une seconde lecture.
+- Les fichiers invalides reçoivent l'erreur explicite `invalid-pdf-header` avant toute écriture IndexedDB; l'interface les classe comme non pris en charge. Les vrais PDF restent traités par PDF.js, qui demeure l'autorité finale de parsing.
+- Tests ajoutés pour signature à l'octet 0 et à l'offset 512, ArrayBuffer/DataView, fichiers tronqués/non-PDF, signature hors fenêtre et ordre signature → allocation complète → persistance.
+- Aucun PDF original, OCR, correction manuelle ou contenu religieux/technique n'est modifié. Main, Production et Release restent protégées.
