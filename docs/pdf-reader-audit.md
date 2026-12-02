@@ -223,3 +223,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - La clé de recherche passe maintenant en NFKC avant les normalisations arabes existantes. Cela développe les formes de présentation/compatibilité pour la recherche seulement; la transcription source, l'affichage, les corrections et les exports ne sont pas réécrits.
 - Test de régression ajouté pour les ligatures Allah et lam-alef, la recherche multi-termes, la direction RTL et la conservation exacte des caractères source.
 - Modifications : `pdf-reader-core.js`, `tests/pdf-reader-core.test.js`. CI GitHub Actions attendue après le push; aucun OCR du corpus n'est modifié.
+
+
+## Cycle 65 — accessibilité de la navigation PDF (2 décembre 2026)
+
+- L'audit du lecteur a relevé que les boutons de navigation de page n'étaient représentés que par les chevrons ‹ et ›, sans nom accessible explicite. Les contrôles A−/A+ des lecteurs PDF importé et du corpus n'avaient pas non plus de libellé vocalisé.
+- Ajout de noms accessibles et d'attributs title aux commandes page précédente/page suivante et réduction/augmentation de taille du texte.
+- Le compteur de page est maintenant une région live polie et atomique, annoncée sous la forme « Page courante X sur Y » lorsque la navigation change.
+- Ajout d'un test de régression dédié à ces contrôles.
+- Aucun texte OCR, scan, PDF source ou correction utilisateur n'a été modifié. Aucun déploiement ni release.

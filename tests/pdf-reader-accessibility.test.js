@@ -62,3 +62,12 @@ test('batch PDF OCR uses resumable ordered targets and explains empty OCR result
   assert.match(app,/ne seront pas relancées automatiquement/);
   assert.match(app,/OCR pages à traiter/);
 });
+
+
+test('PDF page navigation and text-size icon controls have explicit accessible names', () => {
+  assert.ok(app.includes('aria-label="Page précédente"'));
+  assert.ok(app.includes('aria-label="Page suivante"'));
+  assert.ok(app.includes('aria-live="polite" aria-atomic="true" aria-label="Page courante '));
+  assert.equal((app.match(/aria-label="Réduire la taille du texte"/g) || []).length, 2);
+  assert.equal((app.match(/aria-label="Augmenter la taille du texte"/g) || []).length, 2);
+});
