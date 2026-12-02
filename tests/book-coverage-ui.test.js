@@ -46,7 +46,7 @@ test('corpus coverage is computed from current OCR-index records, not stale hard
 test('catalog labels distinguish native PDF text and manual cover transcription',()=>{
   assert.equal(formatCoverage('bourda',books.bourda,index),'85/87 pages avec texte · 2 image-only');
   assert.equal(formatCoverage('idrissiya',books.idrissiya,index),'65/66 pages avec texte · 1 image-only');
-  assert.equal(formatCoverage('barhout',books.barhout,index),'34/34 pages avec texte · 33 couche PDF native · 1 transcription manuelle');
+  assert.equal(formatCoverage('barhout',books.barhout,index),'34/34 pages avec texte · 33 couche PDF native · 1 transcription manuelle de couverture');
 });
 
 test('home and corpus cards use computed coverage and reader exposes available text in image mode',()=>{
