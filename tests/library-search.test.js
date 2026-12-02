@@ -17,8 +17,8 @@ test('phrase search requires a contiguous phrase on the same OCR line', () => {
 
 test('word search finds all query terms on a line without requiring adjacency', () => {
   const hits = searchCorpusPages(pages, 'الله الرحيم', 'words');
-  assert.equal(hits.length, 2, 'both pages contain both query terms on a single line');
-  assert.deepEqual(hits.map(hit => hit.book), ['bourda', 'idrissiya']);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].book, 'bourda', 'the source line contains both exact terms; the Idrīsiyya line has رحيم without the query article ال');
 });
 
 test('Arabic lookup ignores harakat and alef variants but preserves source text', () => {
