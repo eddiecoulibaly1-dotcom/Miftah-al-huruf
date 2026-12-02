@@ -16,7 +16,8 @@ test('Android workflow skips main and verifies APK archive plus checksum', () =>
   assert.match(workflow, /release\/Miftah-al-Huruf-1\.0\.0-debug\.apk\.sha256/);
 });
 
-test('Android debug workflow only pushes builds to the development branch', () => {
-  assert.match(workflow, /branches:\s*\[dev\/pdf-text-reader\]/);
+test('Android debug workflow includes the active isolated reader development branch', () => {
+  assert.match(workflow, /branches:\s*\[[^\]]*dev\/pdf-text-reader-cycle86/);
   assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /if:\s*github\.ref != 'refs\/heads\/main'/);
 });
