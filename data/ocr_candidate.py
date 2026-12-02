@@ -10,15 +10,34 @@ import pytesseract
 from PIL import Image, ImageOps
 from pytesseract import Output
 
-BOOK_PAGE_COUNTS = {"bourda": 87, "idrissiya": 66, "barhout": 34}
+BOOK_PAGE_COUNTS = {"bourda": 87, "idrissiya": 66, "barhout": 34, "technique": 216}
 OCR_LANGUAGES = ("ara", "ara+eng", "ara+fra")
 
 
 def validate_book_page(book: str, page: int) -> None:
     if book not in BOOK_PAGE_COUNTS:
-        raise ValueError(f"unknown book: {book}")
+        raise ValueError(f"unknown document: {book}")
     if not isinstance(page, int) or page < 1 or page > BOOK_PAGE_COUNTS[book]:
         raise ValueError(f"page must be between 1 and {BOOK_PAGE_COUNTS[book]} for {book}")
+
+
+def build_source_pdf_provenance(book: str, page: int, source_pdf: Path | None, source_pdf_page: int | None) -> dict[str, Any] | None:
+    """Bind a technical-PDF candidate to the exact source file and 1-based PDF page."""
+    if book != "technique":
+        if source_pdf is not None or source_pdf_page is not None:
+            raise ValueError("source PDF provenance is only valid for the technique document")
+        return None
+    if source_pdf is None or source_pdf_page is None:
+        raise ValueError("technical PDF candidates require --source-pdf and --source-pdf-page")
+    if source_pdf_page != page:
+        raise ValueError("candidate page and source PDF page must match")
+    if not source_pdf.is_file():
+        raise ValueError(f"source PDF not found: {source_pdf}")
+    return {
+        "path": source_pdf.as_posix(),
+        "page": source_pdf_page,
+        "sha256": hashlib.sha256(source_pdf.read_bytes()).hexdigest(),
+    }
 
 
 def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
@@ -122,10 +141,11 @@ def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065, rotat
     return variants, digest, dimensions
 
 
-def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None, language: str = "ara", color_variants: bool = False, color_crop_top: float = 0.065, color_crop_left: float = 0.0, color_crop_right: float = 0.0) -> dict[str, Any]:
+def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None, language: str = "ara", color_variants: bool = False, color_crop_top: float = 0.065, color_crop_left: float = 0.0, color_crop_right: float = 0.0, source_pdf: Path | None = None, source_pdf_page: int | None = None) -> dict[str, Any]:
     validate_book_page(book, page)
     if language not in OCR_LANGUAGES:
         raise ValueError(f"unsupported OCR language: {language}")
+    source_pdf_info = build_source_pdf_provenance(book, page, source_pdf, source_pdf_page)
     variants, source_sha, dimensions = preprocess_variants(path, upscale_crop_top, rotation_degrees, color_variants, color_crop_top, color_crop_left, color_crop_right)
     if rotation_degrees is None:
         rotation_degrees = 90 if dimensions[0] > dimensions[1] else 0
@@ -153,6 +173,7 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
         "tesseractVersion": str(pytesseract.get_tesseract_version()),
         "colorVariantsEnabled": color_variants,
         "colorCropRatios": {"top": color_crop_top, "left": color_crop_left, "right": color_crop_right} if color_variants else None,
+        **({"sourcePdf": source_pdf_info} if source_pdf_info is not None else {}),
         "note": "Candidates are raw machine output, not verified transcription. Do not merge automatically.",
         "candidates": candidates,
     }
@@ -171,6 +192,8 @@ def main() -> None:
     parser.add_argument("--color-crop-top", type=float, default=0.065)
     parser.add_argument("--color-crop-left", type=float, default=0.0)
     parser.add_argument("--color-crop-right", type=float, default=0.0)
+    parser.add_argument("--source-pdf", type=Path, help="Original PDF used to render a technical-document page.")
+    parser.add_argument("--source-pdf-page", type=int, help="1-based page number in --source-pdf; must equal --page.")
     args = parser.parse_args()
     if not 0 <= args.upscale_crop_top < 1:
         parser.error("--upscale-crop-top must be in [0, 1)")
@@ -184,7 +207,7 @@ def main() -> None:
     color_ratios = (args.color_crop_top, args.color_crop_left, args.color_crop_right)
     if any(not 0 <= ratio < 0.45 for ratio in color_ratios) or args.color_crop_left + args.color_crop_right >= 0.75:
         parser.error("color crop ratios must be in [0, 0.45) and left+right < 0.75")
-    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override, args.language, args.color_variants, args.color_crop_top, args.color_crop_left, args.color_crop_right)
+    result = run_candidates(args.image, args.book, args.page, args.upscale_crop_top, rotation_override, args.language, args.color_variants, args.color_crop_top, args.color_crop_left, args.color_crop_right, args.source_pdf, args.source_pdf_page)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(result['candidates'])} raw OCR variants for {args.book} page {args.page}")
