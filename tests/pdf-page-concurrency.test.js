@@ -1,6 +1,7 @@
-import { createSerialTaskQueue, mergePdfPageCheckpoint } from '../pdf-reader-core.js';trict';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { mergePdfPageCheckpoint } from '../pdf-reader-core.js';
+import { createSerialTaskQueue, mergePdfPageCheckpoint } from '../pdf-reader-core.js';
 
 const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
 
