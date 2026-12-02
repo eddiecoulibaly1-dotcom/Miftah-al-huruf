@@ -1026,7 +1026,7 @@ test('exact OCR token lookup returns a source range without normalization or tex
 test('exact OCR lookup selects a requested repeated occurrence without normalizing or matching inside another word', () => {
   const source = 'بسم الله — Bismillah — بسم — بسمه';
   assert.deepEqual(findExactOCRTokenRange(source, 'بسم', 0), { start: 0, end: 3 });
-  assert.deepEqual(findExactOCRTokenRange(source, 'بسم', 1), { start: 24, end: 27 });
+  assert.deepEqual(findExactOCRTokenRange(source, 'بسم', 1), { start: 23, end: 26 });
   assert.equal(findExactOCRTokenRange(source, 'بسم', 2), null, 'embedded substring in بسمه is not a separate token');
   assert.deepEqual(findExactOCRTokenRange('one one one', 'one', 2), { start: 8, end: 11 });
   assert.equal(findExactOCRTokenRange(source, 'Bismillah', 1), null);
