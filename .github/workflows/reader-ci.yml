@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       book:
-        description: 'Book corpus to OCR'
+        description: 'Book corpus or source PDF to OCR (technique = Kashkūl, 216 pages)'
         required: true
         default: 'idrissiya'
         type: choice
-        options: [bourda, idrissiya, barhout]
+        options: [bourda, idrissiya, barhout, technique]
       page:
         description: 'Page number (range depends on selected book)'
         required: true
@@ -69,7 +69,7 @@ jobs:
       - name: Install OCR runtimes
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng tesseract-ocr-fra
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng tesseract-ocr-fra
           python -m pip install --upgrade pip
           python -m pip install pillow pytesseract opencv-python-headless numpy
       - name: Verify OCR candidate helper and workflow
@@ -91,7 +91,8 @@ jobs:
               bourda) max_page=87 ;;
               idrissiya) max_page=66 ;;
               barhout) max_page=34 ;;
-              *) echo "Unknown book: ${book}" >&2; exit 1 ;;
+              technique) max_page=216 ;;
+              *) echo "Unknown document: ${book}" >&2; exit 1 ;;
             esac
             if ! [[ "${page}" =~ ^[1-9][0-9]*$ ]] || (( page > max_page )); then
               echo "Page ${page} is invalid for ${book}; allowed range is 1-${max_page}" >&2
@@ -101,9 +102,6 @@ jobs:
               echo "Unsupported OCR language: ${language}" >&2
               exit 1
             fi
-            printf -v image_page '%03d' "${page}"
-            image_path="assets/${book}/${image_page}.jpg"
-            test -f "${image_path}"
             rotation="${OCR_ROTATION}"
             color_enabled="${OCR_COLOR_VARIANTS}"
             color_crop_top="${OCR_COLOR_CROP_TOP}"
@@ -123,12 +121,33 @@ jobs:
                 color_crop_right=0.0
               fi
             fi
-            if [[ "${book}" == "idrissiya" && "${page}" == "65" && "${rotation}" == "auto" ]]; then rotation=0; fi
-            output="ocr-candidates/${book}-${page}-repository-scan.json"
             color_args=()
+            source_args=()
             if [[ "${color_enabled}" == "true" ]]; then color_args+=(--color-variants); fi
+            if [[ "${book}" == "technique" ]]; then
+              source_pdf="assets/technique.pdf"
+              test -s "${source_pdf}"
+              actual_pages="$(pdfinfo "${source_pdf}" | awk '/^Pages:/ {print $2; exit}')"
+              if [[ "${actual_pages}" != "216" ]]; then
+                echo "Expected 216 pages in ${source_pdf}, found ${actual_pages:-unknown}" >&2
+                exit 1
+              fi
+              mkdir -p ocr-candidates/source-images
+              image_path="ocr-candidates/source-images/technique-${page}.png"
+              if [[ "${rotation}" == "auto" ]]; then rotation=0; fi
+              pdftoppm -f "${page}" -l "${page}" -r 180 -png -singlefile "${source_pdf}" "${image_path%.png}"
+              test -s "${image_path}"
+              source_args+=(--source-pdf "${source_pdf}" --source-pdf-page "${page}")
+              output="ocr-candidates/technique-${page}-source-pdf.json"
+            else
+              printf -v image_page '%03d' "${page}"
+              image_path="assets/${book}/${image_page}.jpg"
+              test -f "${image_path}"
+              if [[ "${book}" == "idrissiya" && "${page}" == "65" && "${rotation}" == "auto" ]]; then rotation=0; fi
+              output="ocr-candidates/${book}-${page}-repository-scan.json"
+            fi
             echo "Generating raw candidates: ${book} page ${page}, lang ${language}, rotation ${rotation}, color ${color_enabled}"
-            python data/ocr_candidate.py --image "${image_path}" --book "${book}" --page "${page}" --language "${language}" --upscale-crop-top 0.02 --rotation-degrees "${rotation}" --color-crop-top "${color_crop_top}" --color-crop-left "${color_crop_left}" --color-crop-right "${color_crop_right}" "${color_args[@]}" --output "${output}"
+            python data/ocr_candidate.py --image "${image_path}" --book "${book}" --page "${page}" --language "${language}" --upscale-crop-top 0.02 --rotation-degrees "${rotation}" --color-crop-top "${color_crop_top}" --color-crop-left "${color_crop_left}" --color-crop-right "${color_crop_right}" "${color_args[@]}" "${source_args[@]}" --output "${output}"
             source_paths+=("${image_path}")
           done
           {
