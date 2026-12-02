@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -873,4 +873,60 @@ test('all reader progress object updates use the failure-isolated notifier', asy
   const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
   assert.equal((reader.match(/\bonProgress\s*\(\s*\{/g) || []).length, 0);
   assert.match(reader, /notifyProgressSafely/);
+});
+
+
+test('PDF.js page cleanup failures are contained and do not replace extraction errors', () => {
+  let calls = 0;
+  assert.equal(cleanupPdfPageSafely({ cleanup() { calls++; return true; } }), true);
+  assert.equal(cleanupPdfPageSafely({ cleanup() { return false; } }), false);
+  assert.equal(cleanupPdfPageSafely({ cleanup() { throw new Error('page still rendering'); } }), false);
+  assert.equal(cleanupPdfPageSafely(null), false);
+  assert.equal(calls, 1);
+});
+
+test('PDF.js resource destruction is awaited and rejected cleanup is contained', async () => {
+  let destroyed = false;
+  const resource = {
+    destroy: () => new Promise(resolve => setTimeout(() => { destroyed = true; resolve(); }, 5))
+  };
+  assert.equal(await safelyDestroyPdfResource(resource), true);
+  assert.equal(destroyed, true, 'the operation must wait until PDF.js releases the worker');
+  assert.equal(await safelyDestroyPdfResource({ destroy: () => Promise.reject(new Error('worker cleanup failed')) }), false);
+  assert.equal(await safelyDestroyPdfResource({}), false);
+  assert.equal(await safelyDestroyPdfResource(null), false);
+});
+
+test('PDF.js loading tasks are destroyed before parse errors escape', async () => {
+  const bytes = new Uint8Array([1, 2, 3]);
+  const expected = new Error('PDF parse failed');
+  let destroyed = false;
+  const task = {
+    promise: Promise.reject(expected),
+    destroy: async () => {
+      await new Promise(resolve => setTimeout(resolve, 5));
+      destroyed = true;
+    }
+  };
+  await assert.rejects(
+    openPdfDocumentSafely({ getDocument: options => {
+      assert.equal(options.data, bytes);
+      return task;
+    } }, bytes),
+    error => error === expected
+  );
+  assert.equal(destroyed, true);
+});
+
+test('PDF.js successful loading leaves document-proxy cleanup to the caller', async () => {
+  const proxy = { numPages: 1 };
+  let taskDestroyed = false;
+  const result = await openPdfDocumentSafely({
+    getDocument: () => ({
+      promise: Promise.resolve(proxy),
+      destroy: () => { taskDestroyed = true; }
+    })
+  }, new Uint8Array([4, 5, 6]));
+  assert.equal(result, proxy);
+  assert.equal(taskDestroyed, false);
 });

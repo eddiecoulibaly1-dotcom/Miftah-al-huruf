@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -396,7 +396,7 @@ async function extractPdfTextPages(doc, pdf, onProgress = () => {}) {
     } catch (error) {
       extractionError = String(error?.message || error || 'Erreur inconnue').slice(0, 240);
     } finally {
-      page?.cleanup?.();
+      cleanupPdfPageSafely(page);
     }
     const extractedPage = extractionError
       ? {
@@ -493,7 +493,7 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     releasePdfBytes(doc);
     reportOcrProgress(onProgress, { percent: 0, message: 'PDF sauvegardé · analyse du document…' });
     const pdfjs = await loadPdfJs();
-    pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
+    pdf = await openPdfDocumentSafely(pdfjs, clonePdfBytesForWorker(bytes));
     const pageValidation = validatePdfPageCount(pdf.numPages);
     if (!pageValidation.ok) {
       doc.pageCount = Number.isInteger(pdf.numPages) ? pdf.numPages : 0;
@@ -531,7 +531,7 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     throw error;
   } finally {
     bytes = null;
-    pdf?.destroy?.();
+    await safelyDestroyPdfResource(pdf);
   }
 }
 
@@ -543,7 +543,7 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     if (!doc?.fileBytes?.byteLength) throw new Error('PDF incomplet ou fichier original absent du stockage local.');
     const bytes = doc.fileBytes;
     const pdfjs = await loadPdfJs();
-    pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
+    pdf = await openPdfDocumentSafely(pdfjs, clonePdfBytesForWorker(bytes));
     const pageValidation = validatePdfPageCount(pdf.numPages);
     if (!pageValidation.ok) {
       doc.pageCount = Number.isInteger(pdf.numPages) ? pdf.numPages : doc.pageCount;
@@ -588,7 +588,7 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     throw error;
   } finally {
     releasePdfBytes(doc);
-    pdf?.destroy?.();
+    await safelyDestroyPdfResource(pdf);
   }
 }
 
@@ -598,12 +598,12 @@ async function loadPdfPage(id, pageNo) {
   const pageCount = Number.isInteger(doc.pageCount) ? doc.pageCount : doc.pages?.length;
   if (!isValidPdfPageNumber(pageNo, pageCount)) throw new Error('Numéro de page PDF invalide.');
   const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(doc.fileBytes) }).promise;
+  const pdf = await openPdfDocumentSafely(pdfjs, clonePdfBytesForWorker(doc.fileBytes));
   try {
     const page = await pdf.getPage(pageNo);
     return { doc, pdf, page, pdfjs };
   } catch (error) {
-    pdf.destroy?.();
+    await safelyDestroyPdfResource(pdf);
     throw error;
   }
 }
@@ -617,8 +617,8 @@ export async function renderPage(canvas, id, pageNo, scale = 1.35) {
     await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
     return { width: canvas.width, height: canvas.height };
   } finally {
-    page.cleanup?.();
-    pdf.destroy?.();
+    cleanupPdfPageSafely(page);
+    await safelyDestroyPdfResource(pdf);
   }
 }
 
@@ -749,8 +749,8 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
       return persisted.pages[pageNo - 1];
     } finally {
       if (canvas) { canvas.width = 0; canvas.height = 0; }
-      page.cleanup?.();
-      pdf.destroy?.();
+      cleanupPdfPageSafely(page);
+      await safelyDestroyPdfResource(pdf);
     }
   });
 }

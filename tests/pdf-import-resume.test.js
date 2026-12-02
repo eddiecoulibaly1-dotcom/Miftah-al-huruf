@@ -202,3 +202,14 @@ test('PDF page-count validation runs before allocating page metadata on import a
   assert.equal((reader.match(/const pageValidation = validatePdfPageCount\(pdf\.numPages\);/g)||[]).length,2);
   assert.match(reader,/importStatus: unsupported \? 'unsupported' : 'interrupted'/);
 });
+
+
+test('PDF.js loading tasks are cleaned on parse failure and page/document cleanup is awaited', () => {
+  assert.match(core, /export async function openPdfDocumentSafely\(pdfjs, data\)/);
+  assert.match(core, /await safelyDestroyPdfResource\(loadingTask\)/);
+  assert.match(reader, /openPdfDocumentSafely\(pdfjs, clonePdfBytesForWorker/);
+  assert.match(reader, /cleanupPdfPageSafely\(page\)/);
+  assert.match(reader, /await safelyDestroyPdfResource\(pdf\)/);
+  assert.doesNotMatch(reader, /pdf\??\.destroy\?\.\(\)/);
+  assert.doesNotMatch(reader, /page\??\.cleanup\?\.\(\)/);
+});

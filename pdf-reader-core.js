@@ -246,6 +246,60 @@ export function normalizeOCRConfidence(value) {
   return Math.round(Math.max(0, Math.min(100, numeric)) * 10) / 10;
 }
 
+/**
+ * Release a PDF.js page without allowing cleanup failures to mask extraction errors.
+ * PDFPageProxy.cleanup() is synchronous and returns false when resources are still in use.
+ * @param {{cleanup?: () => boolean|void}|null|undefined} page
+ * @returns {boolean} Whether cleanup ran without throwing and was not deferred.
+ */
+export function cleanupPdfPageSafely(page) {
+  if (!page || typeof page.cleanup !== 'function') return false;
+  try {
+    return page.cleanup() !== false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Await PDF.js loading-task or document-proxy destruction before continuing.
+ * Both destroy methods may return promises; rejected cleanup is contained.
+ * @param {{destroy?: () => any}|null|undefined} resource
+ * @returns {Promise<boolean>} Whether the resource was destroyed successfully.
+ */
+export async function safelyDestroyPdfResource(resource) {
+  if (!resource || typeof resource.destroy !== 'function') return false;
+  try {
+    await resource.destroy();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Open a PDF.js document and destroy its loading task when parsing fails.
+ * The returned document proxy remains owned by the caller.
+ * @param {{getDocument: (options: {data: Uint8Array}) => {promise: Promise<any>, destroy?: () => any}}} pdfjs
+ * @param {Uint8Array} data
+ * @returns {Promise<any>}
+ */
+export async function openPdfDocumentSafely(pdfjs, data) {
+  if (!pdfjs || typeof pdfjs.getDocument !== 'function') {
+    throw new TypeError('Moteur PDF.js invalide.');
+  }
+  const loadingTask = pdfjs.getDocument({ data });
+  try {
+    if (!loadingTask?.promise || typeof loadingTask.promise.then !== 'function') {
+      throw new TypeError('Tâche de chargement PDF.js invalide.');
+    }
+    return await loadingTask.promise;
+  } catch (error) {
+    await safelyDestroyPdfResource(loadingTask);
+    throw error;
+  }
+}
+
 /** Indicative multilingual OCR quality checks; never rewrite the supplied text. */
 export function assessOCRQuality(text='',confidence=null){
   confidence = normalizeOCRConfidence(confidence);
