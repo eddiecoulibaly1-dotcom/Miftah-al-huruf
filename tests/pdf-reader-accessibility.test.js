@@ -55,11 +55,18 @@ test('PDF search previews use detected text direction and controls have accessib
   assert.ok(app.includes("r.direction==='rtl'?'rtl':r.direction==='ltr'?'ltr':'auto'"));
 });
 
-test('batch PDF OCR uses resumable ordered targets and explains empty OCR results',()=>{
-  assert.match(app,/mod\.getPdfOCRBatchTargets\(state\.pdfDocMeta\.pages\)/);
-  assert.match(app,/const failures=\[\],emptyResults=\[\]/);
-  assert.match(app,/if\(!String\(p\?\.text\|\|''\)\.trim\(\)\)emptyResults\.push\(pageNo\)/);
-  assert.match(app,/ne seront pas relancées automatiquement/);
+test('batch PDF OCR uses a stable document snapshot, ordered targets and empty-result warnings',()=>{
+  const start=app.indexOf('async function runAllPdfOCR()');
+  const end=app.indexOf('async function saveImportedPdfCorrection()',start);
+  assert.ok(start>=0&&end>start);
+  const batch=app.slice(start,end);
+  assert.match(batch,/const initialPages = Array\.isArray\(state\.pdfDocMeta\.pages\)/);
+  assert.match(batch,/mod\.getPdfOCRBatchTargets\(initialPages\)/);
+  assert.match(batch,/const failures = \[\]/);
+  assert.match(batch,/const emptyResults = \[\]/);
+  assert.match(batch,/if \(!String\(page\?\.text \|\| ''\)\.trim\(\)\) emptyResults\.push\(pageNo\)/);
+  assert.match(batch,/mod\.ocrPage\(docId, pageNo/);
+  assert.match(batch,/ne seront pas relancées automatiquement/);
   assert.match(app,/OCR pages à traiter/);
 });
 

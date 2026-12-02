@@ -302,3 +302,5 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Les corrections manuelles, la restauration du texte source, la recherche et le rendu du canvas PDF ignorent également les résultats asynchrones périmés après navigation.
 - Cinq tests de régression couvrent OCR corpus, OCR PDF unitaire/batch, correction/restauration, recherche et rendu.
 - Aucun texte OCR, PDF source, scan ou correction existante n'a été modifié; aucune fusion, déploiement Production ou Release n'est effectué.
+
+- Le premier run Quality a révélé un test d'accessibilité batch qui attendait encore l'accès direct à `state.pdfDocMeta.pages`; il vérifie maintenant le snapshot stable `initialPages` et les écritures ciblées. Le code passe check/lint/typecheck; les tests complets sont relancés sur le commit correctif.
