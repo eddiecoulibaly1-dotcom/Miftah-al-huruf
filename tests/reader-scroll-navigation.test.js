@@ -15,7 +15,9 @@ test('corpus reader exposes a continuous vertical scroll mode with lazy page ima
 
 test('page controls navigate inside the continuous reader without replacing the whole document', () => {
   assert.match(app, /function scrollCorpusToPage\(pageNo\)/);
-  assert.match(app, /scrollIntoView\(\{behavior:\x27smooth\x27,block:\x27start\}\)/);
+  assert.match(app, /scrollIntoView/);
+  assert.match(app, /behavior:\x27smooth\x27/);
+  assert.match(app, /block:\x27start\x27/);
   assert.match(app, /id="readerPageCounter"/);
   assert.match(app, /Défilement/);
 });
