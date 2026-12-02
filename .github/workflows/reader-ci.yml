@@ -176,7 +176,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
   android-debug:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref_name == 'dev/pdf-text-reader-cycle82'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref_name == 'dev/pdf-text-reader' || github.ref_name == 'dev/pdf-text-reader-cycle82'
     needs: quality
     runs-on: ubuntu-24.04
     steps:
