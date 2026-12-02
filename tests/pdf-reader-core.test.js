@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -56,6 +56,40 @@ test('OCR confidence is normalized to a bounded percentage and unknown remains n
  assert.equal(quality.needsReview,true);
  assert.deepEqual(extractUncertainWords([{text:'bad',confidence:-3},{text:'high',confidence:120},{text:'unknown',confidence:'NaN'}]),[{text:'bad',confidence:0}]);
 });
+
+test('OCR word geometry is normalized to page coordinates without changing reading order or text', () => {
+  const geometry = normalizeOcrWordGeometry([
+    { text: 'بسم', confidence: 91.25, bbox: { x0: 10, y0: 20, x1: 30, y1: 40 }, block_num: 1, par_num: 2, line_num: 3, word_num: 1 },
+    { text: 'نص', confidence: 42, bbox: { x0: -5, y0: 10, x1: 15, y1: 30 }, block_num: 1, par_num: 2, line_num: 3, word_num: 2 },
+    { text: 'invalid', confidence: 80, bbox: { x0: 20, y0: 20, x1: 20, y1: 30 } },
+    { text: '', confidence: 10, bbox: { x0: 1, y0: 1, x1: 4, y1: 4 } }
+  ], 100, 100);
+  assert.deepEqual(geometry.map(word => word.text), ['بسم', 'نص']);
+  assert.deepEqual(geometry[0].bbox, { x: 0.1, y: 0.2, width: 0.2, height: 0.2 });
+  assert.deepEqual(geometry[1].bbox, { x: 0, y: 0.1, width: 0.15, height: 0.2 });
+  assert.equal(geometry[0].confidence, 91.3);
+  assert.deepEqual(geometry[0].layout, { block: 1, paragraph: 2, line: 3, word: 1 });
+  assert.deepEqual(normalizeOcrWordGeometry([], 0, 100), []);
+});
+
+test('persisted OCR geometry is sanitized and bounded before projection or backup', () => {
+  const valid = { text: 'كلمة', confidence: 40, bbox: { x: 0.1, y: 0.2, width: 0.2, height: 0.1 }, layout: { line: 2 } };
+  const invalid = { text: 'bad', confidence: 90, bbox: { x: 0.9, y: 0.2, width: 0.2, height: 0.1 } };
+  assert.deepEqual(sanitizeOcrWordGeometry([valid, invalid, null]), [valid]);
+  const record = sanitizeCorpusOCRRecord({ text: 'OCR brut', wordGeometry: [valid, invalid] });
+  assert.deepEqual(record.wordGeometry, [valid]);
+  assert.deepEqual(projectStoredPdfPage({ page: 1, text: 'OCR brut', wordGeometry: [valid, invalid] }).wordGeometry, [valid]);
+});
+
+test('OCR refresh stores new word geometry while preserving manual correction metadata', () => {
+  const previous = { page: 2, text: 'Old OCR', source: 'ocr', status: 'ocr', correction: 'Texte vérifié', correctionBaseText: 'Old OCR' };
+  const nextGeometry = [{ text: 'New', confidence: 30, bbox: { x: 0.2, y: 0.3, width: 0.1, height: 0.1 } }];
+  const merged = mergeOCRPageResult(previous, { text: 'New OCR', confidence: 70, wordGeometry: nextGeometry });
+  assert.deepEqual(merged.wordGeometry, nextGeometry);
+  assert.equal(merged.correction, 'Texte vérifié');
+  assert.equal(merged.correctionNeedsReview, true);
+});
+
 test('unknown OCR confidence requires manual verification without assuming zero',()=>{const result=assessOCRQuality('Texte reconnu assez long pour la lecture et la vérification',null);assert.equal(result.confidence,null);assert.equal(result.needsReview,true);assert.ok(result.flags.includes('confiance OCR indisponible'));assert.ok(!result.flags.includes('confiance OCR basse'))});
 test('OCR quality flags empty and noisy pages but remains indicative',()=>{assert.equal(assessOCRQuality('').needsReview,true);assert.equal(assessOCRQuality('١ ٢ ٣ ٤ ٥ ٦ abc').needsReview,true);assert.equal(assessOCRQuality('هذا نص عربي طويل نسبيا للقراءة',95).needsReview,false)});
 

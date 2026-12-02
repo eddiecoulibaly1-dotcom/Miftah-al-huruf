@@ -246,6 +246,74 @@ export function normalizeOCRConfidence(value) {
   return Math.round(Math.max(0, Math.min(100, numeric)) * 10) / 10;
 }
 
+export const MAX_OCR_WORD_GEOMETRY = 5000;
+
+/** Convert Tesseract boxes into bounded page-relative coordinates without changing word order or text. */
+export function normalizeOcrWordGeometry(words = [], width, height) {
+  const sourceWidth = Number(width);
+  const sourceHeight = Number(height);
+  if (!Array.isArray(words) || !Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) ||
+      sourceWidth <= 0 || sourceHeight <= 0) return [];
+  const result = [];
+  for (const word of words) {
+    if (!word || typeof word !== 'object' || Array.isArray(word)) continue;
+    const text = typeof word.text === 'string' ? word.text.trim() : '';
+    if (!text || text.length > 256) continue;
+    const raw = word.bbox && typeof word.bbox === 'object' ? word.bbox : word;
+    let x0 = Number(raw.x0 ?? raw.left);
+    let y0 = Number(raw.y0 ?? raw.top);
+    let x1 = Number(raw.x1 ?? (Number(raw.left) + Number(raw.width)));
+    let y1 = Number(raw.y1 ?? (Number(raw.top) + Number(raw.height)));
+    if (![x0, y0, x1, y1].every(Number.isFinite)) continue;
+    x0 = Math.max(0, Math.min(sourceWidth, x0));
+    y0 = Math.max(0, Math.min(sourceHeight, y0));
+    x1 = Math.max(0, Math.min(sourceWidth, x1));
+    y1 = Math.max(0, Math.min(sourceHeight, y1));
+    if (x1 <= x0 || y1 <= y0) continue;
+    const bbox = {
+      x: Number((x0 / sourceWidth).toFixed(6)),
+      y: Number((y0 / sourceHeight).toFixed(6)),
+      width: Number(((x1 - x0) / sourceWidth).toFixed(6)),
+      height: Number(((y1 - y0) / sourceHeight).toFixed(6))
+    };
+    const item = { text, confidence: normalizeOCRConfidence(word.confidence), bbox };
+    const layout = {};
+    for (const [target, source] of [['block', 'block_num'], ['paragraph', 'par_num'], ['line', 'line_num'], ['word', 'word_num']]) {
+      const value = Number(word[target] ?? word[source]);
+      if (Number.isInteger(value) && value >= 0 && value <= 1000000) layout[target] = value;
+    }
+    if (Object.keys(layout).length) item.layout = layout;
+    result.push(item);
+    if (result.length >= MAX_OCR_WORD_GEOMETRY) break;
+  }
+  return result;
+}
+
+/** Validate persisted page-relative OCR geometry before it reaches the reader UI or backup. */
+export function sanitizeOcrWordGeometry(value) {
+  if (!Array.isArray(value)) return [];
+  const result = [];
+  for (const word of value.slice(0, MAX_OCR_WORD_GEOMETRY)) {
+    if (!isPlainRecord(word) || typeof word.text !== 'string' || !word.text.trim() || word.text.length > 256 ||
+        !isPlainRecord(word.bbox)) continue;
+    const { x, y, width, height } = word.bbox;
+    if (![x, y, width, height].every(n => typeof n === 'number' && Number.isFinite(n)) ||
+        x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > 1.000001 || y + height > 1.000001) continue;
+    const confidence = word.confidence == null ? null : normalizeOCRConfidence(word.confidence);
+    const item = { text: word.text, confidence, bbox: { x, y, width, height } };
+    if (isPlainRecord(word.layout)) {
+      const layout = {};
+      for (const key of ['block', 'paragraph', 'line', 'word']) {
+        const number = word.layout[key];
+        if (Number.isInteger(number) && number >= 0 && number <= 1000000) layout[key] = number;
+      }
+      if (Object.keys(layout).length) item.layout = layout;
+    }
+    result.push(item);
+  }
+  return result;
+}
+
 /**
  * Release a PDF.js page without allowing cleanup failures to mask extraction errors.
  * PDFPageProxy.cleanup() is synchronous and returns false when resources are still in use.
@@ -480,6 +548,7 @@ export function mergeOCRPageResult(previousPage = {}, result = {}) {
     ocrError: null,
     quality: result.quality ?? assessOCRQuality(text, confidence),
     uncertainWords: Array.isArray(result.uncertainWords) ? result.uncertainWords : [],
+    wordGeometry: Array.isArray(result.wordGeometry) ? sanitizeOcrWordGeometry(result.wordGeometry) : sanitizeOcrWordGeometry(previous.wordGeometry),
     originalText: previous.originalText ?? previous.text ?? '',
     originalSource: previous.originalSource ?? previous.source ?? 'none',
     originalStatus: previous.originalStatus ?? previous.status ?? 'empty',
@@ -576,6 +645,7 @@ export function sanitizeCorpusOCRRecord(value) {
   if (Array.isArray(value.uncertainWords)) {
     record.uncertainWords = value.uncertainWords.slice(0, 1000).filter(word => isPlainRecord(word) && typeof word.text === 'string' && word.text.length <= 1000 && typeof word.confidence === 'number' && Number.isFinite(word.confidence) && word.confidence >= 0 && word.confidence <= 100).map(word => ({ text: word.text, confidence: word.confidence }));
   }
+  if (Array.isArray(value.wordGeometry)) record.wordGeometry = sanitizeOcrWordGeometry(value.wordGeometry);
   if (typeof value.correction === 'string' && value.correction.trim() && value.correction.length <= 120000) {
     record.correction = value.correction;
     record.correctionBaseText = typeof value.correctionBaseText === 'string' && value.correctionBaseText.length <= 120000 ? value.correctionBaseText : text;
@@ -636,6 +706,7 @@ export function projectStoredPdfPage(page = {}) {
     ocrError: page.ocrError ?? null,
     quality: page.quality ?? null,
     uncertainWords: Array.isArray(page.uncertainWords) ? page.uncertainWords.slice() : [],
+    wordGeometry: sanitizeOcrWordGeometry(page.wordGeometry),
     lastOcrAttemptAt: page.lastOcrAttemptAt ?? null
   };
 }

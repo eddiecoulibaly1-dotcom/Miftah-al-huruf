@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -236,7 +236,7 @@ export async function listCorpusOCR() {
       db.close();
       resolve((req.result || []).filter(d => d.type === 'corpus-ocr').map(d => ({
         book: d.book, page: d.page, text: d.text, confidence: d.confidence,
-        quality: d.quality, uncertainWords: d.uncertainWords || [], correction: d.correction ?? null,
+        quality: d.quality, uncertainWords: d.uncertainWords || [], wordGeometry: Array.isArray(d.wordGeometry) ? d.wordGeometry : [], correction: d.correction ?? null,
         correctionBaseText: d.correctionBaseText ?? null, correctionNeedsReview: d.correctionNeedsReview === true,
         correctionUpdatedAt: d.correctionUpdatedAt ?? null, ocrError: d.ocrError ?? null,
         lastOcrAttemptAt: d.lastOcrAttemptAt ?? null, source: 'local-ocr'
@@ -252,7 +252,7 @@ export async function saveCorpusOCR(book, page, result = {}) {
   const rawText = typeof incoming.text === 'string' ? incoming.text : '';
   const sanitized = sanitizeCorpusOCRRecord({
     text: rawText, confidence: incoming.confidence, quality: incoming.quality,
-    uncertainWords: incoming.uncertainWords, correction: incoming.correction,
+    uncertainWords: incoming.uncertainWords, wordGeometry: incoming.wordGeometry, correction: incoming.correction,
     correctionBaseText: incoming.correctionBaseText, correctionUpdatedAt: incoming.correctionUpdatedAt,
     ocrError: incoming.ocrError, lastOcrAttemptAt: incoming.lastOcrAttemptAt
   });
@@ -736,7 +736,8 @@ export async function ocrPage(id, pageNo, onProgress = () => {}) {
         text, confidence, direction: detectTextDirection(text),
         lastOcrAttemptAt: new Date().toISOString(),
         quality: assessOCRQuality(text, confidence),
-        uncertainWords: extractUncertainWords(result?.data?.words)
+        uncertainWords: extractUncertainWords(result?.data?.words),
+        wordGeometry: normalizeOcrWordGeometry(result?.data?.words, canvas.width, canvas.height)
       });
       updated.page = pageNo;
       const persisted = await updatePdfPageAtomically(
@@ -775,7 +776,7 @@ export async function ocrImage(imageUrl, onProgress = () => {}) {
       const text = String(result?.data?.text || '').trim();
       const confidence = normalizeOCRConfidence(result?.data?.confidence);
       const quality = assessOCRQuality(text, confidence);
-      return { text, confidence, direction: detectTextDirection(text), quality, uncertainWords: extractUncertainWords(result?.data?.words), source: 'local-ocr' };
+      return { text, confidence, direction: detectTextDirection(text), quality, uncertainWords: extractUncertainWords(result?.data?.words), wordGeometry: normalizeOcrWordGeometry(result?.data?.words, canvas.width, canvas.height), source: 'local-ocr' };
     } finally {
       if (canvas) { canvas.width = 0; canvas.height = 0; }
     }
