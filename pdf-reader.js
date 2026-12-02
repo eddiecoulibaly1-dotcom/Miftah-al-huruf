@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry, isCurrentPdfRenderRequest, findExactOCRTokenRange, mapOcrGeometryToTextRanges } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, sanitizeCorrectionHistory, appendCorrectionHistory, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry, isCurrentPdfRenderRequest, findExactOCRTokenRange, mapOcrGeometryToTextRanges } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -238,7 +238,10 @@ export async function listCorpusOCR() {
         book: d.book, page: d.page, text: d.text, confidence: d.confidence,
         quality: d.quality, uncertainWords: d.uncertainWords || [], wordGeometry: Array.isArray(d.wordGeometry) ? d.wordGeometry : [], correction: d.correction ?? null,
         correctionBaseText: d.correctionBaseText ?? null, correctionNeedsReview: d.correctionNeedsReview === true,
-        correctionUpdatedAt: d.correctionUpdatedAt ?? null, ocrError: d.ocrError ?? null,
+        correctionUpdatedAt: d.correctionUpdatedAt ?? null,
+        ...(sanitizeCorrectionHistory(d.correctionHistory).length
+          ? { correctionHistory: sanitizeCorrectionHistory(d.correctionHistory) } : {}),
+        ocrError: d.ocrError ?? null,
         lastOcrAttemptAt: d.lastOcrAttemptAt ?? null, source: 'local-ocr'
       })));
     };
@@ -275,10 +278,20 @@ export async function saveCorpusCorrection(book, page, correction, originalText 
   if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   const timestamp = new Date().toISOString();
   return updateCorpusOCRAtomically(book, page, current => {
+    const history = typeof current.correction === 'string'
+      ? appendCorrectionHistory(current.correctionHistory, {
+          text: current.correction,
+          baseText: typeof current.correctionBaseText === 'string' ? current.correctionBaseText : String(current.text || ''),
+          updatedAt: typeof current.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(current.correctionUpdatedAt))
+            ? current.correctionUpdatedAt : timestamp,
+          action: 'saved'
+        })
+      : sanitizeCorrectionHistory(current.correctionHistory);
     const text = current.text || String(originalText || '');
     return {
       ...current,
       correction: String(correction ?? ''),
+      correctionHistory: history,
       text,
       correctionBaseText: text,
       correctionNeedsReview: false,
@@ -291,10 +304,50 @@ export async function saveCorpusCorrection(book, page, correction, originalText 
 export async function clearCorpusCorrection(book, page) {
   if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
   return updateCorpusOCRAtomically(book, page, record => {
-    const updated = { ...record, correction: null, correctionNeedsReview: false, updatedAt: new Date().toISOString() };
+    const timestamp = new Date().toISOString();
+    const history = typeof record.correction === 'string'
+      ? appendCorrectionHistory(record.correctionHistory, {
+          text: record.correction,
+          baseText: typeof record.correctionBaseText === 'string' ? record.correctionBaseText : String(record.text || ''),
+          updatedAt: typeof record.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(record.correctionUpdatedAt))
+            ? record.correctionUpdatedAt : timestamp,
+          action: 'cleared'
+        })
+      : sanitizeCorrectionHistory(record.correctionHistory);
+    const updated = { ...record, correction: null, correctionHistory: history, correctionNeedsReview: false, updatedAt: timestamp };
     delete updated.correctionBaseText;
     delete updated.correctionUpdatedAt;
     return updated;
+  }, { createIfMissing: false });
+}
+
+/** Restore one earlier manual correction without changing the raw OCR source text. */
+export async function restoreCorpusCorrectionVersion(book, page, historyIndex) {
+  if (!isValidCorpusOCRTarget(book, page)) throw new Error('Page OCR hors corpus autorisé.');
+  if (!Number.isInteger(historyIndex) || historyIndex < 0) throw new Error('Version de correction invalide.');
+  const timestamp = new Date().toISOString();
+  return updateCorpusOCRAtomically(book, page, record => {
+    const history = sanitizeCorrectionHistory(record.correctionHistory);
+    const selected = history[historyIndex];
+    if (!selected) throw new Error('Version de correction introuvable.');
+    const nextHistory = typeof record.correction === 'string'
+      ? appendCorrectionHistory(history, {
+          text: record.correction,
+          baseText: typeof record.correctionBaseText === 'string' ? record.correctionBaseText : String(record.text || ''),
+          updatedAt: typeof record.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(record.correctionUpdatedAt))
+            ? record.correctionUpdatedAt : timestamp,
+          action: 'restored'
+        })
+      : history;
+    return {
+      ...record,
+      correction: selected.text,
+      correctionHistory: nextHistory,
+      correctionBaseText: selected.baseText,
+      correctionNeedsReview: selected.baseText !== String(record.text || ''),
+      correctionUpdatedAt: timestamp,
+      updatedAt: timestamp
+    };
   }, { createIfMissing: false });
 }
 
@@ -814,25 +867,48 @@ function updatePdfExtractionStatus(doc) {
 
 export async function savePageText(id, pageNo, text) {
   const correction = String(text ?? '');
-  return updatePdfPageAtomically(id, pageNo, previous => ({
-    ...previous,
-    originalText: previous.originalText ?? previous.text,
-    originalSource: previous.originalSource ?? previous.source,
-    originalStatus: previous.originalStatus ?? previous.status,
-    originalConfidence: previous.originalConfidence ?? previous.confidence,
-    originalDirection: previous.originalDirection ?? previous.direction ?? 'auto',
-    originalExtractionError: previous.originalExtractionError ?? previous.extractionError ?? null,
-    text: correction, direction: detectTextDirection(correction), correction,
-    correctionBaseText: previous.text ?? '',
-    correctionNeedsReview: false, correctionUpdatedAt: new Date().toISOString(),
-    extractionError: null, error: null,
-    source: 'manual', status: correction.trim() ? 'text' : 'empty'
-  }));
+  const timestamp = new Date().toISOString();
+  return updatePdfPageAtomically(id, pageNo, previous => {
+    const history = previous.correction != null
+      ? appendCorrectionHistory(previous.correctionHistory, {
+          text: String(previous.correction),
+          baseText: typeof previous.correctionBaseText === 'string' ? previous.correctionBaseText : String(previous.originalText ?? previous.text ?? ''),
+          updatedAt: typeof previous.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(previous.correctionUpdatedAt))
+            ? previous.correctionUpdatedAt : timestamp,
+          action: 'saved'
+        })
+      : sanitizeCorrectionHistory(previous.correctionHistory);
+    return {
+      ...previous,
+      originalText: previous.originalText ?? previous.text,
+      originalSource: previous.originalSource ?? previous.source,
+      originalStatus: previous.originalStatus ?? previous.status,
+      originalConfidence: previous.originalConfidence ?? previous.confidence,
+      originalDirection: previous.originalDirection ?? previous.direction ?? 'auto',
+      originalExtractionError: previous.originalExtractionError ?? previous.extractionError ?? null,
+      text: correction, direction: detectTextDirection(correction), correction,
+      correctionHistory,
+      correctionBaseText: previous.text ?? '',
+      correctionNeedsReview: false, correctionUpdatedAt: timestamp,
+      extractionError: null, error: null,
+      source: 'manual', status: correction.trim() ? 'text' : 'empty'
+    };
+  });
 }
 
 export async function restorePageSource(id, pageNo) {
   return updatePdfPageAtomically(id, pageNo, previous => {
-    const page = { ...previous };
+    const timestamp = new Date().toISOString();
+    const history = previous.correction != null
+      ? appendCorrectionHistory(previous.correctionHistory, {
+          text: String(previous.correction),
+          baseText: typeof previous.correctionBaseText === 'string' ? previous.correctionBaseText : String(previous.originalText ?? previous.text ?? ''),
+          updatedAt: typeof previous.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(previous.correctionUpdatedAt))
+            ? previous.correctionUpdatedAt : timestamp,
+          action: 'cleared'
+        })
+      : sanitizeCorrectionHistory(previous.correctionHistory);
+    const page = { ...previous, correctionHistory: history };
     page.text = page.originalText ?? '';
     page.source = page.originalSource ?? 'pdf-text';
     page.status = page.originalStatus ?? (page.text ? 'text' : 'empty');
@@ -846,6 +922,39 @@ export async function restorePageSource(id, pageNo) {
     page.error = page.extractionError;
     delete page.originalExtractionError;
     return page;
+  });
+}
+
+/** Restore an earlier imported-PDF correction while retaining the original extracted/OCR text. */
+export async function restorePageCorrectionVersion(id, pageNo, historyIndex) {
+  if (!Number.isInteger(historyIndex) || historyIndex < 0) throw new Error('Version de correction invalide.');
+  return updatePdfPageAtomically(id, pageNo, previous => {
+    const history = sanitizeCorrectionHistory(previous.correctionHistory);
+    const selected = history[historyIndex];
+    if (!selected) throw new Error('Version de correction introuvable.');
+    const timestamp = new Date().toISOString();
+    const nextHistory = previous.correction != null
+      ? appendCorrectionHistory(history, {
+          text: String(previous.correction),
+          baseText: typeof previous.correctionBaseText === 'string' ? previous.correctionBaseText : String(previous.originalText ?? previous.text ?? ''),
+          updatedAt: typeof previous.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(previous.correctionUpdatedAt))
+            ? previous.correctionUpdatedAt : timestamp,
+          action: 'restored'
+        })
+      : history;
+    const rawText = String(previous.originalText ?? previous.correctionBaseText ?? previous.text ?? '');
+    return {
+      ...previous,
+      text: selected.text,
+      direction: detectTextDirection(selected.text),
+      correction: selected.text,
+      correctionHistory: nextHistory,
+      correctionBaseText: selected.baseText,
+      correctionNeedsReview: selected.baseText !== rawText,
+      correctionUpdatedAt: timestamp,
+      source: 'manual',
+      status: selected.text.trim() ? 'text' : 'empty'
+    };
   });
 }
 

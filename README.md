@@ -487,3 +487,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 ## Cycle 82 — navigation bidirectionnelle OCR
 
 Le lecteur PDF permet de sélectionner un mot dans le texte OCR et de retrouver sa boîte exacte sur le scan original. Le mapping est littéral, sensible aux occurrences et désactivé pour les corrections manuelles; aucun texte source n'est normalisé ou réécrit. Voir `docs/cycle82-text-to-scan-navigation.md`.
+
+## Cycle 83 — historique local des corrections manuelles
+
+- Les corrections successives du corpus et des PDF importés sont archivées localement dans IndexedDB, séparément du texte OCR natif.
+- Chaque version conserve le texte exact saisi, sa base OCR et sa date; aucune normalisation Unicode, correction linguistique ou réécriture n'est appliquée.
+- L'historique est borné aux 20 dernières versions par page pour maîtriser le stockage mobile.
+- L'interface expose les versions précédentes et permet de restaurer explicitement une version; restaurer ne modifie jamais le texte OCR brut.
+- L'effacement/restauration de la source archive la correction en cours plutôt que de la perdre.
+- Les sauvegardes JSON du corpus incluent l'historique OCR/corrections via la projection IndexedDB assainie.
+- Les versions restent locales à l'appareil; aucune synchronisation distante ni Preview n'est activée.

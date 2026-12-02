@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,mapOcrGeometryToTextRanges,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,mapOcrGeometryToTextRanges,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,sanitizeCorrectionHistory,appendCorrectionHistory,MAX_CORRECTION_HISTORY_ENTRIES,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -1088,4 +1088,47 @@ test('uncertain OCR word boxes are accessible controls that open and search the 
   assert.match(html, /\.pdf-word-uncertain:focus-visible/);
   assert.match(html, /\.pdf-word-uncertain\.is-selected/);
   assert.match(html, /\.pdf-word-uncertain\.is-selected/);
+});
+
+
+test('correction history preserves exact Arabic/French text and rejects malformed snapshots', () => {
+  const original = '  بِسْمِ الله — Texte français  ';
+  const history = sanitizeCorrectionHistory([
+    { text: original, baseText: 'OCR brut', updatedAt: '2026-12-02T17:00:00.000Z', action: 'saved' },
+    { text: 'invalid timestamp', updatedAt: 'not-a-date' },
+    { text: 42, updatedAt: '2026-12-02T17:00:00.000Z' },
+    { text: 'x'.repeat(120001), updatedAt: '2026-12-02T17:00:00.000Z' }
+  ]);
+  assert.equal(history.length, 1);
+  assert.equal(history[0].text, original);
+  assert.equal(history[0].baseText, 'OCR brut');
+  assert.equal(history[0].action, 'saved');
+});
+
+test('correction history is bounded to the newest 20 immutable snapshots', () => {
+  let history = [];
+  for (let index = 0; index < 25; index += 1) {
+    history = appendCorrectionHistory(history, {
+      text: 'version-' + index,
+      baseText: 'source-' + index,
+      updatedAt: new Date(Date.UTC(2026, 11, 2, 17, index)).toISOString(),
+      action: 'saved'
+    });
+  }
+  assert.equal(history.length, MAX_CORRECTION_HISTORY_ENTRIES);
+  assert.equal(history[0].text, 'version-5');
+  assert.equal(history.at(-1).text, 'version-24');
+});
+
+test('stored PDF page projection preserves only sanitized correction history', () => {
+  const projection = projectStoredPdfPage({
+    page: 3,
+    text: 'OCR source',
+    correctionHistory: [
+      { text: '  correction العربية  ', baseText: 'OCR source', updatedAt: '2026-12-02T17:00:00.000Z', action: 'saved' },
+      { text: 'bad', updatedAt: 'invalid' }
+    ]
+  });
+  assert.equal(projection.correctionHistory.length, 1);
+  assert.equal(projection.correctionHistory[0].text, '  correction العربية  ');
 });

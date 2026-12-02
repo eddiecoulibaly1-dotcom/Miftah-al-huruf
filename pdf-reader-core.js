@@ -731,6 +731,33 @@ function isPlainRecord(value) {
     (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 }
 
+export const MAX_CORRECTION_HISTORY_ENTRIES = 20;
+
+/**
+ * Sanitize immutable snapshots of earlier user corrections.
+ * Text is preserved exactly: no trimming, Unicode normalization, spelling
+ * correction, or OCR rewrite is performed.
+ */
+export function sanitizeCorrectionHistory(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(-MAX_CORRECTION_HISTORY_ENTRIES).map(entry => {
+    if (!isPlainRecord(entry) || typeof entry.text !== 'string' || entry.text.length > 120000) return null;
+    const updatedAt = typeof entry.updatedAt === 'string' && Number.isFinite(Date.parse(entry.updatedAt))
+      ? entry.updatedAt : null;
+    if (!updatedAt) return null;
+    const baseText = typeof entry.baseText === 'string' && entry.baseText.length <= 120000
+      ? entry.baseText : '';
+    const action = ['saved', 'cleared', 'restored'].includes(entry.action) ? entry.action : 'saved';
+    return { text: entry.text, baseText, updatedAt, action };
+  }).filter(Boolean);
+}
+
+/** Append one prior correction snapshot while enforcing the local history limit. */
+export function appendCorrectionHistory(history, snapshot) {
+  return sanitizeCorrectionHistory([...sanitizeCorrectionHistory(history), snapshot])
+    .slice(-MAX_CORRECTION_HISTORY_ENTRIES);
+}
+
 /** Sanitizes a single backup OCR record; invalid/oversized text is rejected, never truncated. */
 export function sanitizeCorpusOCRRecord(value) {
   if (!isPlainRecord(value) || typeof value.text !== 'string' || value.text.length > 120000) return null;
@@ -757,6 +784,8 @@ export function sanitizeCorpusOCRRecord(value) {
     record.correctionNeedsReview = record.correctionBaseText !== text;
     if (typeof value.correctionUpdatedAt === 'string' && Number.isFinite(Date.parse(value.correctionUpdatedAt))) record.correctionUpdatedAt = value.correctionUpdatedAt;
   }
+  const correctionHistory = sanitizeCorrectionHistory(value.correctionHistory);
+  if (correctionHistory.length) record.correctionHistory = correctionHistory;
   if (typeof value.ocrError === 'string') record.ocrError = value.ocrError.slice(0, 240);
   if (typeof value.lastOcrAttemptAt === 'string' && Number.isFinite(Date.parse(value.lastOcrAttemptAt))) record.lastOcrAttemptAt = value.lastOcrAttemptAt;
   return record;
@@ -801,6 +830,8 @@ export function projectStoredPdfPage(page = {}) {
     correctionBaseText: page.correctionBaseText ?? null,
     correctionNeedsReview: page.correctionNeedsReview === true,
     correctionUpdatedAt: page.correctionUpdatedAt ?? null,
+    ...(sanitizeCorrectionHistory(page.correctionHistory).length
+      ? { correctionHistory: sanitizeCorrectionHistory(page.correctionHistory) } : {}),
     originalText: page.originalText ?? null,
     originalSource: page.originalSource ?? null,
     originalStatus: page.originalStatus ?? null,

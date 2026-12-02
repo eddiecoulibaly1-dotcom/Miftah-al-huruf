@@ -73,3 +73,43 @@ test('invalid corpus page targets are rejected before IndexedDB writes', async (
   );
   assert.deepEqual(await reader.listCorpusOCR(), []);
 });
+
+
+test('manual correction revisions are retained and an earlier version can be restored', async () => {
+  await reader.saveCorpusOCR('idrissiya', 45, { text: 'النص الأصلي غير المعدل', confidence: 83 });
+  await reader.saveCorpusCorrection('idrissiya', 45, 'التصحيح الأول');
+  await reader.saveCorpusCorrection('idrissiya', 45, 'التصحيح الثاني');
+
+  let page = await findPage('idrissiya', 45);
+  assert.equal(page.text, 'النص الأصلي غير المعدل', 'the raw OCR source remains unchanged');
+  assert.equal(page.correction, 'التصحيح الثاني');
+  assert.equal(page.correctionHistory.length, 1);
+  assert.equal(page.correctionHistory[0].text, 'التصحيح الأول');
+
+  await reader.restoreCorpusCorrectionVersion('idrissiya', 45, 0);
+  page = await findPage('idrissiya', 45);
+  assert.equal(page.text, 'النص الأصلي غير المعدل');
+  assert.equal(page.correction, 'التصحيح الأول');
+  assert.equal(page.correctionHistory.at(-1).text, 'التصحيح الثاني');
+  assert.equal(page.correctionNeedsReview, false);
+});
+
+test('clearing a manual correction archives it without deleting OCR source or history', async () => {
+  await reader.saveCorpusOCR('idrissiya', 46, { text: 'النص الخام', confidence: 80 });
+  await reader.saveCorpusCorrection('idrissiya', 46, 'تصحيح محفوظ');
+  const cleared = await reader.clearCorpusCorrection('idrissiya', 46);
+  assert.equal(cleared.text, 'النص الخام');
+  assert.equal(cleared.correction, null);
+  assert.equal(cleared.correctionHistory.length, 1);
+  assert.equal(cleared.correctionHistory[0].text, 'تصحيح محفوظ');
+  assert.equal(cleared.correctionHistory[0].action, 'cleared');
+});
+
+test('restoring an unknown correction revision fails without changing the record', async () => {
+  await reader.saveCorpusOCR('idrissiya', 47, { text: 'نص المصدر', confidence: 75 });
+  await reader.saveCorpusCorrection('idrissiya', 47, 'تصحيح واحد');
+  await assert.rejects(reader.restoreCorpusCorrectionVersion('idrissiya', 47, 99), /Version de correction introuvable/);
+  const page = await findPage('idrissiya', 47);
+  assert.equal(page.correction, 'تصحيح واحد');
+  assert.equal(page.text, 'نص المصدر');
+});
