@@ -354,6 +354,46 @@ export function findExactOCRTokenRange(text = '', token = '', occurrenceIndex = 
   return null;
 }
 
+/**
+ * Map OCR word geometry back to exact ranges in the unmodified page text.
+ * Occurrences are counted in Tesseract output order per exact token; no fuzzy
+ * matching, Unicode normalization, or correction is performed.
+ * @param {string} text
+ * @param {Array<Record<string, any>>} wordGeometry
+ * @returns {Array<{start:number,end:number,wordIndex:number,token:string,occurrenceIndex:number,confidence:number|null,bbox:{x:number,y:number,width:number,height:number}}>}
+ */
+export function mapOcrGeometryToTextRanges(text = '', wordGeometry = []) {
+  const source = String(text ?? '');
+  if (!source || !Array.isArray(wordGeometry)) return [];
+  const occurrenceByToken = new Map();
+  const ranges = [];
+  wordGeometry.forEach((word, wordIndex) => {
+    const token = typeof word?.text === 'string' ? word.text.trim() : '';
+    if (!token) return;
+    const occurrenceIndex = occurrenceByToken.get(token) || 0;
+    occurrenceByToken.set(token, occurrenceIndex + 1);
+    const sanitized = sanitizeOcrWordGeometry([word])[0];
+    if (!sanitized) return;
+    const range = findExactOCRTokenRange(source, token, occurrenceIndex);
+    if (!range) return;
+    ranges.push({
+      ...range,
+      wordIndex,
+      token,
+      occurrenceIndex,
+      confidence: sanitized.confidence,
+      bbox: sanitized.bbox
+    });
+  });
+  ranges.sort((a, b) => a.start - b.start || a.wordIndex - b.wordIndex);
+  const nonOverlapping = [];
+  for (const range of ranges) {
+    if (nonOverlapping.length && range.start < nonOverlapping[nonOverlapping.length - 1].end) continue;
+    nonOverlapping.push(range);
+  }
+  return nonOverlapping;
+}
+
 /** Validate persisted page-relative OCR geometry before it reaches the reader UI or backup. */
 export function sanitizeOcrWordGeometry(value) {
   if (!Array.isArray(value)) return [];

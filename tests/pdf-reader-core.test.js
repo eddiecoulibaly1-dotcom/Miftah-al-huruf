@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,mapOcrGeometryToTextRanges,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -1033,6 +1033,40 @@ test('exact OCR lookup selects a requested repeated occurrence without normalizi
   assert.deepEqual(findExactOCRTokenRange('Á — Á', 'Á', 1), { start: 5, end: 7 });
 });
 
+
+test('OCR geometry maps exact Arabic and Latin occurrences back to page-text ranges', () => {
+  const text = 'بسم الله — Bismillah — بسم';
+  const geometry = [
+    { text: 'بسم', confidence: 42, bbox: { x: 0.1, y: 0.1, width: 0.08, height: 0.03 } },
+    { text: 'الله', confidence: 88, bbox: { x: 0.2, y: 0.1, width: 0.09, height: 0.03 } },
+    { text: 'Bismillah', confidence: 91, bbox: { x: 0.3, y: 0.2, width: 0.2, height: 0.04 } },
+    { text: 'بسم', confidence: 35, bbox: { x: 0.1, y: 0.3, width: 0.08, height: 0.03 } }
+  ];
+  const ranges = mapOcrGeometryToTextRanges(text, geometry);
+  assert.deepEqual(ranges.map(({ wordIndex, token, occurrenceIndex, start, end, confidence }) =>
+    ({ wordIndex, token, occurrenceIndex, start, end, confidence })), [
+    { wordIndex: 0, token: 'بسم', occurrenceIndex: 0, start: 0, end: 3, confidence: 42 },
+    { wordIndex: 1, token: 'الله', occurrenceIndex: 0, start: 4, end: 8, confidence: 88 },
+    { wordIndex: 2, token: 'Bismillah', occurrenceIndex: 0, start: 11, end: 20, confidence: 91 },
+    { wordIndex: 3, token: 'بسم', occurrenceIndex: 1, start: 23, end: 26, confidence: 35 }
+  ]);
+});
+
+test('OCR geometry mapping rejects invalid boxes and absent exact tokens without shifting repeated occurrences', () => {
+  const text = 'one one';
+  const geometry = [
+    { text: 'one', confidence: 20, bbox: { x: 2, y: 0, width: 0.1, height: 0.1 } },
+    { text: 'absent', confidence: 90, bbox: { x: 0.1, y: 0.1, width: 0.1, height: 0.1 } },
+    { text: 'one', confidence: 80, bbox: { x: 0.4, y: 0.1, width: 0.1, height: 0.1 } }
+  ];
+  const ranges = mapOcrGeometryToTextRanges(text, geometry);
+  assert.equal(ranges.length, 1);
+  assert.deepEqual(
+    { wordIndex: ranges[0].wordIndex, occurrenceIndex: ranges[0].occurrenceIndex, start: ranges[0].start, end: ranges[0].end },
+    { wordIndex: 2, occurrenceIndex: 1, start: 4, end: 7 }
+  );
+});
+
 test('uncertain OCR word boxes are accessible controls that open and search the exact text token', async () => {
   const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
@@ -1042,7 +1076,19 @@ test('uncertain OCR word boxes are accessible controls that open and search the 
   assert.match(app, /search\.value = token/);
   assert.match(app, /selectedOcrTextMarkup\(/);
   assert.match(app, /state\.pdfSelectedOcrWord = token/);
+  assert.match(app, /function locateSelectedOcrTextOnScan\(\)/);
+  assert.match(app, /window\.getSelection\(\)/);
+  assert.match(app, /mapOcrGeometryToTextRanges/);
+  assert.match(app, /pdfSelectedOcrGeometryIndex/);
+  assert.match(app, /Localiser la sélection sur le scan/);
+  assert.match(app, /function locateSelectedOcrTextOnScan\(\)/);
+  assert.match(app, /window\.getSelection\(\)/);
+  assert.match(app, /mapOcrGeometryToTextRanges/);
+  assert.match(app, /pdfSelectedOcrGeometryIndex/);
+  assert.match(app, /Localiser la sélection sur le scan/);
   assert.match(html, /\.pdf-word-overlay\{[^}]*pointer-events:none/);
   assert.match(html, /\.pdf-word-uncertain\{[^}]*pointer-events:auto;cursor:pointer/);
   assert.match(html, /\.pdf-word-uncertain:focus-visible/);
+  assert.match(html, /\.pdf-word-uncertain\.is-selected/);
+  assert.match(html, /\.pdf-word-uncertain\.is-selected/);
 });

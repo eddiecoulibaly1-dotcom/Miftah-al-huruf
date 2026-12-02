@@ -30,7 +30,7 @@ function formatBookOCRCoverage(bookId,book,index=OCR_INDEX){
  if(coverage.manualCover)label+=' · '+coverage.manualCover+' transcription manuelle';
  return label;
 }
-const state={page:'home',book:null,p:1,text:'',query:'',searchMode:'phrase',chapterBook:null,chapterCatalog:readLS('miftah-chapter-catalog',{}),readerTargetLine:null,normalize:true,shadda:false,theme:localStorage.getItem('miftah-theme')||'clair',bookmarks:readLS('miftah-bookmarks',[]),history:readLS('miftah-history',[]),translations:readLS('miftah-translations',{}),expert:readLS('miftah-expert',{date:'',time:'12:00',lat:'5.36',lon:'-4.01',tz:'0'}),ai:readLS('miftah-ai',{endpoint:'',model:'',key:''}),report:null,pageCorrections:readLS('miftah-page-corrections',{}),readerMode:readLS('miftah-reader-mode','image'),readerFontSize:readLS('miftah-reader-font-size',24),pdfDocMeta:null,importedPdfId:null,importedPdfPage:1,importedPdfMode:'text',pdfSelectedOcrWord:'',pdfSelectedOcrOccurrence:0,pdfRenderGeneration:0,pdfOcrBusy:false,pdfSearchResults:[],pdfLibraryDocs:[],pageOCR:{},corpusOcrBusy:false,ocrPrepareBusy:false,ocrPrepareProgress:null};
+const state={page:'home',book:null,p:1,text:'',query:'',searchMode:'phrase',chapterBook:null,chapterCatalog:readLS('miftah-chapter-catalog',{}),readerTargetLine:null,normalize:true,shadda:false,theme:localStorage.getItem('miftah-theme')||'clair',bookmarks:readLS('miftah-bookmarks',[]),history:readLS('miftah-history',[]),translations:readLS('miftah-translations',{}),expert:readLS('miftah-expert',{date:'',time:'12:00',lat:'5.36',lon:'-4.01',tz:'0'}),ai:readLS('miftah-ai',{endpoint:'',model:'',key:''}),report:null,pageCorrections:readLS('miftah-page-corrections',{}),readerMode:readLS('miftah-reader-mode','image'),readerFontSize:readLS('miftah-reader-font-size',24),pdfDocMeta:null,importedPdfId:null,importedPdfPage:1,importedPdfMode:'text',pdfSelectedOcrWord:'',pdfSelectedOcrOccurrence:0,pdfSelectedOcrGeometryIndex:null,pdfRenderGeneration:0,pdfOcrBusy:false,pdfSearchResults:[],pdfLibraryDocs:[],pageOCR:{},corpusOcrBusy:false,ocrPrepareBusy:false,ocrPrepareProgress:null};
 function readLS(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}}
 function save(){localStorage.setItem('miftah-theme',state.theme);localStorage.setItem('miftah-bookmarks',JSON.stringify(state.bookmarks));localStorage.setItem('miftah-history',JSON.stringify(state.history));localStorage.setItem('miftah-translations',JSON.stringify(state.translations));localStorage.setItem('miftah-expert',JSON.stringify(state.expert));localStorage.setItem('miftah-ai',JSON.stringify(state.ai));localStorage.setItem('miftah-page-corrections',JSON.stringify(state.pageCorrections));localStorage.setItem('miftah-reader-mode',JSON.stringify(state.readerMode));localStorage.setItem('miftah-reader-font-size',JSON.stringify(state.readerFontSize));localStorage.setItem('miftah-chapter-catalog',JSON.stringify(state.chapterCatalog))}
 function el(q){return document.querySelector(q)}
@@ -127,16 +127,16 @@ function selectedOcrTextMarkup(text,words=[],selectedWord='',selectedOccurrence=
  }).join('');
 }
 function assessLibraryOCR(text){const s=String(text||'');const arabic=(s.match(/[\u0600-\u06FF]/g)||[]).length;const latin=(s.match(/[\p{Script=Latin}]/gu)||[]).length;const digits=(s.match(/[0-9٠-٩]/g)||[]).length;const letters=arabic+latin;const visible=[...s].filter(c=>!/\s/u.test(c)).length;const ratio=s.length?arabic/s.length:0;const letterRatio=visible?letters/visible:0;return {weak:s.trim().length<20||(visible>=20&&letterRatio<.3)||(digits>=5&&digits>letters*.35),arabic,latin,digits,ratio,letterRatio}}
-async function importPdfFile(file){if(!file)return;state.page='pdfImport';state.pdfImportProgress={status:'Initialisation…',percent:0};render();try{const mod=await import('./pdf-reader.js');const doc=await mod.importPdfDocument(file,(p)=>{const label=el('#pdfImportStatus'),bar=el('#pdfImportBar');if(label)label.textContent=p.message;if(bar)bar.value=p.percent});state.pdfDocMeta=doc;state.importedPdfId=doc.id;state.importedPdfPage=1;state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.importedPdfMode='text';state.pdfImportProgress=null;state.pdfLibraryDocs=await mod.listDocuments();state.page='pdfReader';render()}catch(e){state.pdfImportProgress={status:e.message||'Import PDF échoué',percent:0,error:true,unsupported:e.code==='page-limit'||e.code==='invalid-page-count'||e.code==='invalid-pdf-header',documentId:e.documentId||null};try{const mod=await import('./pdf-reader.js');state.pdfLibraryDocs=await mod.listDocuments()}catch{}render()}}
+async function importPdfFile(file){if(!file)return;state.page='pdfImport';state.pdfImportProgress={status:'Initialisation…',percent:0};render();try{const mod=await import('./pdf-reader.js');const doc=await mod.importPdfDocument(file,(p)=>{const label=el('#pdfImportStatus'),bar=el('#pdfImportBar');if(label)label.textContent=p.message;if(bar)bar.value=p.percent});state.pdfDocMeta=doc;state.importedPdfId=doc.id;state.importedPdfPage=1;state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.pdfSelectedOcrGeometryIndex=null;state.importedPdfMode='text';state.pdfImportProgress=null;state.pdfLibraryDocs=await mod.listDocuments();state.page='pdfReader';render()}catch(e){state.pdfImportProgress={status:e.message||'Import PDF échoué',percent:0,error:true,unsupported:e.code==='page-limit'||e.code==='invalid-page-count'||e.code==='invalid-pdf-header',documentId:e.documentId||null};try{const mod=await import('./pdf-reader.js');state.pdfLibraryDocs=await mod.listDocuments()}catch{}render()}}
 async function resumeImportedPdfExtraction(id){if(!id||state.pdfImportBusy)return;state.pdfImportBusy=true;state.page='pdfImport';state.pdfImportProgress={status:'Reprise de l’extraction page par page…',percent:0,documentId:id};render();try{const mod=await import('./pdf-reader.js');const doc=await mod.resumePdfTextExtraction(id,(p)=>{state.pdfImportProgress={status:p.message,percent:p.percent,documentId:id};const label=el('#pdfImportStatus'),bar=el('#pdfImportBar');if(label)label.textContent=p.message;if(bar)bar.value=p.percent});state.pdfImportBusy=false;state.pdfLibraryDocs=await mod.listDocuments();state.pdfDocMeta=doc;state.importedPdfId=id;state.importedPdfPage=1;state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.importedPdfMode='text';state.pdfImportProgress=null;state.page='pdfReader';render()}catch(e){state.pdfImportBusy=false;state.pdfImportProgress={status:e.message||'Reprise échouée',percent:0,error:true,unsupported:e.code==='page-limit'||e.code==='invalid-page-count',documentId:e.documentId||id};try{const mod=await import('./pdf-reader.js');state.pdfLibraryDocs=await mod.listDocuments()}catch{}render()}}
 async function deleteImportedPdf(id){if(!id||!confirm('Supprimer ce PDF importé et son texte local ? Cette action ne supprime pas les transcriptions du corpus.'))return;try{const mod=await import('./pdf-reader.js');const deleted=await mod.deletePdfDocument(id);state.pdfLibraryDocs=await mod.listDocuments();if(state.importedPdfId===id){state.pdfDocMeta=null;state.importedPdfId=null;state.page='books'}render();alert(deleted?'PDF importé supprimé; espace local libéré.':'PDF déjà absent.')}catch(e){alert('Suppression impossible : '+(e.message||e))}}
 async function openImportedPdf(id){try{const mod=await import('./pdf-reader.js');const doc=await mod.getDocument(id);if(!doc)throw new Error('Document introuvable dans le stockage local.');if(doc.importStatus==='unsupported')throw new Error(doc.importError||'PDF non pris en charge sur cet appareil.');if(!Number.isInteger(doc.pageCount)||doc.pageCount<1||!Array.isArray(doc.pages)||!doc.pages.length)throw new Error('Le PDF est sauvegardé, mais ses pages ne sont pas encore analysées. Reprenez l’import depuis la bibliothèque.');delete doc.fileBytes;delete doc._pdfBytesStored;state.pdfDocMeta=doc;state.importedPdfId=id;state.importedPdfPage=1;state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.importedPdfMode='text';state.page='pdfReader';render()}catch(e){alert(e.message||'Impossible d’ouvrir le PDF')}}
 function pdfImport(){const p=state.pdfImportProgress||{status:'Préparation…',percent:0};return shell('<main class="section"><div class="section-head"><div><h1>Import du PDF</h1><p>Extraction page par page, sans modifier le fichier source.</p></div></div><article class="card"><p class="muted">Pour préserver la stabilité sur Android : limite d’import 32 Mio par PDF; le contrôle du stockage réserve une marge de 8 Mio si le navigateur fournit une estimation.</p><p id="pdfImportStatus" role="status" aria-live="polite" aria-atomic="true">'+esc(p.status)+'</p><progress id="pdfImportBar" aria-label="Progression de l’import et extraction des pages PDF" max="100" value="'+(p.percent||0)+'" style="width:100%"></progress>'+(p.error?'<div class="warning"><strong>Import refusé ou interrompu</strong><p>'+esc(p.status)+'</p><small>Si le fichier est trop lourd, compressez-le ou découpez-le. Si le stockage est plein, exportez ou supprimez un PDF importé. Les documents déjà sauvegardés restent conservés.</small></div>':'')+(p.documentId&&!p.unsupported?'<div class="actions"><button class="btn gold" onclick="resumeImportedPdfExtraction(\''+esc(p.documentId)+'\')">Reprendre l’extraction sauvegardée</button></div>':'')+'<div class="actions"><button class="btn" onclick="nav(\'books\')">Retour au corpus</button></div></article></main>')}
-function pdfReader(){const d=state.pdfDocMeta;if(!d)return shell('<main class="section"><article class="card">PDF non chargé. <button class="btn" onclick="nav(\'books\')">Corpus</button></article></main>');const p=d.pages[state.importedPdfPage-1]||{text:'',status:'empty'};const mode=state.importedPdfMode;const pageDir=p.direction==='rtl'||p.direction==='ltr'?p.direction:'auto';const displayText=p.correction!=null?p.correction:p.text;const status=p.ocrError?'OCR échoué · réessayer':p.status==='error'?'Extraction échouée · page à réessayer':p.source==='ocr'?(p.confidence==null?'OCR · confiance indisponible · à vérifier':'OCR · confiance '+p.confidence+'% · à vérifier'):p.status==='text'?'Texte extrait du PDF':'Page scannée / sans texte';const pdfUncertainPanel=p.source==='ocr'&&p.uncertainWords?.length?'<div class=\"warning\"><strong>Mots à vérifier (confiance OCR faible)</strong><div class=\"actions\">'+p.uncertainWords.map(w=>'<span class=\"chip\">'+esc(w.text)+' · '+w.confidence+'%</span>').join('')+'</div><small>Vérifiez ces mots dans le PDF original. Le texte n’est pas corrigé automatiquement.</small></div>':'';const selectedWordPanel=state.pdfSelectedOcrWord?'<p class="muted" role="status">Mot sélectionné sur le scan : <b dir="auto">'+esc(state.pdfSelectedOcrWord)+'</b> · occurrence OCR '+(state.pdfSelectedOcrOccurrence+1)+'. <span id="pdfSelectedOcrStatus">Recherche de cette occurrence littérale dans le texte affiché…</span> Une correction manuelle reste indépendante.</p>':'';let results=state.pdfSearchResults.map(r=>'<button class="search-hit" aria-label="Ouvrir page '+r.page+' · '+esc(r.provenance?.label||'Provenance inconnue')+'" onclick="pdfPageNavTo('+r.page+')"><strong>p.'+r.page+' · '+esc(r.provenance?.label||'Provenance inconnue')+'</strong><span dir="'+(r.direction==='rtl'?'rtl':r.direction==='ltr'?'ltr':'auto')+'">'+esc(r.preview)+'</span></button>').join('');let main=mode==='image'?'<article class="card pdf-canvas-wrap"><div class="pdf-canvas-stage"><canvas id="pdfPageCanvas" aria-label="Page PDF originale"></canvas><div id="pdfWordOverlay" class="pdf-word-overlay" aria-label="Zones OCR incertaines sur la page originale"></div></div><p id="pdfWordOverlayStatus" class="muted" role="status" aria-live="polite" aria-atomic="true">Les zones incertaines apparaîtront après une reconnaissance OCR.</p></article>':'<article class="card reader-text"><div class="split"><span class="badge">'+esc(status)+'</span>'+(p.source==='ocr'?'<p class="warning">Texte OCR automatique : vérifiez chaque passage avec le PDF original avant utilisation. La confiance est indicative.'+(p.confidence==null?'<strong> Score de confiance indisponible : vérification manuelle requise.</strong>':'')+(p.quality?.flags?.length?'<small>Indicateurs : '+esc(p.quality.flags.join(' · '))+'</small>':'')+'</p>':p.status==='scanned'?'<p class="warning">Page scannée ou couche texte suspecte : OCR proposé; le texte extrait reste conservé.'+(p.quality?.flags?.length?'<small>Indices : '+esc(p.quality.flags.join(' · '))+'</small>':'')+'</p>':p.status==='error'?'<p class="warning">L’extraction de cette page a échoué. L’import du document a continué. Vous pouvez tenter l’OCR de cette page. '+esc(p.error||'')+'</p>':p.ocrError?'<p class="warning">La dernière tentative OCR a échoué. Le texte existant n’a pas été remplacé. Réessayez lorsque le moteur ou la connexion sera disponible. '+esc(p.ocrError)+'</p>':'')+'<div class="actions"><button class="btn" type="button" aria-label="Réduire la taille du texte" title="Réduire la taille du texte" onclick="changeReaderFont(-2)">A−</button><button class="btn" type="button" aria-label="Augmenter la taille du texte" title="Augmenter la taille du texte" onclick="changeReaderFont(2)">A+</button></div></div>'+pdfUncertainPanel+selectedWordPanel+(p.correctionNeedsReview?'<div class="warning"><strong>Correction manuelle conservée, à vérifier.</strong> Le nouveau texte OCR diffère de la base de cette correction. Comparez avec le PDF original; aucune fusion automatique n’a été faite.</div>':'')+'<div class="pdf-text-display" role="document" aria-label="Transcription de la page '+state.importedPdfPage+'" dir="'+pageDir+'" style="font-size:'+state.readerFontSize+'px">'+selectedOcrTextMarkup(displayText||'Aucun texte extractible. Lancez l’OCR de cette page scannée.',p.correction!=null?[]:p.uncertainWords,p.correction!=null?'':state.pdfSelectedOcrWord,state.pdfSelectedOcrOccurrence)+'</div><label class="field">Correction / transcription manuelle<textarea id="pdfPageCorrection" class="input" rows="8" aria-label="Correction manuelle de la page courante" dir="'+pageDir+'">'+esc(displayText||'')+'</textarea></label><div class="actions"><button class="btn gold" onclick="saveImportedPdfCorrection()">Enregistrer correction</button><button class="btn" onclick="restoreImportedPdfSource()">Restaurer source</button><button class="btn" onclick="copyText(el(\'#pdfPageCorrection\').value)">Copier</button></div></article>';
+function pdfReader(){const d=state.pdfDocMeta;if(!d)return shell('<main class="section"><article class="card">PDF non chargé. <button class="btn" onclick="nav(\'books\')">Corpus</button></article></main>');const p=d.pages[state.importedPdfPage-1]||{text:'',status:'empty'};const mode=state.importedPdfMode;const pageDir=p.direction==='rtl'||p.direction==='ltr'?p.direction:'auto';const displayText=p.correction!=null?p.correction:p.text;const status=p.ocrError?'OCR échoué · réessayer':p.status==='error'?'Extraction échouée · page à réessayer':p.source==='ocr'?(p.confidence==null?'OCR · confiance indisponible · à vérifier':'OCR · confiance '+p.confidence+'% · à vérifier'):p.status==='text'?'Texte extrait du PDF':'Page scannée / sans texte';const pdfUncertainPanel=p.source==='ocr'&&p.uncertainWords?.length?'<div class=\"warning\"><strong>Mots à vérifier (confiance OCR faible)</strong><div class=\"actions\">'+p.uncertainWords.map(w=>'<span class=\"chip\">'+esc(w.text)+' · '+w.confidence+'%</span>').join('')+'</div><small>Vérifiez ces mots dans le PDF original. Le texte n’est pas corrigé automatiquement.</small></div>':'';const selectedWordPanel=state.pdfSelectedOcrWord?'<p class="muted" role="status">Mot sélectionné sur le scan : <b dir="auto">'+esc(state.pdfSelectedOcrWord)+'</b> · occurrence OCR '+(state.pdfSelectedOcrOccurrence+1)+'. <span id="pdfSelectedOcrStatus">Recherche de cette occurrence littérale dans le texte affiché…</span> Une correction manuelle reste indépendante.</p>':'';let results=state.pdfSearchResults.map(r=>'<button class="search-hit" aria-label="Ouvrir page '+r.page+' · '+esc(r.provenance?.label||'Provenance inconnue')+'" onclick="pdfPageNavTo('+r.page+')"><strong>p.'+r.page+' · '+esc(r.provenance?.label||'Provenance inconnue')+'</strong><span dir="'+(r.direction==='rtl'?'rtl':r.direction==='ltr'?'ltr':'auto')+'">'+esc(r.preview)+'</span></button>').join('');let main=mode==='image'?'<article class="card pdf-canvas-wrap"><div class="pdf-canvas-stage"><canvas id="pdfPageCanvas" aria-label="Page PDF originale"></canvas><div id="pdfWordOverlay" class="pdf-word-overlay" aria-label="Zones OCR incertaines sur la page originale"></div></div><p id="pdfWordOverlayStatus" class="muted" role="status" aria-live="polite" aria-atomic="true">Les zones incertaines apparaîtront après une reconnaissance OCR.</p></article>':'<article class="card reader-text"><div class="split"><span class="badge">'+esc(status)+'</span>'+(p.source==='ocr'?'<p class="warning">Texte OCR automatique : vérifiez chaque passage avec le PDF original avant utilisation. La confiance est indicative.'+(p.confidence==null?'<strong> Score de confiance indisponible : vérification manuelle requise.</strong>':'')+(p.quality?.flags?.length?'<small>Indicateurs : '+esc(p.quality.flags.join(' · '))+'</small>':'')+'</p>':p.status==='scanned'?'<p class="warning">Page scannée ou couche texte suspecte : OCR proposé; le texte extrait reste conservé.'+(p.quality?.flags?.length?'<small>Indices : '+esc(p.quality.flags.join(' · '))+'</small>':'')+'</p>':p.status==='error'?'<p class="warning">L’extraction de cette page a échoué. L’import du document a continué. Vous pouvez tenter l’OCR de cette page. '+esc(p.error||'')+'</p>':p.ocrError?'<p class="warning">La dernière tentative OCR a échoué. Le texte existant n’a pas été remplacé. Réessayez lorsque le moteur ou la connexion sera disponible. '+esc(p.ocrError)+'</p>':'')+'<div class="actions"><button class="btn" type="button" aria-label="Réduire la taille du texte" title="Réduire la taille du texte" onclick="changeReaderFont(-2)">A−</button><button class="btn" type="button" aria-label="Augmenter la taille du texte" title="Augmenter la taille du texte" onclick="changeReaderFont(2)">A+</button></div></div>'+pdfUncertainPanel+selectedWordPanel+(p.correctionNeedsReview?'<div class="warning"><strong>Correction manuelle conservée, à vérifier.</strong> Le nouveau texte OCR diffère de la base de cette correction. Comparez avec le PDF original; aucune fusion automatique n’a été faite.</div>':'')+'<div class="pdf-text-display" role="document" aria-label="Transcription de la page '+state.importedPdfPage+'" dir="'+pageDir+'" style="font-size:'+state.readerFontSize+'px">'+selectedOcrTextMarkup(displayText||'Aucun texte extractible. Lancez l’OCR de cette page scannée.',p.correction!=null?[]:p.uncertainWords,p.correction!=null?'':state.pdfSelectedOcrWord,state.pdfSelectedOcrOccurrence)+'</div><div class="actions"><button class="btn" type="button" aria-describedby="pdfTextLocateStatus" onclick="locateSelectedOcrTextOnScan()" '+(p.correction!=null||p.source!=='ocr'||!p.wordGeometry?.length?'disabled':'')+'>Localiser la sélection sur le scan</button></div><p id="pdfTextLocateStatus" class="muted" role="status" aria-live="polite">'+(p.correction!=null?'Les positions OCR correspondent au texte brut avant correction; elles ne sont pas appliquées à cette correction.':p.source!=='ocr'||!p.wordGeometry?.length?'Aucune géométrie OCR disponible pour cette page.':'Sélectionnez exactement un mot dans le texte OCR pour retrouver sa zone sur le scan original.')+'</p><label class="field">Correction / transcription manuelle<textarea id="pdfPageCorrection" class="input" rows="8" aria-label="Correction manuelle de la page courante" dir="'+pageDir+'">'+esc(displayText||'')+'</textarea></label><div class="actions"><button class="btn gold" onclick="saveImportedPdfCorrection()">Enregistrer correction</button><button class="btn" onclick="restoreImportedPdfSource()">Restaurer source</button><button class="btn" onclick="copyText(el(\'#pdfPageCorrection\').value)">Copier</button></div></article>';
 return shell('<div class="readerbar"><button class="btn" onclick="nav(\'books\')">← Corpus</button><strong>'+esc(d.name)+'</strong><span class="pager" aria-live="polite" aria-atomic="true" aria-label="Page courante '+state.importedPdfPage+' sur '+d.pageCount+'"><button class="iconbtn" type="button" aria-label="Page précédente" title="Page précédente" onclick="pdfPageNav(-1)" '+(state.importedPdfPage<=1?'disabled':'')+'>‹</button> p. '+state.importedPdfPage+'/'+d.pageCount+' <button class="iconbtn" type="button" aria-label="Page suivante" title="Page suivante" onclick="pdfPageNav(1)" '+(state.importedPdfPage>=d.pageCount?'disabled':'')+'>›</button></span></div><main class="reader"><article class="card"><div class="split"><div><span class="eyebrow">LECTEUR PDF LOCAL</span><h2>'+esc(d.name)+'</h2><p class="muted">'+d.pageCount+' pages · fichier stocké sur cet appareil · '+esc(d.importStatus==='complete'?'Extraction complète':d.importStatus==='complete-with-errors'?'Extraction terminée avec erreurs':'Extraction à reprendre')+'</p></div><div class="actions"><button class="btn" onclick="setImportedPdfMode(\'text\')">Texte</button><button class="btn" onclick="setImportedPdfMode(\'image\')">PDF original</button></div></div>'+(d.importStatus&&d.importStatus!=='complete'?'<div class="actions"><button class="btn gold" onclick="resumeImportedPdfExtraction(\''+d.id+'\')">Reprendre extraction texte</button></div>':'')+'<div class="actions"><button class="btn" onclick="runPdfOCR()" '+(state.pdfOcrBusy||p.status==='text'?'disabled':'')+'>OCR cette page</button><button class="btn" onclick="runAllPdfOCR()" '+(state.pdfOcrBusy?'disabled':'')+'>OCR pages à traiter</button><button class="btn" onclick="exportImportedPdfText()">Exporter TXT</button><button class="btn" onclick="prepareOCROffline()" '+(state.ocrPrepareBusy?'disabled':'')+'>Préparer OCR hors connexion</button></div><p id="ocrPrepareProgress" class="muted" role="status" aria-live="polite" aria-atomic="true">'+esc(state.ocrPrepareProgress?.status||'Télécharge et met en cache le moteur OCR et les modèles arabe/français.')+'</p><progress id="ocrPrepareBar" aria-label="Préparation du moteur OCR et des modèles hors connexion" max="100" value="'+(state.ocrPrepareProgress?.percent||0)+'" style="width:100%;'+(state.ocrPrepareBusy||state.ocrPrepareProgress?.percent?'':'display:none')+'"></progress><p id="pdfOcrProgress" class="muted" role="status" aria-live="polite" aria-atomic="true">'+(state.pdfOcrBusy?'OCR en cours…':'OCR est local; première utilisation télécharge moteur et modèles.')+'</p><progress id="pdfOcrBar" aria-label="Progression OCR de la page ou du lot PDF" max="100" value="0" style="width:100%;'+(state.pdfOcrBusy?'':'display:none')+'"></progress></article>'+main+'<article class="card"><div class="searchbar"><input id="pdfSearch" class="input" type="search" inputmode="search" aria-label="Rechercher dans le texte du PDF" placeholder="Rechercher dans ce PDF"><button class="btn" onclick="searchImportedPdf()">Rechercher</button></div>'+results+'</article></main>')}
 function setImportedPdfMode(mode){state.importedPdfMode=mode;render()}
-function pdfPageNav(delta){state.importedPdfPage=Math.max(1,Math.min(state.pdfDocMeta.pageCount,state.importedPdfPage+delta));state.pdfSearchResults=[];state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;render()}
-function pdfPageNavTo(page){state.importedPdfPage=page;state.importedPdfMode='text';state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;render()}
+function pdfPageNav(delta){state.importedPdfPage=Math.max(1,Math.min(state.pdfDocMeta.pageCount,state.importedPdfPage+delta));state.pdfSearchResults=[];state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.pdfSelectedOcrGeometryIndex=null;render()}
+function pdfPageNavTo(page){state.importedPdfPage=page;state.importedPdfMode='text';state.pdfSelectedOcrWord='';state.pdfSelectedOcrOccurrence=0;state.pdfSelectedOcrGeometryIndex=null;render()}
 function renderPdfWordOverlay(pageNo) {
   const overlay = el('#pdfWordOverlay');
   const status = el('#pdfWordOverlayStatus');
@@ -145,43 +145,55 @@ function renderPdfWordOverlay(pageNo) {
   const page = state.pdfDocMeta?.pages?.[pageNo - 1];
   const words = Array.isArray(page?.wordGeometry) ? page.wordGeometry : [];
   const occurrenceByToken = new Map();
+  const selectedIndex = state.pdfSelectedOcrGeometryIndex;
   const isUncertain = word => word.confidence == null || word.confidence < 55;
   let uncertainCount = 0;
-  for (const word of words) {
+  for (let wordIndex = 0; wordIndex < words.length; wordIndex += 1) {
+    const word = words[wordIndex];
     const token = typeof word?.text === 'string' ? word.text.trim() : '';
     const occurrenceIndex = occurrenceByToken.get(token) || 0;
     if (token) occurrenceByToken.set(token, occurrenceIndex + 1);
-    if (!word?.bbox || !isUncertain(word)) continue;
-    uncertainCount += 1;
+    const selected = wordIndex === selectedIndex;
+    if (!word?.bbox || (!isUncertain(word) && !selected)) continue;
+    if (isUncertain(word)) uncertainCount += 1;
     const box = word.bbox;
     const marker = document.createElement('button');
     marker.type = 'button';
-    marker.className = 'pdf-word-uncertain';
+    marker.className = 'pdf-word-uncertain' + (selected ? ' is-selected' : '');
+    marker.dataset.ocrWordIndex = String(wordIndex);
+    marker.setAttribute('aria-pressed', selected ? 'true' : 'false');
     marker.style.left = (box.x * 100) + '%';
     marker.style.top = (box.y * 100) + '%';
     marker.style.width = (box.width * 100) + '%';
     marker.style.height = (box.height * 100) + '%';
     const confidence = word.confidence == null ? 'confiance inconnue' : word.confidence + '%';
-    marker.title = word.text + ' · ' + confidence;
-    marker.setAttribute('aria-label', 'Ouvrir le texte pour le mot OCR à vérifier : ' + word.text + ', occurrence ' + (occurrenceIndex + 1) + ', ' + confidence);
-    marker.addEventListener('click', () => openOcrWordInText(word.text, occurrenceIndex));
+    marker.title = word.text + ' · ' + confidence + (selected ? ' · mot localisé depuis le texte' : '');
+    marker.setAttribute('aria-label', (selected ? 'Mot sélectionné dans le texte : ' : 'Ouvrir le texte pour le mot OCR à vérifier : ') + word.text + ', occurrence ' + (occurrenceIndex + 1) + ', ' + confidence);
+    marker.addEventListener('click', () => openOcrWordInText(word.text, occurrenceIndex, wordIndex));
     overlay.appendChild(marker);
   }
+  const selectedMarker = Number.isInteger(selectedIndex)
+    ? overlay.querySelector('[data-ocr-word-index="' + selectedIndex + '"]')
+    : null;
+  if (selectedMarker) selectedMarker.focus();
   if (status) {
-    status.textContent = uncertainCount
-      ? uncertainCount + ' zone(s) OCR incertaine(s) encadrée(s). Touchez une zone pour ouvrir l’occurrence correspondante dans le texte.'
-      : words.length
-        ? 'Aucune zone sous le seuil de 55 %; la confiance OCR reste indicative.'
-        : 'Aucune géométrie OCR enregistrée pour cette page. Lancez l’OCR pour repérer les mots incertains.';
+    status.textContent = selectedMarker
+      ? 'Mot « ' + words[selectedIndex].text + ' » localisé sur le scan original. Touchez une autre zone pour ouvrir son occurrence dans le texte.'
+      : uncertainCount
+        ? uncertainCount + ' zone(s) OCR incertaine(s) encadrée(s). Touchez une zone pour ouvrir l’occurrence correspondante dans le texte.'
+        : words.length
+          ? 'Aucune zone sous le seuil de 55 %; la confiance OCR reste indicative.'
+          : 'Aucune géométrie OCR enregistrée pour cette page. Lancez l’OCR pour repérer les mots incertains.';
   }
 }
 
 /** Open the exact OCR occurrence from a word box without changing source text. */
-function openOcrWordInText(wordText, occurrenceIndex = 0) {
+function openOcrWordInText(wordText, occurrenceIndex = 0, geometryIndex = null) {
   const token = typeof wordText === 'string' ? wordText.trim() : '';
   if (!token || !state.pdfDocMeta || !Number.isInteger(state.importedPdfPage)) return;
   state.pdfSelectedOcrWord = token;
   state.pdfSelectedOcrOccurrence = Number.isInteger(occurrenceIndex) && occurrenceIndex >= 0 ? occurrenceIndex : 0;
+  state.pdfSelectedOcrGeometryIndex = Number.isInteger(geometryIndex) && geometryIndex >= 0 ? geometryIndex : null;
   state.importedPdfMode = 'text';
   const documentId = state.pdfDocMeta.id;
   const pageNo = state.importedPdfPage;
@@ -211,6 +223,63 @@ function scrollToSelectedOcrMatch(token, occurrenceIndex, documentId, pageNo) {
   };
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(reveal);
   else reveal();
+}
+
+/** Locate an exact user-selected OCR word on the original PDF page. */
+function locateSelectedOcrTextOnScan() {
+  const pageNo = state.importedPdfPage;
+  const page = state.pdfDocMeta?.pages?.[pageNo - 1];
+  const status = el('#pdfTextLocateStatus');
+  const report = message => { if (status) status.textContent = message; };
+  if (!state.pdfDocMeta?.id || !page || !Number.isInteger(pageNo)) {
+    report('Aucune page PDF active.');
+    return;
+  }
+  if (page.correction != null || page.source !== 'ocr') {
+    report('Les coordonnées correspondent au texte OCR brut. Elles ne sont pas appliquées à une correction manuelle ou à une autre source.');
+    return;
+  }
+  if (!Array.isArray(page.wordGeometry) || !page.wordGeometry.length ||
+      typeof state.mapOcrGeometryToTextRanges !== 'function') {
+    report('Aucune géométrie OCR exploitable pour cette page.');
+    return;
+  }
+  const root = el('.pdf-text-display');
+  const selection = window.getSelection();
+  if (!root || !selection || selection.rangeCount === 0) {
+    report('Sélectionnez un seul mot dans la transcription OCR.');
+    return;
+  }
+  const selectedRange = selection.getRangeAt(0);
+  if (!root.contains(selectedRange.startContainer) || !root.contains(selectedRange.endContainer)) {
+    report('La sélection doit se trouver dans le texte OCR de cette page.');
+    return;
+  }
+  const selectedText = selection.toString();
+  const token = selectedText.trim();
+  if (!token || /\s/u.test(token)) {
+    report('Sélectionnez exactement un mot OCR, sans espace ni phrase entière.');
+    return;
+  }
+  const prefix = document.createRange();
+  prefix.selectNodeContents(root);
+  prefix.setEnd(selectedRange.startContainer, selectedRange.startOffset);
+  const prefixLength = prefix.toString().length;
+  const leading = selectedText.length - selectedText.trimStart().length;
+  const trailing = selectedText.length - selectedText.trimEnd().length;
+  const start = prefixLength + leading;
+  const end = prefixLength + selectedText.length - trailing;
+  const match = state.mapOcrGeometryToTextRanges(String(page.text || ''), page.wordGeometry)
+    .find(item => item.start === start && item.end === end && item.token === token);
+  if (!match) {
+    report('Aucune boîte OCR ne correspond exactement à cette sélection. Le scan et le texte restent inchangés.');
+    return;
+  }
+  state.pdfSelectedOcrWord = match.token;
+  state.pdfSelectedOcrOccurrence = match.occurrenceIndex;
+  state.pdfSelectedOcrGeometryIndex = match.wordIndex;
+  state.importedPdfMode = 'image';
+  render();
 }
 
 async function renderImportedPdfCanvas() {
@@ -376,6 +445,9 @@ async function saveImportedPdfCorrection() {
   const mod = await import('./pdf-reader.js');
   const updated = await mod.savePageText(docId, pageNo, text);
   if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+  state.pdfSelectedOcrWord = '';
+  state.pdfSelectedOcrOccurrence = 0;
+  state.pdfSelectedOcrGeometryIndex = null;
   state.pdfLibraryDocs = await mod.listDocuments();
   render();
 }
@@ -386,6 +458,9 @@ async function restoreImportedPdfSource() {
   const mod = await import('./pdf-reader.js');
   const updated = await mod.restorePageSource(docId, pageNo);
   if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+  state.pdfSelectedOcrWord = '';
+  state.pdfSelectedOcrOccurrence = 0;
+  state.pdfSelectedOcrGeometryIndex = null;
   state.pdfLibraryDocs = await mod.listDocuments();
 }
 function searchImportedPdf() {
@@ -395,6 +470,7 @@ function searchImportedPdf() {
   if (state.pdfSelectedOcrWord && query !== state.pdfSelectedOcrWord) {
     state.pdfSelectedOcrWord = '';
     state.pdfSelectedOcrOccurrence = 0;
+    state.pdfSelectedOcrGeometryIndex = null;
   }
   import('./pdf-reader.js').then(mod => {
     if (state.page !== 'pdfReader' || state.pdfDocMeta?.id !== doc.id) return;
@@ -477,6 +553,6 @@ function astroReport(c){if(!c.date)return null;const [y,m,d]=c.date.split('-').m
 function fmtMin(v){if(v==null)return'—';v=((v%1440)+1440)%1440;return `${String(Math.floor(v/60)).padStart(2,'0')}:${String(Math.round(v%60)).padStart(2,'0')}`}
 function astroText(a){return `Soleil: ${a.sign}, longitude ${a.longitude.toFixed(2)}°. Lune: ${a.phase}, âge ${a.age.toFixed(2)} j. Jour: ${a.dayPlanet}. Lever/coucher: ${a.times?fmtMin(a.times.sunrise)+' / '+fmtMin(a.times.sunset):'non calculable'}. Heure planétaire: ${a.planetaryHour?`${a.planetaryHour.type} ${a.planetaryHour.index}/12 · ${a.planetaryHour.planet}`:'non calculable'}.`}
 function renderAstro(a){return `<div class="astro-grid"><div><b>Signe solaire</b><strong>${a.sign}</strong><span>${a.longitude.toFixed(2)}°</span></div><div><b>Cycle lunaire</b><strong>${a.phase}</strong><span>âge ${a.age.toFixed(2)} j</span></div><div><b>Jour</b><strong>${a.dayPlanet}</strong><span>gouverneur traditionnel</span></div><div><b>Lever / coucher</b><strong>${a.times?fmtMin(a.times.sunrise)+' / '+fmtMin(a.times.sunset):'—'}</strong><span>heure locale</span></div><div><b>Heure planétaire</b><strong>${a.planetaryHour?`${a.planetaryHour.type} ${a.planetaryHour.index}/12`: '—'}</strong><span>${a.planetaryHour?.planet||''}</span></div></div><p class="muted">Calcul astronomique approximatif déterministe à partir des paramètres fournis. Les correspondances spirituelles ne sont pas présentées comme des faits astronomiques.</p>`}
-async function loadData(){try{OCR_INDEX=await fetch('data/ocr-index.json').then(r=>r.json())}catch{}try{TECH_TEXT=await fetch('data/technical-text.txt').then(r=>r.text())}catch{}try{const mod=await import('./pdf-reader.js');state.highlightUncertainTokens=mod.highlightUncertainTokens;state.findExactOCRTokenRange=mod.findExactOCRTokenRange;state.pdfLibraryDocs=await mod.listDocuments();const corpus=await mod.listCorpusOCR();state.pageOCR=Object.fromEntries(corpus.map(x=>[x.book+'-'+x.page,x]));let migrated=false;for(const record of corpus){const key=record.book+'-'+record.page;if(record.correction!=null&&!Object.prototype.hasOwnProperty.call(state.pageCorrections,key)){state.pageCorrections[key]=record.correction;migrated=true}}if(migrated)save()}catch{}render()}
+async function loadData(){try{OCR_INDEX=await fetch('data/ocr-index.json').then(r=>r.json())}catch{}try{TECH_TEXT=await fetch('data/technical-text.txt').then(r=>r.text())}catch{}try{const mod=await import('./pdf-reader.js');state.highlightUncertainTokens=mod.highlightUncertainTokens;state.findExactOCRTokenRange=mod.findExactOCRTokenRange;state.mapOcrGeometryToTextRanges=mod.mapOcrGeometryToTextRanges;state.pdfLibraryDocs=await mod.listDocuments();const corpus=await mod.listCorpusOCR();state.pageOCR=Object.fromEntries(corpus.map(x=>[x.book+'-'+x.page,x]));let migrated=false;for(const record of corpus){const key=record.book+'-'+record.page;if(record.correction!=null&&!Object.prototype.hasOwnProperty.call(state.pageCorrections,key)){state.pageCorrections[key]=record.correction;migrated=true}}if(migrated)save()}catch{}render()}
 function render(){const map={home,books:booksPage,chapters,reader,pdfImport,pdfReader,abjad,analyse,assistant,search,settings,method,sources};const fn=map[state.page]||home;document.getElementById('root').innerHTML=fn();if(state.page==='pdfReader'&&state.importedPdfMode==='image')renderImportedPdfCanvas();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 loadData();

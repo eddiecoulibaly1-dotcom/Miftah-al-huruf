@@ -483,3 +483,7 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Inventaire technique corrigé : `assets/technique.pdf` contient 216 pages, et non 70. La mesure initiale de 70 pages dans `docs/pdf-reader-audit.md` est explicitement supersédée.
 - Tests : `npm run check`, `npm run lint`, `npm run typecheck`, `npm test`; les validations GitHub Actions sont déclenchées par le push/PR.
 - Aucun PDF source, scan ou index OCR n'a été modifié. PR Draft, main et Production restent intactes; pas de Release APK.
+
+## Cycle 82 — navigation bidirectionnelle OCR
+
+Le lecteur PDF permet de sélectionner un mot dans le texte OCR et de retrouver sa boîte exacte sur le scan original. Le mapping est littéral, sensible aux occurrences et désactivé pour les corrections manuelles; aucun texte source n'est normalisé ou réécrit. Voir `docs/cycle82-text-to-scan-navigation.md`.
