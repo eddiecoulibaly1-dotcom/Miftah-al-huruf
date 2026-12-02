@@ -453,3 +453,14 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Les coordonnées sont celles de l'image prétraitée et ne doivent pas être superposées au PDF original sans transformation inverse. Aucune reconstruction automatique de tableau n'est effectuée.
 - Tests Python ajoutés pour l'ordre, les boîtes, les identifiants de ligne, les coordonnées invalides et la provenance de variante.
 - Aucun PDF, scan, index OCR, texte religieux ou correction manuelle n'a été modifié.
+
+
+### Cycle 77 — coordonnées OCR remappées vers le scan source (2 décembre 2026)
+
+- Les boîtes Tesseract restent disponibles dans l'espace exact de la variante prétraitée.
+- Une matrice affine remappe désormais les boîtes vers les pixels de l'image source en tenant compte des rotations 0/90/180/270, du recadrage et de l'agrandissement.
+- Chaque mot peut fournir `sourceBbox` et `sourceBboxNormalized`; les coordonnées invalides ou hors image sont omises.
+- Les coordonnées du Kashkūl se rapportent au rendu Poppler de la page à 180 DPI, pas directement aux points PDF. Une future superposition PDF.js devra appliquer la transformation de page correspondante.
+- Le texte brut, l'ordre Tesseract, les scores et les corrections restent inchangés; aucun réordonnancement RTL ni reconstruction de tableau n'est effectué.
+- Tests Python ajoutés pour l'agrandissement, le recadrage, les quatre rotations, les coordonnées normalisées et les transformations invalides.
+- Aucun PDF source, index OCR ou texte religieux/technique n'a été modifié.
