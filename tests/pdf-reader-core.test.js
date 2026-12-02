@@ -1037,8 +1037,8 @@ test('uncertain OCR word boxes are accessible controls that open and search the 
   const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(app, /document\.createElement\('button'\)/);
-  assert.match(app, /marker\.addEventListener\('click', \(\) => openOcrWordInText\(word\.text\)\)/);
-  assert.match(app, /function openOcrWordInText\(wordText\)/);
+  assert.match(app, /marker\.addEventListener\('click', \(\) => openOcrWordInText\(word\.text, occurrenceIndex\)\)/);
+  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0\)/);
   assert.match(app, /search\.value = token/);
   assert.match(app, /selectedOcrTextMarkup\(/);
   assert.match(app, /state\.pdfSelectedOcrWord = token/);
