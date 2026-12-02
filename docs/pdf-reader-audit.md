@@ -287,3 +287,8 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Tests ajoutés : positions 2→1 et 3→2 pendant la progression FIFO, position active exacte, callbacks asynchrones rejetés, et poursuite après erreur.
 - Aucun texte OCR, PDF source, scan ou correction manuelle n'est modifié.
 - Les changements restent sur `dev/pdf-text-reader`; PR #1 reste Draft/non fusionnée; `main` et Production sont intactes.
+
+### Cycle 70 — correction du test de transition
+- Le premier run 618 a révélé une attente de test héritée de l'ancienne file Promise : le premier `onStart` est maintenant synchrone au moment où la file prend la tâche, donc il précède l'événement `onQueued` de la deuxième demande. Le comportement FIFO est correct; seul l'ordre attendu du test était obsolète.
+- Le test `shared OCR task queue reports the queued position and then the actual start transition` vérifie maintenant l'ordre réel et la position active 1 (au lieu de conserver la position d'attente 2).
+- Check, lint et typecheck avaient déjà passé; relancer les tests complets et OCR sur le head correctif.

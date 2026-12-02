@@ -828,16 +828,16 @@ test('shared OCR task queue reports the queued position and then the actual star
     onStart: ({ position }) => events.push(`second:start:${position}`)
   });
 
-  assert.deepEqual(events, ['second:queued:2']);
+  assert.deepEqual(events, ['first:start:1', 'second:queued:2']);
   await Promise.resolve();
-  assert.deepEqual(events, ['second:queued:2', 'first:start:1', 'first:task']);
+  assert.deepEqual(events, ['first:start:1', 'second:queued:2', 'first:task']);
   releaseFirst();
   assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
   assert.deepEqual(events, [
-    'second:queued:2',
     'first:start:1',
+    'second:queued:2',
     'first:task',
-    'second:start:2',
+    'second:start:1',
     'second:task'
   ]);
 });
