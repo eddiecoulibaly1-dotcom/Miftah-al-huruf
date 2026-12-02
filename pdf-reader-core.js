@@ -1,17 +1,38 @@
 /**
  * Create a FIFO queue for asynchronous work that shares a single non-reentrant worker.
  * Rejected tasks do not poison the queue; later tasks still execute in order.
- * @returns {(task: () => any) => Promise<any>}
+ * Optional lifecycle hooks let callers report queued/start state without affecting the task.
+ * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function}) => Promise<any>}
  */
 export function createSerialTaskQueue() {
   let tail = Promise.resolve();
+  let active = false;
+  let waiting = 0;
+  const notify = (callback, details) => {
+    if (typeof callback !== 'function') return;
+    try { callback(details); } catch {}
+  };
   /**
    * @param {() => any} task
+   * @param {{onQueued?: Function, onStart?: Function}} [hooks]
    * @returns {Promise<any>}
    */
-  function enqueue(task) {
+  function enqueue(task, hooks = {}) {
     if (typeof task !== 'function') throw new TypeError('Une tâche asynchrone est requise.');
-    const result = tail.then(task);
+    const position = (active ? 1 : 0) + waiting + 1;
+    const isQueued = active || waiting > 0;
+    waiting += 1;
+    if (isQueued) notify(hooks?.onQueued, { position });
+    const result = tail.then(async () => {
+      waiting = Math.max(0, waiting - 1);
+      active = true;
+      notify(hooks?.onStart, { position });
+      try {
+        return await task();
+      } finally {
+        active = false;
+      }
+    });
     tail = result.then(() => undefined, () => undefined);
     return result;
   }
