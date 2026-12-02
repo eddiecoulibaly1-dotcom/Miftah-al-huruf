@@ -313,3 +313,5 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Le PDF technique de 216 pages et les trois ouvrages (87, 66 et 34 pages) restent sous la limite. Aucun texte, OCR, correction ou PDF source n'a été modifié.
 - Trois tests couvrent 216/500/501 pages, les compteurs invalides, l'application de la garde aux deux chemins import/reprise et l'absence de reprise infinie pour un document rejeté.
 - `main`, Production, Preview et Release ne sont pas modifiés.
+
+- Le premier run Quality a montré trois tests structurels encore attachés à l'ancien littéral `importStatus: 'interrupted'`. Ils vérifient maintenant le nouvel état conditionnel `unsupported`/`interrupted`; aucune régression fonctionnelle n'a été détectée dans les autres 172 tests.
