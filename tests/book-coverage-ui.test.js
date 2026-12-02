@@ -75,3 +75,8 @@ test('coverage never counts out-of-range pages or malformed page numbers',()=>{
  const result=getCoverage('sample',{pages:2},[{book:'sample',page:0,text:'invalid'},{book:'sample',page:3,text:'outside'},{book:'sample',page:'1',text:'string page'}]);
  assert.deepEqual({total:result.total,available:result.available,imageOnly:result.imageOnly,missing:result.missing,missingPages:result.missingPages},{total:2,available:0,imageOnly:0,missing:2,missingPages:[1,2]});
 });
+
+test('catalog coverage labels expose pages absent from the index without conflating them with image-only pages',()=>{
+ const sparse=[{book:'sample',page:1,text:'Texte',extraction:'pdf-text-layer'},{book:'sample',page:3,text:'',extraction:'ocr'}];
+ assert.equal(formatCoverage('sample',{pages:4},sparse),'1/4 pages avec texte · 1 image-only · 2 pages absentes de l’index · 1 couche PDF native');
+});
