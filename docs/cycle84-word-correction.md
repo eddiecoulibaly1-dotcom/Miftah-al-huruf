@@ -25,3 +25,6 @@ Le run Android/qualité du commit précédent a échoué au lint : `correctionHi
 - La sélection tactile dans un textarea doit être testée sur un appareil Android réel.
 - Le clavier Android peut varier selon la langue active; la correction reste protégée de l’autocorrection par `spellcheck=false` et `autocapitalize=off`.
 - Aucune Preview n’est déployée et aucun APK Release n’est signé ou publié.
+
+## Contrôles de branche
+La CI de développement doit exécuter `npm run check`, `npm run lint`, `npm run typecheck`, `npm test` et produire uniquement un APK Android Debug. L’APK Debug sert aux essais; il ne constitue pas un release.
