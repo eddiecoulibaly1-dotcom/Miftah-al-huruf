@@ -31,3 +31,7 @@ La CI de développement doit exécuter `npm run check`, `npm run lint`, `npm run
 
 ## Compatibilité du shell PWA et Android
 L’audit a détecté que `app.js` était chargé comme script classique (nécessaire aux gestionnaires HTML inline) tout en contenant un import statique ES-module. L’import statique a été remplacé par un `import()` dynamique de `library-search.js`. Les deux workflows Android copient maintenant ce module dans `www/` et vérifient sa présence. Le cache du shell PWA passe à `miftah-reader-1.1.7`; le service worker conserve déjà `library-search.js` dans ses ressources obligatoires.
+
+
+## Contrôle de régression du shell
+Le test de shell vérifie que `app.js` ne contient aucun import statique, que `library-search.js` est chargé dynamiquement, qu’il est inclus dans le cache PWA et copié par les deux workflows Android.
