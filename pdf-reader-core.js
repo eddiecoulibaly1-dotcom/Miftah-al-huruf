@@ -355,6 +355,34 @@ export function findExactOCRTokenRange(text = '', token = '', occurrenceIndex = 
 }
 
 /**
+ * Replace one explicitly selected word range without normalizing or changing adjacent source text.
+ * Offsets are UTF-16 indices, matching HTMLTextAreaElement.selectionStart/selectionEnd.
+ * The selected source token and replacement must each be one literal Unicode word.
+ * @param {string} text
+ * @param {number} start
+ * @param {number} end
+ * @param {string} expected
+ * @param {string} replacement
+ * @returns {{text:string,start:number,end:number,original:string,replacement:string}|null}
+ */
+export function replaceExactWordRange(text = '', start = 0, end = 0, expected = '', replacement = '') {
+  const source = String(text ?? '');
+  const original = typeof expected === 'string' ? expected : '';
+  const next = typeof replacement === 'string' ? replacement : '';
+  const singleWord = /^[\p{L}\p{M}\p{N}_'’\-]+$/u;
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start ||
+      end > source.length || !singleWord.test(original) || !singleWord.test(next) ||
+      source.slice(start, end) !== original) return null;
+  return {
+    text: source.slice(0, start) + next + source.slice(end),
+    start,
+    end: start + next.length,
+    original,
+    replacement: next
+  };
+}
+
+/**
  * Map OCR word geometry back to exact ranges in the unmodified page text.
  * Occurrences are counted in Tesseract output order per exact token; no fuzzy
  * matching, Unicode normalization, or correction is performed.

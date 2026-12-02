@@ -1,0 +1,27 @@
+# Cycle 84 — Correction manuelle d’un mot OCR
+
+## Objectif
+Permettre une correction littérale, mot par mot, dans les transcriptions du corpus et les PDF importés, sans réécrire le reste de la page ni altérer le texte OCR original.
+
+## Implémentation
+- Sélection d’un seul mot dans le champ de transcription (offsets UTF-16 natifs des champs texte).
+- Remplacement exact, sensible aux caractères et aux diacritiques, sans normalisation ni correction automatique.
+- Prise en charge des caractères Unicode arabes/français, des marques diacritiques, des chiffres, apostrophes et traits d’union.
+- Refus des sélections multi-mots, des plages périmées et des remplacements multi-mots.
+- Sauvegarde via les mécanismes existants IndexedDB/local backup et historique des corrections.
+- Protection contre l’application d’une sélection à une autre page ou à un autre document.
+- Le scan et la transcription OCR brute restent inchangés; le résultat doit être comparé visuellement à la source.
+
+## Réparation CI
+Le run Android/qualité du commit précédent a échoué au lint : `correctionHistory` était référencé sans variable définie dans `savePageText`. La sauvegarde utilise désormais explicitement le tableau local `history`.
+
+## Tests ajoutés
+- Remplacement exact d’un mot arabe avec diacritiques.
+- Offsets UTF-16 et occurrences répétées.
+- Refus des plages périmées et des remplacements multi-mots.
+- Intégration IndexedDB : plusieurs corrections successives, historique et restauration de la source OCR.
+
+## Limites à valider
+- La sélection tactile dans un textarea doit être testée sur un appareil Android réel.
+- Le clavier Android peut varier selon la langue active; la correction reste protégée de l’autocorrection par `spellcheck=false` et `autocapitalize=off`.
+- Aucune Preview n’est déployée et aucun APK Release n’est signé ou publié.

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,mapOcrGeometryToTextRanges,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,sanitizeCorrectionHistory,appendCorrectionHistory,MAX_CORRECTION_HISTORY_ENTRIES,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,replaceExactWordRange,mapOcrGeometryToTextRanges,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,sanitizeCorrectionHistory,appendCorrectionHistory,MAX_CORRECTION_HISTORY_ENTRIES,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -1131,4 +1131,47 @@ test('stored PDF page projection preserves only sanitized correction history', (
   });
   assert.equal(projection.correctionHistory.length, 1);
   assert.equal(projection.correctionHistory[0].text, '  correction العربية  ');
+});
+
+
+test('exact word correction replaces only the selected Arabic/French range and preserves diacritics elsewhere', () => {
+  const source = 'قبل بِسْمِ الله — Texte français بعد';
+  const start = source.indexOf('بِسْمِ');
+  const result = replaceExactWordRange(source, start, start + 'بِسْمِ'.length, 'بِسْمِ', 'اسم');
+  assert.ok(result);
+  assert.equal(result.text, 'قبل اسم الله — Texte français بعد');
+  assert.equal(result.original, 'بِسْمِ');
+  assert.equal(result.replacement, 'اسم');
+  assert.equal(source, 'قبل بِسْمِ الله — Texte français بعد', 'the OCR source string is immutable');
+});
+
+test('exact word correction uses UTF-16 textarea offsets and handles repeated tokens literally', () => {
+  const source = 'بسم — بسم — Bismillah';
+  const start = source.lastIndexOf('بسم');
+  const result = replaceExactWordRange(source, start, start + 3, 'بسم', 'اسم');
+  assert.ok(result);
+  assert.equal(result.text, 'بسم — اسم — Bismillah');
+  assert.equal(result.start, start);
+  assert.equal(result.end, start + 3);
+});
+
+test('exact word correction rejects stale ranges, multiword replacements, and invalid offsets', () => {
+  const source = 'بسم الله — texte';
+  assert.equal(replaceExactWordRange(source, 0, 3, 'الحمد', 'الاسم'), null);
+  assert.equal(replaceExactWordRange(source, 0, 3, 'بسم', 'اسم جديد'), null);
+  assert.equal(replaceExactWordRange(source, -1, 2, 'بسم', 'اسم'), null);
+  assert.equal(replaceExactWordRange(source, 0, source.length + 1, 'بسم', 'اسم'), null);
+  assert.equal(replaceExactWordRange(source, 0, 0, '', 'اسم'), null);
+});
+
+test('reader exposes literal single-word correction controls for corpus and imported PDFs', async () => {
+  const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /function prepareWordCorrection\(/);
+  assert.match(app, /function applyWordCorrection\(/);
+  assert.match(app, /replaceExactWordRange/);
+  assert.match(app, /prepareReaderWordCorrection/);
+  assert.match(app, /prepareImportedPdfWordCorrection/);
+  assert.match(app, /renderWordCorrectionPanel\('corpus'/);
+  assert.match(app, /renderWordCorrectionPanel\('pdf'/);
+  assert.match(app, /spellcheck="false"/);
 });

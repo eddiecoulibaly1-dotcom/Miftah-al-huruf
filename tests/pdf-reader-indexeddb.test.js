@@ -1,6 +1,7 @@
 import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { indexedDB } from 'fake-indexeddb';
+import { replaceExactWordRange } from '../pdf-reader-core.js';
 
 globalThis.indexedDB = indexedDB;
 const reader = await import('../pdf-reader.js');
@@ -186,4 +187,31 @@ test('imported PDF corrections keep the original OCR base across edits and resto
   assert.equal(doc.pages[0].text, 'OCR source original');
   assert.equal(doc.pages[0].correction, null);
   assert.equal(doc.pages[0].correctionHistory.at(-1).text, 'Première correction');
+});
+
+
+test('successive single-word corrections persist while the original OCR page and revision history remain intact', async () => {
+  const id = 'pdf-word-correction-history';
+  await seedImportedPdf(id);
+  const original = 'OCR source original';
+  const firstStart = original.indexOf('source');
+  const first = replaceExactWordRange(original, firstStart, firstStart + 6, 'source', 'texte');
+  assert.ok(first);
+  await reader.savePageText(id, 1, first.text);
+
+  const second = replaceExactWordRange(first.text, first.start, first.end, 'texte', 'texte-fr');
+  assert.ok(second);
+  await reader.savePageText(id, 1, second.text);
+
+  let doc = await reader.getDocument(id);
+  assert.equal(doc.pages[0].text, 'OCR texte-fr original');
+  assert.equal(doc.pages[0].originalText, original);
+  assert.equal(doc.pages[0].correctionBaseText, original);
+  assert.equal(doc.pages[0].correctionHistory.length, 1);
+  assert.equal(doc.pages[0].correctionHistory[0].text, 'OCR texte original');
+
+  doc = await reader.restorePageSource(id, 1);
+  assert.equal(doc.pages[0].text, original);
+  assert.equal(doc.pages[0].correction, null);
+  assert.equal(doc.pages[0].correctionHistory.at(-1).text, 'OCR texte-fr original');
 });

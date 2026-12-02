@@ -888,7 +888,7 @@ export async function savePageText(id, pageNo, text) {
       originalDirection: previous.originalDirection ?? previous.direction ?? 'auto',
       originalExtractionError: previous.originalExtractionError ?? previous.extractionError ?? null,
       text: correction, direction: detectTextDirection(correction), correction,
-      correctionHistory,
+      correctionHistory: history,
       correctionBaseText: previous.originalText ?? previous.text ?? '',
       correctionNeedsReview: false, correctionUpdatedAt: timestamp,
       extractionError: null, error: null,
