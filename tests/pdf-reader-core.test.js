@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,findExactOCRTokenRange,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -1011,4 +1011,28 @@ test('PDF.js successful loading leaves document-proxy cleanup to the caller', as
   }, new Uint8Array([4, 5, 6]));
   assert.equal(result, proxy);
   assert.equal(taskDestroyed, false);
+});
+
+test('exact OCR token lookup returns a source range without normalization or text rewriting', () => {
+  const source = 'بسم الله — Bismillah — بسم';
+  assert.deepEqual(findExactOCRTokenRange(source, 'بسم'), { start: 0, end: 3 });
+  assert.deepEqual(findExactOCRTokenRange(source, 'Bismillah'), { start: 11, end: 20 });
+  assert.equal(findExactOCRTokenRange(source, 'bismillah'), null, 'matching remains exact and case-sensitive');
+  assert.equal(findExactOCRTokenRange(source, 'الحمد'), null);
+  assert.equal(findExactOCRTokenRange(source, ''), null);
+  assert.equal(findExactOCRTokenRange(source, '   '), null);
+});
+
+test('uncertain OCR word boxes are accessible controls that open and search the exact text token', async () => {
+  const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(app, /document\.createElement\('button'\)/);
+  assert.match(app, /marker\.addEventListener\('click', \(\) => openOcrWordInText\(word\.text\)\)/);
+  assert.match(app, /function openOcrWordInText\(wordText\)/);
+  assert.match(app, /search\.value = token/);
+  assert.match(app, /selectedOcrTextMarkup\(/);
+  assert.match(app, /state\.pdfSelectedOcrWord = token/);
+  assert.match(html, /\.pdf-word-overlay\{[^}]*pointer-events:none/);
+  assert.match(html, /\.pdf-word-uncertain\{[^}]*pointer-events:auto;cursor:pointer/);
+  assert.match(html, /\.pdf-word-uncertain:focus-visible/);
 });

@@ -473,3 +473,13 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Les géométries sont bornées (5 000 mots maximum par page), assainies à la lecture/restauration et conservées dans IndexedDB avec le texte OCR brut. Les corrections manuelles restent séparées et ne déplacent ni ne réécrivent les boîtes de la source OCR.
 - Le mode « PDF original » superpose les rectangles des mots dont la confiance est inconnue ou inférieure à 55 %, avec une annonce accessible. Les coordonnées normalisées suivent la page même lorsque le canvas est redimensionné à l'écran.
 - La superposition reste indicative : chaque mot doit être vérifié visuellement; aucune correction, réorganisation ou reconstruction de tableau n'est effectuée.
+
+
+## Cycle 80 — relier une zone OCR au texte (2 décembre 2026)
+
+- Dans le mode « PDF original », chaque rectangle OCR incertain est maintenant un bouton accessible. Le toucher ou l'activation clavier ouvre le mode texte, lance une recherche sur le token reconnu et met en évidence sa première occurrence exacte si elle existe.
+- La recherche documentaire existante peut normaliser la requête pour retrouver des pages; la mise en évidence du mot reste une correspondance littérale, sans modifier le texte arabe/français.
+- Le lecteur garde les boîtes attachées à la page d'origine; une correction manuelle reste distincte et n'est jamais utilisée pour déplacer les zones OCR.
+- Inventaire technique corrigé : `assets/technique.pdf` contient 216 pages, et non 70. La mesure initiale de 70 pages dans `docs/pdf-reader-audit.md` est explicitement supersédée.
+- Tests : `npm run check`, `npm run lint`, `npm run typecheck`, `npm test`; les validations GitHub Actions sont déclenchées par le push/PR.
+- Aucun PDF source, scan ou index OCR n'a été modifié. PR Draft, main et Production restent intactes; pas de Release APK.

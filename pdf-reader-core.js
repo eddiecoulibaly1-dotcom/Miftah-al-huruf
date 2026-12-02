@@ -310,6 +310,22 @@ export function isCurrentPdfRenderRequest(request = {}, active = {}) {
     active.canvasConnected === true;
 }
 
+/**
+ * Find the first exact OCR token occurrence in source text.
+ * Matching is deliberately literal: no normalization, correction, or rewriting is applied.
+ * Offsets are JavaScript UTF-16 indices and are suitable for String.slice().
+ * @param {string} text
+ * @param {string} token
+ * @returns {{start:number,end:number}|null}
+ */
+export function findExactOCRTokenRange(text = '', token = '') {
+  const source = String(text ?? '');
+  const target = typeof token === 'string' ? token : '';
+  if (!target.trim()) return null;
+  const start = source.indexOf(target);
+  return start < 0 ? null : { start, end: start + target.length };
+}
+
 /** Validate persisted page-relative OCR geometry before it reaches the reader UI or backup. */
 export function sanitizeOcrWordGeometry(value) {
   if (!Array.isArray(value)) return [];

@@ -12,7 +12,7 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - **Bourdah** — 9,896,635 octets; 87 pages; aucune couche texte extractible; images de page présentes. SHA-256 `dcefb612e6f843a6cb624873a53ed9cb6e4ddac7224d9efc90bf3598d4e91789`.
 - **Idrīsiyya** — 8,616,779 octets; 66 pages; aucune couche texte extractible; images de page présentes. SHA-256 `7555ad157c266227dcad778df7dbc9bd5c9c0e6003dcbe8bc959cdccc2aa4def`.
 - **Barhout** — 6,741,389 octets; 34 pages; 33 pages ont une couche textuelle Latin/Turc (10,758 caractères selon l’extraction Library utilisée dans ce cycle), aucune couche arabe; images de page présentes. SHA-256 `ceb9e6ccca7ec8024aa9e5943abc7b14ba0910c4f79005aa0a0addf10465538b`.
-- Source technique `assets/technique.pdf` : 70 pages; texte extrait seulement ~972 caractères, pages largement scannées; le lecteur PDF importé peut OCRiser les pages.
+- Source technique `assets/technique.pdf` : **216 pages** (12 896 270 octets, PDF 1.5); 215 pages contiennent des images. L'audit Poppler du 2 décembre 2026 relève 74 pages avec au moins un caractère extractible, mais seulement 6 pages avec au moins 20 caractères et 3 pages avec plus de 40 caractères. Le décompte initial de 70 pages était erroné et est remplacé par cette mesure vérifiée. SHA-256 : `b7964a0cca6b57f0fc8cba5c6abbad5c5e2f6d8fef72cfb13e8ac55c4eb45f57`.
 
 ## Couverture OCR préindexée au début de cet audit
 - Bourdah : 85/87 pages non vides; OCR existant sans confidence/token-level uncertainty.
@@ -325,3 +325,16 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Les fichiers invalides reçoivent l'erreur explicite `invalid-pdf-header` avant toute écriture IndexedDB; l'interface les classe comme non pris en charge. Les vrais PDF restent traités par PDF.js, qui demeure l'autorité finale de parsing.
 - Tests ajoutés pour signature à l'octet 0 et à l'offset 512, ArrayBuffer/DataView, fichiers tronqués/non-PDF, signature hors fenêtre et ordre signature → allocation complète → persistance.
 - Aucun PDF original, OCR, correction manuelle ou contenu religieux/technique n'est modifié. Main, Production et Release restent protégées.
+
+
+## Cycle 80 — accès direct d'une zone OCR à sa transcription (2 décembre 2026)
+
+- Les zones OCR incertaines du PDF original sont maintenant des boutons accessibles au clavier et au toucher, et non de simples éléments décoratifs.
+- Toucher une zone ouvre le mode texte, renseigne la recherche avec le token OCR exact et lance la recherche dans le document.
+- La première occurrence exacte du token est mise en évidence dans la transcription lorsque le texte source contient ce token. La comparaison est littérale (casse, signes et diacritiques conservés); aucune normalisation, correction ou réécriture n'est appliquée au texte affiché.
+- La recherche documentaire existante peut normaliser les termes uniquement pour retrouver des pages; cette normalisation ne modifie jamais le texte source ni la mise en évidence littérale.
+- Les géométries restent attachées à la page OCR originale. Les corrections manuelles ne sont pas utilisées pour projeter les boîtes de la source OCR; le panneau de sélection n'apparaît pas comme une validation du mot.
+- Le décompte erroné de 70 pages dans l'inventaire initial du Kashkūl est corrigé : `assets/technique.pdf` contient 216 pages. Le nombre 70 est conservé uniquement comme constat historique erroné, explicitement supersédé.
+- Tests ajoutés pour la recherche littérale arabe/latin, l'absence de normalisation, l'accessibilité des zones, le comportement tactile/clavier et la mise en évidence textuelle.
+- Aucun PDF source, scan, index OCR, transcription religieuse ou correction manuelle n'est modifié.
+- Aucun merge, déploiement Production, Preview ou Release APK n'est effectué.
