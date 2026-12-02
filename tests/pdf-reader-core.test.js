@@ -1,11 +1,19 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
  assert.equal(preflightPdfImport(MAX_PDF_IMPORT_BYTES+1).code,'size-limit');
  assert.equal(preflightPdfImport(MAX_PDF_IMPORT_BYTES+1).ok,false);
 });
+test('mobile PDF page-count guard accepts the 216-page technical source and rejects pathological documents',()=>{
+ assert.equal(validatePdfPageCount(216).ok,true);
+ assert.equal(validatePdfPageCount(MAX_PDF_PAGE_COUNT).ok,true);
+ assert.equal(validatePdfPageCount(MAX_PDF_PAGE_COUNT+1).code,'page-limit');
+ assert.equal(validatePdfPageCount(0).code,'invalid-page-count');
+ assert.equal(validatePdfPageCount(1.5).code,'invalid-page-count');
+});
+
 test('mobile PDF import preflight requires a storage reserve when quota is known',()=>{
  const fileSize=5*1024*1024;
  const required=fileSize+PDF_IMPORT_STORAGE_RESERVE_BYTES;

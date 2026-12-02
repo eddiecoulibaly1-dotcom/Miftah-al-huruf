@@ -304,3 +304,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Aucun texte OCR, PDF source, scan ou correction existante n'a été modifié; aucune fusion, déploiement Production ou Release n'est effectué.
 
 - Le premier run Quality a révélé un test d'accessibilité batch qui attendait encore l'accès direct à `state.pdfDocMeta.pages`; il vérifie maintenant le snapshot stable `initialPages` et les écritures ciblées. Le code passe check/lint/typecheck; les tests complets sont relancés sur le commit correctif.
+
+
+## Cycle 72 — garde de pagination pour imports PDF mobiles (2 décembre 2026)
+- L'audit du lecteur a confirmé que la limite de taille (32 Mio) et la réserve de stockage existaient, mais qu'aucune borne explicite ne protégeait l'allocation des métadonnées pour un PDF ayant un nombre pathologique de pages.
+- Ajout de `MAX_PDF_PAGE_COUNT = 500` et `validatePdfPageCount`. La borne est contrôlée après l'ouverture PDF.js et avant la création du tableau de pages, aussi bien à l'import initial qu'à la reprise.
+- Un document au-delà de 500 pages est marqué `unsupported` (et non `interrupted`), son fichier original reste conservé dans IndexedDB, et l'interface explique qu'il faut le découper. Aucun bouton de reprise en boucle n'est proposé.
+- Le PDF technique de 216 pages et les trois ouvrages (87, 66 et 34 pages) restent sous la limite. Aucun texte, OCR, correction ou PDF source n'a été modifié.
+- Trois tests couvrent 216/500/501 pages, les compteurs invalides, l'application de la garde aux deux chemins import/reprise et l'absence de reprise infinie pour un document rejeté.
+- `main`, Production, Preview et Release ne sont pas modifiés.

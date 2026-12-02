@@ -89,6 +89,21 @@ export function clonePdfBytesForWorker(value) {
 export const MAX_PDF_IMPORT_BYTES = 32 * 1024 * 1024;
 export const PDF_IMPORT_STORAGE_RESERVE_BYTES = 8 * 1024 * 1024;
 
+/** Mobile guard against pathological page trees before allocating page metadata. */
+export const MAX_PDF_PAGE_COUNT = 500;
+export function validatePdfPageCount(pageCount) {
+  if (!Number.isInteger(pageCount) || pageCount < 1) {
+    return { ok: false, code: 'invalid-page-count', message: 'Le PDF ne contient aucune page exploitable.' };
+  }
+  if (pageCount > MAX_PDF_PAGE_COUNT) {
+    return {
+      ok: false, code: 'page-limit', maxPages: MAX_PDF_PAGE_COUNT,
+      message: 'PDF trop long pour un traitement fiable sur mobile (limite ' + MAX_PDF_PAGE_COUNT + ' pages). Découpez le document en plusieurs PDFs. Le fichier original reste conservé localement.'
+    };
+  }
+  return { ok: true, code: null, maxPages: MAX_PDF_PAGE_COUNT };
+}
+
 export function preflightPdfImport(fileSize, storageEstimate = null) {
   if (!Number.isFinite(fileSize) || fileSize <= 0) {
     return { ok: false, code: 'invalid-size', message: 'Le fichier PDF est vide ou sa taille est invalide.' };

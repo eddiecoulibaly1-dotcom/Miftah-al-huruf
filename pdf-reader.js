@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -480,7 +480,13 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     reportOcrProgress(onProgress, { percent: 0, message: 'PDF sauvegardé · analyse du document…' });
     const pdfjs = await loadPdfJs();
     pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
-    if (!Number.isInteger(pdf.numPages) || pdf.numPages < 1) throw new Error('Le PDF ne contient aucune page exploitable.');
+    const pageValidation = validatePdfPageCount(pdf.numPages);
+    if (!pageValidation.ok) {
+      doc.pageCount = Number.isInteger(pdf.numPages) ? pdf.numPages : 0;
+      const error = new Error(pageValidation.message);
+      error.code = pageValidation.code;
+      throw error;
+    }
     doc.pageCount = pdf.numPages;
     doc.pages = Array.from({ length: pdf.numPages }, (_, index) => ({
       page: index + 1, text: '', source: 'none', status: 'pending', confidence: null, correction: null
@@ -491,13 +497,16 @@ export async function importPdfDocument(file, onProgress = () => {}) {
     await putDoc(doc);
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
-    doc.importStatus = 'interrupted';
+    const unsupported = error?.code === 'page-limit' || error?.code === 'invalid-page-count';
+    doc.importStatus = unsupported ? 'unsupported' : 'interrupted';
     doc.importError = String(error?.message || error || 'Import interrompu').slice(0, 240);
     doc.updatedAt = new Date().toISOString();
     if (persisted) {
       try {
         const saved = await updatePdfDocumentAtomically(doc.id, current => ({
-          ...current, importStatus: 'interrupted',
+          ...current,
+          pageCount: Number.isInteger(doc.pageCount) ? doc.pageCount : current.pageCount,
+          importStatus: unsupported ? 'unsupported' : 'interrupted',
           importError: String(error?.message || error || 'Import interrompu').slice(0, 240),
           updatedAt: new Date().toISOString()
         }));
@@ -521,7 +530,13 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     const bytes = doc.fileBytes;
     const pdfjs = await loadPdfJs();
     pdf = await pdfjs.getDocument({ data: clonePdfBytesForWorker(bytes) }).promise;
-    if (!Number.isInteger(pdf.numPages) || pdf.numPages < 1) throw new Error('Le PDF ne contient aucune page exploitable.');
+    const pageValidation = validatePdfPageCount(pdf.numPages);
+    if (!pageValidation.ok) {
+      doc.pageCount = Number.isInteger(pdf.numPages) ? pdf.numPages : doc.pageCount;
+      const error = new Error(pageValidation.message);
+      error.code = pageValidation.code;
+      throw error;
+    }
     const refreshed = await updatePdfDocumentAtomically(id, current => {
       const existingPages = Array.isArray(current.pages) ? current.pages : [];
       if (existingPages.length !== pdf.numPages) {
@@ -543,9 +558,12 @@ export async function resumePdfTextExtraction(id, onProgress = () => {}) {
     return await extractPdfTextPages(doc, pdf, onProgress);
   } catch (error) {
     if (doc) {
+      const unsupported = error?.code === 'page-limit' || error?.code === 'invalid-page-count';
       try {
         const saved = await updatePdfDocumentAtomically(doc.id, current => ({
-          ...current, importStatus: 'interrupted',
+          ...current,
+          pageCount: Number.isInteger(doc.pageCount) ? doc.pageCount : current.pageCount,
+          importStatus: unsupported ? 'unsupported' : 'interrupted',
           importError: String(error?.message || error || 'Reprise interrompue').slice(0, 240),
           updatedAt: new Date().toISOString()
         }));

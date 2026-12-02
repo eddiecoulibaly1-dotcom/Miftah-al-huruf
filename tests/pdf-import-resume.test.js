@@ -196,3 +196,9 @@ test('PDF canvas rendering and search discard stale async results after navigati
   assert.match(searchBody, /const doc = state\.pdfDocMeta/);
   assert.match(searchBody, /state\.pdfDocMeta\?\.id !== doc\.id/);
 });
+
+
+test('PDF page-count validation runs before allocating page metadata on import and resume',()=>{
+  assert.equal((reader.match(/const pageValidation = validatePdfPageCount\(pdf\.numPages\);/g)||[]).length,2);
+  assert.match(reader,/importStatus: unsupported \? 'unsupported' : 'interrupted'/);
+});

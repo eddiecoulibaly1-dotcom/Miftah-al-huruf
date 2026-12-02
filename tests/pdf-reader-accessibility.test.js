@@ -78,3 +78,11 @@ test('PDF page navigation and text-size icon controls have explicit accessible n
   assert.equal((app.match(/aria-label="Réduire la taille du texte"/g) || []).length, 2);
   assert.equal((app.match(/aria-label="Augmenter la taille du texte"/g) || []).length, 2);
 });
+
+
+test('unsupported oversized PDFs explain the limit and do not offer endless resume actions',()=>{
+  assert.ok(app.includes("unsupported:e.code==='page-limit'||e.code==='invalid-page-count'"));
+  assert.ok(app.includes("p.documentId&&!p.unsupported"));
+  assert.ok(app.includes("d.importStatus==='unsupported'"));
+  assert.ok(app.includes("doc.importStatus==='unsupported'"));
+});
