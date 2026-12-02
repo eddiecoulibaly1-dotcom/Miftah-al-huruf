@@ -20,6 +20,10 @@ test('page controls navigate inside the continuous reader without replacing the 
   assert.match(app, /block:\x27start\x27/);
   assert.match(app, /id="readerPageCounter"/);
   assert.match(app, /Défilement/);
+  assert.match(app, /function observeCorpusScrollPages\(\)/);
+  assert.match(app, /new IntersectionObserver/);
+  assert.match(app, /data-corpus-page/);
+  assert.match(app, /state\.p=pageNo/);
 });
 
 test('each continuous page can open its exact text or single-page original view', () => {
