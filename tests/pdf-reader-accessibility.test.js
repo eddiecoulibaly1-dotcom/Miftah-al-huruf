@@ -86,3 +86,17 @@ test('unsupported oversized PDFs explain the limit and do not offer endless resu
   assert.ok(app.includes("d.importStatus==='unsupported'"));
   assert.ok(app.includes("doc.importStatus==='unsupported'"));
 });
+
+
+test('OCR overlay maps repeated tokens to distinct text occurrences and scrolls to the selected match', () => {
+  assert.match(app, /const occurrenceByToken = new Map\(\)/);
+  assert.match(app, /openOcrWordInText\(word\.text, occurrenceIndex\)/);
+  assert.match(app, /function openOcrWordInText\(wordText, occurrenceIndex = 0\)/);
+  assert.match(app, /findExactOCRTokenRange\(source,selectedWord,selectedOccurrence\)/);
+  assert.match(app, /function scrollToSelectedOcrMatch\(/);
+  assert.match(app, /match\.scrollIntoView\(\{block:'center',behavior:'smooth'\}\)/);
+  assert.match(app, /id="pdfSelectedOcrMatch"/);
+  assert.match(app, /id="pdfSelectedOcrStatus"/);
+  assert.match(app, /Aucune correspondance littérale dans le texte affiché/);
+  assert.match(app, /pdfSelectedOcrOccurrence=0/);
+});
