@@ -241,3 +241,13 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - `ocrPage`, `ocrImage` et l'initialisation Tesseract de `prepareOfflineOCR` passent maintenant par une seule file. Le callback de progression est installé pour la tâche active et réinitialisé dans `finally`; le rendu, la reconnaissance et le nettoyage du canvas/page sont exécutés dans le même travail sérialisé.
 - Deux tests vérifient l'ordre FIFO, l'absence de chevauchement, la récupération après rejet et le refus d'une tâche invalide.
 - Aucun PDF source, scan, texte OCR, correction manuelle ou index documentaire n'a été modifié. Aucun déploiement, merge, signature ou publication.
+
+
+## Cycle 67 — visibilité de l'attente OCR et isolation des callbacks (2 décembre 2026)
+
+- Audit du head `f601c533` et des runs 600 : le worker partagé était correctement sérialisé, mais une deuxième demande OCR restait silencieuse jusqu'à l'acquisition du worker. L'utilisateur pouvait voir le traitement marqué occupé sans savoir qu'il attendait une tâche précédente.
+- La file FIFO accepte désormais des hooks `onQueued` et `onStart`, calcule la position au moment de la mise en file et protège la file contre les exceptions de ces callbacks.
+- `runOcrTask` annonce immédiatement « En attente du moteur OCR (position N)… » pour les tâches effectivement en attente. Les callbacks de progression UI sont isolés : une erreur d'affichage ne doit pas interrompre la reconnaissance ou la sauvegarde.
+- Deux tests de régression couvrent l'annonce de la position, l'ordre d'exécution et la résistance aux exceptions des callbacks.
+- Audit recalculé sur `data/ocr-index.json` : 187 entrées de page, dont 184 avec texte non vide (Bourdah 85/87, Idrīsiyya 65/66, Barhout 34/34). Les 3 pages sans texte exploitable restent Bourdah 78/87 et Idrīsiyya 66. La présence de texte ne vaut pas validation humaine; les transcriptions incertaines restent signalées.
+- Aucun scan, PDF source, texte OCR, correction manuelle ou donnée du corpus n'a été modifié. Aucun merge, déploiement Production, signature ou publication Release.
