@@ -35,3 +35,5 @@ L’audit a détecté que `app.js` était chargé comme script classique (néces
 
 ## Contrôle de régression du shell
 Le test de shell vérifie que `app.js` ne contient aucun import statique, que `library-search.js` est chargé dynamiquement, qu’il est inclus dans le cache PWA et copié par les deux workflows Android.
+
+Le build Android Debug et les contrôles réussis sur le commit précédent `3fad8cc` ne contiennent pas encore le correctif de shell PWA ajouté ensuite. Une nouvelle exécution doit être associée au head courant avant de considérer l’APK du cycle comme validé.
