@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry, isCurrentPdfRenderRequest } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry, isCurrentPdfRenderRequest, findExactOCRTokenRange } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -866,4 +866,4 @@ export function searchDocument(doc, query) {
     return { ...result, provenance: getPdfPageProvenance(page) };
   });
 }
-export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets, isCurrentPdfRenderRequest };
+export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets, isCurrentPdfRenderRequest, findExactOCRTokenRange };
