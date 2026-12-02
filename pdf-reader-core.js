@@ -19,40 +19,59 @@ export function notifyProgressSafely(callback, update) {
 /**
  * Create a FIFO queue for asynchronous work that shares a single non-reentrant worker.
  * Rejected tasks do not poison the queue; later tasks still execute in order.
- * Optional lifecycle hooks let callers report queued/start state without affecting the task.
- * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function}) => Promise<any>}
+ * Waiting tasks receive updated positions whenever an earlier task starts.
+ * Lifecycle callbacks are isolated so UI failures cannot block queued work.
+ * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function, onPositionChange?: Function}) => Promise<any>}
  */
 export function createSerialTaskQueue() {
-  let tail = Promise.resolve();
   let active = false;
-  let waiting = 0;
-  const notify = (callback, details) => {
-    if (typeof callback !== 'function') return;
-    try { callback(details); } catch {}
+  const waiting = [];
+  const notify = (callback, details) => notifyProgressSafely(callback, details);
+  const refreshWaitingPositions = () => {
+    waiting.forEach((entry, index) => {
+      const position = index + (active ? 2 : 1);
+      if (entry.position !== position) {
+        entry.position = position;
+        notify(entry.hooks?.onPositionChange, { position });
+      }
+    });
+  };
+  const startNext = () => {
+    if (active) return;
+    const entry = waiting.shift();
+    if (!entry) return;
+    active = true;
+    entry.position = 1;
+    notify(entry.hooks?.onStart, { position: 1 });
+    refreshWaitingPositions();
+    Promise.resolve()
+      .then(() => entry.task())
+      .then(entry.resolve, entry.reject)
+      .finally(() => {
+        active = false;
+        startNext();
+      });
   };
   /**
    * @param {() => any} task
-   * @param {{onQueued?: Function, onStart?: Function}} [hooks]
+   * @param {{onQueued?: Function, onStart?: Function, onPositionChange?: Function}} [hooks]
    * @returns {Promise<any>}
    */
   function enqueue(task, hooks = {}) {
     if (typeof task !== 'function') throw new TypeError('Une tâche asynchrone est requise.');
-    const position = (active ? 1 : 0) + waiting + 1;
-    const isQueued = active || waiting > 0;
-    waiting += 1;
-    if (isQueued) notify(hooks?.onQueued, { position });
-    const result = tail.then(async () => {
-      waiting = Math.max(0, waiting - 1);
-      active = true;
-      notify(hooks?.onStart, { position });
-      try {
-        return await task();
-      } finally {
-        active = false;
+    return new Promise((resolve, reject) => {
+      const entry = { task, hooks, resolve, reject, position: null };
+      waiting.push(entry);
+      const position = waiting.length + (active ? 1 : 0);
+      if (position > 1) {
+        entry.position = position;
+        notify(hooks?.onQueued, { position });
+      } else {
+        entry.position = 1;
       }
+      refreshWaitingPositions();
+      startNext();
     });
-    tail = result.then(() => undefined, () => undefined);
-    return result;
   }
   return enqueue;
 }

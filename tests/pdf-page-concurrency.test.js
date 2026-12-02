@@ -112,7 +112,7 @@ test('the shared OCR queue reports a waiting position before the task starts', a
     'second:queued:2',
     'first:start',
     'first:end',
-    'second:started:2',
+    'second:started:1',
     'second:start'
   ]);
 });
@@ -127,7 +127,67 @@ test('queue lifecycle callback failures cannot interrupt OCR tasks or later queu
   });
   const second = enqueue(async () => 'second', {
     onQueued: () => { throw new Error('progress view unavailable'); },
-    onStart: () => { throw new Error('start view unavailable'); }
+    onStart: async () => { throw new Error('start view unavailable'); }
+  });
+  release();
+  assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
+});
+
+test('waiting OCR tasks receive updated queue positions as earlier tasks start', async () => {
+  const enqueue = createSerialTaskQueue();
+  let releaseFirst;
+  let releaseSecond;
+  let resolveSecondStarted;
+  const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+  const secondGate = new Promise(resolve => { releaseSecond = resolve; });
+  const secondStarted = new Promise(resolve => { resolveSecondStarted = resolve; });
+  const events = [];
+  const first = enqueue(async () => {
+    events.push('first:start');
+    await firstGate;
+    events.push('first:end');
+  });
+  const second = enqueue(async () => {
+    events.push('second:start');
+    resolveSecondStarted();
+    await secondGate;
+  }, {
+    onQueued: ({ position }) => events.push('second:queued:' + position),
+    onStart: ({ position }) => events.push('second:started:' + position)
+  });
+  const third = enqueue(async () => {
+    events.push('third:start');
+  }, {
+    onQueued: ({ position }) => events.push('third:queued:' + position),
+    onPositionChange: ({ position }) => events.push('third:position:' + position),
+    onStart: ({ position }) => events.push('third:started:' + position)
+  });
+  await Promise.resolve();
+  assert.deepEqual(events, ['second:queued:2', 'third:queued:3', 'first:start']);
+  releaseFirst();
+  await secondStarted;
+  assert.deepEqual(events.slice(3), [
+    'first:end',
+    'second:started:1',
+    'third:position:2',
+    'second:start'
+  ]);
+  releaseSecond();
+  await Promise.all([first, second, third]);
+  assert.deepEqual(events.slice(-2), ['third:started:1', 'third:start']);
+});
+
+test('async queue lifecycle callback rejections are consumed without blocking later tasks', async () => {
+  const enqueue = createSerialTaskQueue();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const first = enqueue(async () => {
+    await gate;
+    return 'first';
+  });
+  const second = enqueue(async () => 'second', {
+    onQueued: async () => { throw new Error('async queue progress unavailable'); },
+    onStart: async () => { throw new Error('async queue start unavailable'); }
   });
   release();
   assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);

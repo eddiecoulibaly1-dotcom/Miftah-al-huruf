@@ -276,3 +276,14 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Le test a été mis à jour pour vérifier que le checkpoint IndexedDB précède le nouveau notifier sûr, sans réintroduire les callbacks directs.
 - Le JSDoc du helper de file FIFO a été replacé devant sa fonction après l'ajout du helper de notification.
 - Relancer les validations sur le nouveau head; ne pas considérer le run 614 comme réussi.
+
+
+## Cycle 70 — positions dynamiques de la file OCR (2 décembre 2026)
+- Audit du head `b0abe09a8f4b50340de3c3a055fc464903cdb144` et vérification du run Android Push 46804568056 : le build Debug avait bien réussi; l'artifact APK a été téléchargé et son checksum interne vérifié.
+- Défaut UX identifié : les positions de file étaient calculées uniquement à l'enqueue. Une tâche affichée « position 3 » restait à cette valeur après le démarrage de la tâche précédente, même lorsqu'elle était devenue position 2.
+- `createSerialTaskQueue` utilise désormais une liste explicite de tâches en attente; `onStart` annonce la position active 1 et `onPositionChange` actualise les tâches restantes après chaque démarrage.
+- `runOcrTask` relaie les changements de position vers l'interface sans toucher au worker Tesseract partagé.
+- Les hooks de cycle de vie sont protégés contre les exceptions synchrones et les rejets asynchrones via `notifyProgressSafely`.
+- Tests ajoutés : positions 2→1 et 3→2 pendant la progression FIFO, position active exacte, callbacks asynchrones rejetés, et poursuite après erreur.
+- Aucun texte OCR, PDF source, scan ou correction manuelle n'est modifié.
+- Les changements restent sur `dev/pdf-text-reader`; PR #1 reste Draft/non fusionnée; `main` et Production sont intactes.
