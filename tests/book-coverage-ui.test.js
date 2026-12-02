@@ -68,12 +68,12 @@ test('manual cover text does not receive a misleading OCR-confidence warning',()
 test('coverage reports missing index pages separately from image-only pages and deduplicates page records',()=>{
  const sparse=[{book:'sample',page:1,text:'Texte natif',extraction:'pdf-text-layer'},{book:'sample',page:1,text:'Doublon',extraction:'manual-cover-transcription'},{book:'sample',page:3,text:'',extraction:'ocr'}];
  const result=getCoverage('sample',{pages:4},sparse);
- assert.deepEqual({total:result.total,available:result.available,imageOnly:result.imageOnly,missing:result.missing,missingPages:result.missingPages,imageOnlyPages:result.imageOnlyPages,nativeText:result.nativeText,manualCover:result.manualCover},{total:4,available:1,imageOnly:1,missing:2,missingPages:[2,4],imageOnlyPages:[3],nativeText:1,manualCover:1});
+ assert.equal(JSON.stringify({total:result.total,available:result.available,imageOnly:result.imageOnly,missing:result.missing,missingPages:result.missingPages,imageOnlyPages:result.imageOnlyPages,nativeText:result.nativeText,manualCover:result.manualCover}),JSON.stringify({total:4,available:1,imageOnly:1,missing:2,missingPages:[2,4],imageOnlyPages:[3],nativeText:1,manualCover:1}));
 });
 
 test('coverage never counts out-of-range pages or malformed page numbers',()=>{
  const result=getCoverage('sample',{pages:2},[{book:'sample',page:0,text:'invalid'},{book:'sample',page:3,text:'outside'},{book:'sample',page:'1',text:'string page'}]);
- assert.deepEqual({total:result.total,available:result.available,imageOnly:result.imageOnly,missing:result.missing,missingPages:result.missingPages},{total:2,available:0,imageOnly:0,missing:2,missingPages:[1,2]});
+ assert.equal(JSON.stringify({total:result.total,available:result.available,imageOnly:result.imageOnly,missing:result.missing,missingPages:result.missingPages}),JSON.stringify({total:2,available:0,imageOnly:0,missing:2,missingPages:[1,2]}));
 });
 
 test('catalog coverage labels expose pages absent from the index without conflating them with image-only pages',()=>{
