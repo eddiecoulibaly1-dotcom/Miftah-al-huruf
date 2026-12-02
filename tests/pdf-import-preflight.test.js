@@ -60,9 +60,10 @@ test('PDF import validates a small header before allocating and persisting the f
   const end = reader.indexOf('async function loadPdfPage', start);
   const body = reader.slice(start, end);
   const headerCheck = body.indexOf('hasPdfMagicHeader(headerBytes)');
-  const fullRead = body.indexOf('file.arrayBuffer()');
+  const slicedHeader = body.indexOf('file.slice(0, 1024)');
+  const fullRead = body.lastIndexOf('file.arrayBuffer()');
   const persist = body.indexOf('await putDoc(doc)');
-  assert.ok(headerCheck >= 0 && fullRead > headerCheck && persist > fullRead);
+  assert.ok(slicedHeader >= 0 && headerCheck > slicedHeader && fullRead > headerCheck && persist > fullRead);
   assert.match(body, /file\\.slice\\(0, 1024\\)/);
   assert.match(body, /error\\.code = 'invalid-pdf-header'/);
   assert.match(app, /unsupported:e\\.code==='page-limit'\\|\\|e\\.code==='invalid-page-count'\\|\\|e\\.code==='invalid-pdf-header'/);
