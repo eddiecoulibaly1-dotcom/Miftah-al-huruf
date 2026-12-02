@@ -41,15 +41,44 @@ def build_source_pdf_provenance(book: str, page: int, source_pdf: Path | None, s
 
 
 def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize OCR confidence while retaining token order and optional layout geometry."""
     valid = []
+    geometry_fields = ("left", "top", "width", "height")
+    layout_fields = {
+        "block_num": "block",
+        "par_num": "paragraph",
+        "line_num": "line",
+        "word_num": "word",
+    }
     for word in words:
         text = str(word.get("text", "")).strip()
         try:
             confidence = float(word.get("confidence"))
         except (TypeError, ValueError):
             confidence = -1
-        if text and confidence >= 0:
-            valid.append({"text": text, "confidence": round(confidence, 1)})
+        if not text or confidence < 0:
+            continue
+
+        item = {"text": text, "confidence": round(confidence, 1)}
+        try:
+            box = {key: int(word[key]) for key in geometry_fields}
+        except (KeyError, TypeError, ValueError, OverflowError):
+            box = None
+        if box and box["width"] > 0 and box["height"] > 0 and box["left"] >= 0 and box["top"] >= 0:
+            item["bbox"] = box
+
+        layout = {}
+        for source_key, target_key in layout_fields.items():
+            try:
+                value = int(word[source_key])
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            if value >= 0:
+                layout[target_key] = value
+        if layout:
+            item["layout"] = layout
+        valid.append(item)
+
     confidences = [item["confidence"] for item in valid]
     return {
         "wordCount": len(valid),
@@ -62,15 +91,36 @@ def summarize_words(words: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build_candidate(raw_text: str, method: str, psm: int, words: list[dict[str, Any]], crop_top_ratio: float, rotation_degrees: int = 0, language: str = "ara", color_crop_left_ratio: float = 0.0, color_crop_right_ratio: float = 0.0) -> dict[str, Any]:
+def build_candidate(
+    raw_text: str,
+    method: str,
+    psm: int,
+    words: list[dict[str, Any]],
+    crop_top_ratio: float,
+    rotation_degrees: int = 0,
+    language: str = "ara",
+    color_crop_left_ratio: float = 0.0,
+    color_crop_right_ratio: float = 0.0,
+    recognition_image_dimensions: tuple[int, int] | None = None,
+    recognition_image_sha256: str | None = None,
+) -> dict[str, Any]:
     normalized_text = raw_text.strip()
-    return {
+    candidate = {
         "method": method, "psm": psm, "cropTopRatio": crop_top_ratio,
         "text": normalized_text, "ocrTextSha256": hashlib.sha256(normalized_text.encode("utf-8")).hexdigest(),
         "rotationDegrees": rotation_degrees, "direction": "rtl", "language": language,
         "colorCropLeftRatio": color_crop_left_ratio, "colorCropRightRatio": color_crop_right_ratio,
+        "readingOrder": "tesseract-output-order",
         "needsHumanReview": True, **summarize_words(words),
     }
+    if recognition_image_dimensions is not None:
+        width, height = (int(recognition_image_dimensions[0]), int(recognition_image_dimensions[1]))
+        if width > 0 and height > 0:
+            candidate["recognitionImageDimensions"] = [width, height]
+            candidate["layoutCoordinateSpace"] = "preprocessed-variant-pixels"
+    if recognition_image_sha256:
+        candidate["recognitionImageSha256"] = recognition_image_sha256
+    return candidate
 
 
 def preprocess_variants(image_path: Path, upscale_crop_top: float = 0.065, rotation_degrees: int | None = None, color_variants: bool = False, color_crop_top: float = 0.065, color_crop_left: float = 0.0, color_crop_right: float = 0.0) -> tuple[list[tuple[str, float, Image.Image]], str, tuple[int, int]]:
@@ -163,9 +213,23 @@ def run_candidates(path: Path, book: str, page: int, upscale_crop_top: float = 0
                 except (TypeError, ValueError, KeyError):
                     confidence = -1
                 if text:
-                    words.append({"text": text, "confidence": confidence})
+                    word = {"text": text, "confidence": confidence}
+                    for field in ("left", "top", "width", "height", "block_num", "par_num", "line_num", "word_num"):
+                        values = data.get(field, [])
+                        if index < len(values):
+                            word[field] = values[index]
+                    words.append(word)
             is_color = method.startswith("color-")
-            candidates.append(build_candidate(raw, method, psm, words, crop_ratio, rotation_degrees, language, color_crop_left if is_color else 0.0, color_crop_right if is_color else 0.0))
+            image_digest = hashlib.sha256()
+            image_digest.update(f"{image.mode}:{image.width}x{image.height}\\0".encode("utf-8"))
+            image_digest.update(image.tobytes())
+            candidates.append(build_candidate(
+                raw, method, psm, words, crop_ratio, rotation_degrees, language,
+                color_crop_left if is_color else 0.0,
+                color_crop_right if is_color else 0.0,
+                recognition_image_dimensions=image.size,
+                recognition_image_sha256=image_digest.hexdigest(),
+            ))
     candidates.sort(key=lambda c: (c["meanConfidence"] if c["meanConfidence"] is not None else -1, c["wordCount"]), reverse=True)
     return {
         "book": book, "page": page, "image": str(path), "imageDimensions": list(dimensions),
