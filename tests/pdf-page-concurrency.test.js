@@ -1,5 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { createSerialTaskQueue, mergePdfPageCheckpoint } from '../pdf-reader-core.js';trict';
 import { readFile } from 'node:fs/promises';
 import { mergePdfPageCheckpoint } from '../pdf-reader-core.js';
 
@@ -83,4 +82,52 @@ test('corpus OCR, correction, clear and failure writes share one latest-record t
     assert.equal(section.includes('await getDocument('), false, name + ' does not use a stale read-before-write');
     assert.equal(section.includes('await putDoc('), false, name + ' does not use a separate write transaction');
   }
+});
+
+
+test('the shared OCR queue reports a waiting position before the task starts', async () => {
+  const enqueue = createSerialTaskQueue();
+  let releaseFirst;
+  const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+  const events = [];
+  const first = enqueue(async () => {
+    events.push('first:start');
+    await firstGate;
+    events.push('first:end');
+    return 'first';
+  });
+  const second = enqueue(async () => {
+    events.push('second:start');
+    return 'second';
+  }, {
+    onQueued: ({ position }) => events.push('second:queued:' + position),
+    onStart: ({ position }) => events.push('second:started:' + position)
+  });
+  await Promise.resolve();
+  assert.deepEqual(events, ['second:queued:2', 'first:start']);
+  releaseFirst();
+  assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
+  assert.deepEqual(events, [
+    'second:queued:2',
+    'first:start',
+    'first:end',
+    'second:started:2',
+    'second:start'
+  ]);
+});
+
+test('queue lifecycle callback failures cannot interrupt OCR tasks or later queued work', async () => {
+  const enqueue = createSerialTaskQueue();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const first = enqueue(async () => {
+    await gate;
+    return 'first';
+  });
+  const second = enqueue(async () => 'second', {
+    onQueued: () => { throw new Error('progress view unavailable'); },
+    onStart: () => { throw new Error('start view unavailable'); }
+  });
+  release();
+  assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
 });
