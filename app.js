@@ -38,6 +38,7 @@ function formatBookOCRCoverage(bookId,book,index=OCR_INDEX){
  if(!coverage.indexAvailable)return book.pages+' pages · index texte indisponible';
  let label=coverage.available+'/'+coverage.total+' pages avec texte';
  if(coverage.imageOnly)label+=' · '+coverage.imageOnly+' image-only';
+ if(coverage.missing)label+=' · '+coverage.missing+' pages absentes de l’index';
  if(coverage.nativeText)label+=' · '+coverage.nativeText+' couche PDF native';
  if(coverage.manualCover)label+=' · '+coverage.manualCover+' transcription manuelle';
  return label;
