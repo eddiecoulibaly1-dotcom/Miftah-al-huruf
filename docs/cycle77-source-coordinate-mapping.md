@@ -39,3 +39,9 @@ Pour un candidat du Kashkūl, l'image source est le rendu Poppler de la page PDF
 - Coordonnées normalisées.
 - Rejet des rotations/échelles invalides, des transformations non finies et des boîtes hors image.
 - Vérification que les coordonnées source ne sont ajoutées que lorsqu'une transformation explicite est fournie.
+
+## Intégration CI du Kashkūl
+
+- Le workflow Pull Request exécute maintenant aussi un candidat OCR ciblé pour la page 50 de `assets/technique.pdf`, avec `ara+fra`.
+- Le PDF est vérifié à 216 pages, seule la page 50 est rendue à 180 DPI, et le candidat conserve le SHA-256 du PDF source.
+- Le résultat reste un artifact de revue humaine; il n'est pas écrit dans l'index OCR.
