@@ -1,6 +1,6 @@
 import unittest
 import hashlib
-from data.ocr_candidate import build_candidate, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS, OCR_LANGUAGES
+from data.ocr_candidate import build_candidate, build_source_pdf_provenance, preprocess_variants, summarize_words, validate_book_page, BOOK_PAGE_COUNTS, OCR_LANGUAGES
 from PIL import Image
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -103,7 +103,7 @@ class OCRCandidateTest(unittest.TestCase):
             self.assertEqual(len(digest), 64)
 
     def test_book_page_validation_accepts_valid_pages_and_rejects_out_of_range(self):
-        self.assertEqual(BOOK_PAGE_COUNTS, {"bourda": 87, "idrissiya": 66, "barhout": 34})
+        self.assertEqual(BOOK_PAGE_COUNTS, {"bourda": 87, "idrissiya": 66, "barhout": 34, "technique": 216})
         for book, count in BOOK_PAGE_COUNTS.items():
             validate_book_page(book, 1)
             validate_book_page(book, count)
@@ -113,6 +113,25 @@ class OCRCandidateTest(unittest.TestCase):
             validate_book_page("unknown", 1)
         with self.assertRaises(ValueError):
             validate_book_page("bourda", 0)
+        validate_book_page("technique", 1)
+        validate_book_page("technique", 216)
+        with self.assertRaises(ValueError):
+            validate_book_page("technique", 217)
+
+    def test_technical_pdf_candidates_require_and_hash_exact_source_page(self):
+        with TemporaryDirectory() as tmp:
+            source_pdf = Path(tmp) / "technique.pdf"
+            source_pdf.write_bytes(b"%PDF-1.5\\nsource fixture")
+            metadata = build_source_pdf_provenance("technique", 216, source_pdf, 216)
+            self.assertEqual(metadata["page"], 216)
+            self.assertEqual(metadata["path"], source_pdf.as_posix())
+            self.assertEqual(metadata["sha256"], hashlib.sha256(source_pdf.read_bytes()).hexdigest())
+            with self.assertRaises(ValueError):
+                build_source_pdf_provenance("technique", 2, source_pdf, 1)
+            with self.assertRaises(ValueError):
+                build_source_pdf_provenance("technique", 1, None, None)
+            with self.assertRaises(ValueError):
+                build_source_pdf_provenance("bourda", 1, source_pdf, 1)
 
     def test_french_arabic_ocr_language_is_available_in_candidate_tooling(self):
         self.assertIn("ara+fra", OCR_LANGUAGES)
@@ -133,7 +152,7 @@ class OCRCandidateTest(unittest.TestCase):
         workflow = Path(".github/workflows/reader-ci.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("book:", workflow)
-        self.assertIn("options: [bourda, idrissiya, barhout]", workflow)
+        self.assertIn("options: [bourda, idrissiya, barhout, technique]", workflow)
         self.assertIn("default: 'idrissiya'", workflow)
         self.assertIn("default: '41'", workflow)
         self.assertIn("github.event.inputs.book || 'idrissiya'", workflow)
@@ -151,6 +170,11 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("assets/${book}/${image_page}.jpg", workflow)
         self.assertIn("--language \"${language}\"", workflow)
         self.assertIn("OCR_SOURCE_PATHS", workflow)
+        self.assertIn("poppler-utils", workflow)
+        self.assertIn("pdfinfo", workflow)
+        self.assertIn("pdftoppm", workflow)
+        self.assertIn("assets/technique.pdf", workflow)
+        self.assertIn("--source-pdf-page", workflow)
         generation = workflow.index("Validate target(s), generate candidates")
         upload = workflow.index("Upload OCR candidates and source images")
         self.assertLess(generation, upload)
