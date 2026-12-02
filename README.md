@@ -433,3 +433,23 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Added a regression test with separated Arabic context and non-adjacent Latin terms; it asserts the preview is anchored on the first search term, retains the RTL direction, and indicates omitted context.
 - Changes are isolated to search-preview logic/tests; no OCR corpus, scans, PDF sources, manual corrections, or production assets were changed.
 - Quality/OCR/Android CI will validate the final development head. Main and Production remain untouched; PR #1 stays Draft and unmerged.
+
+
+
+## Cycle 75 — OCR ciblé du Kashkūl technique (2 décembre 2026)
+
+- Le workflow manuel accepte le document `technique` et contrôle que `assets/technique.pdf` contient exactement 216 pages.
+- Poppler rend uniquement la page sélectionnée à 180 DPI; le pipeline ne rasterise pas les 216 pages simultanément.
+- Tesseract compare les variantes de prétraitement en arabe, arabe/anglais ou arabe/français.
+- Chaque candidat conserve la provenance du PDF (chemin, numéro de page, SHA-256), l'image rendue et le hash du texte OCR.
+- Les candidats restent expérimentaux et nécessitent une revue humaine; aucun ajout automatique à `data/ocr-index.json`.
+
+## Cycle 76 — Géométrie OCR et ordre des mots (2 décembre 2026)
+
+- Les candidats OCR conservent désormais, lorsque Tesseract les fournit, les boîtes englobantes des mots et les identifiants de bloc/paragraphe/ligne/mot.
+- L'ordre des mots est explicitement déclaré comme l'ordre de sortie Tesseract.
+- Les dimensions et le SHA-256 de chaque variante prétraitée sont enregistrés pour relier correctement les coordonnées à leur image.
+- Les géométries incomplètes ou invalides sont omises; aucune coordonnée n'est estimée.
+- Les coordonnées sont celles de l'image prétraitée et ne doivent pas être superposées au PDF original sans transformation inverse. Aucune reconstruction automatique de tableau n'est effectuée.
+- Tests Python ajoutés pour l'ordre, les boîtes, les identifiants de ligne, les coordonnées invalides et la provenance de variante.
+- Aucun PDF, scan, index OCR, texte religieux ou correction manuelle n'a été modifié.
