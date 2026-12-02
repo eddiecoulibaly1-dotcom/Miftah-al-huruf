@@ -144,12 +144,13 @@ function renderPdfWordOverlay(pageNo) {
   const page = state.pdfDocMeta?.pages?.[pageNo - 1];
   const words = Array.isArray(page?.wordGeometry) ? page.wordGeometry : [];
   const occurrenceByToken = new Map();
+  const isUncertain = word => word.confidence == null || word.confidence < 55;
   let uncertainCount = 0;
   for (const word of words) {
     const token = typeof word?.text === 'string' ? word.text.trim() : '';
     const occurrenceIndex = occurrenceByToken.get(token) || 0;
     if (token) occurrenceByToken.set(token, occurrenceIndex + 1);
-    if (!word?.bbox || (word.confidence != null && word.confidence >= 55)) continue;
+    if (!word?.bbox || !isUncertain(word)) continue;
     uncertainCount += 1;
     const box = word.bbox;
     const marker = document.createElement('button');
@@ -204,7 +205,7 @@ function scrollToSelectedOcrMatch(token, occurrenceIndex, documentId, pageNo) {
       if (status) status.textContent = 'Occurrence OCR '+(occurrenceIndex+1)+' : correspondance littérale repérée. Le texte source reste inchangé.';
       if (typeof match.scrollIntoView === 'function') match.scrollIntoView({block:'center',behavior:'smooth'});
     } else if (status) {
-      status.textContent = 'Occurrence OCR '+(occurrenceIndex+1)+' : aucune correspondance littérale dans le texte affiché. Vérifiez le scan; aucune correction automatique n’a été appliquée.';
+      status.textContent = 'Occurrence OCR '+(occurrenceIndex+1)+' : Aucune correspondance littérale dans le texte affiché. Vérifiez le scan; aucune correction automatique n’a été appliquée.';
     }
   };
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(reveal);
