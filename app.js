@@ -17,8 +17,21 @@ const books={
 let OCR_INDEX=[]; let TECH_TEXT=''; let searchCorpusPages=()=>[];
 function getBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const entries=Array.isArray(index)?index.filter(item=>item&&item.book===bookId):[];
- const textEntries=entries.filter(item=>typeof item.text==='string'&&item.text.trim().length>0);
- return {indexAvailable:entries.length>0,total:entries.length||book.pages,available:textEntries.length,imageOnly:entries.length?entries.length-textEntries.length:0,nativeText:textEntries.filter(item=>item.extraction==='pdf-text-layer').length,manualCover:textEntries.filter(item=>item.extraction==='manual-cover-transcription').length};
+ const total=Number.isInteger(book?.pages)&&book.pages>0?book.pages:0;
+ const byPage=new Map();
+ for(const item of entries){
+  if(!Number.isInteger(item.page)||item.page<1||item.page>total)continue;
+  const current=byPage.get(item.page)||{hasText:false,nativeText:false,manualCover:false};
+  const hasText=typeof item.text==='string'&&item.text.trim().length>0;
+  current.hasText=current.hasText||hasText;
+  current.nativeText=current.nativeText||(hasText&&item.extraction==='pdf-text-layer');
+  current.manualCover=current.manualCover||(hasText&&item.extraction==='manual-cover-transcription');
+  byPage.set(item.page,current);
+ }
+ const availablePages=[...byPage].filter(([,item])=>item.hasText).map(([page])=>page).sort((a,b)=>a-b);
+ const missingPages=Array.from({length:total},(_,i)=>i+1).filter(page=>!byPage.has(page));
+ const imageOnlyPages=[...byPage].filter(([,item])=>!item.hasText).map(([page])=>page).sort((a,b)=>a-b);
+ return {indexAvailable:entries.length>0,total,available:availablePages.length,imageOnly:imageOnlyPages.length,missing:missingPages.length,missingPages,imageOnlyPages,availablePages,nativeText:[...byPage.values()].filter(item=>item.nativeText).length,manualCover:[...byPage.values()].filter(item=>item.manualCover).length};
 }
 function formatBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const coverage=getBookOCRCoverage(bookId,book,index);
