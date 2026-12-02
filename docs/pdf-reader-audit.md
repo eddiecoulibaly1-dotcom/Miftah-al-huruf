@@ -269,3 +269,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Tests ajoutés : callback synchrone défaillant, callback asynchrone rejeté, poursuite de la tâche, et garde statique contre les appels directs non protégés.
 - Aucun PDF source, texte OCR, correction manuelle, scan ou donnée du corpus n'est modifié.
 - Validation attendue sur le nouveau head : check, lint, typecheck, tests, OCR CI et build Android Debug du workflow push séparé.
+
+
+### Cycle 69 — correction de la garde de régression
+- Le premier run PR 614 a détecté un test structurel devenu obsolète : `pdf-import-resume.test.js` recherchait encore l'ancien appel direct `onProgress({` alors que le lecteur utilise désormais `reportOcrProgress`. Le code de production passait check, lint et typecheck; 164/165 tests passaient.
+- Le test a été mis à jour pour vérifier que le checkpoint IndexedDB précède le nouveau notifier sûr, sans réintroduire les callbacks directs.
+- Le JSDoc du helper de file FIFO a été replacé devant sa fonction après l'ajout du helper de notification.
+- Relancer les validations sur le nouveau head; ne pas considérer le run 614 comme réussi.

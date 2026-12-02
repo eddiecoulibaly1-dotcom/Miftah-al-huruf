@@ -1,10 +1,4 @@
 /**
- * Create a FIFO queue for asynchronous work that shares a single non-reentrant worker.
- * Rejected tasks do not poison the queue; later tasks still execute in order.
- * Optional lifecycle hooks let callers report queued/start state without affecting the task.
- * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function}) => Promise<any>}
- */
-/**
  * Notify a progress listener without allowing a detached or failing UI to abort document work.
  * Promise rejections from asynchronous listeners are consumed as well.
  * @param {Function} callback
@@ -22,6 +16,12 @@ export function notifyProgressSafely(callback, update) {
   }
 }
 
+/**
+ * Create a FIFO queue for asynchronous work that shares a single non-reentrant worker.
+ * Rejected tasks do not poison the queue; later tasks still execute in order.
+ * Optional lifecycle hooks let callers report queued/start state without affecting the task.
+ * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function}) => Promise<any>}
+ */
 export function createSerialTaskQueue() {
   let tail = Promise.resolve();
   let active = false;

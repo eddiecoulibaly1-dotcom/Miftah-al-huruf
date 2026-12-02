@@ -34,7 +34,7 @@ test('PDF import saves the original before parsing and atomically checkpoints ea
   const helper = reader.slice(helperStart, helperEnd);
   const checkpoint = helper.indexOf('await updatePdfPageAtomically(');
   assert.ok(checkpoint >= 0, 'each page is persisted through an atomic IndexedDB update');
-  assert.ok(checkpoint < helper.indexOf('onProgress({'), 'page checkpoint occurs before reporting progress');
+  assert.ok(checkpoint < helper.indexOf('reportOcrProgress(onProgress, {'), 'page checkpoint occurs before reporting progress');
   assert.match(helper, /mergePdfPageCheckpoint/);
   assert.match(helper, /page\.status === 'pending' \|\| \(\(page\.status === 'error' \|\| page\.extractionError\) && page\.correction == null && page\.source !== 'manual'\)/);
   assert.match(helper, /complete-with-errors/);
