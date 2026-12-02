@@ -100,3 +100,11 @@ test('OCR overlay maps repeated tokens to distinct text occurrences and scrolls 
   assert.match(app, /Aucune correspondance littérale dans le texte affiché/);
   assert.match(app, /pdfSelectedOcrOccurrence=0/);
 });
+
+
+test('PDF reader re-exports the exact OCR lookup used by the application after startup', async () => {
+  const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+  assert.match(reader, /findExactOCRTokenRange.*from '\.\/pdf-reader-core\.js'/);
+  assert.match(reader, /export \{[^}]*findExactOCRTokenRange[^}]*\}/);
+  assert.match(app, /state\.findExactOCRTokenRange=mod\.findExactOCRTokenRange/);
+});
