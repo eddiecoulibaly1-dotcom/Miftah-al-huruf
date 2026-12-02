@@ -325,7 +325,7 @@ export function findExactOCRTokenRange(text = '', token = '', occurrenceIndex = 
   const target = typeof token === 'string' ? token : '';
   if (!target.trim()) return null;
   const wanted = Number.isInteger(occurrenceIndex) && occurrenceIndex >= 0 ? occurrenceIndex : 0;
-  const isTokenCharacter = value => Boolean(value && /[\\p{L}\\p{M}\\p{N}_]/u.test(value));
+  const isTokenCharacter = value => Boolean(value && /[\p{L}\p{M}\p{N}_]/u.test(value));
   const previousCharacter = index => {
     if (index <= 0) return '';
     let start = index - 1;
@@ -336,7 +336,7 @@ export function findExactOCRTokenRange(text = '', token = '', occurrenceIndex = 
   const nextCharacter = index => {
     if (index >= source.length) return '';
     const codePoint = source.codePointAt(index);
-    return String.fromCodePoint(codePoint);
+    return codePoint == null ? '' : String.fromCodePoint(codePoint);
   };
   let cursor = 0;
   let matched = 0;
