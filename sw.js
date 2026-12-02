@@ -1,7 +1,7 @@
-const CACHE='miftah-reader-1.1.8';
+const CACHE='miftah-reader-1.1.9';
 const OCR_CACHE='miftah-offline-ocr-v1';
 // The shell must be complete before activation; the large source PDF is opportunistic.
-const CORE_REQUIRED=['./','./index.html','./app.js','./library-search.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/idrissiya-manual-transcription.json','./data/technical-text.txt'];
+const CORE_REQUIRED=['./','./index.html','./app.js','./library-search.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/idrissiya-manual-transcription.json','./data/djaldjaloutiya-manual-transcription.json','./data/technical-text.txt'];
 const CORE_OPTIONAL=['./assets/technique.pdf'];
 const EXTERNAL_HOSTS=new Set(['cdn.jsdelivr.net','cdnjs.cloudflare.com','tessdata.projectnaptha.com']);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
