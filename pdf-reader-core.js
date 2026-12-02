@@ -289,6 +289,27 @@ export function normalizeOcrWordGeometry(words = [], width, height) {
   return result;
 }
 
+/**
+ * Check whether an asynchronous PDF canvas render still belongs to the visible page.
+ * The generation token also invalidates a render when the user leaves and quickly
+ * reopens the same document/page, which a document/page comparison alone cannot detect.
+ * @param {Record<string, any>} request
+ * @param {Record<string, any>} active
+ * @returns {boolean}
+ */
+export function isCurrentPdfRenderRequest(request = {}, active = {}) {
+  return Number.isInteger(request.generation) &&
+    request.generation === active.generation &&
+    request.documentId != null &&
+    request.documentId === active.documentId &&
+    Number.isInteger(request.pageNo) &&
+    request.pageNo === active.pageNo &&
+    request.mode === 'image' &&
+    active.mode === 'image' &&
+    active.view === 'pdfReader' &&
+    active.canvasConnected === true;
+}
+
 /** Validate persisted page-relative OCR geometry before it reaches the reader UI or backup. */
 export function sanitizeOcrWordGeometry(value) {
   if (!Array.isArray(value)) return [];

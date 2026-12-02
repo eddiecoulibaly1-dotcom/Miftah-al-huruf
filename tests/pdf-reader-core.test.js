@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,validatePdfPageCount,MAX_PDF_PAGE_COUNT,normalizeOCRConfidence,normalizeOcrWordGeometry,isCurrentPdfRenderRequest,sanitizeOcrWordGeometry,sanitizeCorpusOCRRecord,cleanupPdfPageSafely,safelyDestroyPdfResource,openPdfDocumentSafely,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -70,6 +70,54 @@ test('OCR word geometry is normalized to page coordinates without changing readi
   assert.equal(geometry[0].confidence, 91.3);
   assert.deepEqual(geometry[0].layout, { block: 1, paragraph: 2, line: 3, word: 1 });
   assert.deepEqual(normalizeOcrWordGeometry([], 0, 100), []);
+});
+
+
+test('PDF render generation guard rejects stale documents, pages, modes, views, and detached canvases', () => {
+  const request = { generation: 7, documentId: 'doc-a', pageNo: 3, mode: 'image' };
+  const active = {
+    generation: 7, documentId: 'doc-a', pageNo: 3, mode: 'image',
+    view: 'pdfReader', canvasConnected: true
+  };
+  assert.equal(isCurrentPdfRenderRequest(request, active), true);
+  for (const patch of [
+    { generation: 8 },
+    { documentId: 'doc-b' },
+    { pageNo: 4 },
+    { mode: 'text' },
+    { view: 'books' },
+    { canvasConnected: false }
+  ]) {
+    assert.equal(isCurrentPdfRenderRequest(request, { ...active, ...patch }), false);
+  }
+  assert.equal(isCurrentPdfRenderRequest({ ...request, generation: 0 }, active), false);
+});
+
+test('PDF page rendering stages pixels and checks the generation before touching the visible canvas', async () => {
+  const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+  const start = reader.indexOf('export async function renderPage(');
+  const end = reader.indexOf('\n}\n', start) + 3;
+  const renderFunction = reader.slice(start, end);
+  assert.match(renderFunction, /stagingCanvas = document\.createElement\('canvas'\)/);
+  const renderAt = renderFunction.indexOf('await page.render({ canvasContext: stagingContext, viewport }).promise;');
+  const staleGuardAt = renderFunction.indexOf('if (!requestIsCurrent()) return { stale: true, width:', renderAt);
+  const commitAt = renderFunction.indexOf('targetContext.drawImage(stagingCanvas, 0, 0)', staleGuardAt);
+  assert.ok(renderAt >= 0 && staleGuardAt > renderAt && commitAt > staleGuardAt,
+    'the staging render must finish, re-check its token, and only then paint the visible canvas');
+  assert.match(renderFunction, /stagingCanvas\.width = 0;[\s\S]*stagingCanvas\.height = 0/);
+});
+
+test('PDF reader rechecks the render generation after the await before drawing the OCR overlay', async () => {
+  const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+  const start = app.indexOf('async function renderImportedPdfCanvas()');
+  const end = app.indexOf('async function runPdfOCR()', start);
+  const renderFunction = app.slice(start, end);
+  const awaitAt = renderFunction.indexOf('await mod.renderPage(canvas, docId, pageNo, 1.35, isCurrent);');
+  const guardAt = renderFunction.indexOf('if (!isCurrent()) return;', awaitAt);
+  const overlayAt = renderFunction.indexOf('renderPdfWordOverlay(pageNo);', guardAt);
+  assert.match(renderFunction, /\+\+state\.pdfRenderGeneration/);
+  assert.ok(awaitAt >= 0 && guardAt > awaitAt && overlayAt > guardAt,
+    'stale render completions must not draw word boxes on a newer page');
 });
 
 test('persisted OCR geometry is sanitized and bounded before projection or backup', () => {

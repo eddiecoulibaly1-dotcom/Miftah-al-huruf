@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, validatePdfPageCount, hasPdfMagicHeader, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue, notifyProgressSafely, cleanupPdfPageSafely, safelyDestroyPdfResource, openPdfDocumentSafely, normalizeOcrWordGeometry, isCurrentPdfRenderRequest } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -608,15 +608,34 @@ async function loadPdfPage(id, pageNo) {
   }
 }
 
-export async function renderPage(canvas, id, pageNo, scale = 1.35) {
+export async function renderPage(canvas, id, pageNo, scale = 1.35, isCurrent = () => true) {
+  const requestIsCurrent = () => typeof isCurrent !== 'function' || isCurrent();
+  if (!requestIsCurrent()) return { stale: true };
   const { pdf, page } = await loadPdfPage(id, pageNo);
+  let stagingCanvas = null;
   try {
+    if (!requestIsCurrent()) return { stale: true };
     const viewport = page.getViewport({ scale });
-    canvas.width = Math.ceil(viewport.width);
-    canvas.height = Math.ceil(viewport.height);
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    return { width: canvas.width, height: canvas.height };
+    stagingCanvas = document.createElement('canvas');
+    stagingCanvas.width = Math.ceil(viewport.width);
+    stagingCanvas.height = Math.ceil(viewport.height);
+    const stagingContext = stagingCanvas.getContext('2d');
+    if (!stagingContext) throw new Error('Contexte graphique PDF indisponible.');
+    await page.render({ canvasContext: stagingContext, viewport }).promise;
+
+    // Never let an older page render paint over the canvas now owned by a newer request.
+    if (!requestIsCurrent()) return { stale: true, width: stagingCanvas.width, height: stagingCanvas.height };
+    canvas.width = stagingCanvas.width;
+    canvas.height = stagingCanvas.height;
+    const targetContext = canvas.getContext('2d');
+    if (!targetContext) throw new Error('Contexte graphique du lecteur indisponible.');
+    targetContext.drawImage(stagingCanvas, 0, 0);
+    return { width: canvas.width, height: canvas.height, rendered: true };
   } finally {
+    if (stagingCanvas) {
+      stagingCanvas.width = 0;
+      stagingCanvas.height = 0;
+    }
     cleanupPdfPageSafely(page);
     await safelyDestroyPdfResource(pdf);
   }
@@ -847,4 +866,4 @@ export function searchDocument(doc, query) {
     return { ...result, provenance: getPdfPageProvenance(page) };
   });
 }
-export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets };
+export { assessOCRQuality, extractPageText, highlightUncertainTokens, mergeOCRPageResult, getPdfOCRBatchTargets, isCurrentPdfRenderRequest };

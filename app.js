@@ -29,7 +29,7 @@ function formatBookOCRCoverage(bookId,book,index=OCR_INDEX){
  if(coverage.manualCover)label+=' · '+coverage.manualCover+' transcription manuelle';
  return label;
 }
-const state={page:'home',book:null,p:1,text:'',query:'',normalize:true,shadda:false,theme:localStorage.getItem('miftah-theme')||'clair',bookmarks:readLS('miftah-bookmarks',[]),history:readLS('miftah-history',[]),translations:readLS('miftah-translations',{}),expert:readLS('miftah-expert',{date:'',time:'12:00',lat:'5.36',lon:'-4.01',tz:'0'}),ai:readLS('miftah-ai',{endpoint:'',model:'',key:''}),report:null,pageCorrections:readLS('miftah-page-corrections',{}),readerMode:readLS('miftah-reader-mode','image'),readerFontSize:readLS('miftah-reader-font-size',24),pdfDocMeta:null,importedPdfId:null,importedPdfPage:1,importedPdfMode:'text',pdfOcrBusy:false,pdfSearchResults:[],pdfLibraryDocs:[],pageOCR:{},corpusOcrBusy:false,ocrPrepareBusy:false,ocrPrepareProgress:null};
+const state={page:'home',book:null,p:1,text:'',query:'',normalize:true,shadda:false,theme:localStorage.getItem('miftah-theme')||'clair',bookmarks:readLS('miftah-bookmarks',[]),history:readLS('miftah-history',[]),translations:readLS('miftah-translations',{}),expert:readLS('miftah-expert',{date:'',time:'12:00',lat:'5.36',lon:'-4.01',tz:'0'}),ai:readLS('miftah-ai',{endpoint:'',model:'',key:''}),report:null,pageCorrections:readLS('miftah-page-corrections',{}),readerMode:readLS('miftah-reader-mode','image'),readerFontSize:readLS('miftah-reader-font-size',24),pdfDocMeta:null,importedPdfId:null,importedPdfPage:1,importedPdfMode:'text',pdfRenderGeneration:0,pdfOcrBusy:false,pdfSearchResults:[],pdfLibraryDocs:[],pageOCR:{},corpusOcrBusy:false,ocrPrepareBusy:false,ocrPrepareProgress:null};
 function readLS(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}}
 function save(){localStorage.setItem('miftah-theme',state.theme);localStorage.setItem('miftah-bookmarks',JSON.stringify(state.bookmarks));localStorage.setItem('miftah-history',JSON.stringify(state.history));localStorage.setItem('miftah-translations',JSON.stringify(state.translations));localStorage.setItem('miftah-expert',JSON.stringify(state.expert));localStorage.setItem('miftah-ai',JSON.stringify(state.ai));localStorage.setItem('miftah-page-corrections',JSON.stringify(state.pageCorrections));localStorage.setItem('miftah-reader-mode',JSON.stringify(state.readerMode));localStorage.setItem('miftah-reader-font-size',JSON.stringify(state.readerFontSize))}
 function el(q){return document.querySelector(q)}
@@ -146,20 +146,36 @@ function renderPdfWordOverlay(pageNo) {
 }
 
 async function renderImportedPdfCanvas() {
+  const generation = ++state.pdfRenderGeneration;
   const docId = state.pdfDocMeta?.id;
   const pageNo = state.importedPdfPage;
   if (!docId || state.importedPdfMode !== 'image') return;
   const canvas = el('#pdfPageCanvas');
   if (!canvas) return;
+  const request = { generation, documentId: docId, pageNo, mode: 'image' };
+  let mod = null;
+  const isCurrent = () => {
+    const canvasConnected = canvas.isConnected && el('#pdfPageCanvas') === canvas;
+    if (generation !== state.pdfRenderGeneration || state.page !== 'pdfReader' ||
+        state.pdfDocMeta?.id !== docId || state.importedPdfPage !== pageNo ||
+        state.importedPdfMode !== 'image' || !canvasConnected) return false;
+    return !mod || mod.isCurrentPdfRenderRequest(request, {
+      generation: state.pdfRenderGeneration,
+      documentId: state.pdfDocMeta?.id,
+      pageNo: state.importedPdfPage,
+      mode: state.importedPdfMode,
+      view: state.page,
+      canvasConnected
+    });
+  };
   try {
-    const mod = await import('./pdf-reader.js');
-    if (!canvas.isConnected || state.page !== 'pdfReader' || state.pdfDocMeta?.id !== docId ||
-        state.importedPdfPage !== pageNo || state.importedPdfMode !== 'image') return;
-    await mod.renderPage(canvas, docId, pageNo, 1.35);
+    mod = await import('./pdf-reader.js');
+    if (!isCurrent()) return;
+    await mod.renderPage(canvas, docId, pageNo, 1.35, isCurrent);
+    if (!isCurrent()) return;
     renderPdfWordOverlay(pageNo);
   } catch (error) {
-    if (!canvas.isConnected || state.page !== 'pdfReader' || state.pdfDocMeta?.id !== docId ||
-        state.importedPdfPage !== pageNo || state.importedPdfMode !== 'image') return;
+    if (!isCurrent()) return;
     const overlay = el('#pdfWordOverlay');
     if (overlay) overlay.replaceChildren();
     const overlayStatus = el('#pdfWordOverlayStatus');
