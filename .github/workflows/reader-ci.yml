@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain")
+            targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain" "technique:50:ara+fra:plain")
           else
             targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}:${OCR_COLOR_VARIANTS}")
           fi
