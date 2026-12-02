@@ -390,6 +390,10 @@ function searchImportedPdf() {
   const doc = state.pdfDocMeta;
   const query = el('#pdfSearch')?.value || '';
   if (!doc?.id) return;
+  if (state.pdfSelectedOcrWord && query !== state.pdfSelectedOcrWord) {
+    state.pdfSelectedOcrWord = '';
+    state.pdfSelectedOcrOccurrence = 0;
+  }
   import('./pdf-reader.js').then(mod => {
     if (state.page !== 'pdfReader' || state.pdfDocMeta?.id !== doc.id) return;
     state.pdfSearchResults = mod.searchDocument(doc, query);
