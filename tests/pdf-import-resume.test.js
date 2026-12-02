@@ -128,7 +128,7 @@ test('resume catches PDF parse errors and saves recovery metadata without replac
   assert.match(body, /importStatus: unsupported \? 'unsupported' : 'interrupted'/);
   assert.match(body, /importError: String/);
   assert.match(body, /await updatePdfDocumentAtomically\(doc\.id/);
-  assert.match(body, /pdf\?\.destroy\?\.\(\)/);
+  assert.match(body, /await safelyDestroyPdfResource\(pdf\)/);
 });
 
 test('zero extraction progress is displayed as zero, not coerced to complete', () => {
