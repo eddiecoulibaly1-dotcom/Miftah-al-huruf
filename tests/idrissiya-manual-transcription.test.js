@@ -13,6 +13,7 @@ test('Idrissiya user transcription contains all 66 ordered non-empty source page
   assert.deepEqual(transcription.pages.map(page => page.page), Array.from({ length: 66 }, (_, index) => index + 1));
   assert.ok(transcription.pages.every(page => typeof page.text === 'string' && page.text.trim().length > 0));
   assert.ok(transcription.pages.every(page => typeof page.sourceLabel === 'string' && page.sourceLabel.includes('Page')));
+  assert.ok(transcription.pages.every(page => !page.text.includes('<PARSED TEXT OF PAGE:')));
   assert.equal(transcription.transcriptionStatus, 'user-supplied-unverified');
 });
 
