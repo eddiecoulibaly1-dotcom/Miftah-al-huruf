@@ -29,6 +29,6 @@ test('Djaldjaloutiya is available as a text-only book and participates in global
 });
 
 test('Djaldjaloutiya transcription is cached in the required offline application shell', () => {
-  assert.match(serviceWorker, /miftah-reader-1\.1\.9/);
+  assert.match(serviceWorker, /miftah-reader-1\.2\.0/);
   assert.match(serviceWorker, /'\.\/data\/djaldjaloutiya-manual-transcription\.json'/);
 });
