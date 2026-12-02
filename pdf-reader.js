@@ -1,4 +1,4 @@
-import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance } from './pdf-reader-core.js';
+import { assessOCRQuality, classifyExtractedPage, extractPageText, detectTextDirection, extractUncertainWords, searchPages, offlineResourceReport, clonePdfBytesForWorker, projectStoredPdfPage, hasCachedTesseractCorePair, isOfflineAssetResponseUsable, highlightUncertainTokens, mergeOCRPageResult, mergePdfPageCheckpoint, mergeCorpusCorrectionMetadata, isValidCorpusOCRTarget, sanitizeCorpusOCRRecord, isValidPdfPageNumber, computeOcrRenderScale, preflightPdfImport, normalizeOCRConfidence, getPdfOCRBatchTargets, getPdfPageProvenance, createSerialTaskQueue } from './pdf-reader-core.js';
 
 const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
@@ -15,6 +15,22 @@ const OCR_ASSET_CACHE = 'miftah-offline-ocr-v1';
 let pdfjsPromise = null;
 let tesseractWorkerPromise = null;
 let ocrProgressListener = () => {};
+const enqueueOcrTask = createSerialTaskQueue();
+
+/** Keep the shared Tesseract worker and its global logger scoped to one caller at a time. */
+function runOcrTask(onProgress, task, fallbackStatus = 'OCR') {
+  return enqueueOcrTask(async () => {
+    ocrProgressListener = message => onProgress({
+      status: message.status || fallbackStatus,
+      progress: Number(message.progress || 0)
+    });
+    try {
+      return await task();
+    } finally {
+      ocrProgressListener = () => {};
+    }
+  });
+}
 
 function openDb() {
   return new Promise((resolve, reject) => {
@@ -612,10 +628,6 @@ async function cachedTesseractCore() {
 
 /** Preloads PDF.js and OCR resources; offline readiness is confirmed only if cache checks pass. */
 export async function prepareOfflineOCR(onProgress = () => {}) {
-  ocrProgressListener = message => onProgress({
-    status: message.status || 'Préparation OCR',
-    progress: Number(message.progress || 0)
-  });
   const resources = { pdfjs: false, pdfWorker: false, tesseractApi: false, tesseractWorker: false, arabicData: false, frenchData: false, tesseractCore: false };
   let cache = null;
   if (globalThis.caches) {
@@ -638,7 +650,7 @@ export async function prepareOfflineOCR(onProgress = () => {}) {
   // Importing PDF.js verifies that the module is usable in the current runtime.
   await loadPdfJs();
   onProgress({ status: 'Initialisation OCR et vérification des modèles arabe/français…', progress: 0.78 });
-  await loadTesseract();
+  await runOcrTask(onProgress, () => loadTesseract(), 'Préparation OCR');
   resources.tesseractCore = await cachedTesseractCore();
   const report = offlineResourceReport(resources);
   onProgress({
@@ -651,71 +663,73 @@ export async function prepareOfflineOCR(onProgress = () => {}) {
 }
 
 export async function ocrPage(id, pageNo, onProgress = () => {}) {
-  ocrProgressListener = message => onProgress({ status: message.status || 'OCR', progress: Number(message.progress || 0) });
-  const { doc, pdf, page } = await loadPdfPage(id, pageNo);
-  let canvas = null;
-  try {
-    onProgress({ status: 'Rendu de la page', progress: 0.05 });
-    const baseViewport = page.getViewport({ scale: 1 });
-    const scale = computeOcrRenderScale(baseViewport.width, baseViewport.height, 2, 1800);
-    const viewport = page.getViewport({ scale });
-    canvas = document.createElement('canvas');
-    canvas.width = Math.ceil(viewport.width);
-    canvas.height = Math.ceil(viewport.height);
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    onProgress({ status: 'Chargement OCR arabe/français — première utilisation longue', progress: 0.25 });
-    const worker = await loadTesseract();
-    onProgress({ status: 'Reconnaissance arabe + français', progress: 0.4 });
-    const result = await worker.recognize(canvas);
-    const text = String(result?.data?.text || '').trim();
-    const confidence = normalizeOCRConfidence(result?.data?.confidence);
-    const previous = doc.pages[pageNo - 1] || {};
-    const updated = mergeOCRPageResult(previous, {
-      text, confidence, direction: detectTextDirection(text),
-      lastOcrAttemptAt: new Date().toISOString(),
-      quality: assessOCRQuality(text, confidence),
-      uncertainWords: extractUncertainWords(result?.data?.words)
-    });
-    updated.page = pageNo;
-    const persisted = await updatePdfPageAtomically(
-      doc.id,
-      pageNo,
-      currentPage => mergePdfPageCheckpoint(currentPage, updated)
-    );
-    releasePdfBytes(doc);
-    onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
-    return persisted.pages[pageNo - 1];
-  } finally {
-    if (canvas) { canvas.width = 0; canvas.height = 0; }
-    page.cleanup?.();
-    pdf.destroy?.();
-  }
+  return runOcrTask(onProgress, async () => {
+    const { doc, pdf, page } = await loadPdfPage(id, pageNo);
+    let canvas = null;
+    try {
+      onProgress({ status: 'Rendu de la page', progress: 0.05 });
+      const baseViewport = page.getViewport({ scale: 1 });
+      const scale = computeOcrRenderScale(baseViewport.width, baseViewport.height, 2, 1800);
+      const viewport = page.getViewport({ scale });
+      canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      onProgress({ status: 'Chargement OCR arabe/français — première utilisation longue', progress: 0.25 });
+      const worker = await loadTesseract();
+      onProgress({ status: 'Reconnaissance arabe + français', progress: 0.4 });
+      const result = await worker.recognize(canvas);
+      const text = String(result?.data?.text || '').trim();
+      const confidence = normalizeOCRConfidence(result?.data?.confidence);
+      const previous = doc.pages[pageNo - 1] || {};
+      const updated = mergeOCRPageResult(previous, {
+        text, confidence, direction: detectTextDirection(text),
+        lastOcrAttemptAt: new Date().toISOString(),
+        quality: assessOCRQuality(text, confidence),
+        uncertainWords: extractUncertainWords(result?.data?.words)
+      });
+      updated.page = pageNo;
+      const persisted = await updatePdfPageAtomically(
+        doc.id,
+        pageNo,
+        currentPage => mergePdfPageCheckpoint(currentPage, updated)
+      );
+      releasePdfBytes(doc);
+      onProgress({ status: text ? 'OCR terminé — vérifiez le texte' : 'Aucun texte reconnu', progress: 1 });
+      return persisted.pages[pageNo - 1];
+    } finally {
+      if (canvas) { canvas.width = 0; canvas.height = 0; }
+      page.cleanup?.();
+      pdf.destroy?.();
+    }
+  });
 }
 
 export async function ocrImage(imageUrl, onProgress = () => {}) {
-  ocrProgressListener = message => onProgress({ status: message.status || 'OCR', progress: Number(message.progress || 0) });
-  onProgress({ status: 'Chargement de l’image', progress: 0.05 });
-  const image = new Image();
-  image.src = imageUrl;
-  await image.decode();
-  let canvas = null;
-  try {
-    const scale = computeOcrRenderScale(image.naturalWidth, image.naturalHeight, 2, 1800);
-    canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-    onProgress({ status: 'Chargement OCR arabe/français', progress: 0.15 });
-    const worker = await loadTesseract();
-    onProgress({ status: 'Reconnaissance de la page', progress: 0.35 });
-    const result = await worker.recognize(canvas);
-    const text = String(result?.data?.text || '').trim();
-    const confidence = normalizeOCRConfidence(result?.data?.confidence);
-    const quality = assessOCRQuality(text, confidence);
-    return { text, confidence, direction: detectTextDirection(text), quality, uncertainWords: extractUncertainWords(result?.data?.words), source: 'local-ocr' };
-  } finally {
-    if (canvas) { canvas.width = 0; canvas.height = 0; }
-  }
+  return runOcrTask(onProgress, async () => {
+    onProgress({ status: 'Chargement de l’image', progress: 0.05 });
+    const image = new Image();
+    image.src = imageUrl;
+    await image.decode();
+    let canvas = null;
+    try {
+      const scale = computeOcrRenderScale(image.naturalWidth, image.naturalHeight, 2, 1800);
+      canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      onProgress({ status: 'Chargement OCR arabe/français', progress: 0.15 });
+      const worker = await loadTesseract();
+      onProgress({ status: 'Reconnaissance de la page', progress: 0.35 });
+      const result = await worker.recognize(canvas);
+      const text = String(result?.data?.text || '').trim();
+      const confidence = normalizeOCRConfidence(result?.data?.confidence);
+      const quality = assessOCRQuality(text, confidence);
+      return { text, confidence, direction: detectTextDirection(text), quality, uncertainWords: extractUncertainWords(result?.data?.words), source: 'local-ocr' };
+    } finally {
+      if (canvas) { canvas.width = 0; canvas.height = 0; }
+    }
+  });
 }
 
 function updatePdfExtractionStatus(doc) {

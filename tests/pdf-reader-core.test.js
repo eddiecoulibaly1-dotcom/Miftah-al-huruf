@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -763,4 +763,46 @@ test('multi-term search preview centers on the first term when matches are separ
  assert.ok(result.preview.includes('alpha'),'preview should center around first query term even when terms are non-adjacent');
  assert.ok(result.preview.startsWith('…'),'preview should mark omitted leading text');
  assert.equal(result.direction,'rtl');
+});
+
+
+test('shared OCR task queue serializes worker jobs in FIFO order and recovers after a rejection', async () => {
+  const enqueue = createSerialTaskQueue();
+  const events = [];
+  let active = 0;
+  let maxActive = 0;
+  const task = (name, shouldFail = false) => enqueue(async () => {
+    active += 1;
+    maxActive = Math.max(maxActive, active);
+    events.push(name + ':start');
+    await Promise.resolve();
+    events.push(name + ':end');
+    active -= 1;
+    if (shouldFail) throw new Error(name + ' failed');
+    return name;
+  });
+  const results = await Promise.allSettled([
+    task('first'),
+    task('second'),
+    task('failure', true),
+    task('after-failure')
+  ]);
+  assert.equal(maxActive, 1, 'only one task may use the shared worker at a time');
+  assert.deepEqual(events, [
+    'first:start', 'first:end',
+    'second:start', 'second:end',
+    'failure:start', 'failure:end',
+    'after-failure:start', 'after-failure:end'
+  ]);
+  assert.deepEqual(results.map(result => result.status), ['fulfilled', 'fulfilled', 'rejected', 'fulfilled']);
+  assert.equal(results[0].value, 'first');
+  assert.equal(results[1].value, 'second');
+  assert.match(results[2].reason.message, /failure failed/);
+  assert.equal(results[3].value, 'after-failure');
+});
+
+test('shared OCR task queue rejects non-function tasks without changing subsequent queue behavior', async () => {
+  const enqueue = createSerialTaskQueue();
+  assert.throws(() => enqueue(null), TypeError);
+  assert.equal(await enqueue(() => 'ready'), 'ready');
 });

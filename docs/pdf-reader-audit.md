@@ -232,3 +232,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Le compteur de page est maintenant une région live polie et atomique, annoncée sous la forme « Page courante X sur Y » lorsque la navigation change.
 - Ajout d'un test de régression dédié à ces contrôles.
 - Aucun texte OCR, scan, PDF source ou correction utilisateur n'a été modifié. Aucun déploiement ni release.
+
+
+## Cycle 66 — sérialisation des travaux OCR partagés (2 décembre 2026)
+
+- Audit du head `77ac4eac`: le lecteur partage un unique worker Tesseract et son callback logger consulte une variable globale `ocrProgressListener`. Deux appels OCR concurrents (deux pages, ou OCR image + PDF) pouvaient remplacer le callback l'un de l'autre; la progression d'une page pouvait alors être annoncée dans la mauvaise vue. Les appels concurrents pouvaient aussi conserver plusieurs canvases et pages PDF en mémoire pendant que le worker traite un autre job.
+- Ajout d'une file FIFO asynchrone `createSerialTaskQueue`. Elle sérialise les tâches qui utilisent le worker et continue après l'échec d'une tâche.
+- `ocrPage`, `ocrImage` et l'initialisation Tesseract de `prepareOfflineOCR` passent maintenant par une seule file. Le callback de progression est installé pour la tâche active et réinitialisé dans `finally`; le rendu, la reconnaissance et le nettoyage du canvas/page sont exécutés dans le même travail sérialisé.
+- Deux tests vérifient l'ordre FIFO, l'absence de chevauchement, la récupération après rejet et le refus d'une tâche invalide.
+- Aucun PDF source, scan, texte OCR, correction manuelle ou index documentaire n'a été modifié. Aucun déploiement, merge, signature ou publication.

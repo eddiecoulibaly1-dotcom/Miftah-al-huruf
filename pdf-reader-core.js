@@ -1,3 +1,23 @@
+/**
+ * Create a FIFO queue for asynchronous work that shares a single non-reentrant worker.
+ * Rejected tasks do not poison the queue; later tasks still execute in order.
+ * @returns {(task: () => any) => Promise<any>}
+ */
+export function createSerialTaskQueue() {
+  let tail = Promise.resolve();
+  /**
+   * @param {() => any} task
+   * @returns {Promise<any>}
+   */
+  function enqueue(task) {
+    if (typeof task !== 'function') throw new TypeError('Une tâche asynchrone est requise.');
+    const result = tail.then(task);
+    tail = result.then(() => undefined, () => undefined);
+    return result;
+  }
+  return enqueue;
+}
+
 /** Copy PDF bytes before passing them to PDF.js; its worker may transfer/detach the typed array. */
 export function clonePdfBytesForWorker(value) {
   if (value instanceof Uint8Array) return value.slice();
