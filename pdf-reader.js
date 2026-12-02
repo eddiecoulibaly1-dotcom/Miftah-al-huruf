@@ -39,6 +39,10 @@ function runOcrTask(onProgress, task, fallbackStatus = 'OCR') {
     onQueued: ({ position }) => reportOcrProgress(onProgress, {
       status: `En attente du moteur OCR (position ${position})…`,
       progress: 0
+    }),
+    onStart: () => reportOcrProgress(onProgress, {
+      status: fallbackStatus === 'OCR' ? 'Démarrage du traitement OCR…' : `${fallbackStatus} — démarrage…`,
+      progress: 0
     })
   });
 }

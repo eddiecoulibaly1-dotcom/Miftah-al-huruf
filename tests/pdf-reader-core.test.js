@@ -806,3 +806,38 @@ test('shared OCR task queue rejects non-function tasks without changing subseque
   assert.throws(() => enqueue(null), TypeError);
   assert.equal(await enqueue(() => 'ready'), 'ready');
 });
+
+
+test('shared OCR task queue reports the queued position and then the actual start transition', async () => {
+  const enqueue = createSerialTaskQueue();
+  const events = [];
+  let releaseFirst;
+  const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+  const first = enqueue(async () => {
+    events.push('first:task');
+    await firstGate;
+    return 'first';
+  }, {
+    onStart: ({ position }) => events.push(`first:start:${position}`)
+  });
+  const second = enqueue(async () => {
+    events.push('second:task');
+    return 'second';
+  }, {
+    onQueued: ({ position }) => events.push(`second:queued:${position}`),
+    onStart: ({ position }) => events.push(`second:start:${position}`)
+  });
+
+  assert.deepEqual(events, ['second:queued:2']);
+  await Promise.resolve();
+  assert.deepEqual(events, ['second:queued:2', 'first:start:1', 'first:task']);
+  releaseFirst();
+  assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
+  assert.deepEqual(events, [
+    'second:queued:2',
+    'first:start:1',
+    'first:task',
+    'second:start:2',
+    'second:task'
+  ]);
+});

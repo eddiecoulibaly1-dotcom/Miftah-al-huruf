@@ -253,3 +253,10 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Aucun scan, PDF source, texte OCR, correction manuelle ou donnée du corpus n'a été modifié. Aucun merge, déploiement Production, signature ou publication Release.
 
 - Validation corrective : le premier run du Cycle 67 a détecté une ligne d'import de test mal reconstruite (le contrôle syntaxique passait, ESLint signalait une chaîne non terminée). Les imports du fichier `tests/pdf-page-concurrency.test.js` ont été reconstruits explicitement dans le commit `0880b3fe`; une nouvelle CI valide le head corrigé.
+
+
+## Cycle 68 — transition de progression OCR (2 décembre 2026)
+- `runOcrTask` utilise maintenant le hook `onStart` de la file FIFO : lorsqu'une demande quitte l'attente, l'interface remplace immédiatement « En attente… » par un état de démarrage explicite, avant les événements du logger Tesseract.
+- La progression reste isolée par tâche et les callbacks d'interface restent non bloquants. Aucun texte, scan, PDF source ou correction manuelle n'est modifié.
+- Un test de régression vérifie la séquence `queued → start → task` et les positions 1/2, avec une première tâche retenue par une promesse contrôlée.
+- Validation attendue sur le head final : `npm run check`, `npm run lint`, `npm run typecheck` et `npm test`; le build Android Debug est déclenché par le workflow push séparé.
