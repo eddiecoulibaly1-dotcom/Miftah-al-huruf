@@ -1184,7 +1184,7 @@ test('classic PWA shell dynamically loads search module and Android builds inclu
     readFile(new URL('../.github/workflows/android.yml', import.meta.url), 'utf8'),
     readFile(new URL('../.github/workflows/reader-ci.yml', import.meta.url), 'utf8')
   ]);
-  assert.equal(app.split('\\n').some(line => line.startsWith('import ')), false, 'app.js must remain a classic script for inline handlers');
+  assert.equal(app.split(String.fromCharCode(10)).some(line => line.startsWith('import ')), false, 'app.js must remain a classic script for inline handlers');
   assert.ok(app.includes("await import('./library-search.js')"), 'search module is loaded dynamically');
   assert.ok(index.includes('<script src="app.js"></script>'));
   assert.ok(serviceWorker.includes("'./library-search.js'"));
