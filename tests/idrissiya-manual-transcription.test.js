@@ -27,6 +27,6 @@ test('reader gives manual transcription priority over OCR while preserving expli
 });
 
 test('manual transcription is part of the required offline application shell', () => {
-  assert.match(serviceWorker, /miftah-reader-1\.1\.8/);
+  assert.match(serviceWorker, /miftah-reader-1\.1\.9/);
   assert.match(serviceWorker, /'\.\/data\/idrissiya-manual-transcription\.json'/);
 });
