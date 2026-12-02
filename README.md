@@ -12,7 +12,7 @@ Prototype mobile-first/offline reader for La Bourdah, Sirr Idrissiya, Barhout/Ce
 - PWA manifest/service worker.
 
 ## Android/APK
-This package is web/PWA source prepared for Capacitor. The development-branch push workflow builds and verifies a **Debug APK artifact** (archive plus SHA-256); pull-request validation runs quality/OCR checks, and a manual workflow dispatch can also request a Debug build. This is a test build only; no release signing, publication, or production deployment is performed.
+This package is web/PWA source prepared for Capacitor. Development-branch pushes run Quality/OCR checks; pull-request validation runs Quality/OCR plus an **Android Debug APK artifact** (archive plus SHA-256). A manual workflow dispatch can also request targeted OCR and a Debug build. This is a test build only; no release signing, publication, or production deployment is performed.
 
 Correction d’inventaire (audit de la branche `main`) : seul `assets/technique.pdf` est présent comme PDF. Les trois corpus principaux sont embarqués sous forme d’images de pages; leur index OCR contient 85/87 pages de La Bourdah, 31/66 pages des Noms Idrīsiyya et 0/34 pages de Barhout. Les 71 pages sans texte OCR sont signalées comme nécessitant une transcription/OCR.
 
@@ -465,3 +465,11 @@ The development OCR candidate workflow can optionally generate supplementary col
 - Tests Python ajoutés pour l'agrandissement, le recadrage, les quatre rotations, les coordonnées normalisées et les transformations invalides.
 - Aucun PDF source, index OCR ou texte religieux/technique n'a été modifié.
 - Le workflow Pull Request génère aussi automatiquement un candidat OCR de la page 50 du Kashkūl (216 pages), en arabe/français; le rendu reste limité à cette page et le candidat demeure non intégré.
+
+
+### Cycle 78 — géométrie OCR dans le lecteur Android
+
+- Les mots Tesseract des PDF importés et des pages-images du corpus sont désormais conservés avec leur confiance, leur ordre et leurs boîtes normalisées par rapport à la page rendue.
+- Les géométries sont bornées (5 000 mots maximum par page), assainies à la lecture/restauration et conservées dans IndexedDB avec le texte OCR brut. Les corrections manuelles restent séparées et ne déplacent ni ne réécrivent les boîtes de la source OCR.
+- Le mode « PDF original » superpose les rectangles des mots dont la confiance est inconnue ou inférieure à 55 %, avec une annonce accessible. Les coordonnées normalisées suivent la page même lorsque le canvas est redimensionné à l'écran.
+- La superposition reste indicative : chaque mot doit être vérifié visuellement; aucune correction, réorganisation ou reconstruction de tableau n'est effectuée.
