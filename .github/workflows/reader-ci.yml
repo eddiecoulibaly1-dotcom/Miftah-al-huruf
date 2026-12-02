@@ -208,8 +208,9 @@ jobs:
       - name: Prepare static assets for Capacitor
         run: |
           rm -rf www && mkdir -p www
-          cp index.html app.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
+          cp index.html app.js library-search.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
           cp -r assets data www/
+          test -f www/library-search.js
           test -f www/pdf-reader.js
       - name: Add Android platform only when native project is absent
         run: |

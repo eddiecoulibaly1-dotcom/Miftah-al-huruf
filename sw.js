@@ -1,4 +1,4 @@
-const CACHE='miftah-reader-1.1.6';
+const CACHE='miftah-reader-1.1.7';
 const OCR_CACHE='miftah-offline-ocr-v1';
 // The shell must be complete before activation; the large source PDF is opportunistic.
 const CORE_REQUIRED=['./','./index.html','./app.js','./library-search.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/technical-text.txt'];

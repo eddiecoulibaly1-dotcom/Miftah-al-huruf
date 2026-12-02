@@ -1175,3 +1175,23 @@ test('reader exposes literal single-word correction controls for corpus and impo
   assert.match(app, /renderWordCorrectionPanel\('pdf'/);
   assert.match(app, /spellcheck="false"/);
 });
+
+
+test('classic PWA shell dynamically loads search module and Android builds include it', async () => {
+  const [app, index, serviceWorker, androidWorkflow, readerWorkflow] = await Promise.all([
+    readFile(new URL('../app.js', import.meta.url), 'utf8'),
+    readFile(new URL('../index.html', import.meta.url), 'utf8'),
+    readFile(new URL('../sw.js', import.meta.url), 'utf8'),
+    readFile(new URL('../.github/workflows/android.yml', import.meta.url), 'utf8'),
+    readFile(new URL('../.github/workflows/reader-ci.yml', import.meta.url), 'utf8')
+  ]);
+  assert.doesNotMatch(app, /^import\\s/m, 'app.js must remain a classic script for inline handlers');
+  assert.match(app, /import\\(['"]\\.\\/library-search\\.js['"]\\)/, 'search module is loaded dynamically');
+  assert.match(index, /<script src="app\\.js"><\\/script>/);
+  assert.match(serviceWorker, /const CORE_REQUIRED=.*['"]\\.\\/library-search\\.js['"]/);
+  assert.match(serviceWorker, /const CACHE='miftah-reader-1\\.1\\.7'/);
+  assert.match(androidWorkflow, /cp library-search\\.js www\\//);
+  assert.match(androidWorkflow, /test -f www\\/library-search\\.js/);
+  assert.match(readerWorkflow, /cp index\\.html app\\.js library-search\\.js/);
+  assert.match(readerWorkflow, /test -f www\\/library-search\\.js/);
+});

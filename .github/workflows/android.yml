@@ -84,6 +84,7 @@ jobs:
 
           cp index.html www/
           cp app.js www/
+          cp library-search.js www/
           cp pdf-reader.js www/
           cp pdf-reader-core.js www/
           cp manifest.webmanifest www/
@@ -94,6 +95,7 @@ jobs:
 
           test -f www/index.html
           test -f www/app.js
+          test -f www/library-search.js
           test -f www/pdf-reader.js
           test -f www/pdf-reader-core.js
 

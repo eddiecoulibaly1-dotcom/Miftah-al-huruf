@@ -28,3 +28,6 @@ Le run Android/qualité du commit précédent a échoué au lint : `correctionHi
 
 ## Contrôles de branche
 La CI de développement doit exécuter `npm run check`, `npm run lint`, `npm run typecheck`, `npm test` et produire uniquement un APK Android Debug. L’APK Debug sert aux essais; il ne constitue pas un release.
+
+## Compatibilité du shell PWA et Android
+L’audit a détecté que `app.js` était chargé comme script classique (nécessaire aux gestionnaires HTML inline) tout en contenant un import statique ES-module. L’import statique a été remplacé par un `import()` dynamique de `library-search.js`. Les deux workflows Android copient maintenant ce module dans `www/` et vérifient sa présence. Le cache du shell PWA passe à `miftah-reader-1.1.7`; le service worker conserve déjà `library-search.js` dans ses ressources obligatoires.

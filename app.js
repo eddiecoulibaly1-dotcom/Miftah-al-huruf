@@ -1,7 +1,6 @@
 /* Miftah al-Huruf — Final 1.0.0
    Local-first reader/calculator. Source-grounded: never invent missing corpus data.
 */
-import { searchCorpusPages } from './library-search.js';
 const ABJAD={ا:1,ب:2,ج:3,د:4,ه:5,و:6,ز:7,ح:8,ط:9,ي:10,ك:20,ل:30,م:40,ن:50,ص:60,ع:70,ف:80,ض:90,ق:100,ر:200,س:300,ت:400,ث:500,خ:600,ذ:700,ظ:800,غ:900,ش:1000};
 const ELEMENTS={feu:'ا ه ط م ف س ذ',terre:'ب و ي ن ض ت ظ',air:'ج ز ك ص ق ث غ',eau:'د ح ل ع ر خ ش'};
 const ELEMENT_LABEL={feu:'Feu',terre:'Terre',air:'Air',eau:'Eau'};
@@ -15,7 +14,7 @@ const books={
  idrissiya:{name:'Les Noms Idrīsiyya',ar:'الروضة السندسية في الأسماء الإدريسية السهروردية',dir:'assets/idrissiya',pages:66,source:'34832145-الروضة-السندسية-في-الاسماء-الادريسية-السهرورية.pdf'},
  barhout:{name:'Livre Barhout',ar:'البرهتية / الجلجلوتية',dir:'assets/barhout',pages:34,source:'Livre Barhout(1).pdf'}
 };
-let OCR_INDEX=[]; let TECH_TEXT='';
+let OCR_INDEX=[]; let TECH_TEXT=''; let searchCorpusPages=()=>[];
 function getBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const entries=Array.isArray(index)?index.filter(item=>item&&item.book===bookId):[];
  const textEntries=entries.filter(item=>typeof item.text==='string'&&item.text.trim().length>0);
@@ -685,6 +684,6 @@ function astroReport(c){if(!c.date)return null;const [y,m,d]=c.date.split('-').m
 function fmtMin(v){if(v==null)return'—';v=((v%1440)+1440)%1440;return `${String(Math.floor(v/60)).padStart(2,'0')}:${String(Math.round(v%60)).padStart(2,'0')}`}
 function astroText(a){return `Soleil: ${a.sign}, longitude ${a.longitude.toFixed(2)}°. Lune: ${a.phase}, âge ${a.age.toFixed(2)} j. Jour: ${a.dayPlanet}. Lever/coucher: ${a.times?fmtMin(a.times.sunrise)+' / '+fmtMin(a.times.sunset):'non calculable'}. Heure planétaire: ${a.planetaryHour?`${a.planetaryHour.type} ${a.planetaryHour.index}/12 · ${a.planetaryHour.planet}`:'non calculable'}.`}
 function renderAstro(a){return `<div class="astro-grid"><div><b>Signe solaire</b><strong>${a.sign}</strong><span>${a.longitude.toFixed(2)}°</span></div><div><b>Cycle lunaire</b><strong>${a.phase}</strong><span>âge ${a.age.toFixed(2)} j</span></div><div><b>Jour</b><strong>${a.dayPlanet}</strong><span>gouverneur traditionnel</span></div><div><b>Lever / coucher</b><strong>${a.times?fmtMin(a.times.sunrise)+' / '+fmtMin(a.times.sunset):'—'}</strong><span>heure locale</span></div><div><b>Heure planétaire</b><strong>${a.planetaryHour?`${a.planetaryHour.type} ${a.planetaryHour.index}/12`: '—'}</strong><span>${a.planetaryHour?.planet||''}</span></div></div><p class="muted">Calcul astronomique approximatif déterministe à partir des paramètres fournis. Les correspondances spirituelles ne sont pas présentées comme des faits astronomiques.</p>`}
-async function loadData(){try{OCR_INDEX=await fetch('data/ocr-index.json').then(r=>r.json())}catch{}try{TECH_TEXT=await fetch('data/technical-text.txt').then(r=>r.text())}catch{}try{const mod=await import('./pdf-reader.js');state.highlightUncertainTokens=mod.highlightUncertainTokens;state.findExactOCRTokenRange=mod.findExactOCRTokenRange;state.mapOcrGeometryToTextRanges=mod.mapOcrGeometryToTextRanges;state.pdfLibraryDocs=await mod.listDocuments();const corpus=await mod.listCorpusOCR();state.pageOCR=Object.fromEntries(corpus.map(x=>[x.book+'-'+x.page,x]));let migrated=false;for(const record of corpus){const key=record.book+'-'+record.page;if(record.correction!=null&&!Object.prototype.hasOwnProperty.call(state.pageCorrections,key)){state.pageCorrections[key]=record.correction;migrated=true}}if(migrated)save()}catch{}render()}
+async function loadData(){try{const searchModule=await import('./library-search.js');if(typeof searchModule.searchCorpusPages==='function')searchCorpusPages=searchModule.searchCorpusPages}catch{}try{OCR_INDEX=await fetch('data/ocr-index.json').then(r=>r.json())}catch{}try{TECH_TEXT=await fetch('data/technical-text.txt').then(r=>r.text())}catch{}try{const mod=await import('./pdf-reader.js');state.highlightUncertainTokens=mod.highlightUncertainTokens;state.findExactOCRTokenRange=mod.findExactOCRTokenRange;state.mapOcrGeometryToTextRanges=mod.mapOcrGeometryToTextRanges;state.pdfLibraryDocs=await mod.listDocuments();const corpus=await mod.listCorpusOCR();state.pageOCR=Object.fromEntries(corpus.map(x=>[x.book+'-'+x.page,x]));let migrated=false;for(const record of corpus){const key=record.book+'-'+record.page;if(record.correction!=null&&!Object.prototype.hasOwnProperty.call(state.pageCorrections,key)){state.pageCorrections[key]=record.correction;migrated=true}}if(migrated)save()}catch{}render()}
 function render(){const map={home,books:booksPage,chapters,reader,pdfImport,pdfReader,abjad,analyse,assistant,search,settings,method,sources};const fn=map[state.page]||home;document.getElementById('root').innerHTML=fn();if(state.page==='pdfReader'&&state.importedPdfMode==='image')renderImportedPdfCanvas();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 loadData();
