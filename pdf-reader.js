@@ -17,10 +17,16 @@ let tesseractWorkerPromise = null;
 let ocrProgressListener = () => {};
 const enqueueOcrTask = createSerialTaskQueue();
 
+/** UI progress callbacks must never interrupt a recognition or persistence task. */
+function reportOcrProgress(onProgress, update) {
+  if (typeof onProgress !== 'function') return;
+  try { onProgress(update); } catch {}
+}
+
 /** Keep the shared Tesseract worker and its global logger scoped to one caller at a time. */
 function runOcrTask(onProgress, task, fallbackStatus = 'OCR') {
   return enqueueOcrTask(async () => {
-    ocrProgressListener = message => onProgress({
+    ocrProgressListener = message => reportOcrProgress(onProgress, {
       status: message.status || fallbackStatus,
       progress: Number(message.progress || 0)
     });
@@ -29,6 +35,11 @@ function runOcrTask(onProgress, task, fallbackStatus = 'OCR') {
     } finally {
       ocrProgressListener = () => {};
     }
+  }, {
+    onQueued: ({ position }) => reportOcrProgress(onProgress, {
+      status: `En attente du moteur OCR (position ${position})…`,
+      progress: 0
+    })
   });
 }
 
