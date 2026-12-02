@@ -311,19 +311,47 @@ export function isCurrentPdfRenderRequest(request = {}, active = {}) {
 }
 
 /**
- * Find the first exact OCR token occurrence in source text.
- * Matching is deliberately literal: no normalization, correction, or rewriting is applied.
+ * Find an exact OCR token occurrence in source text.
+ * Matching is literal and case-sensitive: no normalization, correction, or rewriting is applied.
+ * Occurrences are counted from zero and must not be embedded inside another letter/number token.
  * Offsets are JavaScript UTF-16 indices and are suitable for String.slice().
  * @param {string} text
  * @param {string} token
+ * @param {number} [occurrenceIndex=0] Zero-based exact occurrence to return.
  * @returns {{start:number,end:number}|null}
  */
-export function findExactOCRTokenRange(text = '', token = '') {
+export function findExactOCRTokenRange(text = '', token = '', occurrenceIndex = 0) {
   const source = String(text ?? '');
   const target = typeof token === 'string' ? token : '';
   if (!target.trim()) return null;
-  const start = source.indexOf(target);
-  return start < 0 ? null : { start, end: start + target.length };
+  const wanted = Number.isInteger(occurrenceIndex) && occurrenceIndex >= 0 ? occurrenceIndex : 0;
+  const isTokenCharacter = value => Boolean(value && /[\\p{L}\\p{M}\\p{N}_]/u.test(value));
+  const previousCharacter = index => {
+    if (index <= 0) return '';
+    let start = index - 1;
+    const code = source.charCodeAt(start);
+    if (code >= 0xDC00 && code <= 0xDFFF && start > 0) start -= 1;
+    return source.slice(start, index);
+  };
+  const nextCharacter = index => {
+    if (index >= source.length) return '';
+    const codePoint = source.codePointAt(index);
+    return String.fromCodePoint(codePoint);
+  };
+  let cursor = 0;
+  let matched = 0;
+  while (cursor <= source.length - target.length) {
+    const start = source.indexOf(target, cursor);
+    if (start < 0) return null;
+    const end = start + target.length;
+    const bounded = !isTokenCharacter(previousCharacter(start)) && !isTokenCharacter(nextCharacter(end));
+    if (bounded) {
+      if (matched === wanted) return { start, end };
+      matched += 1;
+    }
+    cursor = start + Math.max(1, target.length);
+  }
+  return null;
 }
 
 /** Validate persisted page-relative OCR geometry before it reaches the reader UI or backup. */
