@@ -292,3 +292,13 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Le premier run 618 a révélé une attente de test héritée de l'ancienne file Promise : le premier `onStart` est maintenant synchrone au moment où la file prend la tâche, donc il précède l'événement `onQueued` de la deuxième demande. Le comportement FIFO est correct; seul l'ordre attendu du test était obsolète.
 - Le test `shared OCR task queue reports the queued position and then the actual start transition` vérifie maintenant l'ordre réel et la position active 1 (au lieu de conserver la position d'attente 2).
 - Check, lint et typecheck avaient déjà passé; relancer les tests complets et OCR sur le head correctif.
+
+
+## Cycle 71 — isolation des opérations asynchrones par document/page (2 décembre 2026)
+
+- Audit du head `2acbf81d` : les traitements OCR du corpus et des PDFs lisaient l'état global du livre/document et de la page après `await import()`. Si l'utilisateur naviguait pendant le chargement du module ou la reconnaissance, un résultat OCR ou un enregistrement d'échec pouvait être associé à la nouvelle page affichée au lieu de la page source.
+- Correction : chaque opération capture l'identifiant du livre/document et le numéro de page avant tout `await`; les écritures IndexedDB utilisent exclusivement cette cible immuable. L'interface n'est mise à jour que si le document affiché correspond encore à la cible.
+- L'OCR batch utilise un instantané des métadonnées de pages pour planifier les cibles, tandis que les résultats continuent d'être fusionnés atomiquement avec les dernières valeurs IndexedDB.
+- Les corrections manuelles, la restauration du texte source, la recherche et le rendu du canvas PDF ignorent également les résultats asynchrones périmés après navigation.
+- Cinq tests de régression couvrent OCR corpus, OCR PDF unitaire/batch, correction/restauration, recherche et rendu.
+- Aucun texte OCR, PDF source, scan ou correction existante n'a été modifié; aucune fusion, déploiement Production ou Release n'est effectué.

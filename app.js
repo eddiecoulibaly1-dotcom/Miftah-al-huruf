@@ -56,7 +56,44 @@ function nav(p){state.page=p;render()}
 function isBookmarked(){return state.bookmarks.some(x=>x.book===state.book&&x.p===state.p)}
 function toggleBookmark(){const i=state.bookmarks.findIndex(x=>x.book===state.book&&x.p===state.p);if(i>=0)state.bookmarks.splice(i,1);else state.bookmarks.push({book:state.book,p:state.p});save();render()}
 
-async function runCorpusOCR(){if(state.corpusOcrBusy)return;state.corpusOcrBusy=true;render();try{const mod=await import('./pdf-reader.js');const b=books[state.book];const src=b.dir+'/'+String(state.p).padStart(3,'0')+'.jpg';const result=await mod.ocrImage(src,(v)=>{const label=el('#corpusOcrProgress'),bar=el('#corpusOcrBar');if(label)label.textContent=v.status;if(bar){bar.style.display='block';bar.value=Math.round((v.progress||0)*100)}});const record=await mod.saveCorpusOCR(state.book,state.p,result);state.pageOCR[state.book+'-'+state.p]=record;state.corpusOcrBusy=false;render()}catch(e){state.corpusOcrBusy=false;try{const mod=await import('./pdf-reader.js');state.pageOCR[state.book+'-'+state.p]=await mod.saveCorpusOCRFailure(state.book,state.p,e)}catch{}render();alert('OCR de la page impossible : '+e.message)}
+async function runCorpusOCR() {
+  if (state.corpusOcrBusy) return;
+  // Bind this operation to its launching page; navigation must not redirect OCR writes.
+  const bookId = state.book;
+  const pageNo = state.p;
+  const pageKey = bookId + '-' + pageNo;
+  const book = books[bookId];
+  if (!book) return;
+  const targetVisible = () => state.page === 'reader' && state.book === bookId && state.p === pageNo;
+  const updateProgress = value => {
+    if (!targetVisible()) return;
+    const label = el('#corpusOcrProgress');
+    const bar = el('#corpusOcrBar');
+    if (label) label.textContent = value.status;
+    if (bar) {
+      bar.style.display = 'block';
+      bar.value = Math.round((value.progress || 0) * 100);
+    }
+  };
+  state.corpusOcrBusy = true;
+  render();
+  try {
+    const mod = await import('./pdf-reader.js');
+    const src = book.dir + '/' + String(pageNo).padStart(3, '0') + '.jpg';
+    const result = await mod.ocrImage(src, updateProgress);
+    const record = await mod.saveCorpusOCR(bookId, pageNo, result);
+    state.pageOCR[pageKey] = record;
+    state.corpusOcrBusy = false;
+    render();
+  } catch (error) {
+    state.corpusOcrBusy = false;
+    try {
+      const mod = await import('./pdf-reader.js');
+      state.pageOCR[pageKey] = await mod.saveCorpusOCRFailure(bookId, pageNo, error);
+    } catch {}
+    render();
+    if (targetVisible()) alert('OCR de la page impossible : ' + (error.message || error));
+  }
 }
 async function prepareOCROffline(){if(state.ocrPrepareBusy)return;state.ocrPrepareBusy=true;state.ocrPrepareProgress={status:'Préparation PDF.js, moteur OCR et modèles arabe/français…',percent:0};render();try{const mod=await import('./pdf-reader.js');const report=await mod.prepareOfflineOCR(v=>{state.ocrPrepareProgress={status:v.status,percent:Math.round((v.progress||0)*100)};const label=el('#ocrPrepareProgress'),bar=el('#ocrPrepareBar');if(label)label.textContent=v.status;if(bar){bar.style.display='block';bar.value=state.ocrPrepareProgress.percent}});state.ocrPrepareBusy=false;state.ocrPrepareProgress={status:report.offlineReady?'Ressources PDF et OCR vérifiées pour un test hors connexion.':'OCR initialisé, mais hors connexion non confirmé. Ressources manquantes : '+report.missing.join(', '),percent:100};render()}catch(e){state.ocrPrepareBusy=false;state.ocrPrepareProgress={status:'Préparation OCR échouée : '+(e.message||e),percent:0};render()}}
 function setReaderMode(mode){state.readerMode=mode;save();render()}
@@ -76,12 +113,174 @@ return shell('<div class="readerbar"><button class="btn" onclick="nav(\'books\')
 function setImportedPdfMode(mode){state.importedPdfMode=mode;render()}
 function pdfPageNav(delta){state.importedPdfPage=Math.max(1,Math.min(state.pdfDocMeta.pageCount,state.importedPdfPage+delta));state.pdfSearchResults=[];render()}
 function pdfPageNavTo(page){state.importedPdfPage=page;state.importedPdfMode='text';render()}
-async function renderImportedPdfCanvas(){if(!state.pdfDocMeta||state.importedPdfMode!=='image')return;const canvas=el('#pdfPageCanvas');if(!canvas)return;try{const mod=await import('./pdf-reader.js');await mod.renderPage(canvas,state.pdfDocMeta.id,state.importedPdfPage,1.35)}catch(e){const ctx=canvas.getContext('2d');canvas.width=600;canvas.height=150;ctx.fillText('Rendu PDF impossible: '+e.message,20,40)}}
-async function runPdfOCR(){if(state.pdfOcrBusy)return;state.pdfOcrBusy=true;render();try{const mod=await import('./pdf-reader.js');const pageNo=state.importedPdfPage;const p=await mod.ocrPage(state.pdfDocMeta.id,pageNo,(v)=>{const label=el('#pdfOcrProgress'),bar=el('#pdfOcrBar');if(label)label.textContent=v.status;if(bar){bar.style.display='block';bar.value=Math.round((v.progress||0)*100)}});state.pdfDocMeta.pages[pageNo-1]=p;state.pdfOcrBusy=false;render()}catch(e){state.pdfOcrBusy=false;try{const mod=await import('./pdf-reader.js');state.pdfDocMeta=await mod.savePageOCRFailure(state.pdfDocMeta.id,state.importedPdfPage,e)}catch{}render();alert('OCR impossible: '+e.message)}}
-async function runAllPdfOCR(){if(state.pdfOcrBusy)return;state.pdfOcrBusy=true;render();const failures=[],emptyResults=[];try{const mod=await import('./pdf-reader.js');const todo=mod.getPdfOCRBatchTargets(state.pdfDocMeta.pages);if(!todo.length){state.pdfOcrBusy=false;render();alert('Aucune page ne nécessite un nouvel OCR automatique. Les pages déjà reconnues sans texte ne sont pas relancées en boucle; utilisez « OCR cette page » pour une nouvelle tentative ciblée.');return}for(let i=0;i<todo.length;i++){const pageNo=todo[i];try{const p=await mod.ocrPage(state.pdfDocMeta.id,pageNo,(v)=>{const label=el('#pdfOcrProgress'),bar=el('#pdfOcrBar');if(label)label.textContent='OCR page '+pageNo+'/'+state.pdfDocMeta.pageCount+' · '+v.status;if(bar){bar.style.display='block';bar.value=Math.round(((i+(v.progress||0))/Math.max(todo.length,1))*100)}});state.pdfDocMeta.pages[pageNo-1]=p;if(!String(p?.text||'').trim())emptyResults.push(pageNo)}catch(e){try{state.pdfDocMeta=await mod.savePageOCRFailure(state.pdfDocMeta.id,pageNo,e)}catch(persistError){failures.push({page:pageNo,message:(e.message||String(e))+' · sauvegarde de l’erreur impossible : '+(persistError.message||String(persistError))});continue}failures.push({page:pageNo,message:e.message||String(e)})}}state.pdfOcrBusy=false;render();const notices=[];if(failures.length)notices.push('OCR terminé avec '+failures.length+' échec(s) : '+failures.map(x=>'p.'+x.page+' ('+x.message+')').join('; '));if(emptyResults.length)notices.push('Aucun texte reconnu sur les pages '+emptyResults.join(', ')+'. Elles restent consultables dans le PDF original et ne seront pas relancées automatiquement. Une nouvelle tentative peut être lancée page par page.');if(notices.length)alert(notices.join('\\n\\n'))}catch(e){state.pdfOcrBusy=false;render();alert('OCR interrompu: '+e.message)}}
-async function saveImportedPdfCorrection(){const mod=await import('./pdf-reader.js');const text=el('#pdfPageCorrection')?.value||'';state.pdfDocMeta=await mod.savePageText(state.pdfDocMeta.id,state.importedPdfPage,text);state.pdfLibraryDocs=await mod.listDocuments();render()}
-async function restoreImportedPdfSource(){const mod=await import('./pdf-reader.js');state.pdfDocMeta=await mod.restorePageSource(state.pdfDocMeta.id,state.importedPdfPage);state.pdfLibraryDocs=await mod.listDocuments();render()}
-function searchImportedPdf(){const q=el('#pdfSearch')?.value||'';import('./pdf-reader.js').then(mod=>{state.pdfSearchResults=mod.searchDocument(state.pdfDocMeta,q);render()})}
+async function renderImportedPdfCanvas() {
+  const docId = state.pdfDocMeta?.id;
+  const pageNo = state.importedPdfPage;
+  if (!docId || state.importedPdfMode !== 'image') return;
+  const canvas = el('#pdfPageCanvas');
+  if (!canvas) return;
+  try {
+    const mod = await import('./pdf-reader.js');
+    if (!canvas.isConnected || state.page !== 'pdfReader' || state.pdfDocMeta?.id !== docId ||
+        state.importedPdfPage !== pageNo || state.importedPdfMode !== 'image') return;
+    await mod.renderPage(canvas, docId, pageNo, 1.35);
+  } catch (error) {
+    if (!canvas.isConnected || state.page !== 'pdfReader' || state.pdfDocMeta?.id !== docId ||
+        state.importedPdfPage !== pageNo || state.importedPdfMode !== 'image') return;
+    const ctx = canvas.getContext('2d');
+    canvas.width = 600;
+    canvas.height = 150;
+    ctx.fillText('Rendu PDF impossible: ' + error.message, 20, 40);
+  }
+}
+async function runPdfOCR() {
+  if (state.pdfOcrBusy) return;
+  const docId = state.pdfDocMeta?.id;
+  const pageNo = state.importedPdfPage;
+  if (!docId || !Number.isInteger(pageNo)) return;
+  const targetVisible = () => state.page === 'pdfReader' && state.pdfDocMeta?.id === docId && state.importedPdfPage === pageNo;
+  const updateProgress = value => {
+    if (!targetVisible()) return;
+    const label = el('#pdfOcrProgress');
+    const bar = el('#pdfOcrBar');
+    if (label) label.textContent = value.status;
+    if (bar) {
+      bar.style.display = 'block';
+      bar.value = Math.round((value.progress || 0) * 100);
+    }
+  };
+  state.pdfOcrBusy = true;
+  render();
+  try {
+    const mod = await import('./pdf-reader.js');
+    const page = await mod.ocrPage(docId, pageNo, updateProgress);
+    if (state.pdfDocMeta?.id === docId && Array.isArray(state.pdfDocMeta.pages)) {
+      state.pdfDocMeta.pages[pageNo - 1] = page;
+    }
+    state.pdfOcrBusy = false;
+    render();
+  } catch (error) {
+    state.pdfOcrBusy = false;
+    try {
+      const mod = await import('./pdf-reader.js');
+      const updated = await mod.savePageOCRFailure(docId, pageNo, error);
+      if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+    } catch {}
+    render();
+    if (targetVisible()) alert('OCR impossible: ' + (error.message || error));
+  }
+}
+async function runAllPdfOCR() {
+  if (state.pdfOcrBusy) return;
+  const docId = state.pdfDocMeta?.id;
+  if (!docId) return;
+  const pageCount = Number.isInteger(state.pdfDocMeta.pageCount)
+    ? state.pdfDocMeta.pageCount
+    : (state.pdfDocMeta.pages || []).length;
+  // Snapshot page metadata for batch planning; writes still merge against IndexedDB's latest state.
+  const initialPages = Array.isArray(state.pdfDocMeta.pages)
+    ? state.pdfDocMeta.pages.map(page => ({ ...page }))
+    : [];
+  const documentVisible = () => state.page === 'pdfReader' && state.pdfDocMeta?.id === docId;
+  state.pdfOcrBusy = true;
+  render();
+  const failures = [];
+  const emptyResults = [];
+  try {
+    const mod = await import('./pdf-reader.js');
+    const todo = mod.getPdfOCRBatchTargets(initialPages);
+    if (!todo.length) {
+      state.pdfOcrBusy = false;
+      render();
+      if (documentVisible()) {
+        alert('Aucune page ne nécessite un nouvel OCR automatique. Les pages déjà reconnues sans texte ne sont pas relancées en boucle; utilisez « OCR cette page » pour une nouvelle tentative ciblée.');
+      }
+      return;
+    }
+    for (let index = 0; index < todo.length; index++) {
+      const pageNo = todo[index];
+      try {
+        const page = await mod.ocrPage(docId, pageNo, value => {
+          if (!documentVisible()) return;
+          const label = el('#pdfOcrProgress');
+          const bar = el('#pdfOcrBar');
+          if (label) label.textContent = 'OCR page ' + pageNo + '/' + pageCount + ' · ' + value.status;
+          if (bar) {
+            bar.style.display = 'block';
+            bar.value = Math.round(((index + (value.progress || 0)) / Math.max(todo.length, 1)) * 100);
+          }
+        });
+        if (state.pdfDocMeta?.id === docId && Array.isArray(state.pdfDocMeta.pages)) {
+          state.pdfDocMeta.pages[pageNo - 1] = page;
+        }
+        if (!String(page?.text || '').trim()) emptyResults.push(pageNo);
+      } catch (error) {
+        try {
+          const updated = await mod.savePageOCRFailure(docId, pageNo, error);
+          if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+        } catch (persistError) {
+          failures.push({
+            page: pageNo,
+            message: (error.message || String(error)) + ' · sauvegarde de l’erreur impossible : ' + (persistError.message || String(persistError))
+          });
+          continue;
+        }
+        failures.push({ page: pageNo, message: error.message || String(error) });
+      }
+    }
+    state.pdfOcrBusy = false;
+    render();
+    if (!documentVisible()) return;
+    const notices = [];
+    if (failures.length) {
+      notices.push('OCR terminé avec ' + failures.length + ' échec(s) : ' +
+        failures.map(item => 'p.' + item.page + ' (' + item.message + ')').join('; '));
+    }
+    if (emptyResults.length) {
+      notices.push('Aucun texte reconnu sur les pages ' + emptyResults.join(', ') +
+        '. Elles restent consultables dans le PDF original et ne seront pas relancées automatiquement. Une nouvelle tentative peut être lancée page par page.');
+    }
+    if (notices.length) alert(notices.join('\n\n'));
+  } catch (error) {
+    state.pdfOcrBusy = false;
+    render();
+    if (documentVisible()) alert('OCR interrompu: ' + (error.message || error));
+  }
+}
+async function saveImportedPdfCorrection() {
+  const docId = state.pdfDocMeta?.id;
+  const pageNo = state.importedPdfPage;
+  const text = el('#pdfPageCorrection')?.value ?? '';
+  if (!docId || !Number.isInteger(pageNo)) return;
+  const mod = await import('./pdf-reader.js');
+  const updated = await mod.savePageText(docId, pageNo, text);
+  if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+  state.pdfLibraryDocs = await mod.listDocuments();
+  render();
+}
+async function restoreImportedPdfSource() {
+  const docId = state.pdfDocMeta?.id;
+  const pageNo = state.importedPdfPage;
+  if (!docId || !Number.isInteger(pageNo)) return;
+  const mod = await import('./pdf-reader.js');
+  const updated = await mod.restorePageSource(docId, pageNo);
+  if (state.pdfDocMeta?.id === docId) state.pdfDocMeta = updated;
+  state.pdfLibraryDocs = await mod.listDocuments();
+}
+function searchImportedPdf() {
+  const doc = state.pdfDocMeta;
+  const query = el('#pdfSearch')?.value || '';
+  if (!doc?.id) return;
+  import('./pdf-reader.js').then(mod => {
+    if (state.page !== 'pdfReader' || state.pdfDocMeta?.id !== doc.id) return;
+    state.pdfSearchResults = mod.searchDocument(doc, query);
+    render();
+  }).catch(error => {
+    if (state.page === 'pdfReader' && state.pdfDocMeta?.id === doc.id) {
+      alert('Recherche PDF impossible : ' + (error.message || error));
+    }
+  });
+}
 function exportImportedPdfText(){const d=state.pdfDocMeta;if(!d)return;const txt=d.pages.map((p,i)=>'PAGE '+(i+1)+'\\n\\n'+(p.correction!=null?p.correction:p.text||'')).join('\\n\\n');downloadBlob(d.name.replace(/[^\w-]+/g,'_')+'.txt',txt,'text/plain;charset=utf-8')}
 
 async function openPdfFromUrl(url,name){try{const response=await fetch(url);if(!response.ok)throw new Error('HTTP '+response.status);const blob=await response.blob();const file=new File([blob],name+'.pdf',{type:'application/pdf'});await importPdfFile(file)}catch(e){alert('Impossible de charger le PDF: '+e.message)}}

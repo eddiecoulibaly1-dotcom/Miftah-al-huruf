@@ -6,6 +6,14 @@ const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf
 const core = await readFile(new URL('../pdf-reader-core.js', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 
+function appFunctionBody(startMarker, endMarker) {
+  const start = app.indexOf(startMarker);
+  const end = app.indexOf(endMarker, start);
+  assert.ok(start >= 0 && end > start, 'app function boundaries must exist');
+  return app.slice(start, end);
+}
+
+
 test('both OCR paths normalize confidence instead of coercing missing values to zero',()=>{
   assert.match(reader,/normalizeOCRConfidence/);
   assert.equal([...reader.matchAll(/const confidence = normalizeOCRConfidence\(result\?\.data\?\.confidence\);/g)].length,2);
@@ -131,4 +139,60 @@ test('zero extraction progress is displayed as zero, not coerced to complete', (
 test('reader refuses to open a PDF whose parsing has not created page records', () => {
   assert.match(app, /doc\.pageCount<1\|\|!Array\.isArray\(doc\.pages\)\|\|!doc\.pages\.length/);
   assert.match(app, /pages are not yet analyzed|pages ne sont pas encore analysées/);
+});
+
+
+test('corpus OCR remains bound to the launching book/page if navigation occurs while it runs', () => {
+  const body = appFunctionBody('async function runCorpusOCR()', 'async function prepareOCROffline()');
+  const firstAwait = body.indexOf('await import(');
+  assert.ok(body.indexOf('const bookId = state.book;') < firstAwait);
+  assert.ok(body.indexOf('const pageNo = state.p;') < firstAwait);
+  assert.match(body, /const pageKey = bookId \+ '-' \+ pageNo/);
+  assert.match(body, /saveCorpusOCR\(bookId, pageNo, result\)/);
+  assert.match(body, /saveCorpusOCRFailure\(bookId, pageNo, error\)/);
+  assert.match(body, /state\.pageOCR\[pageKey\]/);
+  assert.match(body, /if \(!targetVisible\(\)\) return/);
+});
+
+test('single-page PDF OCR persists to the document/page captured before async module loading', () => {
+  const body = appFunctionBody('async function runPdfOCR()', 'async function runAllPdfOCR()');
+  const firstAwait = body.indexOf('await import(');
+  assert.ok(body.indexOf('const docId = state.pdfDocMeta?.id;') < firstAwait);
+  assert.ok(body.indexOf('const pageNo = state.importedPdfPage;') < firstAwait);
+  assert.match(body, /ocrPage\(docId, pageNo, updateProgress\)/);
+  assert.match(body, /savePageOCRFailure\(docId, pageNo, error\)/);
+  assert.match(body, /state\.pdfDocMeta\?\.id === docId/);
+});
+
+test('batch PDF OCR snapshots its document and page targets before asynchronous work', () => {
+  const body = appFunctionBody('async function runAllPdfOCR()', 'async function saveImportedPdfCorrection()');
+  const firstAwait = body.indexOf('await import(');
+  assert.ok(body.indexOf('const docId = state.pdfDocMeta?.id;') < firstAwait);
+  assert.ok(body.indexOf('const initialPages = Array.isArray(state.pdfDocMeta.pages)') < firstAwait);
+  assert.match(body, /getPdfOCRBatchTargets\(initialPages\)/);
+  assert.match(body, /ocrPage\(docId, pageNo,/);
+  assert.match(body, /savePageOCRFailure\(docId, pageNo, error\)/);
+  assert.match(body, /if \(!documentVisible\(\)\) return/);
+});
+
+test('manual PDF correction and source restore keep their original document/page target across awaits', () => {
+  const saveBody = appFunctionBody('async function saveImportedPdfCorrection()', 'async function restoreImportedPdfSource()');
+  const restoreBody = appFunctionBody('async function restoreImportedPdfSource()', 'function searchImportedPdf()');
+  for (const [body, operation] of [[saveBody, 'savePageText'], [restoreBody, 'restorePageSource']]) {
+    const firstAwait = body.indexOf('await import(');
+    assert.ok(body.indexOf('const docId = state.pdfDocMeta?.id;') < firstAwait);
+    assert.ok(body.indexOf('const pageNo = state.importedPdfPage;') < firstAwait);
+    assert.match(body, new RegExp(operation + '\\(docId, pageNo'));
+    assert.match(body, /state\.pdfDocMeta\?\.id === docId/);
+  }
+});
+
+test('PDF canvas rendering and search discard stale async results after navigation', () => {
+  const renderBody = appFunctionBody('async function renderImportedPdfCanvas()', 'async function runPdfOCR()');
+  const searchBody = appFunctionBody('function searchImportedPdf()', 'function exportImportedPdfText()');
+  assert.match(renderBody, /const docId = state\.pdfDocMeta\?\.id/);
+  assert.match(renderBody, /state\.importedPdfPage !== pageNo/);
+  assert.match(renderBody, /canvas\.isConnected/);
+  assert.match(searchBody, /const doc = state\.pdfDocMeta/);
+  assert.match(searchBody, /state\.pdfDocMeta\?\.id !== doc\.id/);
 });
