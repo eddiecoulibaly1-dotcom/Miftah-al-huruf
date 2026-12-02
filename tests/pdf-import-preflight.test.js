@@ -64,7 +64,7 @@ test('PDF import validates a small header before allocating and persisting the f
   const fullRead = body.lastIndexOf('file.arrayBuffer()');
   const persist = body.indexOf('await putDoc(doc)');
   assert.ok(slicedHeader >= 0 && headerCheck > slicedHeader && fullRead > headerCheck && persist > fullRead);
-  assert.match(body, /file\\.slice\\(0, 1024\\)/);
-  assert.match(body, /error\\.code = 'invalid-pdf-header'/);
-  assert.match(app, /unsupported:e\\.code==='page-limit'\\|\\|e\\.code==='invalid-page-count'\\|\\|e\\.code==='invalid-pdf-header'/);
+  assert.match(body, /file\.slice\(0, 1024\)/);
+  assert.match(body, /error\.code = 'invalid-pdf-header'/);
+  assert.ok(app.includes("unsupported:e.code==='page-limit'||e.code==='invalid-page-count'||e.code==='invalid-pdf-header'"));
 });
