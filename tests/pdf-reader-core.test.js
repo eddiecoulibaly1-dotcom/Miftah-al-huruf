@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue} from '../pdf-reader-core.js';
+import { readFile } from 'node:fs/promises';import assert from 'node:assert/strict';import {assessOCRQuality,assessTextLayerQuality,extractPageText,extractUncertainWords,normalizeSearchText,searchPages,classifyExtractedPage,getPdfOCRBatchTargets,offlineResourceReport,clonePdfBytesForWorker,projectStoredPdfPage,hasCachedTesseractCorePair,isOfflineAssetResponseUsable,highlightUncertainTokens,detectTextDirection,mergeOCRPageResult,mergeCorpusCorrectionMetadata,parseCorpusOCRKey,isValidCorpusOCRTarget,sanitizeCorpusOCRMap,sanitizeCorpusCorrectionMap,isValidPdfPageNumber,computeOcrRenderScale,preflightPdfImport,MAX_PDF_IMPORT_BYTES,PDF_IMPORT_STORAGE_RESERVE_BYTES,normalizeOCRConfidence,mergePdfPageCheckpoint,createSerialTaskQueue,notifyProgressSafely} from '../pdf-reader-core.js';
 test('mobile PDF import preflight rejects empty and oversized files before reading',()=>{
  assert.equal(preflightPdfImport(0).code,'invalid-size');
  assert.equal(preflightPdfImport(NaN).code,'invalid-size');
@@ -840,4 +840,29 @@ test('shared OCR task queue reports the queued position and then the actual star
     'second:start:2',
     'second:task'
   ]);
+});
+
+
+test('progress listener failures never interrupt PDF/OCR work', async () => {
+  assert.equal(notifyProgressSafely(() => { throw new Error('detached UI'); }, {}), false);
+  const updates = [];
+  assert.equal(notifyProgressSafely(update => updates.push(update), { status: 'ready', progress: 1 }), true);
+  assert.deepEqual(updates, [{ status: 'ready', progress: 1 }]);
+
+  // Async UI handlers are not awaited by the reader; their rejection must still be consumed.
+  assert.equal(notifyProgressSafely(() => Promise.reject(new Error('async UI failure')), {}), true);
+  await new Promise(resolve => setImmediate(resolve));
+
+  const enqueue = createSerialTaskQueue();
+  const result = await enqueue(async () => {
+    notifyProgressSafely(() => { throw new Error('screen closed'); }, { status: 'OCR' });
+    return 'document-work-completed';
+  });
+  assert.equal(result, 'document-work-completed');
+});
+
+test('all reader progress object updates use the failure-isolated notifier', async () => {
+  const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+  assert.equal((reader.match(/\bonProgress\s*\(\s*\{/g) || []).length, 0);
+  assert.match(reader, /notifyProgressSafely/);
 });

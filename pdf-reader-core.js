@@ -4,6 +4,24 @@
  * Optional lifecycle hooks let callers report queued/start state without affecting the task.
  * @returns {(task: () => any, hooks?: {onQueued?: Function, onStart?: Function}) => Promise<any>}
  */
+/**
+ * Notify a progress listener without allowing a detached or failing UI to abort document work.
+ * Promise rejections from asynchronous listeners are consumed as well.
+ * @param {Function} callback
+ * @param {any} update
+ * @returns {boolean} Whether a listener was invoked.
+ */
+export function notifyProgressSafely(callback, update) {
+  if (typeof callback !== 'function') return false;
+  try {
+    const result = callback(update);
+    if (result && typeof result.then === 'function') Promise.resolve(result).catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function createSerialTaskQueue() {
   let tail = Promise.resolve();
   let active = false;

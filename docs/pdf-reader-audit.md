@@ -260,3 +260,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - La progression reste isolée par tâche et les callbacks d'interface restent non bloquants. Aucun texte, scan, PDF source ou correction manuelle n'est modifié.
 - Un test de régression vérifie la séquence `queued → start → task` et les positions 1/2, avec une première tâche retenue par une promesse contrôlée.
 - Validation attendue sur le head final : `npm run check`, `npm run lint`, `npm run typecheck` et `npm test`; le build Android Debug est déclenché par le workflow push séparé.
+
+
+## Cycle 69 — callbacks de progression non bloquants (2 décembre 2026)
+- Audit du head réel `9c831c7bfbc33290f385b1008b7d64dd2629168d` : la file OCR et le workflow de validation étaient présents; la CI PR 612 a validé Quality et OCR, tandis que le job Android était volontairement ignoré sur l'événement Pull Request.
+- Défaut corrigé : plusieurs appels directs à `onProgress` dans l'extraction PDF, l'import, le préchargement offline et les traitements OCR pouvaient lever une exception si l'écran était démonté ou si un callback UI échouait. Cela pouvait interrompre une opération après la sauvegarde d'un checkpoint.
+- Ajout de `notifyProgressSafely`, qui isole les exceptions synchrones et consomme les rejets des callbacks asynchrones. Tous les événements de progression du lecteur passent maintenant par ce helper.
+- Tests ajoutés : callback synchrone défaillant, callback asynchrone rejeté, poursuite de la tâche, et garde statique contre les appels directs non protégés.
+- Aucun PDF source, texte OCR, correction manuelle, scan ou donnée du corpus n'est modifié.
+- Validation attendue sur le nouveau head : check, lint, typecheck, tests, OCR CI et build Android Debug du workflow push séparé.
