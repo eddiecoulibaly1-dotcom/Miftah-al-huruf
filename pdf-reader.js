@@ -257,6 +257,7 @@ export async function saveCorpusOCR(book, page, result = {}) {
     text: rawText, confidence: incoming.confidence, quality: incoming.quality,
     uncertainWords: incoming.uncertainWords, wordGeometry: incoming.wordGeometry, correction: incoming.correction,
     correctionBaseText: incoming.correctionBaseText, correctionUpdatedAt: incoming.correctionUpdatedAt,
+    correctionHistory: incoming.correctionHistory,
     ocrError: incoming.ocrError, lastOcrAttemptAt: incoming.lastOcrAttemptAt
   });
   if (!sanitized) throw new Error('Résultat OCR invalide ou trop volumineux.');
@@ -888,7 +889,7 @@ export async function savePageText(id, pageNo, text) {
       originalExtractionError: previous.originalExtractionError ?? previous.extractionError ?? null,
       text: correction, direction: detectTextDirection(correction), correction,
       correctionHistory,
-      correctionBaseText: previous.text ?? '',
+      correctionBaseText: previous.originalText ?? previous.text ?? '',
       correctionNeedsReview: false, correctionUpdatedAt: timestamp,
       extractionError: null, error: null,
       source: 'manual', status: correction.trim() ? 'text' : 'empty'

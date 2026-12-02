@@ -13,6 +13,36 @@ async function findPage(book, page) {
   return (await reader.listCorpusOCR()).find(record => record.book === book && record.page === page);
 }
 
+async function seedImportedPdf(id = 'pdf-correction-history') {
+  const db = await new Promise((resolve, reject) => {
+    const request = indexedDB.open('miftah-pdf-reader', 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains('documents')) {
+        request.result.createObjectStore('documents', { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction('documents', 'readwrite');
+    tx.objectStore('documents').put({
+      id,
+      type: 'pdf-document',
+      name: 'Test source.pdf',
+      fileName: 'test-source.pdf',
+      pageCount: 1,
+      importStatus: 'complete',
+      createdAt: '2026-12-02T17:00:00.000Z',
+      pages: [{ page: 1, text: 'OCR source original', source: 'ocr', status: 'ocr', confidence: 86, direction: 'ltr' }]
+    });
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+  db.close();
+}
+
 test('simultaneous OCR and manual correction writes preserve both without stale overwrites', async () => {
   await reader.saveCorpusOCR('idrissiya', 41, { text: 'النص الأصلي', confidence: 82 });
   const correction = 'النص المصحح يدويا';
@@ -112,4 +142,48 @@ test('restoring an unknown correction revision fails without changing the record
   const page = await findPage('idrissiya', 47);
   assert.equal(page.correction, 'تصحيح واحد');
   assert.equal(page.text, 'نص المصدر');
+});
+
+
+test('OCR backup import retains sanitized manual correction history', async () => {
+  const history = [{
+    text: '  التصحيح السابق  ',
+    baseText: 'النص الخام',
+    updatedAt: '2026-12-02T17:00:00.000Z',
+    action: 'saved'
+  }];
+  await reader.saveCorpusOCR('idrissiya', 48, {
+    text: 'النص الخام',
+    correction: 'التصحيح الحالي',
+    correctionBaseText: 'النص الخام',
+    correctionUpdatedAt: '2026-12-02T17:01:00.000Z',
+    correctionHistory: history
+  });
+  const page = await findPage('idrissiya', 48);
+  assert.equal(page.correction, 'التصحيح الحالي');
+  assert.equal(page.correctionHistory.length, 1);
+  assert.equal(page.correctionHistory[0].text, '  التصحيح السابق  ');
+});
+
+test('imported PDF corrections keep the original OCR base across edits and restore exact versions', async () => {
+  const id = 'pdf-correction-history';
+  await seedImportedPdf(id);
+  await reader.savePageText(id, 1, 'Première correction');
+  await reader.savePageText(id, 1, 'Deuxième correction');
+
+  let doc = await reader.getDocument(id);
+  assert.equal(doc.pages[0].text, 'Deuxième correction');
+  assert.equal(doc.pages[0].correctionBaseText, 'OCR source original');
+  assert.equal(doc.pages[0].correctionHistory.length, 1);
+  assert.equal(doc.pages[0].correctionHistory[0].text, 'Première correction');
+
+  doc = await reader.restorePageCorrectionVersion(id, 1, 0);
+  assert.equal(doc.pages[0].text, 'Première correction');
+  assert.equal(doc.pages[0].originalText, 'OCR source original');
+  assert.equal(doc.pages[0].correctionNeedsReview, false);
+
+  doc = await reader.restorePageSource(id, 1);
+  assert.equal(doc.pages[0].text, 'OCR source original');
+  assert.equal(doc.pages[0].correction, null);
+  assert.equal(doc.pages[0].correctionHistory.at(-1).text, 'Première correction');
 });
