@@ -265,7 +265,7 @@ class OCRCandidateTest(unittest.TestCase):
         self.assertIn("options: [ara, ara+eng, ara+fra]", workflow)
         self.assertIn("tesseract-ocr-eng", workflow)
         self.assertIn("tesseract-ocr-fra", workflow)
-        self.assertIn('targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain")', workflow)
+        self.assertIn('targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain" "technique:50:ara+fra:plain")', workflow)
         self.assertIn("color_variants:", workflow)
         self.assertIn("color_crop_left:", workflow)
         self.assertIn("--color-variants", workflow)
