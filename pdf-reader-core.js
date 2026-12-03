@@ -895,20 +895,26 @@ export async function isOfflineAssetResponseUsable(response, url = '') {
   if (isGzipModel && contentType && !/(?:gzip|octet-stream)/.test(contentType)) return false;
 
   try {
+    // Consume the complete cloned body before declaring an asset offline-ready.
+    // A prefix-only probe can accept a truncated HTTP 200 response and cache a broken worker/model.
     const reader = response.clone().body?.getReader();
     if (!reader) return false;
     const sample = [];
-    let done = false;
-    while (sample.length < 64 && !done) {
+    let byteCount = 0;
+    while (true) {
       const next = await reader.read();
-      done = next.done === true;
-      if (next.value?.byteLength) {
+      if (next.done) break;
+      const chunk = next.value;
+      if (!chunk?.byteLength) continue;
+      byteCount += chunk.byteLength;
+      if (sample.length < 64) {
         const remaining = 64 - sample.length;
-        sample.push(...next.value.subarray(0, remaining));
+        sample.push(...chunk.subarray(0, remaining));
       }
     }
-    reader.cancel().catch(() => {});
     if (!sample.length) return false;
+    const expectedLength = Number(response.headers?.get?.('content-length'));
+    if (Number.isFinite(expectedLength) && expectedLength > 0 && byteCount !== expectedLength) return false;
     if (isGzipModel && (sample.length < 2 || sample[0] !== 0x1f || sample[1] !== 0x8b)) return false;
     if (isWasm && (sample.length < 4 || sample[0] !== 0x00 || sample[1] !== 0x61 || sample[2] !== 0x73 || sample[3] !== 0x6d)) return false;
     const preview = new TextDecoder().decode(new Uint8Array(sample)).trimStart().toLowerCase();
@@ -916,8 +922,8 @@ export async function isOfflineAssetResponseUsable(response, url = '') {
     if (isScript) {
       // Some CDNs/proxies return short JSON/plain-text error payloads with a
       // JavaScript MIME type. Don't mark those as offline-ready scripts.
-      const scriptPreview = preview.replace(/^\uFEFF/, '').trimStart();
-      if (/^(?:\{\s*["']?(?:error|errors|message|status|code|detail)\b|\[\s*\{)/.test(scriptPreview)) return false;
+      const scriptPreview = preview.replace(/^\\uFEFF/, '').trimStart();
+      if (/^(?:\\{\\s*["']?(?:error|errors|message|status|code|detail)\\b|\\[\\s*\\{)/.test(scriptPreview)) return false;
       if (/^(?:not found|forbidden|unauthorized|access denied|bad gateway|service unavailable|internal server error|too many requests|upstream error|error(?:\\b|:))/i.test(scriptPreview)) return false;
     }
     return true;
