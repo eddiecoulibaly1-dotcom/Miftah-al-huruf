@@ -770,19 +770,36 @@ export async function prepareOfflineOCR(onProgress = () => {}) {
     resources[key] = cache ? await preloadOfflineAsset(url, label, cache) : false;
     reportOcrProgress(onProgress, { status: (resources[key] ? 'En cache : ' : 'Cache non confirmé : ') + label, progress: 0.08 + (i + 1) * 0.11 });
   }
-  // Importing PDF.js verifies that the module is usable in the current runtime.
-  await loadPdfJs();
+  // Cache presence and runtime usability are separate checks: a failed CDN import
+  // must be reported as a missing capability, not abort the diagnostic screen.
+  const runtime = { pdfjs: false, tesseract: false };
+  const errors = [];
+  try {
+    await loadPdfJs();
+    runtime.pdfjs = true;
+  } catch (error) {
+    errors.push('PDF.js : ' + String(error?.message || error).slice(0, 180));
+  }
   reportOcrProgress(onProgress, { status: 'Initialisation OCR et vérification des modèles arabe/français…', progress: 0.78 });
-  await runOcrTask(onProgress, () => loadTesseract(), 'Préparation OCR');
+  try {
+    await runOcrTask(onProgress, () => loadTesseract(), 'Préparation OCR');
+    runtime.tesseract = true;
+  } catch (error) {
+    errors.push('Tesseract : ' + String(error?.message || error).slice(0, 180));
+  }
   resources.tesseractCore = await cachedTesseractCore();
   const report = offlineResourceReport(resources);
+  const missing = [...report.missing];
+  if (!runtime.pdfjs) missing.push('pdfjs-runtime');
+  if (!runtime.tesseract) missing.push('tesseract-runtime');
+  const ready = report.ready && runtime.pdfjs && runtime.tesseract;
   reportOcrProgress(onProgress, {
-    status: report.ready
+    status: ready
       ? 'Ressources PDF et OCR vérifiées dans le cache hors connexion.'
-      : 'OCR initialisé, mais cache hors connexion incomplet : ' + report.missing.join(', '),
+      : 'Préparation incomplète : ' + missing.join(', ') + (errors.length ? ' · ' + errors.join(' | ') : ''),
     progress: 1
   });
-  return { ready: report.ready, initialized: true, offlineReady: report.ready, missing: report.missing, resources, languages: ['ara', 'fra'] };
+  return { ready, initialized: runtime.pdfjs || runtime.tesseract, offlineReady: ready, missing, resources, runtime, errors, languages: ['ara', 'fra'] };
 }
 
 export async function ocrPage(id, pageNo, onProgress = () => {}) {
