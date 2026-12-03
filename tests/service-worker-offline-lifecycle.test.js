@@ -28,7 +28,9 @@ test('external PDF and OCR resources use the dedicated OCR cache, not the app-sh
   assert.match(serviceWorker, /if\(isExternal\)[\s\S]*?caches\.open\(OCR_CACHE\)/);
   assert.match(serviceWorker, /const cached=await cache\.match\(event\.request\)/);
   assert.match(serviceWorker, /if\(complete\)await cache\.put\(event\.request,response\.clone\(\)\)/);
-  assert.doesNotMatch(serviceWorker, /if\(isExternal\)[\s\S]*?caches\.open\(CACHE\)/);
+  const externalBranch = serviceWorker.split('if(isExternal){')[1]?.split('const cache=await caches.open(CACHE)')[0] || '';
+  assert.ok(externalBranch.includes('caches.open(OCR_CACHE)'));
+  assert.ok(!externalBranch.includes('caches.open(CACHE)'));
 });
 
 test('external resources are cached only as complete HTTP 200 non-opaque responses', () => {
