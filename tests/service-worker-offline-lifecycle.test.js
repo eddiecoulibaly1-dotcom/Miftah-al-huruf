@@ -36,7 +36,7 @@ test('external asset validator rejects incomplete and unsafe responses', () => {
 });
 
 test('JSON error response detector uses a literal opening brace pattern', () => {
-  assert.ok(serviceWorker.includes('/^\\\\{\\\\s*'), 'JSON prefix detector must match an opening brace');
+  assert.ok(serviceWorker.includes('/^\\{\\s*'), 'JSON prefix detector must match an opening brace');
 });
 
 test('unapproved external hosts are not intercepted', () => {
