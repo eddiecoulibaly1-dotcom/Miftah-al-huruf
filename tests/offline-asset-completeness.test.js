@@ -27,3 +27,21 @@ test('offline asset validation still rejects partial-content responses', async (
   });
   assert.equal(await isOfflineAssetResponseUsable(partial, 'https://example.test/ara.traineddata.gz'), false);
 });
+
+test('offline asset validation rejects JSON error payloads served with a JavaScript MIME type', async () => {
+  const response = new Response('{"error":"upstream unavailable"}', {
+    status: 200,
+    headers: { 'content-type': 'application/javascript', 'content-length': '31' }
+  });
+  assert.equal(await isOfflineAssetResponseUsable(response, 'https://example.test/pdf.worker.min.js'), false);
+});
+
+test('offline asset validation accepts a real JavaScript worker payload', async () => {
+  const body = '(()=>{ self.pdfWorkerReady = true; })();';
+  const response = new Response(body, {
+    status: 200,
+    headers: { 'content-type': 'application/javascript', 'content-length': String(new TextEncoder().encode(body).byteLength) }
+  });
+  assert.equal(await isOfflineAssetResponseUsable(response, 'https://example.test/pdf.worker.min.js'), true);
+});
+
