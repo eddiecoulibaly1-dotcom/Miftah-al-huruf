@@ -1,4 +1,4 @@
-const CACHE='miftah-reader-1.2.1';
+const CACHE='miftah-reader-1.2.2';
 const OCR_CACHE='miftah-offline-ocr-v1';
 // The shell must be complete before activation; the large source PDF is opportunistic.
 const CORE_REQUIRED=['./','./index.html','./app.js','./library-search.js','./pdf-reader.js','./pdf-reader-core.js','./manifest.webmanifest','./data/ocr-index.json','./data/technical-text.txt','./data/three-qasidas-manual-transcription.json','./data/idrissiya-manual-transcription.json','./data/djaldjaloutiya-manual-transcription.json'];
@@ -26,7 +26,7 @@ async function isCompleteExternalAsset(response,requestUrl){
     if(url.endsWith('.traineddata.gz')&&(sample[0]!==0x1f||sample[1]!==0x8b))return false;
     if(url.endsWith('.wasm')&&(sample[0]!==0||sample[1]!==0x61||sample[2]!==0x73||sample[3]!==0x6d))return false;
     const preview=new TextDecoder().decode(new Uint8Array(sample)).trimStart().toLowerCase();
-    if(preview.startsWith('<!doctype html')||preview.startsWith('<html')||/^\\{\\s*["']?(?:error|message|status|code)\\b/.test(preview))return false;
+    if(preview.startsWith('<!doctype html')||preview.startsWith('<html')||/^\{\s*["']?(?:error|message|status|code)\b/.test(preview))return false;
     return true;
   }catch{return false;}
 }
@@ -53,9 +53,6 @@ self.addEventListener('fetch',event=>{
   if(!isExternal&&!isLocal)return;
 
   const responsePromise=(async()=>{
-    // OCR/PDF engines and language models have a separate, explicitly validated cache.
-    // Never let an arbitrary CDN response enter the app-shell cache or poison that cache
-    // with a partial (206), opaque, empty, or error response.
     if(isExternal){
       const cache=await caches.open(OCR_CACHE);
       const cached=await cache.match(event.request);
@@ -66,7 +63,6 @@ self.addEventListener('fetch',event=>{
       }
       return response;
     }
-
     const cache=await caches.open(CACHE);
     const cached=await cache.match(event.request);
     if(cached)return cached;
