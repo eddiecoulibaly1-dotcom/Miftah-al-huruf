@@ -1194,3 +1194,13 @@ test('classic PWA shell dynamically loads search module and Android builds inclu
   assert.ok(readerWorkflow.includes('cp index.html app.js library-search.js'));
   assert.ok(readerWorkflow.includes('test -f www/library-search.js'));
 });
+
+
+test('offline OCR preparation reports runtime failures instead of aborting diagnostics', async () => {
+  const reader = await readFile(new URL('../pdf-reader.js', import.meta.url), 'utf8');
+  assert.ok(reader.includes("errors.push('PDF.js : '"));
+  assert.ok(reader.includes("errors.push('Tesseract : '"));
+  assert.ok(reader.includes("missing.push('pdfjs-runtime')"));
+  assert.ok(reader.includes("missing.push('tesseract-runtime')"));
+  assert.ok(reader.includes('runtime, errors, languages: [\'ara\', \'fra\']'));
+});
