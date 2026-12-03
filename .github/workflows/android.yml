@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [dev/pdf-text-reader, dev/pdf-text-reader-cycle82, dev/pdf-text-reader-cycle86, dev/pdf-text-reader-cycle87, dev/pdf-text-reader-cycle88, dev/pdf-text-reader-cycle89, dev/pdf-text-reader-cycle90, dev/pdf-text-reader-cycle91, dev/pdf-text-reader-cycle92, dev/pdf-text-reader-cycle93, dev/pdf-text-reader-cycle94, dev/pdf-text-reader-cycle95, dev/pdf-text-reader-cycle96, dev/pdf-text-reader-cycle97]
+    branches: [dev/pdf-text-reader, dev/pdf-text-reader-cycle82, dev/pdf-text-reader-cycle86, dev/pdf-text-reader-cycle87, dev/pdf-text-reader-cycle88, dev/pdf-text-reader-cycle89, dev/pdf-text-reader-cycle90, dev/pdf-text-reader-cycle91, dev/pdf-text-reader-cycle92, dev/pdf-text-reader-cycle93, dev/pdf-text-reader-cycle94, dev/pdf-text-reader-cycle95, dev/pdf-text-reader-cycle96, dev/pdf-text-reader-cycle97, dev/pdf-text-reader-cycle98]
   workflow_dispatch:
 
 jobs:
