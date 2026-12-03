@@ -256,6 +256,7 @@ test('offline resource validation rejects cached error pages, empty files and wr
  assert.equal(await isOfflineAssetResponseUsable(new Response('not js',{status:200,headers:{'content-type':'application/json'}}),'https://cdn.example/module.js'),false);
  assert.equal(await isOfflineAssetResponseUsable(new Response('wasm',{status:404,headers:{'content-type':'application/wasm'}}),'https://cdn.example/core.wasm'),false);
  assert.equal(await isOfflineAssetResponseUsable({ok:true,status:200,type:'opaque',headers:{get:()=>null},clone:()=>new Response('x')},'https://cdn.example/model.gz'),false);
+ assert.equal(await isOfflineAssetResponseUsable(new Response(new Uint8Array([0x1f,0x8b,0x08,0x00]),{status:206,headers:{'content-type':'application/gzip','content-range':'bytes 0-3/100'}}),'https://tessdata.example/ara.traineddata.gz'),false,'partial OCR model responses must not be marked offline-ready');
 });
 test('offline script cache rejects CDN error bodies even when MIME claims JavaScript',async()=>{
  const jsonError=new Response('{"error":"not found"}',{status:200,headers:{'content-type':'application/javascript'}});
