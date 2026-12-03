@@ -922,7 +922,7 @@ export async function isOfflineAssetResponseUsable(response, url = '') {
     if (isScript) {
       // Some CDNs/proxies return short JSON/plain-text error payloads with a
       // JavaScript MIME type. Don't mark those as offline-ready scripts.
-      const scriptPreview = preview.replace(/^\\uFEFF/, '').trimStart();
+      const scriptPreview = preview.replace(/^\uFEFF/, '').trimStart();
       if (/^(?:\\{\\s*["']?(?:error|errors|message|status|code|detail)\\b|\\[\\s*\\{)/.test(scriptPreview)) return false;
       if (/^(?:not found|forbidden|unauthorized|access denied|bad gateway|service unavailable|internal server error|too many requests|upstream error|error(?:\\b|:))/i.test(scriptPreview)) return false;
     }
