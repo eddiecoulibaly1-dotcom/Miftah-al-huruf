@@ -29,6 +29,8 @@ jobs:
         run: npm run lint
       - name: Typecheck core
         run: npm run typecheck
+      - name: Verify embedded corpus integrity
+        run: node --test tests/corpus-integrity.test.js
       - name: Unit tests
         run: npm test
 
