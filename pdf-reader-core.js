@@ -879,7 +879,8 @@ export function projectStoredPdfPage(page = {}) {
 export async function isOfflineAssetResponseUsable(response, url = '') {
   if (!response || response.ok !== true || response.type === 'opaque') return false;
   const status = Number(response.status);
-  if (!Number.isInteger(status) || status < 200 || status >= 300) return false;
+  // Offline runtime assets must be complete responses; never persist a 206 partial body as a worker/model.
+  if (status !== 200) return false;
   const length = response.headers?.get?.('content-length');
   if (length != null && Number(length) === 0) return false;
 
