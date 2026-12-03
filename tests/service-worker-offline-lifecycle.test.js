@@ -24,7 +24,19 @@ test('service worker installs the Arabic and French corpus files as required off
   assert.match(serviceWorker, /CORE_REQUIRED\.map\(url\s*=>\s*cache\.add\(url\)\)/);
 });
 
-test('service worker never treats opaque cross-origin responses as durable cached assets', () => {
-  assert.match(serviceWorker, /response\.ok\s*&&\s*response\.type\s*!==\s*['"]opaque['"]/);
-  assert.match(serviceWorker, /if\(!cacheable\)return/);
+test('external PDF and OCR resources use the dedicated OCR cache, not the app-shell cache', () => {
+  assert.match(serviceWorker, /if\(isExternal\)[\s\S]*?caches\.open\(OCR_CACHE\)/);
+  assert.match(serviceWorker, /const cached=await cache\.match\(event\.request\)/);
+  assert.match(serviceWorker, /if\(complete\)await cache\.put\(event\.request,response\.clone\(\)\)/);
+  assert.doesNotMatch(serviceWorker, /if\(isExternal\)[\s\S]*?caches\.open\(CACHE\)/);
+});
+
+test('external resources are cached only as complete HTTP 200 non-opaque responses', () => {
+  assert.match(serviceWorker, /response\.status===200&&response\.ok&&response\.type!=='opaque'/);
+  assert.match(serviceWorker, /Number\.isFinite\(length\)&&length===0/);
+});
+
+test('unapproved external hosts are not intercepted by the service worker', () => {
+  assert.match(serviceWorker, /const EXTERNAL_HOSTS=new Set/);
+  assert.match(serviceWorker, /if\(!isExternal&&!isLocal\)return/);
 });
