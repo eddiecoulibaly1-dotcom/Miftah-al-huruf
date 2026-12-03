@@ -5,6 +5,32 @@ const CORE_REQUIRED=['./','./index.html','./app.js','./library-search.js','./pdf
 const CORE_OPTIONAL=['./assets/technique.pdf'];
 const EXTERNAL_HOSTS=new Set(['cdn.jsdelivr.net','cdnjs.cloudflare.com','tessdata.projectnaptha.com']);
 
+async function isCompleteExternalAsset(response,requestUrl){
+  if(!response||response.status!==200||!response.ok||response.type==='opaque')return false;
+  const expected=Number(response.headers?.get('content-length'));
+  if(Number.isFinite(expected)&&expected===0)return false;
+  try{
+    const reader=response.clone().body?.getReader();
+    if(!reader)return false;
+    let received=0;
+    const sample=[];
+    while(true){
+      const part=await reader.read();
+      if(part.done)break;
+      if(!part.value?.byteLength)continue;
+      received+=part.value.byteLength;
+      if(sample.length<64)sample.push(...part.value.subarray(0,64-sample.length));
+    }
+    if(received===0||(Number.isFinite(expected)&&expected>0&&received!==expected))return false;
+    const url=String(requestUrl).split(/[?#]/,1)[0].toLowerCase();
+    if(url.endsWith('.traineddata.gz')&&(sample[0]!==0x1f||sample[1]!==0x8b))return false;
+    if(url.endsWith('.wasm')&&(sample[0]!==0||sample[1]!==0x61||sample[2]!==0x73||sample[3]!==0x6d))return false;
+    const preview=new TextDecoder().decode(new Uint8Array(sample)).trimStart().toLowerCase();
+    if(preview.startsWith('<!doctype html')||preview.startsWith('<html')||/^\\{\\s*["']?(?:error|message|status|code)\\b/.test(preview))return false;
+    return true;
+  }catch{return false;}
+}
+
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   const required=await Promise.allSettled(CORE_REQUIRED.map(url=>cache.add(url)));
@@ -35,10 +61,9 @@ self.addEventListener('fetch',event=>{
       const cached=await cache.match(event.request);
       if(cached)return cached;
       const response=await fetch(event.request);
-      const length=Number(response.headers?.get('content-length'));
-      const complete=response.status===200&&response.ok&&response.type!=='opaque'&&
-        !(Number.isFinite(length)&&length===0);
-      if(complete)await cache.put(event.request,response.clone());
+      if(await isCompleteExternalAsset(response,event.request.url)){
+        await cache.put(event.request,response.clone());
+      }
       return response;
     }
 
