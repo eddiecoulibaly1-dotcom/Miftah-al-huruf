@@ -12,7 +12,7 @@ test('three-qasidas corpus keeps its three ordered, non-empty Arabic sections', 
   assert.equal(corpus.pages.length, 3);
   const labels = corpus.pages.map(page => page.sourceLabel);
   assert.match(labels[0], /البردة/u);
-  assert.match(labels[1], /المدرية/u);
+  assert.match(labels[1], /المضرية/u);
   assert.match(labels[2], /المحمدية/u);
   for (const [index, page] of corpus.pages.entries()) {
     assert.equal(page.page, index + 1, 'section order must remain stable');
