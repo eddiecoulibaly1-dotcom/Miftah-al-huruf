@@ -1188,7 +1188,7 @@ test('classic PWA shell dynamically loads search module and Android builds inclu
   assert.ok(app.includes("await import('./library-search.js')"), 'search module is loaded dynamically');
   assert.ok(index.includes('<script src="app.js"></script>'));
   assert.ok(serviceWorker.includes("'./library-search.js'"));
-  assert.ok(serviceWorker.includes("const CACHE='miftah-reader-1.1.8'"), 'the updated offline shell must use the bumped cache version');
+  assert.ok(serviceWorker.includes("const CACHE='miftah-reader-1.2.0'"), 'the updated offline shell must use the bumped cache version');
   assert.ok(androidWorkflow.includes('cp library-search.js www/'));
   assert.ok(androidWorkflow.includes('test -f www/library-search.js'));
   assert.ok(readerWorkflow.includes('cp index.html app.js library-search.js'));
