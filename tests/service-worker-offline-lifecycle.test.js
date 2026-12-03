@@ -33,7 +33,9 @@ test('external PDF and OCR resources use the dedicated OCR cache, not the app-sh
 
 test('external resources are cached only as complete HTTP 200 non-opaque responses', () => {
   assert.match(serviceWorker, /response\.status===200&&response\.ok&&response\.type!=='opaque'/);
-  assert.match(serviceWorker, /Number\.isFinite\(length\)&&length===0/);
+  assert.match(serviceWorker, /received!==expected/);
+  assert.match(serviceWorker, /url\.endsWith\('\.traineddata\.gz'\)/);
+  assert.match(serviceWorker, /url\.endsWith\('\.wasm'\)/);
 });
 
 test('unapproved external hosts are not intercepted by the service worker', () => {
