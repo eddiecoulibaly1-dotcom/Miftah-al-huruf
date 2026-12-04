@@ -105,6 +105,8 @@ jobs:
           test -s www/vendor/pdfjs/pdf.worker.min.mjs
           test -s www/vendor/tesseract/tesseract.esm.min.js
           test -s www/vendor/tesseract/worker.min.js
+          test -s www/vendor/tessdata/ara.traineddata.gz
+          test -s www/vendor/tessdata/fra.traineddata.gz
           cp -r data www/
 
           test -f www/index.html
