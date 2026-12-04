@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "title": "Registre de fiabilisation du corpus Miftah al-Huruf",
+  "updatedAt": "2026-12-04",
+  "policy": "Aucune page ne peut être marquée validée sans comparaison visuelle documentée entre l'image originale et le texte arabe. OCR, transcription utilisateur ou extraction DOCX seuls ne constituent pas une preuve de validation.",
+  "summary": {
+    "books": 3,
+    "sourceImages": 187,
+    "pagesVisuallyValidated": 0
+  },
+  "books": [
+    {
+      "id": "bourda",
+      "title": "Al-Burda + Al-Mudariyya + Al-Muhammadiyya",
+      "imageCount": 87,
+      "transcriptionSource": "Al Bourda.docx (source Library)",
+      "transcriptionCoverage": "Transcription disponible mais alignement aux 87 images non démontré.",
+      "status": "source_audit_incomplete",
+      "pages": [
+        {
+          "page": 1,
+          "image": "assets/bourda/001.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 2,
+          "image": "assets/bourda/002.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 3,
+          "image": "assets/bourda/003.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 4,
+          "image": "assets/bourda/004.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 5,
+          "image": "assets/bourda/005.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 6,
+          "image": "assets/bourda/006.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 7,
+          "image": "assets/bourda/007.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 8,
+          "image": "assets/bourda/008.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 9,
+          "image": "assets/bourda/009.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 10,
+          "image": "assets/bourda/010.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 11,
+          "image": "assets/bourda/011.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 12,
+          "image": "assets/bourda/012.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 13,
+          "image": "assets/bourda/013.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 14,
+          "image": "assets/bourda/014.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 15,
+          "image": "assets/bourda/015.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 16,
+          "image": "assets/bourda/016.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 17,
+          "image": "assets/bourda/017.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 18,
+          "image": "assets/bourda/018.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 19,
+          "image": "assets/bourda/019.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 20,
+          "image": "assets/bourda/020.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 21,
+          "image": "assets/bourda/021.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 22,
+          "image": "assets/bourda/022.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 23,
+          "image": "assets/bourda/023.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 24,
+          "image": "assets/bourda/024.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 25,
+          "image": "assets/bourda/025.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 26,
+          "image": "assets/bourda/026.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 27,
+          "image": "assets/bourda/027.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 28,
+          "image": "assets/bourda/028.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 29,
+          "image": "assets/bourda/029.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 30,
+          "image": "assets/bourda/030.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 31,
+          "image": "assets/bourda/031.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 32,
+          "image": "assets/bourda/032.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 33,
+          "image": "assets/bourda/033.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 34,
+          "image": "assets/bourda/034.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 35,
+          "image": "assets/bourda/035.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 36,
+          "image": "assets/bourda/036.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 37,
+          "image": "assets/bourda/037.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 38,
+          "image": "assets/bourda/038.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 39,
+          "image": "assets/bourda/039.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 40,
+          "image": "assets/bourda/040.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 41,
+          "image": "assets/bourda/041.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 42,
+          "image": "assets/bourda/042.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 43,
+          "image": "assets/bourda/043.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 44,
+          "image": "assets/bourda/044.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 45,
+          "image": "assets/bourda/045.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 46,
+          "image": "assets/bourda/046.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 47,
+          "image": "assets/bourda/047.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 48,
+          "image": "assets/bourda/048.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 49,
+          "image": "assets/bourda/049.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 50,
+          "image": "assets/bourda/050.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 51,
+          "image": "assets/bourda/051.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 52,
+          "image": "assets/bourda/052.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 53,
+          "image": "assets/bourda/053.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 54,
+          "image": "assets/bourda/054.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 55,
+          "image": "assets/bourda/055.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 56,
+          "image": "assets/bourda/056.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 57,
+          "image": "assets/bourda/057.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 58,
+          "image": "assets/bourda/058.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 59,
+          "image": "assets/bourda/059.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 60,
+          "image": "assets/bourda/060.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 61,
+          "image": "assets/bourda/061.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 62,
+          "image": "assets/bourda/062.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 63,
+          "image": "assets/bourda/063.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 64,
+          "image": "assets/bourda/064.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 65,
+          "image": "assets/bourda/065.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 66,
+          "image": "assets/bourda/066.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 67,
+          "image": "assets/bourda/067.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 68,
+          "image": "assets/bourda/068.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 69,
+          "image": "assets/bourda/069.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 70,
+          "image": "assets/bourda/070.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 71,
+          "image": "assets/bourda/071.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 72,
+          "image": "assets/bourda/072.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 73,
+          "image": "assets/bourda/073.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 74,
+          "image": "assets/bourda/074.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 75,
+          "image": "assets/bourda/075.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 76,
+          "image": "assets/bourda/076.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 77,
+          "image": "assets/bourda/077.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 78,
+          "image": "assets/bourda/078.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 79,
+          "image": "assets/bourda/079.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 80,
+          "image": "assets/bourda/080.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 81,
+          "image": "assets/bourda/081.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 82,
+          "image": "assets/bourda/082.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 83,
+          "image": "assets/bourda/083.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 84,
+          "image": "assets/bourda/084.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 85,
+          "image": "assets/bourda/085.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 86,
+          "image": "assets/bourda/086.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 87,
+          "image": "assets/bourda/087.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        }
+      ]
+    },
+    {
+      "id": "idrissiya",
+      "title": "Sirr Idrissiya — الروضة السندسية",
+      "imageCount": 66,
+      "transcriptionSource": "Sorr Idrissiya.docx; data/idrissiya-manual-transcription.json",
+      "transcriptionCoverage": "66 entrées déclarées; la page 5 a fait l'objet d'une comparaison et une divergence est signalée.",
+      "status": "source_audit_incomplete",
+      "pages": [
+        {
+          "page": 1,
+          "image": "assets/idrissiya/001.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 2,
+          "image": "assets/idrissiya/002.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 3,
+          "image": "assets/idrissiya/003.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 4,
+          "image": "assets/idrissiya/004.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 5,
+          "image": "assets/idrissiya/005.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "comparison_attempted_discrepancy_reported",
+          "validationEvidence": null
+        },
+        {
+          "page": 6,
+          "image": "assets/idrissiya/006.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 7,
+          "image": "assets/idrissiya/007.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 8,
+          "image": "assets/idrissiya/008.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 9,
+          "image": "assets/idrissiya/009.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 10,
+          "image": "assets/idrissiya/010.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 11,
+          "image": "assets/idrissiya/011.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 12,
+          "image": "assets/idrissiya/012.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 13,
+          "image": "assets/idrissiya/013.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 14,
+          "image": "assets/idrissiya/014.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 15,
+          "image": "assets/idrissiya/015.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 16,
+          "image": "assets/idrissiya/016.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 17,
+          "image": "assets/idrissiya/017.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 18,
+          "image": "assets/idrissiya/018.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 19,
+          "image": "assets/idrissiya/019.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 20,
+          "image": "assets/idrissiya/020.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 21,
+          "image": "assets/idrissiya/021.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 22,
+          "image": "assets/idrissiya/022.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 23,
+          "image": "assets/idrissiya/023.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 24,
+          "image": "assets/idrissiya/024.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 25,
+          "image": "assets/idrissiya/025.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 26,
+          "image": "assets/idrissiya/026.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 27,
+          "image": "assets/idrissiya/027.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 28,
+          "image": "assets/idrissiya/028.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 29,
+          "image": "assets/idrissiya/029.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 30,
+          "image": "assets/idrissiya/030.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 31,
+          "image": "assets/idrissiya/031.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 32,
+          "image": "assets/idrissiya/032.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 33,
+          "image": "assets/idrissiya/033.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 34,
+          "image": "assets/idrissiya/034.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 35,
+          "image": "assets/idrissiya/035.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 36,
+          "image": "assets/idrissiya/036.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 37,
+          "image": "assets/idrissiya/037.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 38,
+          "image": "assets/idrissiya/038.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 39,
+          "image": "assets/idrissiya/039.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 40,
+          "image": "assets/idrissiya/040.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 41,
+          "image": "assets/idrissiya/041.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 42,
+          "image": "assets/idrissiya/042.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 43,
+          "image": "assets/idrissiya/043.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 44,
+          "image": "assets/idrissiya/044.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 45,
+          "image": "assets/idrissiya/045.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 46,
+          "image": "assets/idrissiya/046.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 47,
+          "image": "assets/idrissiya/047.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 48,
+          "image": "assets/idrissiya/048.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 49,
+          "image": "assets/idrissiya/049.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 50,
+          "image": "assets/idrissiya/050.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 51,
+          "image": "assets/idrissiya/051.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 52,
+          "image": "assets/idrissiya/052.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 53,
+          "image": "assets/idrissiya/053.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 54,
+          "image": "assets/idrissiya/054.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 55,
+          "image": "assets/idrissiya/055.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 56,
+          "image": "assets/idrissiya/056.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 57,
+          "image": "assets/idrissiya/057.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 58,
+          "image": "assets/idrissiya/058.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 59,
+          "image": "assets/idrissiya/059.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 60,
+          "image": "assets/idrissiya/060.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 61,
+          "image": "assets/idrissiya/061.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 62,
+          "image": "assets/idrissiya/062.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 63,
+          "image": "assets/idrissiya/063.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 64,
+          "image": "assets/idrissiya/064.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 65,
+          "image": "assets/idrissiya/065.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 66,
+          "image": "assets/idrissiya/066.jpg",
+          "transcriptionStatus": "user_supplied_unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        }
+      ]
+    },
+    {
+      "id": "barhout",
+      "title": "Samsam Barhout / Celcelutiya — القصيدة الجلجلوتية",
+      "imageCount": 34,
+      "transcriptionSource": "data/djaldjaloutiya-manual-transcription.json; transcription utilisateur",
+      "transcriptionCoverage": "Une transcription longue existe mais son alignement aux 34 images n'est pas établi; l'index contient aussi du turc issu du texte PDF.",
+      "status": "source_audit_incomplete",
+      "pages": [
+        {
+          "page": 1,
+          "image": "assets/barhout/001.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 2,
+          "image": "assets/barhout/002.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 3,
+          "image": "assets/barhout/003.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 4,
+          "image": "assets/barhout/004.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 5,
+          "image": "assets/barhout/005.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 6,
+          "image": "assets/barhout/006.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 7,
+          "image": "assets/barhout/007.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 8,
+          "image": "assets/barhout/008.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 9,
+          "image": "assets/barhout/009.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 10,
+          "image": "assets/barhout/010.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 11,
+          "image": "assets/barhout/011.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 12,
+          "image": "assets/barhout/012.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 13,
+          "image": "assets/barhout/013.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 14,
+          "image": "assets/barhout/014.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 15,
+          "image": "assets/barhout/015.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 16,
+          "image": "assets/barhout/016.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 17,
+          "image": "assets/barhout/017.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 18,
+          "image": "assets/barhout/018.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 19,
+          "image": "assets/barhout/019.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 20,
+          "image": "assets/barhout/020.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 21,
+          "image": "assets/barhout/021.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 22,
+          "image": "assets/barhout/022.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 23,
+          "image": "assets/barhout/023.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 24,
+          "image": "assets/barhout/024.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 25,
+          "image": "assets/barhout/025.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 26,
+          "image": "assets/barhout/026.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 27,
+          "image": "assets/barhout/027.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 28,
+          "image": "assets/barhout/028.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 29,
+          "image": "assets/barhout/029.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 30,
+          "image": "assets/barhout/030.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 31,
+          "image": "assets/barhout/031.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 32,
+          "image": "assets/barhout/032.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 33,
+          "image": "assets/barhout/033.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        },
+        {
+          "page": 34,
+          "image": "assets/barhout/034.jpg",
+          "transcriptionStatus": "unverified",
+          "comparisonStatus": "not_compared",
+          "validationEvidence": null
+        }
+      ]
+    }
+  ]
+}
