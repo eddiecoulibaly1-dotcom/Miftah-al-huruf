@@ -2,11 +2,11 @@ const CACHE='miftah-final-1.0.2';
 const CORE=[
   './','./index.html','./app.js',
   './ocr-status.js','./pdf-pipeline.js','./pdf-text-store.js','./pdf-reader.js',
-  './manifest.webmanifest','./vendor/pdfjs/pdf.mjs','./vendor/pdfjs/pdf.worker.mjs','./data/ocr-index.json',
+  './manifest.webmanifest','./data/ocr-index.json',
   './data/technical-text.txt','./assets/technique.pdf'
 ];
 self.addEventListener('install',e=>e.waitUntil(
-  caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())
+  caches.open(CACHE).then(async cache=>{await cache.addAll(CORE);await Promise.all(['./vendor/pdfjs/pdf.mjs','./vendor/pdfjs/pdf.worker.mjs'].map(url=>cache.add(url).catch(()=>null)));}).then(()=>self.skipWaiting())
 ));
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
