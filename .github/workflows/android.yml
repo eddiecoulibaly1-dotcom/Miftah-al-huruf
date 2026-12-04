@@ -58,6 +58,9 @@ jobs:
       - name: Install npm dependencies
         run: npm install
 
+      - name: Prepare local PWA runtime assets
+        run: npm run prepare:web-assets
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
@@ -93,6 +96,7 @@ jobs:
           cp sw.js www/
 
           cp -r assets www/
+          cp -r vendor www/
           mkdir -p www/vendor/pdfjs www/vendor/tesseract www/vendor/tesseract-core
           cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs www/vendor/pdfjs/
           cp node_modules/tesseract.js/dist/tesseract.esm.min.js node_modules/tesseract.js/dist/worker.min.js www/vendor/tesseract/
