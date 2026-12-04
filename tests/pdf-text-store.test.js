@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {pageKey,pageRecord}=require("../pdf-text-store.js");
+const {pageKey,pageRecord,watchTransaction}=require("../pdf-text-store.js");
 
 test("uses stable document and page keys",()=>{
  assert.equal(pageKey("bourda",7),"bourda:7");
@@ -18,4 +18,18 @@ test("stores OCR text verbatim and keeps provenance separate",()=>{
 test("does not accept a missing or non-text OCR result",()=>{
  assert.throws(()=>pageRecord("bourda",1,null),TypeError);
  assert.throws(()=>pageRecord("bourda",1,{text:42}),TypeError);
+});
+test("observes transaction completion before requests can finish",async()=>{
+ const tx={};
+ const done=watchTransaction(tx);
+ assert.equal(typeof tx.oncomplete,"function");
+ assert.equal(typeof tx.onerror,"function");
+ tx.oncomplete();
+ await done;
+});
+test("rejects a failed IndexedDB transaction",async()=>{
+ const tx={error:new Error("quota")};
+ const done=watchTransaction(tx);
+ tx.onerror();
+ await assert.rejects(done,/quota/);
 });
