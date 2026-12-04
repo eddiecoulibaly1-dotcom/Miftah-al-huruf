@@ -49,3 +49,25 @@ test("reports duplicate and out-of-range page records without silently dropping 
   assert.equal(summary.bourda.duplicates, 1);
   assert.equal(summary.bourda.outOfRange, 1);
 });
+
+test("distinguishes an analyzed empty page from a scan that needs OCR", () => {
+  assert.equal(OCR.classify({ book: "barhout", page: 1, extractionStatus: "empty", text: "" }), "empty");
+  assert.equal(OCR.label({ extractionStatus: "scanned" }), "Page scannée — OCR requis");
+  assert.equal(OCR.classify({ ocrStatus: "processing" }), "processing");
+  assert.equal(OCR.classify({ status: "error" }), "error");
+  assert.equal(OCR.classify({ text: "" }), "image-only");
+});
+
+test("summarizes extraction states without treating them as verified text", () => {
+  const summary = OCR.summarize([
+    { book: "barhout", page: 1, extractionStatus: "empty", text: "" },
+    { book: "barhout", page: 2, extractionStatus: "scanned", text: "" },
+    { book: "barhout", page: 3, extractionStatus: "error", text: "" },
+    { book: "barhout", page: 4, text: "نص غير محقق" }
+  ]);
+  assert.equal(summary.barhout.empty, 1);
+  assert.equal(summary.barhout.scanned, 1);
+  assert.equal(summary.barhout.errors, 1);
+  assert.equal(summary.barhout.unverified, 1);
+  assert.equal(summary.barhout.text, 1);
+});
