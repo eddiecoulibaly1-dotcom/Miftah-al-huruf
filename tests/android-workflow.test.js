@@ -17,7 +17,7 @@ test('Android workflow skips main and verifies APK archive plus checksum', () =>
 });
 
 test('Android debug workflow covers all isolated reader development cycle branches', () => {
-  assert.match(workflow, /branches:\s*\[[^\]]*'dev\/pdf-text-reader-cycle\*'/);
+  assert.match(workflow, /branches:\s*\[[^\]]*'dev\/pdf-\*-cycle\*'/, 'all isolated PDF reader cycle branches are covered');
   assert.match(workflow, /branches:\s*\[[^\]]*dev\/pdf-text-reader/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /if:\s*github\.ref != 'refs\/heads\/main'/);
