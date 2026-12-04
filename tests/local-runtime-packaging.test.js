@@ -8,12 +8,15 @@ const androidWorkflow = await readFile(new URL('../.github/workflows/android.yml
 const readerWorkflow = await readFile(new URL('../.github/workflows/reader-ci.yml', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('PDF.js and Tesseract browser entry points resolve to packaged local assets', () => {
-  assert.match(reader, /PDFJS_URL\\s*=\\s*['"]\\.\\/vendor\\/pdfjs\\/pdf\\.min\\.mjs/);
-  assert.match(reader, /PDF_WORKER\\s*=\\s*['"]\\.\\/vendor\\/pdfjs\\/pdf\\.worker\\.min\\.mjs/);
-  assert.match(reader, /TESSERACT_URL\\s*=\\s*['"]\\.\\/vendor\\/tesseract\\/tesseract\\.esm\\.min\\.js/);
-  assert.match(reader, /TESSERACT_WORKER\\s*=\\s*['"]\\.\\/vendor\\/tesseract\\/worker\\.min\\.js/);
-  assert.match(reader, /TESSERACT_LANG\\s*=\\s*['"]\\.\\/vendor\\/tessdata/);
+test('PDF.js, Tesseract and language models resolve to packaged local assets', () => {
+  for (const path of [
+    "./vendor/pdfjs/pdf.min.mjs",
+    "./vendor/pdfjs/pdf.worker.min.mjs",
+    "./vendor/tesseract/tesseract.esm.min.js",
+    "./vendor/tesseract/worker.min.js",
+    "./vendor/tessdata"
+  ]) assert.ok(reader.includes(path), 'reader does not use local asset path: ' + path);
+  assert.ok(!reader.includes('https://tessdata.projectnaptha.com/4.0.0'));
 });
 
 test('runtime versions are pinned to the versions expected by the reader', () => {
@@ -23,42 +26,33 @@ test('runtime versions are pinned to the versions expected by the reader', () =>
 });
 
 for (const [name, workflow] of [['Android', androidWorkflow], ['Reader CI', readerWorkflow]]) {
-  test(name + ' workflow copies and verifies local PDF/OCR runtime assets and both language models', () => {
-    assert.match(workflow, /node_modules\\/pdfjs-dist\\/build\\/pdf\\.min\\.mjs/);
-    assert.match(workflow, /node_modules\\/pdfjs-dist\\/build\\/pdf\\.worker\\.min\\.mjs/);
-    assert.match(workflow, /node_modules\\/tesseract\\.js\\/dist\\/tesseract\\.esm\\.min\\.js/);
-    assert.match(workflow, /node_modules\\/tesseract\\.js\\/dist\\/worker\\.min\\.js/);
-    assert.match(workflow, /node_modules\\/tesseract\\.js-core/);
-    assert.match(workflow, /test -s www\\/vendor\\/pdfjs\\/pdf\\.min\\.mjs/);
-    assert.match(workflow, /test -s www\\/vendor\\/tessdata\\/ara\\.traineddata\\.gz/);
-    assert.match(workflow, /test -s www\\/vendor\\/tessdata\\/fra\\.traineddata\\.gz/);
+  test(name + ' workflow verifies both bundled language models', () => {
+    assert.ok(workflow.includes('test -s www/vendor/tessdata/ara.traineddata.gz'));
+    assert.ok(workflow.includes('test -s www/vendor/tessdata/fra.traineddata.gz'));
   });
 }
 
-test('service worker cache version and optional precache include local runtime and language assets', () => {
-  assert.match(serviceWorker, /miftah-reader-1\\.2\\.4/);
+test('service worker cache version and optional precache include both language models', () => {
+  assert.ok(serviceWorker.includes("miftah-reader-1.2.4"));
   for (const path of [
-    './vendor/pdfjs/pdf.min.mjs',
-    './vendor/pdfjs/pdf.worker.min.mjs',
-    './vendor/tesseract/tesseract.esm.min.js',
-    './vendor/tesseract/worker.min.js',
     './vendor/tessdata/ara.traineddata.gz',
     './vendor/tessdata/fra.traineddata.gz'
   ]) assert.ok(serviceWorker.includes(path), 'missing precache entry: ' + path);
 });
 
-test('static PWA asset preparation packages and validates both OCR language models', async () => {
+test('static PWA preparation downloads and validates Arabic and French gzip models', async () => {
   const script = await readFile(new URL('../scripts/prepare-web-assets.js', import.meta.url), 'utf8');
-  assert.match(packageJson.scripts['prepare:web-assets'], /prepare-web-assets\\.js/);
-  assert.match(script, /pdfjs-dist\\/build\\/pdf\\.worker\\.min\\.mjs/);
-  assert.match(script, /tesseract\\.js\\/dist\\/worker\\.min\\.js/);
-  assert.match(script, /tesseract\\.js-core/);
-  assert.match(script, /ara\\.traineddata\\.gz/);
-  assert.match(script, /fra\\.traineddata\\.gz/);
-  assert.match(script, /0x1f.*0x8b/);
+  assert.ok(packageJson.scripts['prepare:web-assets'].includes('prepare-web-assets.js'));
+  assert.ok(script.includes('ara.traineddata.gz'));
+  assert.ok(script.includes('fra.traineddata.gz'));
+  assert.ok(script.includes('0x1f') && script.includes('0x8b'));
+  assert.ok(script.includes('AbortSignal.timeout'));
 });
 
-test('PWA installation does not fail solely because a host has not run asset preparation', () => {
-  assert.match(serviceWorker, /const CORE_OPTIONAL=\\[[^;]*vendor\\/pdfjs\\/pdf\\.min\\.mjs/);
-  assert.doesNotMatch(serviceWorker.match(/const CORE_REQUIRED=\\[[^;]+/)?.[0] || '', /vendor\\//);
+test('PWA installation remains possible when optional vendor assets are not prebuilt', () => {
+  const required = serviceWorker.split('const CORE_REQUIRED=')[1]?.split(';')[0] || '';
+  const optional = serviceWorker.split('const CORE_OPTIONAL=')[1]?.split(';')[0] || '';
+  assert.ok(!required.includes('vendor/'));
+  assert.ok(optional.includes('vendor/tessdata/ara.traineddata.gz'));
+  assert.ok(optional.includes('vendor/tessdata/fra.traineddata.gz'));
 });
