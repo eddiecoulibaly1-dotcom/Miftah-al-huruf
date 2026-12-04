@@ -38,7 +38,7 @@ test('service worker cache version includes packaged runtime entry points', () =
     './vendor/pdfjs/pdf.min.mjs',
     './vendor/pdfjs/pdf.worker.min.mjs',
     './vendor/tesseract/tesseract.esm.min.js',
-    './vendor/tesseract/worker.min.js'
+    './vendor/tesseract/worker.min.js',\n    './vendor/tessdata/ara.traineddata.gz',\n    './vendor/tessdata/fra.traineddata.gz'
   ]) assert.ok(serviceWorker.includes(path), 'missing precache entry: ' + path);
 });
 
