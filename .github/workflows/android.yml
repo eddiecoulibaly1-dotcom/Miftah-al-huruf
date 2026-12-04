@@ -89,6 +89,7 @@ jobs:
           cp library-search.js www/
           cp pdf-reader.js www/
           cp pdf-reader-core.js www/
+          cp corpus-reader-core.js www/
           cp manifest.webmanifest www/
           cp sw.js www/
 
@@ -100,6 +101,7 @@ jobs:
           test -f www/library-search.js
           test -f www/pdf-reader.js
           test -f www/pdf-reader-core.js
+          test -f www/corpus-reader-core.js
 
           echo "Web assets prepared:"
           find www -maxdepth 2 -type f | head -50
