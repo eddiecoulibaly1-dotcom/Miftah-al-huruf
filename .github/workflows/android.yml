@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - dev/pdf-reader-audit-2026-12-04
 
 jobs:
   build:
@@ -28,6 +29,11 @@ jobs:
 
       - name: Install npm dependencies
         run: npm install
+
+      - name: Run source checks and regression tests
+        run: |
+          npm run check
+          npm test
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -57,6 +63,7 @@ jobs:
 
           cp index.html www/
           cp app.js www/
+          cp ocr-status.js www/
           cp manifest.webmanifest www/
           cp sw.js www/
 
@@ -65,6 +72,7 @@ jobs:
 
           test -f www/index.html
           test -f www/app.js
+          test -f www/ocr-status.js
 
           echo "Web assets prepared:"
           find www -maxdepth 2 -type f | head -50
