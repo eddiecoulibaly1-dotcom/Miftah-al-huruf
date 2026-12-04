@@ -93,6 +93,14 @@ jobs:
           cp sw.js www/
 
           cp -r assets www/
+          mkdir -p www/vendor/pdfjs www/vendor/tesseract www/vendor/tesseract-core
+          cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs www/vendor/pdfjs/
+          cp node_modules/tesseract.js/dist/tesseract.esm.min.js node_modules/tesseract.js/dist/worker.min.js www/vendor/tesseract/
+          cp -r node_modules/tesseract.js-core/. www/vendor/tesseract-core/
+          test -s www/vendor/pdfjs/pdf.min.mjs
+          test -s www/vendor/pdfjs/pdf.worker.min.mjs
+          test -s www/vendor/tesseract/tesseract.esm.min.js
+          test -s www/vendor/tesseract/worker.min.js
           cp -r data www/
 
           test -f www/index.html
