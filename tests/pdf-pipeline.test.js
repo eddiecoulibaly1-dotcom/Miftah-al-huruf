@@ -26,7 +26,7 @@ test("processes pages sequentially, invokes OCR only when native text is insuffi
     ocr: async (_page, meta) => { calls.push("ocr:" + meta.pageNumber); return { text: "نص تجريبي", confidence: 71 }; },
     onProgress: item => progress.push(item.completed)
   });
-  assert.deepEqual(calls, ["page:1", "page:2", "page:3", "ocr:2"]);
+  assert.deepEqual(calls, ["page:1", "page:2", "ocr:2", "page:3"]);
   assert.deepEqual(result.pages.map(p => p.page), [1, 2, 3]);
   assert.deepEqual(result.pages.map(p => p.status), ["text", "ocr-unverified", "text"]);
   assert.deepEqual(progress, [1, 2, 3]);
