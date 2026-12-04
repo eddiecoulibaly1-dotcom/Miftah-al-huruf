@@ -101,5 +101,5 @@
     if(action==="text")content.focus();
   }
   root.MiftahPdfReader=Object.freeze({mount,pageText,statusFor,isArabic,open});
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+  if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();}
 })(typeof globalThis!=="undefined"?globalThis:this);
