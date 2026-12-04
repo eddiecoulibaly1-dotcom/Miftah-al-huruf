@@ -210,6 +210,7 @@ jobs:
           rm -rf www && mkdir -p www
           cp index.html app.js library-search.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
           cp -r assets data www/
+          cp -r vendor www/
           mkdir -p www/vendor/pdfjs www/vendor/tesseract www/vendor/tesseract-core
           cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs www/vendor/pdfjs/
           cp node_modules/tesseract.js/dist/tesseract.esm.min.js node_modules/tesseract.js/dist/worker.min.js www/vendor/tesseract/
