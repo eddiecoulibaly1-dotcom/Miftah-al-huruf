@@ -210,6 +210,14 @@ jobs:
           rm -rf www && mkdir -p www
           cp index.html app.js library-search.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
           cp -r assets data www/
+          mkdir -p www/vendor/pdfjs www/vendor/tesseract www/vendor/tesseract-core
+          cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs www/vendor/pdfjs/
+          cp node_modules/tesseract.js/dist/tesseract.esm.min.js node_modules/tesseract.js/dist/worker.min.js www/vendor/tesseract/
+          cp -r node_modules/tesseract.js-core/. www/vendor/tesseract-core/
+          test -s www/vendor/pdfjs/pdf.min.mjs
+          test -s www/vendor/pdfjs/pdf.worker.min.mjs
+          test -s www/vendor/tesseract/tesseract.esm.min.js
+          test -s www/vendor/tesseract/worker.min.js
           test -f www/library-search.js
           test -f www/pdf-reader.js
       - name: Add Android platform only when native project is absent
