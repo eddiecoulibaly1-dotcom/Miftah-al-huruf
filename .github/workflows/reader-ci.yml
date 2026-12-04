@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [dev/pdf-text-reader, 'dev/pdf-text-reader-cycle*']
+    branches: [dev/pdf-text-reader, 'dev/pdf-*-cycle*']
   workflow_dispatch:
     inputs:
       book:
