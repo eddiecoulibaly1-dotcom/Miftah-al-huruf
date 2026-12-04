@@ -1,5 +1,5 @@
 /* Local persistence for extracted PDF text and user corrections.
- * Original OCR is immutable from this API; corrections live in a separate store.
+ * OCR/source text and manual corrections remain separate records.
  */
 (function(root,factory){
   const api=factory();
@@ -40,17 +40,29 @@
       request.onerror=()=>reject(request.error||new Error("Opération IndexedDB échouée"));
     });
   }
+  // Register transaction listeners immediately: IndexedDB may complete a
+  // transaction in the same task in which the final request succeeds.
+  function watchTransaction(tx){
+    return new Promise((resolve,reject)=>{
+      tx.oncomplete=()=>resolve();
+      tx.onerror=()=>reject(tx.error||new Error("Transaction IndexedDB échouée"));
+      tx.onabort=()=>reject(tx.error||new Error("Transaction IndexedDB annulée"));
+    });
+  }
   async function withStore(indexedDB,name,mode,operation){
     const db=await openDatabase(indexedDB);
     try{
       const tx=db.transaction(name,mode);
-      const store=tx.objectStore(name);
-      const result=await operation(store);
-      await new Promise((resolve,reject)=>{
-        tx.oncomplete=resolve;
-        tx.onerror=()=>reject(tx.error||new Error("Transaction IndexedDB échouée"));
-        tx.onabort=()=>reject(tx.error||new Error("Transaction IndexedDB annulée"));
-      });
+      const completed=watchTransaction(tx);
+      let result;
+      try{
+        result=await operation(tx.objectStore(name));
+      }catch(error){
+        try{tx.abort();}catch(_){}
+        try{await completed;}catch(_){}
+        throw error;
+      }
+      await completed;
       return result;
     }finally{db.close();}
   }
@@ -76,5 +88,5 @@
       }
     });
   }
-  return Object.freeze({pageKey,pageRecord,create});
+  return Object.freeze({pageKey,pageRecord,watchTransaction,create});
 });
