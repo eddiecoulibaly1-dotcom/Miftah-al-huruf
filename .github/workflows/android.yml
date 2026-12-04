@@ -68,7 +68,7 @@ jobs:
           cp app.js www/
           cp ocr-status.js www/
           cp pdf-pipeline.js www/
-          cp pdf-text-store.js www/
+          cp pdf-text-store.js www/\n          cp pdf-reader.js www/\n          mkdir -p www/vendor/pdfjs\n          cp node_modules/pdfjs-dist/build/pdf.mjs www/vendor/pdfjs/\n          cp node_modules/pdfjs-dist/build/pdf.worker.mjs www/vendor/pdfjs/
           cp manifest.webmanifest www/
           cp sw.js www/
 
@@ -79,7 +79,7 @@ jobs:
           test -f www/app.js
           test -f www/ocr-status.js
           test -f www/pdf-pipeline.js
-          test -f www/pdf-text-store.js
+          test -f www/pdf-text-store.js\n          test -f www/pdf-reader.js\n          test -f www/vendor/pdfjs/pdf.mjs\n          test -f www/vendor/pdfjs/pdf.worker.mjs
 
           echo "Web assets prepared:"
           find www -maxdepth 2 -type f | head -50
