@@ -22,3 +22,8 @@ test('Android debug workflow covers all isolated reader development cycle branch
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /if:\s*github\.ref != 'refs\/heads\/main'/);
 });
+
+test('Android bundle includes the dynamically imported corpus reader module', () => {
+  assert.match(workflow, /cp corpus-reader-core\\.js www\\//);
+  assert.match(workflow, /test -f www\\/corpus-reader-core\\.js/);
+});
