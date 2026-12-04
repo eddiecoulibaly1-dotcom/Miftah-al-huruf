@@ -41,3 +41,11 @@ test('service worker cache version includes packaged runtime entry points', () =
     './vendor/tesseract/worker.min.js'
   ]) assert.ok(serviceWorker.includes(path), 'missing precache entry: ' + path);
 });
+
+test('static PWA asset preparation copies npm runtimes to deployable root paths', async () => {
+  const script = await readFile(new URL('../scripts/prepare-web-assets.js', import.meta.url), 'utf8');
+  assert.match(packageJson.scripts['prepare:web-assets'], /prepare-web-assets\.js/);
+  assert.match(script, /pdfjs-dist\/build\/pdf\.worker\.min\.mjs/);
+  assert.match(script, /tesseract\.js\/dist\/worker\.min\.js/);
+  assert.match(script, /tesseract\.js-core/);
+});
