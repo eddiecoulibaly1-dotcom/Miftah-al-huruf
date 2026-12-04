@@ -5,16 +5,19 @@ on:
   pull_request:
     branches:
       - main
+      - dev/pdf-reader-audit-2026-12-04
   push:
     branches:
       - main
       - dev/pdf-reader-audit-2026-12-04
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build Miftah al-Huruf APK
     runs-on: ubuntu-24.04
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,8 +32,9 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '22'
+          cache: npm
 
-      - name: Install npm dependencies
+      - name: Install dependencies
         run: npm install
 
       - name: Run source checks and regression tests
@@ -48,41 +52,25 @@ jobs:
 
       - name: Install Android SDK 35
         run: |
-          sdkmanager --install \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
-
-      - name: Verify Android SDK
-        run: |
-          sdkmanager --list_installed
-          java -version
-          node --version
-          npm --version
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Prepare web assets
+        shell: bash
         run: |
+          set -euo pipefail
           rm -rf www
-          mkdir -p www
-
-          cp index.html www/
-          cp app.js www/
-          cp ocr-status.js www/
-          cp pdf-pipeline.js www/
-          cp pdf-text-store.js www/\n          cp pdf-reader.js www/\n          mkdir -p www/vendor/pdfjs\n          cp node_modules/pdfjs-dist/build/pdf.mjs www/vendor/pdfjs/\n          cp node_modules/pdfjs-dist/build/pdf.worker.mjs www/vendor/pdfjs/
-          cp manifest.webmanifest www/
-          cp sw.js www/
-
-          cp -r assets www/
-          cp -r data www/
-
-          test -f www/index.html
-          test -f www/app.js
-          test -f www/ocr-status.js
-          test -f www/pdf-pipeline.js
-          test -f www/pdf-text-store.js\n          test -f www/pdf-reader.js\n          test -f www/vendor/pdfjs/pdf.mjs\n          test -f www/vendor/pdfjs/pdf.worker.mjs
-
-          echo "Web assets prepared:"
-          find www -maxdepth 2 -type f | head -50
+          mkdir -p www/vendor/pdfjs
+          cp index.html app.js ocr-status.js pdf-pipeline.js pdf-text-store.js pdf-reader.js manifest.webmanifest sw.js www/
+          cp node_modules/pdfjs-dist/build/pdf.mjs www/vendor/pdfjs/
+          cp node_modules/pdfjs-dist/build/pdf.worker.mjs www/vendor/pdfjs/
+          cp -r assets data www/
+          test -s www/index.html
+          test -s www/pdf-reader.js
+          test -s www/vendor/pdfjs/pdf.mjs
+          test -s www/vendor/pdfjs/pdf.worker.mjs
+          test -s www/assets/technique.pdf
+          echo "Prepared web assets:"
+          du -sh www www/vendor/pdfjs www/assets
 
       - name: Add Capacitor Android platform
         run: npx cap add android
@@ -90,27 +78,25 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Make Gradle executable
-        run: chmod +x android/gradlew
-
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
 
-      - name: Verify APK
+      - name: Verify and stage APK
+        shell: bash
         run: |
-          test -f android/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Prepare APK
-        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
           mkdir -p release
-          cp android/app/build/outputs/apk/debug/app-debug.apk \
-            release/Miftah-al-Huruf-1.0.0-debug.apk
+          cp "$APK" release/Miftah-al-Huruf-debug.apk
+          sha256sum release/Miftah-al-Huruf-debug.apk
+          ls -lh release/Miftah-al-Huruf-debug.apk
 
-      - name: Upload APK
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Miftah-al-Huruf-1.0.0-APK
-          path: release/Miftah-al-Huruf-1.0.0-debug.apk
+          name: Miftah-al-Huruf-debug
+          path: release/Miftah-al-Huruf-debug.apk
           if-no-files-found: error
+          retention-days: 14
