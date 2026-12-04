@@ -638,7 +638,8 @@ export function getPdfPageProvenance(page = {}) {
 export function classifyExtractedPage(text='') {
   const value=String(text||'').trim();
   const quality=assessTextLayerQuality(value);
-  return {text:value,source:value?'pdf-text':'none',status:value.length>=20&&!quality.needsReview?'text':'scanned',direction:detectTextDirection(value),quality};
+  const status=!value?'empty':value.length>=20&&!quality.needsReview?'text':'scanned';
+  return {text:value,source:value?'pdf-text':'none',status,direction:detectTextDirection(value),quality};
 }
 
 /**
