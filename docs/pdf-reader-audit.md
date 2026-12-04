@@ -338,3 +338,12 @@ Les trois PDFs originaux existent dans la Bibliothèque de fichiers, mais ne son
 - Tests ajoutés pour la recherche littérale arabe/latin, l'absence de normalisation, l'accessibilité des zones, le comportement tactile/clavier et la mise en évidence textuelle.
 - Aucun PDF source, scan, index OCR, transcription religieuse ou correction manuelle n'est modifié.
 - Aucun merge, déploiement Production, Preview ou Release APK n'est effectué.
+
+
+## Cycle 105 — modèles OCR embarqués pour la première utilisation hors connexion (4 décembre 2026)
+- L'audit du head cycle104 a confirmé que PDF.js/Tesseract runtime sont copiés localement, mais que `TESSERACT_LANG` pointait encore vers `https://tessdata.projectnaptha.com/4.0.0`. Une première reconnaissance après installation dépendait donc encore du réseau pour obtenir `ara` et `fra`.
+- `scripts/prepare-web-assets.js` télécharge maintenant les deux fichiers compressés vers `vendor/tessdata/`, valide le magic gzip et une taille minimale, écrit d'abord un fichier temporaire puis le renomme atomiquement. Les fichiers déjà présents et valides ne sont pas retéléchargés.
+- `pdf-reader.js` pointe désormais `langPath` vers `./vendor/tessdata`. Le service worker passe au cache shell `miftah-reader-1.2.4` et inclut les deux modèles dans les ressources optionnelles. Les workflows Android et Reader CI échouent explicitement si l'un des modèles manque dans `www/vendor/tessdata`.
+- Tests de packaging étendus pour les chemins locaux, les deux modèles et la validation gzip.
+- Limites de validation de ce cycle : GitHub Actions n'a pas encore retourné d'exécution associée aux derniers commits; la taille finale de l'APK, l'initialisation réelle Tesseract/WebAssembly et un test avion sur appareil restent à confirmer. Le téléchargement des modèles nécessite un accès réseau pendant la préparation de build ou la première préparation PWA; les modèles sont ensuite embarqués dans l'application.
+- Aucun texte OCR existant ni document source n'a été modifié. Aucun merge vers `main`, aucune publication Production et aucune Release signée.
