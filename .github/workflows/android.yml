@@ -68,6 +68,7 @@ jobs:
           cp app.js www/
           cp ocr-status.js www/
           cp pdf-pipeline.js www/
+          cp pdf-text-store.js www/
           cp manifest.webmanifest www/
           cp sw.js www/
 
@@ -78,6 +79,7 @@ jobs:
           test -f www/app.js
           test -f www/ocr-status.js
           test -f www/pdf-pipeline.js
+          test -f www/pdf-text-store.js
 
           echo "Web assets prepared:"
           find www -maxdepth 2 -type f | head -50
