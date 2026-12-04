@@ -4,12 +4,12 @@ const DB_NAME = 'miftah-pdf-reader';
 const DB_VERSION = 1;
 const STORE = 'documents';
 const PDF_FILE_SUFFIX = '::pdf-file-bytes';
-const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
-const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
-const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm';
-const TESSERACT_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js';
+const PDFJS_URL = './vendor/pdfjs/pdf.min.mjs';
+const PDF_WORKER = './vendor/pdfjs/pdf.worker.min.mjs';
+const TESSERACT_URL = './vendor/tesseract/tesseract.esm.min.js';
+const TESSERACT_WORKER = './vendor/tesseract/worker.min.js';
 const TESSERACT_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
-const TESSERACT_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1';
+const TESSERACT_CORE = './vendor/tesseract-core';
 const OCR_ASSET_CACHE = 'miftah-offline-ocr-v1';
 
 let pdfjsPromise = null;
