@@ -1,7 +1,7 @@
-const CACHE='miftah-final-1.0.1';
+const CACHE='miftah-final-1.0.2';
 const CORE=[
   './','./index.html','./app.js',
-  './ocr-status.js','./pdf-pipeline.js','./pdf-text-store.js',
+  './ocr-status.js','./pdf-pipeline.js','./pdf-text-store.js','./pdf-reader.js',
   './manifest.webmanifest','./data/ocr-index.json',
   './data/technical-text.txt','./assets/technique.pdf'
 ];
