@@ -8,7 +8,7 @@ const PDFJS_URL = './vendor/pdfjs/pdf.min.mjs';
 const PDF_WORKER = './vendor/pdfjs/pdf.worker.min.mjs';
 const TESSERACT_URL = './vendor/tesseract/tesseract.esm.min.js';
 const TESSERACT_WORKER = './vendor/tesseract/worker.min.js';
-const TESSERACT_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
+const TESSERACT_LANG = './vendor/tessdata';
 const TESSERACT_CORE = './vendor/tesseract-core';
 const OCR_ASSET_CACHE = 'miftah-offline-ocr-v1';
 
