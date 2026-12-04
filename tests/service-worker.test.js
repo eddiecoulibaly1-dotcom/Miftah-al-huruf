@@ -8,12 +8,12 @@ test("service worker precaches every runtime PDF/OCR module referenced by the ap
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const worker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
   for (const file of ["ocr-status.js", "pdf-pipeline.js", "pdf-text-store.js"]) {
-    assert.match(html, new RegExp('<script src="' + file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"></script>'));
-    assert.match(worker, new RegExp("'\\./" + file + "'"));
+    assert.ok(html.includes('<script src="' + file + '"></script>'), file + " must be loaded by the app shell");
+    assert.ok(worker.includes("'./" + file + "'"), file + " must be precached for offline startup");
   }
 });
 
 test("service worker cache version changes when the offline shell is revised", () => {
   const worker = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
-  assert.match(worker, /miftah-final-1\\.0\\.1/);
+  assert.ok(worker.includes("miftah-final-1.0.1"));
 });
