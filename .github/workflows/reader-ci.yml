@@ -205,6 +205,8 @@ jobs:
           packages: 'platform-tools'
       - run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
       - run: npm install --no-audit --no-fund
+      - name: Prepare local PWA runtime assets
+        run: npm run prepare:web-assets
       - name: Prepare static assets for Capacitor
         run: |
           rm -rf www && mkdir -p www
