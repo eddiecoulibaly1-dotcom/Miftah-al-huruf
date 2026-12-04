@@ -1,14 +1,41 @@
 name: Build Android APK
 
+concurrency:
+  group: miftah-android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [dev/pdf-text-reader]
+  workflow_dispatch:
 
 jobs:
+  quality:
+    if: github.ref != 'refs/heads/main'
+    name: Reader quality
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+      - name: Syntax checks
+        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck core
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+
   build:
+    if: github.ref != 'refs/heads/main'
     name: Build Miftah al-Huruf APK
+    needs: quality
     runs-on: ubuntu-24.04
 
     steps:
@@ -57,6 +84,9 @@ jobs:
 
           cp index.html www/
           cp app.js www/
+          cp library-search.js www/
+          cp pdf-reader.js www/
+          cp pdf-reader-core.js www/
           cp manifest.webmanifest www/
           cp sw.js www/
 
@@ -65,12 +95,21 @@ jobs:
 
           test -f www/index.html
           test -f www/app.js
+          test -f www/library-search.js
+          test -f www/pdf-reader.js
+          test -f www/pdf-reader-core.js
 
           echo "Web assets prepared:"
           find www -maxdepth 2 -type f | head -50
 
       - name: Add Capacitor Android platform
-        run: npx cap add android
+        run: |
+          if [ -f android/gradlew ] && [ -d android/app ]; then
+            echo 'Android native project exists; reusing it.'
+          else
+            rm -rf android
+            npx cap add android
+          fi
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -85,6 +124,7 @@ jobs:
       - name: Verify APK
         run: |
           test -f android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -tq android/app/build/outputs/apk/debug/app-debug.apk
           ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Prepare APK
@@ -92,10 +132,17 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk \
             release/Miftah-al-Huruf-1.0.0-debug.apk
+          (
+            cd release
+            sha256sum Miftah-al-Huruf-1.0.0-debug.apk > Miftah-al-Huruf-1.0.0-debug.apk.sha256
+            sha256sum --check Miftah-al-Huruf-1.0.0-debug.apk.sha256
+          )
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Miftah-al-Huruf-1.0.0-APK
-          path: release/Miftah-al-Huruf-1.0.0-debug.apk
+          path: |
+            release/Miftah-al-Huruf-1.0.0-debug.apk
+            release/Miftah-al-Huruf-1.0.0-debug.apk.sha256
           if-no-files-found: error

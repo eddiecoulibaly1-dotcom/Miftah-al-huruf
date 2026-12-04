@@ -1,0 +1,261 @@
+name: Reader quality and Android debug APK
+concurrency:
+  group: miftah-reader-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [dev/pdf-text-reader, dev/pdf-text-reader-cycle82]
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book corpus or source PDF to OCR (technique = Kashkūl, 216 pages)'
+        required: true
+        default: 'idrissiya'
+        type: choice
+        options: [bourda, idrissiya, barhout, technique]
+      page:
+        description: 'Page number (range depends on selected book)'
+        required: true
+        default: '41'
+        type: string
+      language:
+        description: 'Tesseract language model(s)'
+        required: true
+        default: 'ara+fra'
+        type: choice
+        options: [ara, ara+eng, ara+fra]
+      rotation:
+        description: 'Rotation override (auto, 0, 90, 180, 270); Idrīsiyya page 65 defaults to 0'
+        required: true
+        default: 'auto'
+        type: choice
+        options: [auto, '0', '90', '180', '270']
+      color_variants:
+        description: 'Generate supplementary color channel/hue OCR variants'
+        required: true
+        default: false
+        type: boolean
+      color_crop_top:
+        description: 'Top crop ratio for color variants'
+        required: true
+        default: '0.065'
+        type: string
+      color_crop_left:
+        description: 'Left crop ratio for color variants (e.g. remove ornament margin)'
+        required: true
+        default: '0.0'
+        type: string
+      color_crop_right:
+        description: 'Right crop ratio for color variants'
+        required: true
+        default: '0.0'
+        type: string
+jobs:
+  ocr-validation:
+    runs-on: ubuntu-24.04
+    env:
+      OCR_BOOK: ${{ github.event.inputs.book || 'idrissiya' }}
+      OCR_PAGE: ${{ github.event.inputs.page || '41' }}
+      OCR_LANGUAGE: ${{ github.event.inputs.language || 'ara+fra' }}
+      OCR_ROTATION: ${{ github.event.inputs.rotation || 'auto' }}
+      OCR_COLOR_VARIANTS: ${{ github.event.inputs.color_variants || 'false' }}
+      OCR_COLOR_CROP_TOP: ${{ github.event.inputs.color_crop_top || '0.065' }}
+      OCR_COLOR_CROP_LEFT: ${{ github.event.inputs.color_crop_left || '0.0' }}
+      OCR_COLOR_CROP_RIGHT: ${{ github.event.inputs.color_crop_right || '0.0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OCR runtimes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng tesseract-ocr-fra
+          python -m pip install --upgrade pip
+          python -m pip install pillow pytesseract opencv-python-headless numpy
+      - name: Verify OCR candidate helper and workflow
+        run: python -m unittest tests/test_ocr_candidate.py
+      - name: Validate target(s), generate candidates, and stage source images
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            targets=("idrissiya:41:ara+fra:plain" "bourda:78:ara+fra:color" "barhout:1:ara+eng:plain" "technique:50:ara+fra:plain")
+          else
+            targets=("${OCR_BOOK}:${OCR_PAGE}:${OCR_LANGUAGE}:${OCR_COLOR_VARIANTS}")
+          fi
+          mkdir -p ocr-candidates
+          source_paths=()
+          for target in "${targets[@]}"; do
+            IFS=':' read -r book page language color_mode <<< "${target}"
+            case "${book}" in
+              bourda) max_page=87 ;;
+              idrissiya) max_page=66 ;;
+              barhout) max_page=34 ;;
+              technique) max_page=216 ;;
+              *) echo "Unknown document: ${book}" >&2; exit 1 ;;
+            esac
+            if ! [[ "${page}" =~ ^[1-9][0-9]*$ ]] || (( page > max_page )); then
+              echo "Page ${page} is invalid for ${book}; allowed range is 1-${max_page}" >&2
+              exit 1
+            fi
+            if ! [[ "${language}" =~ ^(ara|ara\+eng|ara\+fra)$ ]]; then
+              echo "Unsupported OCR language: ${language}" >&2
+              exit 1
+            fi
+            rotation="${OCR_ROTATION}"
+            color_enabled="${OCR_COLOR_VARIANTS}"
+            color_crop_top="${OCR_COLOR_CROP_TOP}"
+            color_crop_left="${OCR_COLOR_CROP_LEFT}"
+            color_crop_right="${OCR_COLOR_CROP_RIGHT}"
+            if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+              rotation=auto
+              if [[ "${color_mode}" == "color" ]]; then
+                color_enabled=true
+                color_crop_top=0.065
+                color_crop_left=0.12
+                color_crop_right=0.0
+              else
+                color_enabled=false
+                color_crop_top=0.065
+                color_crop_left=0.0
+                color_crop_right=0.0
+              fi
+            fi
+            color_args=()
+            source_args=()
+            if [[ "${color_enabled}" == "true" ]]; then color_args+=(--color-variants); fi
+            if [[ "${book}" == "technique" ]]; then
+              source_pdf="assets/technique.pdf"
+              test -s "${source_pdf}"
+              actual_pages="$(pdfinfo "${source_pdf}" | awk '/^Pages:/ {print $2; exit}')"
+              if [[ "${actual_pages}" != "216" ]]; then
+                echo "Expected 216 pages in ${source_pdf}, found ${actual_pages:-unknown}" >&2
+                exit 1
+              fi
+              mkdir -p ocr-candidates/source-images
+              image_path="ocr-candidates/source-images/technique-${page}.png"
+              if [[ "${rotation}" == "auto" ]]; then rotation=0; fi
+              pdftoppm -f "${page}" -l "${page}" -r 180 -png -singlefile "${source_pdf}" "${image_path%.png}"
+              test -s "${image_path}"
+              source_args+=(--source-pdf "${source_pdf}" --source-pdf-page "${page}")
+              output="ocr-candidates/technique-${page}-source-pdf.json"
+            else
+              printf -v image_page '%03d' "${page}"
+              image_path="assets/${book}/${image_page}.jpg"
+              test -f "${image_path}"
+              if [[ "${book}" == "idrissiya" && "${page}" == "65" && "${rotation}" == "auto" ]]; then rotation=0; fi
+              output="ocr-candidates/${book}-${page}-repository-scan.json"
+            fi
+            echo "Generating raw candidates: ${book} page ${page}, lang ${language}, rotation ${rotation}, color ${color_enabled}"
+            python data/ocr_candidate.py --image "${image_path}" --book "${book}" --page "${page}" --language "${language}" --upscale-crop-top 0.02 --rotation-degrees "${rotation}" --color-crop-top "${color_crop_top}" --color-crop-left "${color_crop_left}" --color-crop-right "${color_crop_right}" "${color_args[@]}" "${source_args[@]}" --output "${output}"
+            source_paths+=("${image_path}")
+          done
+          {
+            echo "OCR_SOURCE_PATHS<<EOF"
+            printf '%s\n' "${source_paths[@]}"
+            echo "EOF"
+          } >> "${GITHUB_ENV}"
+      - name: Upload OCR candidates and source images
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-candidates-multi-book-${{ github.event_name == 'pull_request' && 'PR' || inputs.book }}-${{ github.run_number }}
+          path: |
+            ocr-candidates/*.json
+            ${{ env.OCR_SOURCE_PATHS }}
+          if-no-files-found: error
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+  android-debug:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref_name == 'dev/pdf-text-reader' || github.ref_name == 'dev/pdf-text-reader-cycle82'
+    needs: quality
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: '15859902'
+          accept-android-sdk-licenses: 'true'
+          packages: 'platform-tools'
+      - run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+      - run: npm install --no-audit --no-fund
+      - name: Prepare static assets for Capacitor
+        run: |
+          rm -rf www && mkdir -p www
+          cp index.html app.js library-search.js pdf-reader.js pdf-reader-core.js manifest.webmanifest sw.js www/
+          cp -r assets data www/
+          test -f www/library-search.js
+          test -f www/pdf-reader.js
+      - name: Add Android platform only when native project is absent
+        run: |
+          if [ -f android/gradlew ] && [ -d android/app ]; then
+            echo 'Android native project exists; reusing it.'
+          else
+            rm -rf android
+            npx cap add android
+          fi
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew
+      - name: Build Android Debug (retry transient repository throttling)
+        working-directory: android
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4; do
+            log="/tmp/gradle-assemble-$attempt.log"
+            set +e
+            ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then exit 0; fi
+            if ! grep -Eqi '429|Too Many Requests|HTTP 5[0-9][0-9]|status code: 5[0-9][0-9]|Connection reset|timed out|Temporary failure|Unknown host' "$log"; then
+              echo 'Non-transient Gradle failure; stopping without retry.'
+              exit "$status"
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo 'Transient repository/network failure after four attempts.'
+              exit "$status"
+            fi
+            delay=$((30 * 2 ** (attempt - 1)))
+            echo "Transient repository/network failure; retrying in $delay seconds (attempt $attempt/4)."
+            sleep "$delay"
+          done
+      - name: Verify APK archive and record SHA-256
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          unzip -tq "$apk"
+          sha256sum "$apk" | tee android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          stat -c 'APK size: %s bytes' "$apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Miftah-al-Huruf-debug-APK
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
