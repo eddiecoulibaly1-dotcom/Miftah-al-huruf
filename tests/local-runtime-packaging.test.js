@@ -49,3 +49,8 @@ test('static PWA asset preparation copies npm runtimes to deployable root paths'
   assert.match(script, /tesseract\.js\/dist\/worker\.min\.js/);
   assert.match(script, /tesseract\.js-core/);
 });
+
+test('PWA installation does not fail solely because a host has not run asset preparation', () => {
+  assert.match(serviceWorker, /const CORE_OPTIONAL=\[[^;]*vendor\/pdfjs\/pdf\.min\.mjs/);
+  assert.doesNotMatch(serviceWorker.match(/const CORE_REQUIRED=\[[^;]+/)?.[0] || '', /vendor\//);
+});
