@@ -2,7 +2,7 @@ const CACHE='miftah-final-1.0.2';
 const CORE=[
   './','./index.html','./app.js',
   './ocr-status.js','./pdf-pipeline.js','./pdf-text-store.js','./pdf-reader.js',
-  './manifest.webmanifest','./data/ocr-index.json',
+  './manifest.webmanifest','./vendor/pdfjs/pdf.mjs','./vendor/pdfjs/pdf.worker.mjs','./data/ocr-index.json',
   './data/technical-text.txt','./assets/technique.pdf'
 ];
 self.addEventListener('install',e=>e.waitUntil(
