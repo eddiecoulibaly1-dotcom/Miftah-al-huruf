@@ -2,9 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { resolve } from 'node:path';
-
-const root = new URL('../', import.meta.url);
 const expected = {
   bourda: { pages: 87, indexed: 85, missing: [78, 87] },
   idrissiya: { pages: 66, indexed: 65, missing: [66] },
