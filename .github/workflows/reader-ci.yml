@@ -221,6 +221,8 @@ jobs:
           test -s www/vendor/pdfjs/pdf.worker.min.mjs
           test -s www/vendor/tesseract/tesseract.esm.min.js
           test -s www/vendor/tesseract/worker.min.js
+          test -s www/vendor/tessdata/ara.traineddata.gz
+          test -s www/vendor/tessdata/fra.traineddata.gz
           test -f www/library-search.js
           test -f www/pdf-reader.js
       - name: Add Android platform only when native project is absent
