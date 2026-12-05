@@ -1,17 +1,24 @@
 # Revue documentaire — Samsam Barhout / Celcelutiya, page 3
 
-- Image: `assets/barhout/003.jpg`
-- Git blob SHA: `9dc9d923b0f813861fb71eb64b564431e9b06b16`
-- État: inspection visuelle effectuée ; transcription arabe non réalisée ; page non validée.
+- Image : `assets/barhout/003.jpg`
+- Git blob SHA : `9dc9d923b0f813861fb71eb64b564431e9b06b16`
+- État : fragments lisibles consignés ; plusieurs mots restent incertains ; page non validée.
 
-## Constat visuel
+## Lecture arabe provisoire
 
-Trois unités poétiques en arabe sont visibles, chacune suivie d'un passage de traduction turque en rouge. L'entrée OCR correspondante est une extraction de la couche PDF turque (`tr-Latn`), pas une transcription arabe.
+```text
+إلهي لقد [الفعل غير محسوم] باسمك داعيًا
+[بقية الشطر الأول غير محسومة بصريًا]
+سألتك بالاسم العظيم قدره
+[بقية الشطر الثاني غير محسومة بصريًا]
+ويا حي يا قيوم [بقية الشطر غير محسومة]
+[السطر السادس غير محسوم بصريًا]
+```
 
-## Décision
+Trois unités poétiques, soit six lignes arabes, sont visibles. La résolution affichée ne permet pas de garantir plusieurs lettres, voyelles et signes. Les segments réservés ne sont pas complétés à partir du turc.
 
-Aucun texte arabe n'est reconstitué à partir de la traduction. Les formulations turques restent distinctes. La page reste non validée, sans preuve de comparaison textuelle.
+- `transcriptionStatus=transcribed` (brouillon partiel)
+- `comparisonStatus=not_compared`
+- `validationEvidence=null`
 
-## Travail requis
-
-Consulter la page originale du PDF en résolution native, transcrire les six hémistiches visibles en respectant les signes et variantes, puis effectuer une comparaison ligne par ligne. Ne pas certifier la page avant cette étape.
+Obtenir le rendu PDF natif de la page 3 et reprendre les six lignes en conservant les variantes visibles. La page reste non validée.
