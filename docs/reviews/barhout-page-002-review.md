@@ -25,3 +25,13 @@ La couche turque du PDF est conservée comme traduction distincte ; elle n'a pas
 - `comparisonStatus=compared`
 - `validationEvidence` : deux images identifiées par leurs Git blob SHA, contrôle visuel ligne par ligne.
 - **Validation finale : non** ; seconde relecture des signes et variantes encore requise.
+
+## Intitulé calligraphié du cartouche
+
+Lecture séparée du cartouche supérieur, visible sur le rendu haute résolution identifié ci-dessus :
+
+```arabic
+القصيدة الجلجلوتية للإمام علي كرم الله وجهه ورضي الله عنه
+```
+
+Cet intitulé est un élément paratextuel et ne fait pas partie des quatre lignes poétiques. La lecture du cartouche est consignée séparément pour éviter de le confondre avec le premier vers. Les signes décoratifs et la forme calligraphique ne sont pas normalisés dans cette transcription.
