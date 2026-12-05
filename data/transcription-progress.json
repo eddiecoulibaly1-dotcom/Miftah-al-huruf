@@ -1168,9 +1168,11 @@
         {
           "page": 4,
           "image": "assets/barhout/004.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "review": "docs/reviews/barhout-page-004-review.md",
+          "notes": "Image récupérée et inspectée visuellement ; trois blocs poétiques (six lignes arabes) et traduction turque distincte. Transcription arabe non établie faute de résolution suffisante pour garantir chaque caractère ; PDF natif requis."
         },
         {
           "page": 5,
