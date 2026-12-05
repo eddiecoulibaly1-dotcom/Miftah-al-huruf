@@ -4,7 +4,7 @@
 - Git blob SHA : `9dc9d923b0f813861fb71eb64b564431e9b06b16`
 - État : fragments lisibles consignés ; plusieurs mots restent incertains ; page non validée.
 
-## Lecture arabe provisoire
+## Lecture arabe provisoire — fragments uniquement
 
 ```text
 إلهي لقد [الفعل غير محسوم] باسمك داعيًا
@@ -17,7 +17,7 @@
 
 Trois unités poétiques, soit six lignes arabes, sont visibles. La résolution affichée ne permet pas de garantir plusieurs lettres, voyelles et signes. Les segments réservés ne sont pas complétés à partir du turc.
 
-- `transcriptionStatus=transcribed` (brouillon partiel)
+- `transcriptionStatus=in_progress` (brouillon partiel, non intégral)
 - `comparisonStatus=not_compared`
 - `validationEvidence=null`
 
