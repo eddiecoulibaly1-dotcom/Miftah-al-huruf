@@ -20,7 +20,7 @@ function getBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const textEntries=entries.filter(item=>typeof item.text==='string'&&item.text.trim().length>0);
  // A text layer or cover caption is not an Arabic transcription. Count only
  // Arabic-script RTL candidates as readable corpus text; keep translations separate.
- const arabicEntries=textEntries.filter(item=>item.language==='ara'&&item.direction==='rtl'&&item.extraction!=='pdf-text-layer'&&/[\\u0600-\\u06FF]/u.test(item.text));
+ const arabicEntries=textEntries.filter(item=>item.language==='ara'&&item.direction==='rtl'&&item.extraction!=='pdf-text-layer'&&/[\u0600-\u06FF]/u.test(item.text));
  const translatedEntries=textEntries.filter(item=>item.language==='tr-Latn'||item.extraction==='pdf-text-layer');
  const manualCover=textEntries.filter(item=>item.extraction==='manual-cover-transcription');
  return {indexAvailable:entries.length>0,total:entries.length||book.pages,available:arabicEntries.length,translated:translatedEntries.length,imageOnly:entries.length?entries.length-arabicEntries.length:0,nativeText:translatedEntries.length,manualCover:manualCover.length};
