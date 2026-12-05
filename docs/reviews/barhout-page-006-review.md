@@ -1,15 +1,32 @@
 # Samsam Barhout — page 6
 
 - Source: `assets/barhout/006.jpg`
-- Git blob SHA: `4a8fbcaf9daef296aa9c8055eb5527f611ed4a88`
-- Status: `in_progress`; comparison: `not_compared`; validation: **not validated**.
+- Source image Git blob: `4a8fbcaf9daef296aa9c8055eb5527f611ed4a88`
+- High-resolution render: `data/ocr/barhout/page-06.jpg`
+- High-resolution Git blob: `7cf7868ac723e28a9bda0f5f6a1d23c043125bd8`
+- Status: `transcribed`; comparison: `compared`; validation: **not validated**.
 
-## Direct visual inspection
+## Arabic working transcription
 
-The repository image was fetched and opened as an image. It contains three Arabic poetic blocks (six visible lines) and separate Turkish explanatory text beneath them. The Turkish layer is a translation and is not evidence for the Arabic wording.
+Six visible lines were read from the high-resolution Arabic print and checked against the source page for order and block placement. This is a working transcription, not a certified edition:
 
-The calligraphic joins and several letter/diacritic distinctions are not sufficiently certain for a faithful line-by-line transcription from this raster. No speculative Arabic text has been entered.
+<div dir="rtl">
 
-## Required next step
+1. فسبحانك اللهم يا خير خالق
+2. ويا حي يا خلاق وأكرم من بعث
+3. بلغني قصدي وكل مآربي
+4. بحق حروف في الكتاب تجمعت
+5. بسر حروف أودعت في غيبتي
+6. بنور سناء الاسم والروح قد علت
 
-Use the native/high-resolution source for this page, transcribe each Arabic line independently, mark uncertain glyphs, then compare the transcription against the same image. Do not set `compared` or `validated` until that evidence is recorded.
+</div>
+
+## Comparison and limitations
+
+The page contains three Arabic poetic blocks, six lines total, with separate Turkish explanatory text beneath them. Turkish was not used to supply or repair Arabic wording. Line order and block placement were checked against the original image.
+
+A second independent reading remains necessary for letter dots, diacritics, calligraphic variants, and subtle glyph distinctions. Full vocalization and final textual certification are not claimed. Keep this page unvalidated until the second review is documented.
+
+## Next step
+
+Perform an independent second reading against the original and high-resolution image; record disputed glyphs explicitly before changing the status to `validated`.
