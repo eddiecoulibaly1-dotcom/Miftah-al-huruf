@@ -38,3 +38,16 @@ Aucun mot n'a été corrigé, complété ou remplacé silencieusement. La transc
 ## Limite de ce contrôle
 
 L'image Git disponible est de faible définition (448 × 672 px). Le contrôle permet de constater la corruption manifeste de la transcription OCR fournie et les artefacts du DOCX, mais ne permet pas de certifier une transcription complète et exacte. Aucune page n'est déclarée validée à l'issue de ce cycle.
+
+
+## Recontrôle direct des pixels — cycle 6 (2026-12-05)
+
+L'image JPEG du chemin `assets/idrissiya/005.jpg` a été récupérée depuis la branche et rendue directement pour inspection visuelle pendant ce cycle. Le blob SHA reste `129a4bd960e0e6c3fc5012045aa8b29e76492a84`. La page est un scan portrait de faible définition (448 × 672 px). Le début visible correspond bien au passage narratif que contient l'entrée candidate `pages[page=5]` : « تعالى بل رفعه الله إليه... ». Cette concordance de passage ne prouve toutefois pas l'identité mot à mot de toutes les lignes. Les caractères fins, points diacritiques, hamzas et signes de vocalisation ne sont pas suffisamment nets pour garantir une collation exhaustive. Aucun texte n'a donc été substitué ni certifié. Statut maintenu : `needs_revision` / `discrepancy_found`, preuve de validation nulle.
+
+### Résultat exploitable
+
+- Image source récupérée et visualisée directement : oui.
+- Correspondance du passage général avec le candidat DOCX/JSON : oui.
+- Comparaison intégrale mot à mot concluante : non.
+- Page nouvellement validée : non.
+- Blocage précis : scan 448 × 672 px ; il faut le PDF original ou un scan/image de résolution supérieure pour trancher les graphies fines.
