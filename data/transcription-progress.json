@@ -1230,18 +1230,31 @@
         {
           "page": 6,
           "image": "assets/barhout/006.jpg",
-          "transcriptionStatus": "in_progress",
-          "comparisonStatus": "not_compared",
-          "validationEvidence": null,
-          "review": {
+          "transcriptionStatus": "transcribed",
+          "comparisonStatus": "compared",
+          "validationEvidence": {
             "date": "2026-12-05",
             "sourceImage": "assets/barhout/006.jpg",
             "sourceImageGitBlobSha": "4a8fbcaf9daef296aa9c8055eb5527f611ed4a88",
+            "enhancedImage": "data/ocr/barhout/page-06.jpg",
+            "enhancedImageGitBlobSha": "7cf7868ac723e28a9bda0f5f6a1d23c043125bd8",
+            "method": "Lecture visuelle des six lignes sur le rendu haute résolution puis contrôle de leur ordre et de leur correspondance avec le scan source.",
+            "scope": "Six lignes poétiques dans trois blocs; la traduction turque n'a pas servi à compléter l'arabe.",
+            "limitations": "Seconde relecture indépendante des points, signes et variantes calligraphiques encore requise. Page non certifiée."
+          },
+          "review": {
+            "date": "2026-12-05",
+            "sourceImageGitBlobSha": "4a8fbcaf9daef296aa9c8055eb5527f611ed4a88",
+            "highResolutionImageGitBlobSha": "7cf7868ac723e28a9bda0f5f6a1d23c043125bd8",
             "observations": [
-              "Image source opened and inspected directly. Three Arabic poetic blocks (six lines) are visible; Turkish explanatory text is a separate translation layer. Several connected calligraphic forms and diacritics cannot be resolved confidently from this raster. No Arabic wording is promoted to transcription."
+              "Le rendu haute résolution a été ouvert et lu directement.",
+              "Six lignes arabes relevées dans leur ordre, en trois blocs.",
+              "La traduction turque est restée distincte et n'a pas servi à reconstruire l'arabe.",
+              "Ordre et placement des lignes confrontés au scan source; seconde lecture des signes et variantes encore nécessaire."
             ],
-            "reviewer": "direct visual inspection of repository image; no certified transcription",
-            "nextAction": "Obtain/inspect a higher-resolution original and transcribe line-by-line; record uncertain glyphs explicitly before comparison."
+            "provisionalArabicDraft": "فسبحانك اللهم يا خير خالق\nويا حي يا خلاق وأكرم من بعث\nبلغني قصدي وكل مآربي\nبحق حروف في الكتاب تجمعت\nبسر حروف أودعت في غيبتي\nبنور سناء الاسم والروح قد علت",
+            "reviewer": "première lecture visuelle du rendu haute résolution et contrôle sur le scan original",
+            "nextAction": "Seconde lecture indépendante des six lignes; vérifier points, signes et variantes avant validation."
           }
         },
         {
