@@ -678,7 +678,7 @@
             "actionRequired": "Comparer ligne par ligne le texte candidat du DOCX, la transcription fournie par l'utilisateur et l'image assets/idrissiya/005.jpg. Consigner chaque divergence ; ne pas valider sans preuve visuelle.",
             "validation": "not_validated",
             "candidateTranscriptionSource": "Sorr Idrissiya.docx — segment intitulé Page 5 (4), extrait par l'indexation documentaire ; source textuelle secondaire, non preuve de conformité à l'image.",
-            "additionalFinding": "Le DOCX contient un bloc arabe correspondant à la page imprimée 4 (repérée Page 5 dans le document de transcription). Ce bloc peut servir de candidat de comparaison, mais son extraction peut comporter des erreurs et ne permet pas de valider la page sans inspection de l'image originale."
+            "additionalFinding": "Comparaison visuelle de l'image 448×672 avec les deux sources textuelles : la transcription OCR communiquée par l'utilisateur commence par une séquence manifestement corrompue (« سس سيت برو سيمود... ») absente du début lisible de l'image. Le segment DOCX de la page 5 suit le même récit mais conserve des artefacts de conversion, dont une balise de pagination insérée au milieu du paragraphe et des graphies de ligatures dégradées. Les deux textes restent des candidats non vérifiés ; aucune correction ni validation mot à mot n'est justifiée."
           }
         },
         {
