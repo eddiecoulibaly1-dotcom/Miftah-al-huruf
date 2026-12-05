@@ -14,7 +14,7 @@ La traduction turque n'est pas utilisée pour reconstruire les six lignes arabes
 
 ## Action requise
 
-Obtenir le PDF original ou un scan natif non réduit de la page 4. Reprendre ensuite les six lignes depuis l'image, ligne par ligne, en conservant les signes visibles et en balisant chaque caractère incertain. Comparer séparément chaque ligne avant toute validation.
+Un rendu haute résolution est désormais identifié dans le dépôt : `data/ocr/barhout/page-04.jpg` (Git blob `9e0a4a54e9f53402ed09482e388790d37ca6ba07`). Il a été affiché pendant ce cycle. Reprendre les six lignes sur ce rendu, ligne par ligne ; baliser les lettres ou signes encore ambigus et ne pas utiliser la traduction turque pour compléter. La page reste non validée.
 
 - `transcriptionStatus=in_progress`
 - `comparisonStatus=not_compared`
