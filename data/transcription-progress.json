@@ -1143,15 +1143,16 @@
           "review": {
             "date": "2026-12-05",
             "imageGitBlobSha": "1662c497a6a57aae679b55c22cc445c68fcc2f77",
+            "enhancedImageGitBlobSha": "2c95bac5161eb12c591029ec4277e20f0859010a",
             "observations": [
-              "Les deux premiers hémistiches sont relevés visuellement comme lecture de travail, non certifiée.",
-              "Le quatrième hémistiche reste partiellement incertain; ne pas compléter depuis la traduction turque.",
-              "Le cartouche calligraphique n'est pas transcrit dans ce brouillon.",
-              "Clarification du cycle 11 : le brouillon ne couvre pas la page intégralement; le statut transcribed est remplacé par in_progress pour ne pas confondre fragments et transcription complète."
+              "Les quatre lignes poétiques arabes ont été lues visuellement sur le scan original et confrontées au rendu haute résolution.",
+              "La couche turque est une traduction distincte et n'a pas servi à reconstruire les vers.",
+              "Le cartouche calligraphique reste hors de cette transcription de quatre lignes.",
+              "Les signes vocaliques et les variantes calligraphiques demandent une seconde relecture indépendante avant certification."
             ],
-            "provisionalArabicDraft": "بدأت ببسم الله روحي به اهتدت\nإلى كشف أسرار بباطنه انطوت\nوصليت بالثاني على خير خلقه\nمحمد [بقية الشطر غير محسومة بصريًا]",
-            "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
-            "nextAction": "Reprendre l'intégralité de la page depuis un rendu natif lisible; conserver chaque segment incertain; comparer ligne par ligne avant tout passage à transcribed/comparable/validated."
+            "provisionalArabicDraft": "بدأت ببسم الله روحي به اهتدت\nإلى كشف أسرار بباطنه انطوت\nوصليت بالثاني على خير خلقه\nمحمد من زاح الضلالة والفتن",
+            "reviewer": "lecture visuelle directe des deux rendus, comparaison ligne par ligne; certification indépendante encore requise",
+            "nextAction": "Effectuer une seconde relecture indépendante, contrôler les signes visibles et consigner les éventuelles variantes avant validation."
           }
         },
         {
