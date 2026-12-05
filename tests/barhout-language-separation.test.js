@@ -22,3 +22,31 @@ test('Barhout Turkish PDF text is retained as translation, never counted as Arab
   assert.equal(/[\u0600-\u06FF]/u.test('ب'), true);
   assert.equal(/[\u0600-\u06FF]/u.test('A'), false);
 });
+
+
+const progress = JSON.parse(await readFile(new URL('../data/transcription-progress.json', import.meta.url), 'utf8'));
+
+test('No page is validated without explicit visual evidence', () => {
+  for (const book of progress.books) {
+    for (const page of book.pages) {
+      if (page.transcriptionStatus === 'validated') {
+        assert.equal(page.comparisonStatus, 'compared');
+        assert.ok(page.validationEvidence, `Missing validation evidence: ${book.id} page ${page.page}`);
+      }
+    }
+  }
+});
+
+test('Barhout page review states remain conservative and consistent', () => {
+  const barhout = progress.books.find(book => book.id === 'barhout');
+  const page2 = barhout.pages.find(page => page.page === 2);
+  const page3 = barhout.pages.find(page => page.page === 3);
+  const page4 = barhout.pages.find(page => page.page === 4);
+  assert.equal(page2.transcriptionStatus, 'transcribed');
+  assert.equal(page2.comparisonStatus, 'compared');
+  assert.equal(page2.validationEvidence, null, 'Page 2 still awaits independent second review');
+  assert.equal(page3.transcriptionStatus, 'in_progress');
+  assert.equal(page3.comparisonStatus, 'not_compared');
+  assert.equal(page4.transcriptionStatus, 'in_progress');
+  assert.equal(page4.comparisonStatus, 'not_compared');
+});
