@@ -1230,16 +1230,36 @@
         {
           "page": 6,
           "image": "assets/barhout/006.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "sourceImage": "assets/barhout/006.jpg",
+            "sourceImageGitBlobSha": "4a8fbcaf9daef296aa9c8055eb5527f611ed4a88",
+            "observations": [
+              "Image source opened and inspected directly. Three Arabic poetic blocks (six lines) are visible; Turkish explanatory text is a separate translation layer. Several connected calligraphic forms and diacritics cannot be resolved confidently from this raster. No Arabic wording is promoted to transcription."
+            ],
+            "reviewer": "direct visual inspection of repository image; no certified transcription",
+            "nextAction": "Obtain/inspect a higher-resolution original and transcribe line-by-line; record uncertain glyphs explicitly before comparison."
+          }
         },
         {
           "page": 7,
           "image": "assets/barhout/007.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "sourceImage": "assets/barhout/007.jpg",
+            "sourceImageGitBlobSha": "87d5311bd3c1fc237e1e229fdf954fed22533eff",
+            "observations": [
+              "Image source opened and inspected directly. Three Arabic poetic blocks (six lines) are visible, each followed by Turkish translation. The Arabic line shapes are visible, but exact letter/diacritic reading has not been independently established. No text reconstructed from Turkish."
+            ],
+            "reviewer": "direct visual inspection of repository image; no certified transcription",
+            "nextAction": "Obtain/inspect a higher-resolution original and transcribe line-by-line; record uncertain glyphs explicitly before comparison."
+          }
         },
         {
           "page": 8,
