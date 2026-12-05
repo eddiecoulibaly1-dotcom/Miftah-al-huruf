@@ -1,24 +1,32 @@
 # Revue documentaire — Samsam Barhout / Celcelutiya, page 3
 
-- Image : `assets/barhout/003.jpg`
-- Git blob SHA : `9dc9d923b0f813861fb71eb64b564431e9b06b16`
-- État : fragments lisibles consignés ; plusieurs mots restent incertains ; page non validée.
+- Image originale : `assets/barhout/003.jpg`
+- Git blob SHA original : `9dc9d923b0f813861fb71eb64b564431e9b06b16`
+- Rendu haute résolution : `data/ocr/barhout/page-03.jpg`
+- Git blob SHA rendu : `e24b7bd148660d0645d9f2b285fc1f7aa2055d37`
+- Contrôle de ce cycle : image originale et rendu haute résolution récupérés et affichés côte à côte/séparément.
 
-## Lecture arabe provisoire — fragments uniquement
+## Relevé arabe provisoire depuis les formes imprimées
 
-```text
-إلهي لقد [الفعل غير محسوم] باسمك داعيًا
-[بقية الشطر الأول غير محسومة بصريًا]
-سألتك بالاسم العظيم قدره
-[بقية الشطر الثاني غير محسومة بصريًا]
-ويا حي يا قيوم [بقية الشطر غير محسومة]
-[السطر السادس غير محسوم بصريًا]
+Les six lignes sont disposées en trois blocs. Les passages ci-dessous sont une lecture de travail, non une édition normalisée :
+
+```arabic
+إلهي لقد استمسكت باسمك داعيا
+[السطر الثاني: قراءة غير sûre — لا يُستكمل من الترجمة التركية]
+
+سألتك بالاسم المعظم قدره
+ويسر أموري يا إلهي [الكلمة الأخيرة غير محسومة بصريًا]
+
+ويا حي يا قيوم [بقية الشطر الأول غير محسومة]
+[السطر السادس: قراءة غير sûre]
 ```
 
-Trois unités poétiques, soit six lignes arabes, sont visibles. La résolution affichée ne permet pas de garantir plusieurs lettres, voyelles et signes. Les segments réservés ne sont pas complétés à partir du turc.
+La première ligne et le début du troisième bloc sont lisibles sur le scan original. La deuxième ligne du premier bloc, la fin du quatrième vers et les dernières portions du bloc inférieur restent insuffisamment sûres pour être transcrites. Le texte turc rouge est une traduction et n'a pas servi à compléter l'arabe.
 
-- `transcriptionStatus=in_progress` (brouillon partiel, non intégral)
+- `transcriptionStatus=in_progress`
 - `comparisonStatus=not_compared`
 - `validationEvidence=null`
 
-Un rendu haute résolution est désormais identifié dans le dépôt : `data/ocr/barhout/page-03.jpg` (Git blob `e24b7bd148660d0645d9f2b285fc1f7aa2055d37`). Il a été affiché pendant ce cycle. Reprendre les six lignes sur ce rendu, segment par segment ; ne pas compléter les mots encore ambigus à partir de la traduction turque. La page reste non validée.
+## Action suivante
+
+Effectuer une lecture indépendante agrandie des trois zones réservées, puis comparer chaque mot avec le rendu haute résolution. Ne pas promouvoir la page à `transcribed` tant que les six lignes ne sont pas relevées intégralement.
