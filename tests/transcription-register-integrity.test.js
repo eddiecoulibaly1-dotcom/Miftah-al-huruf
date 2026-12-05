@@ -45,3 +45,15 @@ test('The aggregate validation counter agrees with page-level evidence', () => {
     assert.ok(page.validationEvidence);
   }
 });
+
+test('The first scanned image of each volume is classified as a cover, not a validated poem page', () => {
+  for (const id of ['bourda', 'idrissiya', 'barhout']) {
+    const book = progress.books.find(entry => entry.id === id);
+    const first = book.pages.find(page => page.page === 1);
+    assert.equal(first.pageType, 'cover', `Page 1 of ${id} must be classified as a cover`);
+    assert.notEqual(first.transcriptionStatus, 'validated');
+    assert.notEqual(first.comparisonStatus, 'compared');
+    assert.equal(first.validationEvidence ?? null, null);
+    assert.ok(first.coverReview?.sourceImageGitBlobSha);
+  }
+});
