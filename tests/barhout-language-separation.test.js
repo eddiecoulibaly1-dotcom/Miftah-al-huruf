@@ -16,9 +16,9 @@ test('Barhout Turkish PDF text is retained as translation, never counted as Arab
     assert.equal(entry.language, 'tr-Latn');
     assert.equal(entry.direction, 'ltr');
     assert.ok(entry.text.trim());
-    assert.doesNotMatch(entry.text, /[\\u0600-\\u06FF]/u);
+    assert.doesNotMatch(entry.text, /[\u0600-\u06FF]/u);
   }
-  assert.ok(app.includes(String.raw`/[\\u0600-\\u06FF]/u.test(item.text)`), 'Arabic detection must use the real Unicode range');
-  assert.equal(/[\\u0600-\\u06FF]/u.test('ب'), true);
-  assert.equal(/[\\u0600-\\u06FF]/u.test('A'), false);
+  assert.ok(app.includes(String.raw`/[\u0600-\u06FF]/u.test(item.text)`), 'Arabic detection must use the real Unicode range');
+  assert.equal(/[\u0600-\u06FF]/u.test('ب'), true);
+  assert.equal(/[\u0600-\u06FF]/u.test('A'), false);
 });
