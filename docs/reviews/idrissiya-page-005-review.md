@@ -51,3 +51,16 @@ L'image JPEG du chemin `assets/idrissiya/005.jpg` a été récupérée depuis la
 - Comparaison intégrale mot à mot concluante : non.
 - Page nouvellement validée : non.
 - Blocage précis : scan 448 × 672 px ; il faut le PDF original ou un scan/image de résolution supérieure pour trancher les graphies fines.
+
+
+## Rectification de la description linguistique — cycle 11 (2026-12-05)
+
+Nouvelle récupération et affichage direct du fichier binaire `assets/idrissiya/005.jpg` depuis cette branche. **Rectification importante : le corps visible de cette image est en alphabet latin (texte turc), et non en écriture arabe.** La fiche précédente qui décrivait cette même image comme une page arabe continue était donc erronée sur la langue du contenu affiché.
+
+Le scan montre un paragraphe turc en caractères latins, avec un en-tête courant également latin et un numéro imprimé 4. Il peut s'agir d'une page de traduction ou d'un volume bilingue ; le rôle exact de cette page dans l'édition doit être déterminé par les pages adjacentes et la source PDF complète. Ce fichier ne peut en aucun cas servir de preuve visuelle pour valider une transcription arabe.
+
+- Image récupérée directement : oui.
+- Langue/écriture du corps visible : turc, alphabet latin.
+- Transcription arabe collationnable sur cette image : non.
+- Statut : `needs_revision` / `discrepancy_found`, validation nulle.
+- Blocage précis : obtenir la page arabe correspondante de l'édition bilingue ou le PDF source complet permettant d'établir la correspondance entre pagination turque et arabe. Ne pas attribuer arbitrairement le texte latin à une page arabe.
