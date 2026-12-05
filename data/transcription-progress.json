@@ -675,8 +675,10 @@
             "sourceImage": "assets/idrissiya/005.jpg",
             "sourceImageBlobSha": "129a4bd960e0e6c3fc5012045aa8b29e76492a84",
             "finding": "La page image a été récupérée et examinée visuellement. La transcription manuelle existante de la page 5 ne doit pas être tenue pour exacte : l'utilisateur a signalé un défaut de correspondance et le contrôle visuel ne justifie pas une validation mot à mot.",
-            "actionRequired": "Reprendre toutes les lignes à partir de l'image originale, en conservant les graphies incertaines comme non résolues. Ne pas remplacer les mots par conjecture.",
-            "validation": "not_validated"
+            "actionRequired": "Comparer ligne par ligne le texte candidat du DOCX, la transcription fournie par l'utilisateur et l'image assets/idrissiya/005.jpg. Consigner chaque divergence ; ne pas valider sans preuve visuelle.",
+            "validation": "not_validated",
+            "candidateTranscriptionSource": "Sorr Idrissiya.docx — segment intitulé Page 5 (4), extrait par l'indexation documentaire ; source textuelle secondaire, non preuve de conformité à l'image.",
+            "additionalFinding": "Le DOCX contient un bloc arabe correspondant à la page imprimée 4 (repérée Page 5 dans le document de transcription). Ce bloc peut servir de candidat de comparaison, mais son extraction peut comporter des erreurs et ne permet pas de valider la page sans inspection de l'image originale."
           }
         },
         {
