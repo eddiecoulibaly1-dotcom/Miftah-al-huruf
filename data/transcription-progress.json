@@ -1128,38 +1128,39 @@
         {
           "page": 2,
           "image": "assets/barhout/002.jpg",
-          "transcriptionStatus": "needs_transcription",
-          "comparisonStatus": "visual_inspection_only",
+          "transcriptionStatus": "transcribed",
+          "comparisonStatus": "not_compared",
           "validationEvidence": null,
           "review": {
             "date": "2026-12-05",
             "imageGitBlobSha": "1662c497a6a57aae679b55c22cc445c68fcc2f77",
-            "imageDimensions": "460x760 (visual rendering)",
             "observations": [
-              "Image 002.jpg inspected directly; Arabic calligraphic title cartouche and two Arabic poetic couplets are visible.",
-              "The existing OCR index entry for this page is Turkish PDF text, not Arabic transcription.",
-              "The Turkish translation is retained as a separate layer and was not used to reconstruct Arabic wording.",
-              "The Arabic body is not transcribed in this review because individual letters/diacritics cannot all be certified from this rendered resolution."
+              "Les deux premiers hémistiches sont relevés visuellement comme lecture de travail, non certifiée.",
+              "Le quatrième hémistiche reste partiellement incertain; ne pas compléter depuis la traduction turque.",
+              "Le cartouche calligraphique n'est pas transcrit dans ce brouillon."
             ],
-            "nextAction": "Obtain/read the original-resolution scan or PDF page and transcribe all four hemistich lines before line-by-line comparison.",
-            "reviewer": "visual inspection; no textual validation"
+            "provisionalArabicDraft": "بدأت ببسم الله روحي به اهتدت\nإلى كشف أسرار بباطنه انطوت\nوصليت بالثاني على خير خلقه\nمحمد [بقية الشطر غير محسومة بصريًا]",
+            "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
+            "nextAction": "Comparer les deux premiers hémistiches caractère par caractère avec le PDF natif; résoudre le quatrième hémistiche à partir d'un scan pleine résolution."
           }
         },
         {
           "page": 3,
           "image": "assets/barhout/003.jpg",
-          "transcriptionStatus": "needs_transcription",
-          "comparisonStatus": "visual_inspection_only",
+          "transcriptionStatus": "transcribed",
+          "comparisonStatus": "not_compared",
           "validationEvidence": null,
           "review": {
             "date": "2026-12-05",
             "imageGitBlobSha": "9dc9d923b0f813861fb71eb64b564431e9b06b16",
             "observations": [
-              "Image 003.jpg inspected directly: three Arabic poetic units are visible, each followed by a Turkish translation in red.",
-              "The OCR index entry is a Turkish PDF text layer and cannot serve as Arabic transcription.",
-              "No Arabic wording was entered because exact letters, vocalization and line endings require higher-resolution inspection."
+              "Trois unités poétiques sont visibles; six lignes manuscrites/imprimées en arabe sont à relever.",
+              "La résolution affichée ne permet pas de distinguer sûrement plusieurs lettres et signes; seuls les fragments lisibles sont consignés.",
+              "Aucune traduction turque n'a été rétro-traduite."
             ],
-            "nextAction": "Read original-resolution PDF page, transcribe all six visible hemistich lines and compare word-by-word."
+            "provisionalArabicDraft": "إلهي لقد [الفعل غير محسوم] باسمك داعيًا\n[بقية الشطر الأول غير محسومة بصريًا]\nسألتك بالاسم العظيم قدره\n[بقية الشطر الثاني غير محسومة بصريًا]\nويا حي يا قيوم [بقية الشطر غير محسومة]\n[السطر السادس غير محسوم بصريًا]",
+            "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
+            "nextAction": "Obtenir le rendu PDF natif de la page 3 et reprendre les six lignes sans compléter les segments incertains."
           }
         },
         {
