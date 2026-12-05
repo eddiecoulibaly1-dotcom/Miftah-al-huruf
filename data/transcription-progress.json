@@ -22,7 +22,14 @@
           "image": "assets/bourda/001.jpg",
           "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "cover",
+          "coverReview": {
+            "date": "2026-12-05",
+            "sourceImageGitBlobSha": "31d6240339387e1a2b1b3c6550095cf2d2829dae",
+            "finding": "Couverture illustrée du recueil; non-poétique.",
+            "reviewDocument": "docs/audits/page-001-cover-identification-2026-12-05.md"
+          }
         },
         {
           "page": 2,
@@ -660,7 +667,14 @@
           "image": "assets/idrissiya/001.jpg",
           "transcriptionStatus": "user_supplied_unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "cover",
+          "coverReview": {
+            "date": "2026-12-05",
+            "sourceImageGitBlobSha": "f807e603136b0367fa3bf623cd7a44a9f1aadc93",
+            "finding": "Couverture du livre; non-poétique.",
+            "reviewDocument": "docs/audits/page-001-cover-identification-2026-12-05.md"
+          }
         },
         {
           "page": 2,
@@ -1160,7 +1174,14 @@
           "image": "assets/barhout/001.jpg",
           "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "cover",
+          "coverReview": {
+            "date": "2026-12-05",
+            "sourceImageGitBlobSha": "a5387c195e0d5ddb8a4acd581ce87753afde63a7",
+            "finding": "Couverture CELCELUTIYE DUASI; non-poétique.",
+            "reviewDocument": "docs/audits/page-001-cover-identification-2026-12-05.md"
+          }
         },
         {
           "page": 2,
