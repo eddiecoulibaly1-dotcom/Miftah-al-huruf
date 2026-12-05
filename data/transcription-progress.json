@@ -1128,9 +1128,18 @@
         {
           "page": 2,
           "image": "assets/barhout/002.jpg",
-          "transcriptionStatus": "in_progress",
-          "comparisonStatus": "not_compared",
-          "validationEvidence": null,
+          "transcriptionStatus": "transcribed",
+          "comparisonStatus": "compared",
+          "validationEvidence": {
+            "date": "2026-12-05",
+            "sourceImage": "assets/barhout/002.jpg",
+            "sourceImageGitBlobSha": "1662c497a6a57aae679b55c22cc445c68fcc2f77",
+            "enhancedImage": "data/ocr/barhout/page-02.jpg",
+            "enhancedImageGitBlobSha": "2c95bac5161eb12c591029ec4277e20f0859010a",
+            "method": "Lecture visuelle des quatre lignes arabes sur le scan original puis confrontation au rendu haute résolution de la même page.",
+            "scope": "Quatre lignes poétiques relevées ; contrôle de l'ordre des mots et de la correspondance ligne par ligne.",
+            "limitations": "Les signes vocaliques et détails calligraphiques doivent encore faire l'objet d'une seconde relecture indépendante. Page non certifiée."
+          },
           "review": {
             "date": "2026-12-05",
             "imageGitBlobSha": "1662c497a6a57aae679b55c22cc445c68fcc2f77",
