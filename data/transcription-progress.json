@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Registre de fiabilisation du corpus Miftah al-Huruf",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "policy": "Aucune page ne peut être marquée validée sans comparaison visuelle documentée entre l'image originale et le texte arabe. OCR, transcription utilisateur ou extraction DOCX seuls ne constituent pas une preuve de validation.",
   "summary": {
     "books": 3,
@@ -667,9 +667,17 @@
         {
           "page": 5,
           "image": "assets/idrissiya/005.jpg",
-          "transcriptionStatus": "user_supplied_unverified",
-          "comparisonStatus": "comparison_attempted_discrepancy_reported",
-          "validationEvidence": null
+          "transcriptionStatus": "needs_revision",
+          "comparisonStatus": "discrepancy_found",
+          "validationEvidence": null,
+          "reviewNote": {
+            "reviewedAt": "2026-12-05",
+            "sourceImage": "assets/idrissiya/005.jpg",
+            "sourceImageBlobSha": "129a4bd960e0e6c3fc5012045aa8b29e76492a84",
+            "finding": "La page image a été récupérée et examinée visuellement. La transcription manuelle existante de la page 5 ne doit pas être tenue pour exacte : l'utilisateur a signalé un défaut de correspondance et le contrôle visuel ne justifie pas une validation mot à mot.",
+            "actionRequired": "Reprendre toutes les lignes à partir de l'image originale, en conservant les graphies incertaines comme non résolues. Ne pas remplacer les mots par conjecture.",
+            "validation": "not_validated"
+          }
         },
         {
           "page": 6,
