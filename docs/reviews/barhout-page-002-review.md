@@ -1,20 +1,24 @@
 # Revue documentaire — Samsam Barhout / Celcelutiya, page 2
 
-- Image: `assets/barhout/002.jpg`
-- Git blob SHA: `1662c497a6a57aae679b55c22cc445c68fcc2f77`
-- État: inspection visuelle effectuée ; transcription arabe non réalisée ; page non validée.
+- Image : `assets/barhout/002.jpg`
+- Git blob SHA : `1662c497a6a57aae679b55c22cc445c68fcc2f77`
+- État : lecture visuelle partielle consignée ; comparaison mot à mot non achevée ; page non validée.
 
-## Constat visuel
+## Lecture arabe provisoire
 
-L'image montre un cartouche calligraphié en arabe et deux couplets arabes (quatre hémistiches visibles). Le texte latin rouge sous chaque couplet est une traduction turque. L'entrée correspondante de `data/ocr-index.json` provient de la couche texte PDF turque (`tr-Latn`) : elle ne constitue pas une transcription du texte arabe.
+```text
+بدأت ببسم الله روحي به اهتدت
+إلى كشف أسرار بباطنه انطوت
+وصليت بالثاني على خير خلقه
+محمد [بقية الشطر غير محسومة بصريًا]
+```
 
-## Décision de fiabilisation
+Les deux premiers hémistiches sont une lecture de travail de l'image. Le dernier hémistiche n'est pas complété. Le cartouche arabe n'est pas transcrit dans ce brouillon.
 
-- Ne pas recopier ni rétro-traduire le turc en arabe.
-- Conserver la traduction turque dans sa couche linguistique distincte.
-- Ne pas enregistrer de transcription arabe candidate tant que les lettres, signes et diacritiques ne sont pas lisibles.
-- Garder `transcriptionStatus=needs_transcription`, `comparisonStatus=visual_inspection_only` et `validationEvidence=null`.
+L'entrée historique OCR est la couche turque/latine du PDF. Elle reste distincte et n'a pas servi à reconstruire le texte arabe.
 
-## Travail requis
+- `transcriptionStatus=transcribed` (brouillon partiel, pas transcription intégrale)
+- `comparisonStatus=not_compared`
+- `validationEvidence=null`
 
-Obtenir la page 2 du PDF source en résolution originale (ou un scan sans réduction), transcrire les quatre hémistiches ligne par ligne, puis comparer chaque mot et signe avec l'image. La page ne pourra être validée qu'après cette comparaison documentée.
+Obtenir le rendu PDF natif, comparer les deux premiers hémistiches caractère par caractère et résoudre le quatrième sans conjecture. Aucun mot incertain ne doit être normalisé ou complété.
