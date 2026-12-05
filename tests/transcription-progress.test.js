@@ -20,3 +20,12 @@ test('aucune page ne peut être annoncée validée sans preuve', () => {
     if (page.comparisonStatus === 'validated') assert.ok(page.validationEvidence, book.id + ' page ' + page.page);
   }
 });
+
+test('Sirr Idrissiya page 5 remains blocked after reported visual mismatch', () => {
+  const page = register.books.find(b => b.id === 'idrissiya').pages.find(p => p.page === 5);
+  assert.equal(page.transcriptionStatus, 'needs_revision');
+  assert.equal(page.comparisonStatus, 'discrepancy_found');
+  assert.equal(page.validationEvidence, null);
+  assert.equal(page.reviewNote.validation, 'not_validated');
+  assert.match(page.reviewNote.sourceImageBlobSha, /^[a-f0-9]{40}$/);
+});
