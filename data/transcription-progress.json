@@ -1148,9 +1148,19 @@
         {
           "page": 3,
           "image": "assets/barhout/003.jpg",
-          "transcriptionStatus": "unverified",
-          "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "transcriptionStatus": "needs_transcription",
+          "comparisonStatus": "visual_inspection_only",
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "imageGitBlobSha": "9dc9d923b0f813861fb71eb64b564431e9b06b16",
+            "observations": [
+              "Image 003.jpg inspected directly: three Arabic poetic units are visible, each followed by a Turkish translation in red.",
+              "The OCR index entry is a Turkish PDF text layer and cannot serve as Arabic transcription.",
+              "No Arabic wording was entered because exact letters, vocalization and line endings require higher-resolution inspection."
+            ],
+            "nextAction": "Read original-resolution PDF page, transcribe all six visible hemistich lines and compare word-by-word."
+          }
         },
         {
           "page": 4,
