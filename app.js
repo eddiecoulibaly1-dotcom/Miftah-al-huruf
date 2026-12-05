@@ -18,15 +18,20 @@ let OCR_INDEX=[]; let TECH_TEXT=''; let searchCorpusPages=()=>[];
 function getBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const entries=Array.isArray(index)?index.filter(item=>item&&item.book===bookId):[];
  const textEntries=entries.filter(item=>typeof item.text==='string'&&item.text.trim().length>0);
- return {indexAvailable:entries.length>0,total:entries.length||book.pages,available:textEntries.length,imageOnly:entries.length?entries.length-textEntries.length:0,nativeText:textEntries.filter(item=>item.extraction==='pdf-text-layer').length,manualCover:textEntries.filter(item=>item.extraction==='manual-cover-transcription').length};
+ // A text layer or cover caption is not an Arabic transcription. Count only
+ // Arabic-script RTL candidates as readable corpus text; keep translations separate.
+ const arabicEntries=textEntries.filter(item=>item.language==='ara'&&item.direction==='rtl'&&item.extraction!=='pdf-text-layer'&&/[\\u0600-\\u06FF]/u.test(item.text));
+ const translatedEntries=textEntries.filter(item=>item.language==='tr-Latn'||item.extraction==='pdf-text-layer');
+ const manualCover=textEntries.filter(item=>item.extraction==='manual-cover-transcription');
+ return {indexAvailable:entries.length>0,total:entries.length||book.pages,available:arabicEntries.length,translated:translatedEntries.length,imageOnly:entries.length?entries.length-arabicEntries.length:0,nativeText:translatedEntries.length,manualCover:manualCover.length};
 }
 function formatBookOCRCoverage(bookId,book,index=OCR_INDEX){
  const coverage=getBookOCRCoverage(bookId,book,index);
  if(!coverage.indexAvailable)return book.pages+' pages · index texte indisponible';
- let label=coverage.available+'/'+coverage.total+' pages avec texte';
- if(coverage.imageOnly)label+=' · '+coverage.imageOnly+' image-only';
- if(coverage.nativeText)label+=' · '+coverage.nativeText+' couche PDF native';
- if(coverage.manualCover)label+=' · '+coverage.manualCover+' transcription manuelle';
+ let label=coverage.available+'/'+coverage.total+' pages avec candidat arabe';
+ if(coverage.translated)label+=' · '+coverage.translated+' pages de traduction séparée';
+ if(coverage.imageOnly)label+=' · '+coverage.imageOnly+' sans transcription arabe indexée';
+ if(coverage.manualCover)label+=' · '+coverage.manualCover+' couverture à part';
  return label;
 }
 const state={page:'home',book:null,p:1,text:'',query:'',searchMode:'phrase',chapterBook:null,chapterCatalog:readLS('miftah-chapter-catalog',{}),readerTargetLine:null,normalize:true,shadda:false,theme:localStorage.getItem('miftah-theme')||'clair',bookmarks:readLS('miftah-bookmarks',[]),history:readLS('miftah-history',[]),translations:readLS('miftah-translations',{}),expert:readLS('miftah-expert',{date:'',time:'12:00',lat:'5.36',lon:'-4.01',tz:'0'}),ai:readLS('miftah-ai',{endpoint:'',model:'',key:''}),report:null,pageCorrections:readLS('miftah-page-corrections',{}),readerMode:readLS('miftah-reader-mode','image'),readerFontSize:readLS('miftah-reader-font-size',24),pdfDocMeta:null,importedPdfId:null,importedPdfPage:1,importedPdfMode:'text',pdfSelectedOcrWord:'',pdfSelectedOcrOccurrence:0,pdfSelectedOcrGeometryIndex:null,wordCorrectionTarget:null,pdfRenderGeneration:0,pdfOcrBusy:false,pdfSearchResults:[],pdfLibraryDocs:[],pageOCR:{},corpusOcrBusy:false,ocrPrepareBusy:false,ocrPrepareProgress:null};
