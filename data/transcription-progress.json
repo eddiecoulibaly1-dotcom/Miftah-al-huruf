@@ -1128,7 +1128,7 @@
         {
           "page": 2,
           "image": "assets/barhout/002.jpg",
-          "transcriptionStatus": "transcribed",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
           "validationEvidence": null,
           "review": {
@@ -1137,17 +1137,18 @@
             "observations": [
               "Les deux premiers hémistiches sont relevés visuellement comme lecture de travail, non certifiée.",
               "Le quatrième hémistiche reste partiellement incertain; ne pas compléter depuis la traduction turque.",
-              "Le cartouche calligraphique n'est pas transcrit dans ce brouillon."
+              "Le cartouche calligraphique n'est pas transcrit dans ce brouillon.",
+              "Clarification du cycle 11 : le brouillon ne couvre pas la page intégralement; le statut transcribed est remplacé par in_progress pour ne pas confondre fragments et transcription complète."
             ],
             "provisionalArabicDraft": "بدأت ببسم الله روحي به اهتدت\nإلى كشف أسرار بباطنه انطوت\nوصليت بالثاني على خير خلقه\nمحمد [بقية الشطر غير محسومة بصريًا]",
             "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
-            "nextAction": "Comparer les deux premiers hémistiches caractère par caractère avec le PDF natif; résoudre le quatrième hémistiche à partir d'un scan pleine résolution."
+            "nextAction": "Reprendre l'intégralité de la page depuis un rendu natif lisible; conserver chaque segment incertain; comparer ligne par ligne avant tout passage à transcribed/comparable/validated."
           }
         },
         {
           "page": 3,
           "image": "assets/barhout/003.jpg",
-          "transcriptionStatus": "transcribed",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
           "validationEvidence": null,
           "review": {
@@ -1156,11 +1157,12 @@
             "observations": [
               "Trois unités poétiques sont visibles; six lignes manuscrites/imprimées en arabe sont à relever.",
               "La résolution affichée ne permet pas de distinguer sûrement plusieurs lettres et signes; seuls les fragments lisibles sont consignés.",
-              "Aucune traduction turque n'a été rétro-traduite."
+              "Aucune traduction turque n'a été rétro-traduite.",
+              "Clarification du cycle 11 : le brouillon ne couvre pas la page intégralement; le statut transcribed est remplacé par in_progress pour ne pas confondre fragments et transcription complète."
             ],
             "provisionalArabicDraft": "إلهي لقد [الفعل غير محسوم] باسمك داعيًا\n[بقية الشطر الأول غير محسومة بصريًا]\nسألتك بالاسم العظيم قدره\n[بقية الشطر الثاني غير محسومة بصريًا]\nويا حي يا قيوم [بقية الشطر غير محسومة]\n[السطر السادس غير محسوم بصريًا]",
             "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
-            "nextAction": "Obtenir le rendu PDF natif de la page 3 et reprendre les six lignes sans compléter les segments incertains."
+            "nextAction": "Reprendre l'intégralité de la page depuis un rendu natif lisible; conserver chaque segment incertain; comparer ligne par ligne avant tout passage à transcribed/comparable/validated."
           }
         },
         {
