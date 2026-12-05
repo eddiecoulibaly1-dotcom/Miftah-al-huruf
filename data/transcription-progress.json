@@ -36,21 +36,30 @@
           "image": "assets/bourda/002.jpg",
           "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "front_matter",
+          "sourceImageGitBlobSha": "05f3a9cb100ed349b72f7e32b7b8a1ac25791f37",
+          "reviewDocument": "docs/audits/bourda-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 3,
           "image": "assets/bourda/003.jpg",
           "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "front_matter",
+          "sourceImageGitBlobSha": "4219aa0cb778c775b52fe133884a2f37366c56e2",
+          "reviewDocument": "docs/audits/bourda-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 4,
           "image": "assets/bourda/004.jpg",
           "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "poetry",
+          "sourceImageGitBlobSha": "48b58a603f3a12f97545677b5f9dfcbbfad2cabd",
+          "reviewDocument": "docs/audits/bourda-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 5,
@@ -679,23 +688,32 @@
         {
           "page": 2,
           "image": "assets/idrissiya/002.jpg",
-          "transcriptionStatus": "user_supplied_unverified",
+          "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "front_matter",
+          "sourceImageGitBlobSha": "33a8951f00e1bdb7ba65edb21e0ef2c710efe294",
+          "reviewDocument": "docs/audits/idrissiya-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 3,
           "image": "assets/idrissiya/003.jpg",
-          "transcriptionStatus": "user_supplied_unverified",
+          "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "front_matter",
+          "sourceImageGitBlobSha": "ac3702b149b737170582098ccf6369b71c291ac7",
+          "reviewDocument": "docs/audits/idrissiya-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 4,
           "image": "assets/idrissiya/004.jpg",
-          "transcriptionStatus": "user_supplied_unverified",
+          "transcriptionStatus": "unverified",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "pageType": "prose",
+          "sourceImageGitBlobSha": "dbed15fcf68890278c36c6556bf6ad76ce7f3211",
+          "reviewDocument": "docs/audits/idrissiya-front-matter-pages-002-004-2026-12-05.md"
         },
         {
           "page": 5,
