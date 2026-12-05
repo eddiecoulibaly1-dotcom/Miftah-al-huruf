@@ -1360,9 +1360,12 @@
         {
           "page": 10,
           "image": "assets/barhout/010.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "reviewDocument": "docs/reviews/barhout-page-010-review.md",
+          "sourceImageGitBlobSha": "bb853a781d2e29dbaa46380540977c9a9e38a99a",
+          "highResolutionImageGitBlobSha": "31f7d84baa0a1ad2769503b6d80c10c702f0e3a2"
         },
         {
           "page": 11,
