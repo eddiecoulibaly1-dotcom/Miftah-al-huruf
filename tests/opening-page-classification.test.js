@@ -36,7 +36,7 @@ test('First content pages are classified without being falsely marked as transcr
   }
 });
 
-test('Barhout page 9 records the source pair but does not claim word-level comparison', () => {
+test('Barhout pages 9 and 10 record source pairs without claiming word-level comparison', () => {
   const item = page('barhout', 9);
   assert.equal(item.transcriptionStatus, 'in_progress');
   assert.equal(item.comparisonStatus, 'not_compared');
@@ -44,4 +44,12 @@ test('Barhout page 9 records the source pair but does not claim word-level compa
   assert.ok(item.sourceImageGitBlobSha);
   assert.ok(item.highResolutionImageGitBlobSha);
   assert.equal(item.reviewDocument, 'docs/reviews/barhout-page-009-review.md');
+
+  const next = page('barhout', 10);
+  assert.equal(next.transcriptionStatus, 'in_progress');
+  assert.equal(next.comparisonStatus, 'not_compared');
+  assert.equal(next.validationEvidence ?? null, null);
+  assert.ok(next.sourceImageGitBlobSha);
+  assert.ok(next.highResolutionImageGitBlobSha);
+  assert.equal(next.reviewDocument, 'docs/reviews/barhout-page-010-review.md');
 });
