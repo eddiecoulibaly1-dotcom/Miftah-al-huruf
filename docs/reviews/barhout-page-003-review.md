@@ -21,4 +21,4 @@ Trois unités poétiques, soit six lignes arabes, sont visibles. La résolution 
 - `comparisonStatus=not_compared`
 - `validationEvidence=null`
 
-Obtenir le rendu PDF natif de la page 3 et reprendre les six lignes en conservant les variantes visibles. La page reste non validée.
+Un rendu haute résolution est désormais identifié dans le dépôt : `data/ocr/barhout/page-03.jpg` (Git blob `e24b7bd148660d0645d9f2b285fc1f7aa2055d37`). Il a été affiché pendant ce cycle. Reprendre les six lignes sur ce rendu, segment par segment ; ne pas compléter les mots encore ambigus à partir de la traduction turque. La page reste non validée.
