@@ -1128,9 +1128,22 @@
         {
           "page": 2,
           "image": "assets/barhout/002.jpg",
-          "transcriptionStatus": "unverified",
-          "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "transcriptionStatus": "needs_transcription",
+          "comparisonStatus": "visual_inspection_only",
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "imageGitBlobSha": "1662c497a6a57aae679b55c22cc445c68fcc2f77",
+            "imageDimensions": "460x760 (visual rendering)",
+            "observations": [
+              "Image 002.jpg inspected directly; Arabic calligraphic title cartouche and two Arabic poetic couplets are visible.",
+              "The existing OCR index entry for this page is Turkish PDF text, not Arabic transcription.",
+              "The Turkish translation is retained as a separate layer and was not used to reconstruct Arabic wording.",
+              "The Arabic body is not transcribed in this review because individual letters/diacritics cannot all be certified from this rendered resolution."
+            ],
+            "nextAction": "Obtain/read the original-resolution scan or PDF page and transcribe all four hemistich lines before line-by-line comparison.",
+            "reviewer": "visual inspection; no textual validation"
+          }
         },
         {
           "page": 3,
