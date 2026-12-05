@@ -44,7 +44,8 @@ test('Barhout page review states remain conservative and consistent', () => {
   const page4 = barhout.pages.find(page => page.page === 4);
   assert.equal(page2.transcriptionStatus, 'transcribed');
   assert.equal(page2.comparisonStatus, 'compared');
-  assert.equal(page2.validationEvidence, null, 'Page 2 still awaits independent second review');
+  assert.ok(page2.validationEvidence, 'Page 2 has a documented first visual comparison');
+  assert.notEqual(page2.transcriptionStatus, 'validated', 'Page 2 still awaits independent second review');
   assert.equal(page3.transcriptionStatus, 'in_progress');
   assert.equal(page3.comparisonStatus, 'not_compared');
   assert.equal(page4.transcriptionStatus, 'in_progress');
