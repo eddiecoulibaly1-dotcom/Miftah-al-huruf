@@ -1189,15 +1189,14 @@
           "review": {
             "date": "2026-12-05",
             "imageGitBlobSha": "9dc9d923b0f813861fb71eb64b564431e9b06b16",
+            "highResolutionGitBlobSha": "e24b7bd148660d0645d9f2b285fc1f7aa2055d37",
             "observations": [
-              "Trois unités poétiques sont visibles; six lignes manuscrites/imprimées en arabe sont à relever.",
-              "La résolution affichée ne permet pas de distinguer sûrement plusieurs lettres et signes; seuls les fragments lisibles sont consignés.",
-              "Aucune traduction turque n'a été rétro-traduite.",
-              "Clarification du cycle 11 : le brouillon ne couvre pas la page intégralement; le statut transcribed est remplacé par in_progress pour ne pas confondre fragments et transcription complète."
+              "Image originale et rendu haute résolution récupérés et affichés.",
+              "Six lignes en trois blocs; relevé partiel uniquement, plusieurs segments non sûrs.",
+              "La traduction turque n'a pas servi à compléter le texte arabe."
             ],
-            "provisionalArabicDraft": "إلهي لقد [الفعل غير محسوم] باسمك داعيًا\n[بقية الشطر الأول غير محسومة بصريًا]\nسألتك بالاسم العظيم قدره\n[بقية الشطر الثاني غير محسومة بصريًا]\nويا حي يا قيوم [بقية الشطر غير محسومة]\n[السطر السادس غير محسوم بصريًا]",
-            "reviewer": "lecture visuelle de travail; segments incertains explicitement réservés",
-            "nextAction": "Reprendre l'intégralité de la page depuis un rendu natif lisible; conserver chaque segment incertain; comparer ligne par ligne avant tout passage à transcribed/comparable/validated."
+            "reviewer": "lecture visuelle du scan et du rendu; relecture indépendante nécessaire",
+            "nextAction": "Résoudre les segments réservés par agrandissement et seconde lecture; ne pas certifier."
           }
         },
         {
@@ -1212,9 +1211,21 @@
         {
           "page": 5,
           "image": "assets/barhout/005.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "imageGitBlobSha": "8088f5c229907138c47158405dd7583340a2b916",
+            "highResolutionGitBlobSha": "7ea9a5a944e0704b86c2d3ff933b64a4c02d5bd8",
+            "observations": [
+              "Image originale et rendu haute résolution récupérés et affichés.",
+              "Six lignes relevées en brouillon depuis l'arabe imprimé; signes et variantes à relire.",
+              "Aucune validation mot à mot ni seconde lecture indépendante."
+            ],
+            "reviewer": "première lecture visuelle",
+            "nextAction": "Comparer les six lignes entre scan et rendu, puis relire les points, hamzas et signes vocaliques."
+          }
         },
         {
           "page": 6,
