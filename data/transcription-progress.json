@@ -1289,9 +1289,24 @@
         {
           "page": 8,
           "image": "assets/barhout/008.jpg",
-          "transcriptionStatus": "unverified",
+          "transcriptionStatus": "in_progress",
           "comparisonStatus": "not_compared",
-          "validationEvidence": null
+          "validationEvidence": null,
+          "review": {
+            "date": "2026-12-05",
+            "sourceImage": "assets/barhout/008.jpg",
+            "sourceImageGitBlobSha": "2f0f019bb020003707fbdc08c2c6182fd80fc451",
+            "highResolutionImage": "data/ocr/barhout/page-08.jpg",
+            "highResolutionImageGitBlobSha": "4b27c7f3073a3e6d39795c000586f7f0f2886397",
+            "observations": [
+              "Original and high-resolution render were both opened and visually compared.",
+              "Three Arabic poetic blocks with two lines each are visible (six lines total), followed by separate Turkish translations.",
+              "Block count and spatial order were checked; exact word-level Arabic reading was not established.",
+              "Several calligraphic letter groups remain ambiguous; no conjectural wording was entered and Turkish was not used to reconstruct Arabic."
+            ],
+            "reviewer": "direct visual inspection of original scan and high-resolution render",
+            "nextAction": "Obtain native-resolution enlargement of all three Arabic blocks; transcribe only after uncertain glyph groups can be distinguished."
+          }
         },
         {
           "page": 9,
