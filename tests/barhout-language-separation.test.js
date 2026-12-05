@@ -51,3 +51,26 @@ test('Barhout page review states remain conservative and consistent', () => {
   assert.equal(page4.transcriptionStatus, 'in_progress');
   assert.equal(page4.comparisonStatus, 'not_compared');
 });
+
+test('Barhout pages 6 and 7 retain distinct transcription and validation states', () => {
+  const barhout = progress.books.find(book => book.id === 'barhout');
+  const page6 = barhout.pages.find(page => page.page === 6);
+  const page7 = barhout.pages.find(page => page.page === 7);
+  assert.equal(page6.transcriptionStatus, 'transcribed');
+  assert.equal(page6.comparisonStatus, 'compared');
+  assert.ok(page6.validationEvidence?.sourceImageGitBlobSha);
+  assert.ok(page6.validationEvidence?.enhancedImageGitBlobSha);
+  assert.notEqual(page6.transcriptionStatus, 'validated');
+  assert.equal(page7.transcriptionStatus, 'in_progress');
+  assert.equal(page7.comparisonStatus, 'not_compared');
+  assert.equal(page7.validationEvidence, null);
+});
+
+test('Sirr Idrissiya page 5 remains blocked pending script and pagination alignment', () => {
+  const idrissiya = progress.books.find(book => book.id === 'idrissiya');
+  const page5 = idrissiya.pages.find(page => page.page === 5);
+  assert.equal(page5.transcriptionStatus, 'needs_revision');
+  assert.equal(page5.comparisonStatus, 'not_compared');
+  assert.ok(page5.review?.sourceImageGitBlobSha);
+  assert.equal(page5.validationEvidence, null);
+});
